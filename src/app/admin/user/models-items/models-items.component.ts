@@ -3,6 +3,7 @@ import { AsyncPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Observable, tap } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { FormsModule } from '@angular/forms';
 import { HeaderComponent } from '../../../shared/components/header/header.component';
 import { PageNavTabsComponent } from '../../../shared/components/page-nav-tabs/page-nav-tabs.component';
 import { ModelItemsService } from '../../../core/services/model-items.service';
@@ -19,7 +20,8 @@ import { PaginationComponent } from '../../../shared/components/pagination/pagin
     RouterLink,
     HeaderComponent,
     PageNavTabsComponent,
-    PaginationComponent
+    PaginationComponent,
+    FormsModule
   ],
   templateUrl: './models-items.component.html',
   styleUrl: './models-items.component.scss'
@@ -30,6 +32,7 @@ export class ModelsItemsComponent {
   public page: number = 1; //Page number we are on. Will be 1 the first time the component is loaded (<li> hidden)
   public perPage: number = 10; //Number of items displayed per page
   public numElements!: number; //Total existing items
+  public searchFilter: string = ""; //Filter string for searching
 
   private cmp_uuid!: string;
   public modelItems$!: Observable<ModelItemResults>;
@@ -78,9 +81,22 @@ export class ModelsItemsComponent {
         console.info(company);
         this.cmp_uuid = company.cmp_uuid;
         this.page = 1;
+        this.searchFilter = "";
         this.loadModelItems(company.cmp_uuid, "null", this.page, this.perPage);
       }
     });
+  }
+
+  public search(): void {
+    this.page = 1;
+    const filterVal = this.searchFilter.trim() ? this.searchFilter.trim() : "null";
+    this.loadModelItems(this.cmp_uuid, filterVal, this.page, this.perPage);
+  }
+
+  public clearSearch(): void {
+    this.searchFilter = "";
+    this.page = 1;
+    this.loadModelItems(this.cmp_uuid, "null", this.page, this.perPage);
   }
 
   public deleteModelItem(modelItem: ModelItemInterface) {
@@ -100,7 +116,8 @@ export class ModelsItemsComponent {
             .subscribe(
               response => {
                 console.info(response);
-                this.loadModelItems(modelItem.cmp_uuid!, "null", this.page, this.perPage);
+                const filterVal = this.searchFilter.trim() ? this.searchFilter.trim() : "null";
+                this.loadModelItems(modelItem.cmp_uuid!, filterVal, this.page, this.perPage);
               },
               error => {
                 this._messageService.error("Error", error.error.error || "Ocurrió un error al eliminar el modelo de rubro.");
@@ -113,6 +130,7 @@ export class ModelsItemsComponent {
 
   public goToPage(page: number): void {
     this.page = page;
-    this.loadModelItems(this.cmp_uuid, "null", page, this.perPage);
+    const filterVal = this.searchFilter.trim() ? this.searchFilter.trim() : "null";
+    this.loadModelItems(this.cmp_uuid, filterVal, page, this.perPage);
   }
 }
