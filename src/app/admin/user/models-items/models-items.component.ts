@@ -1,7 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, DestroyRef } from '@angular/core';
 import { AsyncPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Observable } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { HeaderComponent } from '../../../shared/components/header/header.component';
 import { PageNavTabsComponent } from '../../../shared/components/page-nav-tabs/page-nav-tabs.component';
 import { ModelItemsService } from '../../../core/services/model-items.service';
@@ -54,14 +55,17 @@ export class ModelsItemsComponent {
     private _sessionService: SessionService,
     private _messageService: MessageService,
     private _modelItemsService: ModelItemsService,
-    private _sharedDataService: SharedDataService
+    private _sharedDataService: SharedDataService,
+    private destroyRef: DestroyRef
   ) { }
   
   ngOnInit(): void {
     this.cmp_uuid = this._sessionService.getCompany().cmp_uuid;
 
     this.modelItems$ = this._modelItemsService.getModelItems(this.cmp_uuid, "null", this.page, this.perPage);
-    this._sharedDataService.selectedCompany$.subscribe((company) => {
+    this._sharedDataService.selectedCompany$.pipe(
+      takeUntilDestroyed(this.destroyRef)
+    ).subscribe((company) => {
       if (company) {
         console.info(company);
         this.modelItems$ = this._modelItemsService.getModelItems(company.cmp_uuid, "null", this.page, this.perPage);
