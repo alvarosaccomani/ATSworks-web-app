@@ -1,7 +1,6 @@
 import { Component, OnInit, DestroyRef } from '@angular/core';
-import { AsyncPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { Observable, tap } from 'rxjs';
+import { tap } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { HeaderComponent } from '../../../shared/components/header/header.component';
@@ -16,7 +15,6 @@ import { PaginationComponent } from '../../../shared/components/pagination/pagin
 @Component({
   selector: 'app-models-items',
   imports: [
-    AsyncPipe,
     RouterLink,
     HeaderComponent,
     PageNavTabsComponent,
@@ -34,8 +32,14 @@ export class ModelsItemsComponent {
   public numElements!: number; //Total existing items
   public searchFilter: string = ""; //Filter string for searching
 
+  // UI States
+  public isLoading: boolean = false;
+  public hasError: boolean = false;
+  public errorMessage: string = "";
+  public totalPages: number = 0;
+
   private cmp_uuid!: string;
-  public modelItems$!: Observable<ModelItemResults>;
+  public modelItems: ModelItemInterface[] = [];
   public headerConfig: any = {
     title: "LISTA DE MODELOS ITEMS",
     description: "Listado de Modelos de Rubros.",
@@ -63,11 +67,25 @@ export class ModelsItemsComponent {
   ) { }
   
   private loadModelItems(cmp_uuid: string, filter: string, page: number, perPage: number): void {
-    this.modelItems$ = this._modelItemsService.getModelItems(cmp_uuid, filter, page, perPage).pipe(
-      tap((res) => {
+    this.isLoading = true;
+    this.hasError = false;
+    this.errorMessage = "";
+    
+    this._modelItemsService.getModelItems(cmp_uuid, filter, page, perPage).subscribe({
+      next: (res) => {
+        this.modelItems = res.data;
         this.numElements = res.numElements;
-      })
-    );
+        this.totalPages = res.totalPages;
+        this.isLoading = false;
+      },
+      error: (err) => {
+        console.error(err);
+        this.hasError = true;
+        this.errorMessage = err.error?.error || "Ocurrió un error al obtener los modelos de rubros.";
+        this.isLoading = false;
+        this.modelItems = [];
+      }
+    });
   }
 
   ngOnInit(): void {
