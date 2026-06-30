@@ -1,7 +1,7 @@
 import { Component, OnInit, DestroyRef } from '@angular/core';
 import { AsyncPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { Observable } from 'rxjs';
+import { Observable, tap } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { HeaderComponent } from '../../../shared/components/header/header.component';
 import { PageNavTabsComponent } from '../../../shared/components/page-nav-tabs/page-nav-tabs.component';
@@ -59,16 +59,26 @@ export class ModelsItemsComponent {
     private destroyRef: DestroyRef
   ) { }
   
+  private loadModelItems(cmp_uuid: string, filter: string, page: number, perPage: number): void {
+    this.modelItems$ = this._modelItemsService.getModelItems(cmp_uuid, filter, page, perPage).pipe(
+      tap((res) => {
+        this.numElements = res.numElements;
+      })
+    );
+  }
+
   ngOnInit(): void {
     this.cmp_uuid = this._sessionService.getCompany().cmp_uuid;
 
-    this.modelItems$ = this._modelItemsService.getModelItems(this.cmp_uuid, "null", this.page, this.perPage);
+    this.loadModelItems(this.cmp_uuid, "null", this.page, this.perPage);
     this._sharedDataService.selectedCompany$.pipe(
       takeUntilDestroyed(this.destroyRef)
     ).subscribe((company) => {
       if (company) {
         console.info(company);
-        this.modelItems$ = this._modelItemsService.getModelItems(company.cmp_uuid, "null", this.page, this.perPage);
+        this.cmp_uuid = company.cmp_uuid;
+        this.page = 1;
+        this.loadModelItems(company.cmp_uuid, "null", this.page, this.perPage);
       }
     });
   }
@@ -90,7 +100,7 @@ export class ModelsItemsComponent {
             .subscribe(
               response => {
                 console.info(response);
-                this.modelItems$ = this._modelItemsService.getModelItems(modelItem.cmp_uuid!, "null", this.page, this.perPage);
+                this.loadModelItems(modelItem.cmp_uuid!, "null", this.page, this.perPage);
               },
               error => {
                 this._messageService.error("Error", error.error.error || "Ocurrió un error al eliminar el modelo de rubro.");
@@ -103,6 +113,6 @@ export class ModelsItemsComponent {
 
   public goToPage(page: number): void {
     this.page = page;
-    this.modelItems$ = this._modelItemsService.getModelItems(this.cmp_uuid, "null", page, this.perPage);
+    this.loadModelItems(this.cmp_uuid, "null", page, this.perPage);
   }
 }
