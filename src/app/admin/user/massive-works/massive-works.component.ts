@@ -250,6 +250,8 @@ export class MassiveWorksComponent {
               wrkd_value: e.dmitm_defaultvalue,
               wrkd_order: e.dmitm_order,
               wrkd_groupkey: (e.gdmitm ? e.gdmitm?.gdmitm_key : null),
+              wrkd_metrictype: e.mety_uuid,
+              wrkd_isdashboard: e.dmitm_isdashboard,
               wrkd_worker: null,
               wrkd_createdat: null,
               wrkd_updatedat: null

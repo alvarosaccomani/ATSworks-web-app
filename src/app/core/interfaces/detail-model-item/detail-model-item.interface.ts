@@ -15,6 +15,8 @@ export interface DetailModelItemInterface {
 	dmitm_order: string | null,
 	gdmitm_uuid: string | null,
 	gdmitm: GroupDetailModelItemInterface | null,
+	mety_uuid?: string | null,
+	dmitm_isdashboard?: boolean | null,
 	dmitm_active: boolean | null,
 	dmitm_createdat: Date | null,
     dmitm_updatedat: Date | null
