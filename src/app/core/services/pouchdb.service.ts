@@ -5,6 +5,7 @@ import { ConnectionService } from './connection.service';
 import { WorksService } from './works.service';
 import { WorksDetailsService } from './works-details.service';
 import { WorksAttachmentsService } from './works-attachments.service';
+import { ModelItemsService } from './model-items.service';
 import { firstValueFrom, Subject } from 'rxjs';
 import { WorkInterface } from '../interfaces/work/work.interface';
 import { WorkResults } from '../interfaces/work/work-results.interface';
@@ -15,6 +16,7 @@ import { WorkResults } from '../interfaces/work/work-results.interface';
 export class PouchdbService {
   private dbWorks: PouchDB.Database;
   private dbQueue: PouchDB.Database;
+  private dbModelItems: PouchDB.Database;
   private isSyncing = false;
   public syncQueueChanged$ = new Subject<void>();
 
@@ -26,6 +28,7 @@ export class PouchdbService {
   ) {
     this.dbWorks = new PouchDB('atsworks_works');
     this.dbQueue = new PouchDB('atsworks_sync_queue');
+    this.dbModelItems = new PouchDB('atsworks_model_items');
 
     // Escuchar el estado de conexión
     this._connectionService.connectionStatus$.subscribe((isOnline) => {
@@ -38,6 +41,10 @@ export class PouchdbService {
 
   private get _worksService(): WorksService {
     return this.injector.get(WorksService);
+  }
+
+  private get _modelItemsService(): ModelItemsService {
+    return this.injector.get(ModelItemsService);
   }
 
   // --- MÉTODOS DE BASE DE DATOS LOCAL (WORKS) ---
@@ -407,6 +414,79 @@ export class PouchdbService {
 
       default:
         throw new Error(`Acción desconocida en la cola: ${action}`);
+    }
+  }
+
+  // --- MÉTODOS DE BASE DE DATOS LOCAL (MODEL ITEMS / RUBROS) ---
+
+  public async getModelItemLocal(mitm_uuid: string): Promise<any> {
+    try {
+      const doc = await this.dbModelItems.get(mitm_uuid);
+      return doc;
+    } catch (err: any) {
+      if (err.status === 404) {
+        return null;
+      }
+      throw err;
+    }
+  }
+
+  public async saveModelItemLocal(modelItem: any): Promise<any> {
+    try {
+      const existing = await this.getModelItemLocal(modelItem.mitm_uuid);
+      const doc = {
+        ...existing,
+        ...modelItem,
+        _id: modelItem.mitm_uuid,
+        _rev: existing ? existing._rev : undefined,
+      };
+      await this.dbModelItems.put(doc);
+      return doc;
+    } catch (err) {
+      console.error('[PouchDB] Error al guardar rubro localmente:', err);
+      throw err;
+    }
+  }
+
+  public async getModelItemsLocal(): Promise<any[]> {
+    try {
+      const result = await this.dbModelItems.allDocs({ include_docs: true });
+      return result.rows.map((row: any) => row.doc);
+    } catch (err) {
+      console.error('[PouchDB] Error al consultar rubros locales:', err);
+      return [];
+    }
+  }
+
+  public async syncModelItems(cmp_uuid: string): Promise<void> {
+    if (!this._connectionService.isOnline()) return;
+    try {
+      console.log('[PouchDB] Sincronizando rubros con el servidor...');
+      const resList = await firstValueFrom(this._modelItemsService.getModelItems(cmp_uuid));
+      if (resList && resList.data) {
+        for (const item of resList.data) {
+          try {
+            // Descarga eager de detalles (preguntas y tipos de datos del rubro)
+            const resDetail = await firstValueFrom(
+              this._modelItemsService.getModelItemById(
+                item.cmp_uuid!,
+                item.itm_uuid!,
+                item.cmpitm_uuid!,
+                item.mitm_uuid!
+              )
+            );
+            if (resDetail && resDetail.success && resDetail.data) {
+              await this.saveModelItemLocal(resDetail.data);
+            }
+          } catch (errDetail) {
+            console.error(`[PouchDB] Error al sincronizar detalle de rubro ${item.mitm_uuid}, guardando básico:`, errDetail);
+            await this.saveModelItemLocal(item);
+          }
+        }
+        console.log('[PouchDB] Sincronización de rubros completada.');
+      }
+    } catch (err) {
+      console.error('[PouchDB] Error al sincronizar rubros en lote:', err);
     }
   }
 }
