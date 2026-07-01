@@ -44,7 +44,7 @@ export class MetricsTypesComponent implements OnInit {
   }
   public dataTabs: any = [
     {
-      url: ['/admin/application/metric-type/new', '', ''],
+      url: ['/admin/application/metric-type', 'new'],
       icon: "fas fa-plus fa-fw",
       title: "NUEVO TIPO DE METRICA"
     },
