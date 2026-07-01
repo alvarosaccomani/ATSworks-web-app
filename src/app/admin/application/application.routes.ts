@@ -11,6 +11,7 @@ import { UsersComponent } from './users/users.component';
 import { UserComponent } from './user/user.component';
 import { ItemsComponent } from './items/items.component';
 import { ItemComponent } from './item/item.component';
+import { MetricsTypesComponent } from './metrics-types/metrics-types.component';
 
 export const APPLICATION_ROUTES: Routes = [
     {
@@ -26,7 +27,8 @@ export const APPLICATION_ROUTES: Routes = [
             { path: 'users', component: UsersComponent},
             { path: 'user/:usr_uuid', component: UserComponent},
             { path: 'items', component: ItemsComponent},
-            { path: 'item/:itm_uuid', component: ItemComponent}
+            { path: 'item/:itm_uuid', component: ItemComponent},
+            { path: 'metrics-types', component: MetricsTypesComponent}
         ]
     }
 ];
