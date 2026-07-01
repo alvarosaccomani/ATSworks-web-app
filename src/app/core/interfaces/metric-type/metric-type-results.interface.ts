@@ -5,5 +5,5 @@ export interface MetricTypeResults {
   itemOf: number;
   numElements: number;
   totalPages: number;
-  metric: MetricTypeInterface[]
+  data: MetricTypeInterface[]
 }
