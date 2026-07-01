@@ -1,1 +1,142 @@
-<p>metric-type works!</p>
+<!-- Page header -->
+<app-header [config]="headerConfig"></app-header>
+
+<app-page-nav-tabs [data]="dataTabs"></app-page-nav-tabs>
+
+<!-- Content -->
+<div class="metric-type-form-container">
+    <div class="metric-type-card">
+        <div class="metric-type-card-header">
+            <i class="fas fa-chart-line header-icon"></i>
+            <span class="header-title">Detalles del Tipo de Métrica</span>
+        </div>
+        
+        <form 
+            nz-form 
+            nzLayout="vertical"
+            name="formMetricType"
+            #formMetricType="ngForm" 
+            autocomplete="off"
+            class="modern-form">
+            
+            <div class="row">
+                <div class="col-12 col-md-6">
+                    <nz-form-item>
+                        <nz-form-label nzRequired nzFor="mety_cod">Código del Tipo de Métrica</nz-form-label>
+                        <nz-form-control nzErrorTip="Por favor ingrese el código del tipo de métrica">
+                            <nz-input-group [nzPrefix]="prefixIconBarcode">
+                                <input 
+                                    nz-input 
+                                    type="text" 
+                                    id="mety_cod" 
+                                    name="mety_cod"
+                                    placeholder="Ej: COUNT, SUM, AVG, etc."
+                                    [(ngModel)]="metricType.mety_cod"
+                                    required />
+                            </nz-input-group>
+                            <ng-template #prefixIconBarcode><span nz-icon nzType="barcode"></span></ng-template>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <nz-form-item>
+                        <nz-form-label nzRequired nzFor="mety_name">Nombre del Tipo de Métrica</nz-form-label>
+                        <nz-form-control nzErrorTip="Por favor ingrese el nombre del tipo de métrica">
+                            <nz-input-group [nzPrefix]="prefixIconTag">
+                                <input 
+                                    nz-input 
+                                    type="text" 
+                                    id="mety_name" 
+                                    name="mety_name"
+                                    placeholder="Ej: Conteo, Sumatoria, Promedio..."
+                                    [(ngModel)]="metricType.mety_name"
+                                    required />
+                            </nz-input-group>
+                            <ng-template #prefixIconTag><span nz-icon nzType="tag"></span></ng-template>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-12 col-md-6">
+                    <nz-form-item>
+                        <nz-form-label nzFor="mety_description">Descripción</nz-form-label>
+                        <nz-form-control>
+                            <nz-input-group [nzPrefix]="prefixIconFile">
+                                <input 
+                                    nz-input 
+                                    type="text" 
+                                    id="mety_description" 
+                                    name="mety_description" 
+                                    placeholder="Descripción breve opcional..."
+                                    [(ngModel)]="metricType.mety_description" />
+                            </nz-input-group>
+                            <ng-template #prefixIconFile><span nz-icon nzType="file-text"></span></ng-template>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <nz-form-item>
+                        <nz-form-label nzFor="mety_active">Estado</nz-form-label>
+                        <nz-form-control>
+                            <select 
+                                class="form-control"
+                                id="mety_active" 
+                                name="mety_active" 
+                                [(ngModel)]="metricType.mety_active"
+                                style="height: 45px; border-radius: 4px; border-color: #d1d5db; width: 100%; padding: 0 10px;">
+                                <option [ngValue]="true">Activo</option>
+                                <option [ngValue]="false">Inactivo</option>
+                            </select>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+            </div>
+
+            <div class="form-actions mt-4">
+                @if(metricType.mety_uuid === "new") {
+                    <button 
+                        nz-button 
+                        nzType="default" 
+                        type="button"
+                        class="action-btn clear-btn"
+                        (click)="metricTypeInit()">
+                        <span nz-icon nzType="rest"></span> LIMPIAR FORMULARIO
+                    </button>
+                    
+                    <button 
+                        nz-button 
+                        nzType="primary" 
+                        type="submit"
+                        class="action-btn save-btn"
+                        (click)="onSaveMetricType(formMetricType)"
+                        [nzLoading]="isLoading">
+                        <span nz-icon nzType="save"></span> GUARDAR TIPO DE METRICA
+                    </button>
+                } @else {
+                    <button 
+                        nz-button 
+                        nzType="default" 
+                        type="button"
+                        class="action-btn back-btn"
+                        (click)="goBack()">
+                        <span nz-icon nzType="arrow-left"></span> VOLVER
+                    </button>
+
+                    <button 
+                        nz-button 
+                        nzType="primary" 
+                        type="submit"
+                        class="action-btn update-btn"
+                        (click)="onSaveMetricType(formMetricType)"
+                        [nzLoading]="isLoading">
+                        <span nz-icon nzType="sync"></span> ACTUALIZAR TIPO DE METRICA
+                    </button>
+                }
+            </div>
+        </form>
+    </div>
+</div>
