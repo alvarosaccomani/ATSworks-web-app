@@ -25,7 +25,9 @@ import { RoutesService } from '../../../core/services/routes.service';
 import { AddressesService } from '../../../core/services/addresses.service';
 import { UserRolesCompanyService } from '../../../core/services/user-roles-company.service';
 import { WorksService } from '../../../core/services/works.service';
-import { WorksDetailsService } from '../../../core/services/works-details.service'
+import { WorksDetailsService } from '../../../core/services/works-details.service';
+import { ConnectionService } from '../../../core/services/connection.service';
+import { PouchdbService } from '../../../core/services/pouchdb.service';
 
 @Component({
   selector: 'app-work',
@@ -110,7 +112,9 @@ export class WorkComponent {
     private _addressesService: AddressesService,
     private _userRolesCompanyService: UserRolesCompanyService,
     private _worksService: WorksService,
-    private _worksDetailsService: WorksDetailsService
+    private _worksDetailsService: WorksDetailsService,
+    private _connectionService: ConnectionService,
+    private _pouchdbService: PouchdbService
   )
   {
     this.workInit();
@@ -244,67 +248,111 @@ export class WorkComponent {
   }
 
   private getModelItems(cmp_uuid: string) {
-    this._modelsItemsService.getModelItems(cmp_uuid).subscribe(
-      (response: any) => {
-        if(response.success) {
-          console.info(response.data);
-          this.modelItems = response.data;
+    if (this._connectionService.isOnline()) {
+      this._modelsItemsService.getModelItems(cmp_uuid).subscribe(
+        (response: any) => {
+          if(response.success) {
+            console.info(response.data);
+            this.modelItems = response.data;
+            // Sincronizar en segundo plano localmente
+            this._pouchdbService.syncModelItems(cmp_uuid);
+            
+            if(this.modelItems.length === 1 && this.work.wrk_uuid === "new") {
+              let modelItem = this.modelItems[0];
+              this.work.mitm_uuid = modelItem.mitm_uuid;
+              this.setModelItem(modelItem);
+            }
+          }
+        },
+        (error: any) => {
+          console.error('[WorkComponent] Error al obtener rubros de la API:', error);
+        }
+      );
+    } else {
+      // Modo Offline: Recuperar rubros de la base local
+      from(this._pouchdbService.getModelItemsLocal()).subscribe({
+        next: (localItems) => {
+          console.info('[PouchDB] Rubros locales recuperados:', localItems);
+          this.modelItems = localItems;
           if(this.modelItems.length === 1 && this.work.wrk_uuid === "new") {
             let modelItem = this.modelItems[0];
             this.work.mitm_uuid = modelItem.mitm_uuid;
             this.setModelItem(modelItem);
           }
-        } else {
-          //this.status = 'error'
+        },
+        error: (err) => {
+          console.error('[PouchDB] Error al recuperar rubros locales:', err);
         }
-      },
-      (error: any) => {
-        let errorMessage = <any>error;
-        console.log(errorMessage);
-
-        if(errorMessage != null) {
-          //this.status = 'error'
-        }
-      }
-    )
+      });
+    }
   }
 
   private getModelItemById(cmp_uuid: string, itm_uuid: string, cmpitm_uuid: string, mitm_uuid: string) {
-    this._modelsItemsService.getModelItemById(cmp_uuid, itm_uuid, cmpitm_uuid, mitm_uuid).subscribe(
-      (response: any) => {
-        if(response.success) {
-          console.info(response.data);
-          this.modelItem = response.data;
-          this.work.workDetails = this.modelItem.detailModelItems?.map((e: DetailModelItemInterface) => {
-            return {
-              cmp_uuid: e.cmp_uuid,
-              wrk_uuid: this.work.wrk_uuid,
-              wrkd_uuid: null,
-              wrkd_key: e.dmitm_key,
-              wrkd_name: e.dmitm_name,
-              wrkd_description: null,
-              dtp_uuid: e.dtp_uuid,
-              wrkd_value: e.dmitm_defaultvalue,
-              wrkd_order: e.dmitm_order,
-              wrkd_groupkey: (e.gdmitm ? e.gdmitm?.gdmitm_key : null),
-              wrkd_worker: null,
-              wrkd_createdat: null,
-              wrkd_updatedat: null
-            }
-          })
-        } else {
-          //this.status = 'error'
+    if (this._connectionService.isOnline()) {
+      this._modelsItemsService.getModelItemById(cmp_uuid, itm_uuid, cmpitm_uuid, mitm_uuid).subscribe(
+        (response: any) => {
+          if(response.success) {
+            console.info(response.data);
+            this.modelItem = response.data;
+            // Guardar copia local en PouchDB
+            this._pouchdbService.saveModelItemLocal(response.data);
+            
+            this.work.workDetails = this.modelItem.detailModelItems?.map((e: DetailModelItemInterface) => {
+              return {
+                cmp_uuid: e.cmp_uuid,
+                wrk_uuid: this.work.wrk_uuid,
+                wrkd_uuid: null,
+                wrkd_key: e.dmitm_key,
+                wrkd_name: e.dmitm_name,
+                wrkd_description: null,
+                dtp_uuid: e.dtp_uuid,
+                wrkd_value: e.dmitm_defaultvalue,
+                wrkd_order: e.dmitm_order,
+                wrkd_groupkey: (e.gdmitm ? e.gdmitm?.gdmitm_key : null),
+                wrkd_worker: null,
+                wrkd_createdat: null,
+                wrkd_updatedat: null
+              }
+            });
+          }
+        },
+        (error: any) => {
+          console.error('[WorkComponent] Error al obtener rubro por id:', error);
         }
-      },
-      (error: any) => {
-        let errorMessage = <any>error;
-        console.log(errorMessage);
-
-        if(errorMessage != null) {
-          //this.status = 'error'
+      );
+    } else {
+      // Modo Offline: Recuperar detalle completo de rubro de la base local
+      from(this._pouchdbService.getModelItemLocal(mitm_uuid)).subscribe({
+        next: (localItem) => {
+          if (localItem) {
+            console.info('[PouchDB] Detalle de rubro local recuperado:', localItem);
+            this.modelItem = localItem;
+            this.work.workDetails = this.modelItem.detailModelItems?.map((e: DetailModelItemInterface) => {
+              return {
+                cmp_uuid: e.cmp_uuid,
+                wrk_uuid: this.work.wrk_uuid,
+                wrkd_uuid: null,
+                wrkd_key: e.dmitm_key,
+                wrkd_name: e.dmitm_name,
+                wrkd_description: null,
+                dtp_uuid: e.dtp_uuid,
+                wrkd_value: e.dmitm_defaultvalue,
+                wrkd_order: e.dmitm_order,
+                wrkd_groupkey: (e.gdmitm ? e.gdmitm?.gdmitm_key : null),
+                wrkd_worker: null,
+                wrkd_createdat: null,
+                wrkd_updatedat: null
+              }
+            });
+          } else {
+            console.warn('[PouchDB] No se encontró la plantilla localmente para mitm_uuid:', mitm_uuid);
+          }
+        },
+        error: (err) => {
+          console.error('[PouchDB] Error al recuperar detalle de rubro local:', err);
         }
-      }
-    )
+      });
+    }
   }
 
   private getRoutes(cmp_uuid: string) {
