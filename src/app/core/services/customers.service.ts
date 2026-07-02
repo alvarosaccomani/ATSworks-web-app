@@ -87,9 +87,9 @@ export class CustomersService {
     return this._http.delete(environment.apiUrl + 'customer-soft-delete/' + cmp_uuid + '/' + cus_uuid, { headers: headers });
   }
 
-  public updateCustomersOrder(orders: { cus_uuid: string, cus_order: number }[]): Observable<any> {
+  public updateCustomersOrder(cmp_uuid: string, rou_uuid: string, orders: { cus_uuid: string, cus_order: number }[]): Observable<any> {
     const params = JSON.stringify({ orders });
     const headers = new HttpHeaders().set('content-type', 'application/json');
-    return this._http.put(`${environment.apiUrl}customers/bulk-order`, params, { headers });
+    return this._http.put(`${environment.apiUrl}customers/bulk-order/${cmp_uuid}/${rou_uuid}`, params, { headers });
   }
 }
