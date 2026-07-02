@@ -1,1 +1,104 @@
-<p>resource-module works!</p>
+<!-- Page header -->
+<app-header [config]="headerConfig"></app-header>
+
+<app-page-nav-tabs [data]="dataTabs"></app-page-nav-tabs>
+
+<!-- Content -->
+<div class="item-form-container">
+    <div class="item-card">
+        <div class="item-card-header">
+            <i class="fas fa-cube header-icon"></i>
+            <span class="header-title">Detalles del Módulo de Recurso</span>
+        </div>
+        
+        <form 
+            nz-form 
+            nzLayout="vertical"
+            name="formResourceModule"
+            #formResourceModule="ngForm" 
+            autocomplete="off"
+            class="modern-form">
+            
+            <div class="row">
+                <div class="col-12 col-md-6">
+                    <nz-form-item>
+                        <nz-form-label nzRequired nzFor="remo_name">Nombre del Módulo</nz-form-label>
+                        <nz-form-control nzErrorTip="Por favor ingrese el nombre del módulo">
+                            <nz-input-group [nzPrefix]="prefixIconCube">
+                                <input 
+                                    nz-input 
+                                    type="text" 
+                                    id="remo_name" 
+                                    name="remo_name"
+                                    placeholder="Ej: Módulo de Clientes, etc."
+                                    [(ngModel)]="resourceModule.remo_name"
+                                    required />
+                            </nz-input-group>
+                            <ng-template #prefixIconCube><span nz-icon nzType="appstore"></span></ng-template>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <nz-form-item>
+                        <nz-form-label nzFor="remo_description">Descripción</nz-form-label>
+                        <nz-form-control>
+                            <nz-input-group [nzPrefix]="prefixIconFile">
+                                <input 
+                                    nz-input 
+                                    type="text" 
+                                    id="remo_description" 
+                                    name="remo_description" 
+                                    placeholder="Descripción breve opcional..."
+                                    [(ngModel)]="resourceModule.remo_description" />
+                            </nz-input-group>
+                            <ng-template #prefixIconFile><span nz-icon nzType="file-text"></span></ng-template>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+            </div>
+
+            <div class="form-actions mt-4">
+                @if(resourceModule.remo_uuid === "new") {
+                    <button 
+                        nz-button 
+                        nzType="default" 
+                        type="button"
+                        class="action-btn clear-btn"
+                        (click)="resourceModuleInit()">
+                        <span nz-icon nzType="rest"></span> LIMPIAR FORMULARIO
+                    </button>
+                    
+                    <button 
+                        nz-button 
+                        nzType="primary" 
+                        type="submit"
+                        class="action-btn save-btn"
+                        (click)="onSaveResourceModule(formResourceModule)"
+                        [nzLoading]="isLoading">
+                        <span nz-icon nzType="save"></span> GUARDAR MÓDULO
+                    </button>
+                } @else {
+                    <button 
+                        nz-button 
+                        nzType="default" 
+                        type="button"
+                        class="action-btn back-btn"
+                        (click)="goBack()">
+                        <span nz-icon nzType="arrow-left"></span> VOLVER
+                    </button>
+
+                    <button 
+                        nz-button 
+                        nzType="primary" 
+                        type="submit"
+                        class="action-btn update-btn"
+                        (click)="onSaveResourceModule(formResourceModule)"
+                        [nzLoading]="isLoading">
+                        <span nz-icon nzType="sync"></span> ACTUALIZAR MÓDULO
+                    </button>
+                }
+            </div>
+        </form>
+    </div>
+</div>
