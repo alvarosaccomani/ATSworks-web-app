@@ -120,34 +120,31 @@ export class CustomersOrderComponent implements OnInit {
   }
 
   public onSaveOrder(): void {
-    this.isLoading = true;
-    let updatesCompleted = 0;
-    const totalToUpdate = this.customers.length;
-
-    if (totalToUpdate === 0) {
-      this.isLoading = false;
+    if (this.customers.length === 0) {
       return;
     }
 
-    this.customers.forEach(customer => {
-      this._customersService.updateCustomer(customer).subscribe(
-        response => {
-          updatesCompleted++;
-          if (updatesCompleted === totalToUpdate) {
-            this.isLoading = false;
-            this._messageService.success("Información", "El orden de los clientes ha sido actualizado.");
-            this.getCustomers();
-          }
-        },
-        error => {
-          console.error(`Error updating customer ${customer.cus_uuid}`, error);
-          updatesCompleted++;
-          if (updatesCompleted === totalToUpdate) {
-            this.isLoading = false;
-            this._messageService.error("Error", "Ocurrió un error al actualizar algunos clientes.");
-          }
+    this.isLoading = true;
+    const orders = this.customers.map(c => ({
+      cus_uuid: c.cus_uuid!,
+      cus_order: c.cus_order!
+    }));
+
+    this._customersService.updateCustomersOrder(orders).subscribe({
+      next: (response: any) => {
+        this.isLoading = false;
+        if (response.success) {
+          this._messageService.success("Información", "El orden de los clientes ha sido actualizado.");
+          this.getCustomers();
+        } else {
+          this._messageService.error("Error", response.message || "Ocurrió un error al actualizar el orden de los clientes.");
         }
-      );
+      },
+      error: (err: any) => {
+        console.error('Error updating customers order:', err);
+        this.isLoading = false;
+        this._messageService.error("Error", err.error?.error || "Ocurrió un error al actualizar el orden de los clientes.");
+      }
     });
   }
 
