@@ -22,4 +22,24 @@ export class ResourcesModulesService {
 
     return this._http.get<ResourceModuleResults>(environment.apiUrl + 'resources-modules/' + filter, {headers:headers})
   }
+
+  public getResourceModuleById(remo_uuid: string): Observable<any> {
+    let headers = new HttpHeaders().set('content-type','application/json');
+    return this._http.get(environment.apiUrl + 'resource-module/' + remo_uuid, {headers:headers});
+  }
+
+  public createResourceModule(body: any): Observable<any> {
+    let headers = new HttpHeaders().set('content-type','application/json');
+    return this._http.post(environment.apiUrl + 'resource-module', body, {headers:headers});
+  }
+
+  public updateResourceModule(remo_uuid: string, body: any): Observable<any> {
+    let headers = new HttpHeaders().set('content-type','application/json');
+    return this._http.put(environment.apiUrl + 'resource-module/' + remo_uuid, body, {headers:headers});
+  }
+
+  public deleteResourceModule(remo_uuid: string): Observable<any> {
+    let headers = new HttpHeaders().set('content-type','application/json');
+    return this._http.delete(environment.apiUrl + 'resource-module/' + remo_uuid, {headers:headers});
+  }
 }
