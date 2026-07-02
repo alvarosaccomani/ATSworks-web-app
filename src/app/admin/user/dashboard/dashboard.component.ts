@@ -24,6 +24,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
   private company!: any;
   public menuItems: any;
   public recentActivity: any[] = [];
+  public dynamicMetrics: any[] = [];
   public headerConfig: any = {
     title: "DASHBOARD",
     description: "Estadísticas.",
@@ -137,6 +138,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
         next: (response) => {
           if (response.success && response.data) {
             this.recentActivity = response.data.recentActivity || [];
+            this.dynamicMetrics = response.data.dynamicMetrics || [];
             this.initCharts(response.data);
           }
         },
@@ -288,6 +290,39 @@ export class DashboardComponent implements OnInit, OnDestroy {
       const mm = String(date.getMonth() + 1).padStart(2, '0');
       const dd = String(date.getDate()).padStart(2, '0');
       return `${dd}/${mm}/${yyyy}`;
+    }
+  }
+
+  public getMetricLabel(code: string): string {
+    switch (code) {
+      case 'SUM': return 'Suma Total';
+      case 'AVG': return 'Promedio';
+      case 'COUNT': return 'Total Registros';
+      case 'MIN': return 'Valor Mínimo';
+      case 'MAX': return 'Valor Máximo';
+      default: return code;
+    }
+  }
+
+  public getMetricIcon(code: string): string {
+    switch (code) {
+      case 'SUM': return 'fas fa-calculator';
+      case 'AVG': return 'fas fa-chart-bar';
+      case 'COUNT': return 'fas fa-hashtag';
+      case 'MIN': return 'fas fa-arrow-down';
+      case 'MAX': return 'fas fa-arrow-up';
+      default: return 'fas fa-chart-line';
+    }
+  }
+
+  public getMetricColor(code: string): string {
+    switch (code) {
+      case 'SUM': return '#2ec4b6'; // Teal
+      case 'AVG': return '#00b4d8'; // Blue
+      case 'COUNT': return '#7209b7'; // Purple
+      case 'MIN': return '#f77f00'; // Orange
+      case 'MAX': return '#e63946'; // Red
+      default: return '#6c757d';
     }
   }
 }
