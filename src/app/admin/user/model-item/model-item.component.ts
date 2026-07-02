@@ -13,6 +13,7 @@ import { MessageService } from '../../../core/services/message.service';
 import { ModelItemsService } from '../../../core/services/model-items.service';
 import { DetailModelItemsService } from '../../../core/services/detail-model-items.service';
 import { DataTypesService } from '../../../core/services/data-types.service';
+import { MetricsTypesService } from '../../../core/services/metrics-types.service';
 
 @Component({
   selector: 'app-model-item',
@@ -78,6 +79,23 @@ export class ModelItemComponent {
       }
     },
     { key: 'dmitm_arrayvalues', caption: 'Valores', visible: true, width: '30%' },
+    { key: 'mety_uuid', caption: 'mety_uuid', visible: false, width: '30%' },
+    { key: 'mety', caption: 'Métrica', visible: true, width: '30%', 
+      template: `
+        <div><strong>Código:</strong> {{ mety.mety_cod }}</div>
+        <div><strong>Nombre:</strong> {{ mety.mety_name }}</div>
+      `,
+      isSelect: true, 
+      linkedProperty: 'mety_uuid',
+      options: {
+        data: () => this._metricsTypesService.getMetricTypes('null', null!, null!).pipe(
+            pluck('data')
+          ),
+          value: 'mety_uuid',
+          label: 'mety_name'
+      }
+    },
+    { key: 'dmitm_isdashboard', caption: 'Dashboard', visible: true, width: '30%', type: 'boolean' },
     { key: 'dmitm_description', caption: 'Descripcion', visible: true, width: '30%' },
     { key: 'dmitm_defaultvalue', caption: 'Valor por defecto', visible: true, width: '30%' },
     { key: 'dmitm_order', caption: 'Orden', visible: true, width: '30%' },
@@ -93,7 +111,8 @@ export class ModelItemComponent {
     private _messageService: MessageService,
     private _modelsItemsService: ModelItemsService,
     private _detailModelItemsService: DetailModelItemsService,
-    private _dataTypesService: DataTypesService
+    private _dataTypesService: DataTypesService,
+    private _metricsTypesService: MetricsTypesService
   ) {
     this.isLoading = false;
     this.modelItemInit();
