@@ -94,7 +94,6 @@
                     <th>#</th>
                     <th>TITULO</th>
                     <th>CODIGO</th>
-                    <th>ROLES PERMITIDOS</th>
                     <th>DESCRIPCION</th>
                     <th>ICONO</th>
                     <th>RUTA</th>
@@ -107,20 +106,11 @@
             </thead>
             <tbody>
                 @for(menu of menus.data; track menu.mnu_uuid) {
-                <tr class="text-center">
+                <tr class="text-center" (click)="openDetailPanel(menu)" style="cursor: pointer;" onmouseover="this.style.backgroundColor='rgba(255,255,255,0.03)'" onmouseout="this.style.backgroundColor='transparent'">
                     <td>{{$index + 1}}</td>
                     <td><strong>{{menu.mnu_title}}</strong></td>
                     <td>
                         <span class="badge badge-secondary">{{menu.mnu_cod || 'N/A'}}</span>
-                    </td>
-                    <td>
-                        @if(menu.allowedRoles && menu.allowedRoles.length > 0) {
-                            @for(role of menu.allowedRoles; track role) {
-                                <span class="badge badge-info mr-1" style="margin-right: 4px;">{{role}}</span>
-                            }
-                        } @else {
-                            <span class="badge badge-warning">Libre</span>
-                        }
                     </td>
                     <td>{{menu.mnu_description || '-'}}</td>
                     <td>
@@ -147,7 +137,7 @@
                         }
                     </td>
                     <td>
-                        <a [routerLink]="['/admin/application/menu-item', menu.mnu_uuid]" class="btn btn-success">
+                        <a [routerLink]="['/admin/application/menu-item', menu.mnu_uuid]" class="btn btn-success" (click)="$event.stopPropagation()">
                             <i class="fas fa-sync-alt"></i>
                         </a>
                     </td>
@@ -156,7 +146,7 @@
                             <button 
                                 type="button" 
                                 class="btn btn-warning" 
-                                (click)="deleteMenu(menu)">
+                                (click)="deleteMenu(menu); $event.stopPropagation()">
                                 <i class="far fa-trash-alt"></i>
                             </button>
                         </form>
@@ -170,7 +160,7 @@
     <!-- Vista Móvil (Tarjetas / Cards) -->
     <div class="mobile-works-list mobile-only-view">
         @for (menu of menus.data; track menu.mnu_uuid) {
-            <div class="mobile-work-card">
+            <div class="mobile-work-card" (click)="openDetailPanel(menu)" style="cursor: pointer;">
                 <!-- Cabecera de la Tarjeta -->
                 <div class="card-header">
                     <div class="client-badge-wrapper">
@@ -188,19 +178,6 @@
                     <div class="detail-item">
                         <i class="fas fa-link"></i>
                         <span><strong>Ruta:</strong> <code>{{ menu.mnu_route || 'Sin Ruta' }}</code></span>
-                    </div>
-                    <div class="detail-item">
-                        <i class="fas fa-user-shield"></i>
-                        <span>
-                            <strong>Roles:</strong>
-                            @if(menu.allowedRoles && menu.allowedRoles.length > 0) {
-                                @for(role of menu.allowedRoles; track role) {
-                                    <span class="badge badge-info ml-1" style="margin-left: 4px;">{{role}}</span>
-                                }
-                            } @else {
-                                <span class="badge badge-warning ml-1" style="margin-left: 4px;">Libre</span>
-                            }
-                        </span>
                     </div>
                     <div class="detail-item">
                         <i class="fas fa-align-left"></i>
@@ -248,12 +225,12 @@
                 <!-- Pie de la Tarjeta (Fila de Botones: Editar + Eliminar) -->
                 <div class="card-footer-actions">
                     <!-- Botón de Editar -->
-                    <a [routerLink]="['/admin/application/menu-item', menu.mnu_uuid]" class="btn btn-raised btn-warning btn-action-main" style="color: #ffffff;">
+                    <a [routerLink]="['/admin/application/menu-item', menu.mnu_uuid]" class="btn btn-raised btn-warning btn-action-main" style="color: #ffffff;" (click)="$event.stopPropagation()">
                         <i class="fas fa-edit"></i> EDITAR
                     </a>
 
                     <!-- Botón de Eliminar -->
-                    <button type="button" class="btn btn-raised btn-danger btn-action-main" (click)="deleteMenu(menu)" title="Eliminar Menú">
+                    <button type="button" class="btn btn-raised btn-danger btn-action-main" (click)="deleteMenu(menu); $event.stopPropagation()" title="Eliminar Menú">
                         <i class="far fa-trash-alt"></i> ELIMINAR
                     </button>
                 </div>
@@ -270,4 +247,145 @@
         </app-pagination>
     }
     }
+</div>
+
+<!-- Drawer (Panel Lateral de Detalles) -->
+<div class="detail-drawer-overlay" [class.open]="isPanelOpen" (click)="closeDetailPanel()">
+    <div class="detail-drawer" [class.open]="isPanelOpen" (click)="$event.stopPropagation()">
+        
+        <!-- Header -->
+        <div class="drawer-header">
+            <h3><i class="fas fa-info-circle"></i> Detalle de Menú</h3>
+            <button class="close-btn" (click)="closeDetailPanel()"><i class="fas fa-times"></i></button>
+        </div>
+
+        <!-- Body -->
+        <div class="drawer-body">
+            @if (isDetailLoading) {
+                <div class="drawer-loader">
+                    <div class="spinner-border text-info" role="status">
+                        <span class="sr-only">Cargando...</span>
+                    </div>
+                    <p>Obteniendo detalles...</p>
+                </div>
+            } @else if (selectedMenu) {
+                <div class="drawer-content animate-fade-in">
+                    
+                    <!-- Título y Código -->
+                    <div class="drawer-section text-center py-3 bg-dark text-light rounded mb-4" style="border: 1px solid rgba(255, 255, 255, 0.05);">
+                        <div style="font-size: 1.8rem; margin-bottom: 5px;">
+                            @if (selectedMenu.mnu_icon) {
+                                <i [class]="selectedMenu.mnu_icon"></i>
+                            } @else {
+                                <i class="fas fa-compass"></i>
+                            }
+                        </div>
+                        <h4 style="font-weight: 600; margin: 0; color: #FFF;">{{ selectedMenu.mnu_title }}</h4>
+                        <span class="badge badge-secondary mt-2">{{ selectedMenu.mnu_cod || 'Sin Código' }}</span>
+                    </div>
+
+                    <!-- Detalles del Permiso y Roles -->
+                    <div class="drawer-card mb-4">
+                        <div class="drawer-card-title"><i class="fas fa-user-shield"></i> Roles con Acceso</div>
+                        <div class="drawer-card-body">
+                            @if (selectedMenu.allowedRoles && selectedMenu.allowedRoles.length > 0) {
+                                <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 5px;">
+                                    @for (role of selectedMenu.allowedRoles; track role) {
+                                        <span class="role-badge"><i class="fas fa-user-tag"></i> {{ role }}</span>
+                                    }
+                                </div>
+                            } @else {
+                                <span class="badge badge-warning" style="font-size: 12px; padding: 6px 12px;"><i class="fas fa-unlock"></i> Libre / Todos los roles</span>
+                            }
+                        </div>
+                    </div>
+
+                    <!-- Ficha Técnica -->
+                    <div class="drawer-card mb-4">
+                        <div class="drawer-card-title"><i class="fas fa-list-alt"></i> Ficha Técnica</div>
+                        <div class="drawer-card-body">
+                            <ul class="technical-list">
+                                <li>
+                                    <strong>Ruta:</strong> 
+                                    <code>{{ selectedMenu.mnu_route || '-' }}</code>
+                                </li>
+                                <li>
+                                    <strong>Orden de visualización:</strong> 
+                                    <span>{{ selectedMenu.mnu_order }}</span>
+                                </li>
+                                <li>
+                                    <strong>Descripción:</strong> 
+                                    <span>{{ selectedMenu.mnu_description || 'Sin descripción registrada.' }}</span>
+                                </li>
+                                <li>
+                                    <strong>Estado del ítem:</strong> 
+                                    <span class="badge" [class.badge-success]="selectedMenu.mnu_active" [class.badge-danger]="!selectedMenu.mnu_active">
+                                        {{ selectedMenu.mnu_active ? 'Activo' : 'Inactivo' }}
+                                    </span>
+                                </li>
+                                <li>
+                                    <strong>Requiere Empresa Activa:</strong> 
+                                    <span class="badge" [class.badge-info]="selectedMenu.mnu_showifcompanyactive" [class.badge-light]="!selectedMenu.mnu_showifcompanyactive">
+                                        {{ selectedMenu.mnu_showifcompanyactive ? 'Sí' : 'No' }}
+                                    </span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Dashboard Config -->
+                    <div class="drawer-card mb-4">
+                        <div class="drawer-card-title"><i class="fas fa-chart-line"></i> Configuración del Dashboard</div>
+                        <div class="drawer-card-body">
+                            <ul class="technical-list">
+                                <li>
+                                    <strong>Mostrar en Dashboard:</strong>
+                                    <span class="badge" [class.badge-success]="selectedMenu.mnu_showondashboard" [class.badge-light]="!selectedMenu.mnu_showondashboard">
+                                        {{ selectedMenu.mnu_showondashboard ? 'Sí' : 'No' }}
+                                    </span>
+                                </li>
+                                @if (selectedMenu.mnu_showondashboard) {
+                                    <li>
+                                        <strong>Título en Dashboard:</strong>
+                                        <span>{{ selectedMenu.mnu_dashboardtitle || '-' }}</span>
+                                    </li>
+                                    <li>
+                                        <strong>Icono en Dashboard:</strong>
+                                        <span>
+                                            @if (selectedMenu.mnu_dashboardicon) {
+                                                <i [class]="selectedMenu.mnu_dashboardicon"></i> ({{ selectedMenu.mnu_dashboardicon }})
+                                            } @else {
+                                                -
+                                            }
+                                        </span>
+                                    </li>
+                                }
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Auditoría -->
+                    <div style="font-size: 11px; color: #888; text-align: center; border-top: 1px solid #eee; padding-top: 15px; margin-top: 25px;">
+                        <div>Creado: {{ selectedMenu.mnu_createdat | date:'dd/MM/yyyy HH:mm' }}</div>
+                        <div>Actualizado: {{ selectedMenu.mnu_updatedat | date:'dd/MM/yyyy HH:mm' }}</div>
+                    </div>
+
+                </div>
+            } @else {
+                <div class="text-center py-5 text-muted">
+                    <i class="fas fa-exclamation-circle fa-2x mb-2"></i>
+                    <p>No se pudo cargar la información del menú.</p>
+                </div>
+            }
+        </div>
+
+        <!-- Footer / Acciones directas -->
+        @if (selectedMenu) {
+            <div class="drawer-footer">
+                <a [routerLink]="['/admin/application/menu-item', selectedMenu.mnu_uuid]" class="btn btn-raised btn-success btn-block" (click)="closeDetailPanel()" style="margin: 0; color: #FFF;">
+                    <i class="fas fa-edit"></i> &nbsp; EDITAR MENÚ
+                </a>
+            </div>
+        }
+    </div>
 </div>

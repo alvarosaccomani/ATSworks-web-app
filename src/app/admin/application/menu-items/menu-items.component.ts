@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { AsyncPipe } from '@angular/common';
+import { AsyncPipe, DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Observable } from 'rxjs';
 import { PaginationComponent } from '../../../shared/components/pagination/pagination.component';
@@ -17,6 +17,7 @@ import { MessageService } from '../../../core/services/message.service';
   imports: [
     FormsModule,
     AsyncPipe,
+    DatePipe,
     RouterLink,
     NzIconModule,
     NzSelectModule,
@@ -41,6 +42,11 @@ export class MenuItemsComponent implements OnInit {
   public sortValue: string = "ASC";
 
   public menus$!: Observable<MenuResults>;
+
+  // Panel lateral
+  public isPanelOpen: boolean = false;
+  public isDetailLoading: boolean = false;
+  public selectedMenu: any = null;
   
   public headerConfig: any = {
     title: "LISTA DE MENUS",
@@ -126,5 +132,31 @@ export class MenuItemsComponent implements OnInit {
   public goToPage(page: number): void {
     this.page = page;
     this.loadMenus(page);
+  }
+
+  public openDetailPanel(menu: MenuInterface): void {
+    if (!menu || !menu.mnu_uuid) return;
+    this.isPanelOpen = true;
+    this.isDetailLoading = true;
+    this.selectedMenu = null;
+
+    this._appMenusService.getMenuById(menu.mnu_uuid).subscribe({
+      next: (response: any) => {
+        if (response.success && response.data) {
+          this.selectedMenu = response.data;
+        }
+        this.isDetailLoading = false;
+      },
+      error: (err) => {
+        console.error('Error fetching menu detail:', err);
+        this.isDetailLoading = false;
+        this._messageService.error("Error", "No se pudo cargar el detalle del menú.");
+      }
+    });
+  }
+
+  public closeDetailPanel(): void {
+    this.isPanelOpen = false;
+    this.selectedMenu = null;
   }
 }
