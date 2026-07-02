@@ -120,7 +120,7 @@ export class CustomersOrderComponent implements OnInit {
   }
 
   public onSaveOrder(): void {
-    if (this.customers.length === 0) {
+    if (this.customers.length === 0 || !this.searchRoute) {
       return;
     }
 
@@ -130,7 +130,7 @@ export class CustomersOrderComponent implements OnInit {
       cus_order: c.cus_order!
     }));
 
-    this._customersService.updateCustomersOrder(orders).subscribe({
+    this._customersService.updateCustomersOrder(this.cmp_uuid, this.searchRoute, orders).subscribe({
       next: (response: any) => {
         this.isLoading = false;
         if (response.success) {
@@ -170,5 +170,10 @@ export class CustomersOrderComponent implements OnInit {
     this.customers.forEach((customer, index) => {
       customer.cus_order = index + 1;
     });
+  }
+
+  public getSelectedRouteName(): string {
+    const route = this.routes.find(r => r.rou_uuid === this.searchRoute);
+    return route ? (route.rou_name || '') : '';
   }
 }
