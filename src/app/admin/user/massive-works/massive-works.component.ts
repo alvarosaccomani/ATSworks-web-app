@@ -295,20 +295,35 @@ export class MassiveWorksComponent {
   }
 
   private getAddressesWithClient(cmp_uuid: string, rou_uuid: string | null) {
+    const selectedItems = this.list ? this.list.filter(item => item['direction'] === 'right') : [];
+    const selectedKeys = selectedItems.map(item => item['key']);
+    const selectedAddressObjects = this.addresses ? this.addresses.filter(adr => selectedKeys.includes(adr.adr_uuid)) : [];
+
     this._addressesService.getAddressesWithClient(cmp_uuid, rou_uuid).subscribe(
       (response: any) => {
         if(response.success) {
           console.info(response.data);
-          this.addresses = response.data;
+          const newAddresses = response.data || [];
+          const mergedAddresses = [...newAddresses];
+
+          selectedAddressObjects.forEach(selectedAdr => {
+            if (!mergedAddresses.some(adr => adr.adr_uuid === selectedAdr.adr_uuid)) {
+              mergedAddresses.push(selectedAdr);
+            }
+          });
+
+          this.addresses = mergedAddresses;
           this.list = this.addresses.map(item => {
             const activeRoute = (item.cus as any)?.customerRoutes?.find((cr: any) => cr.cusrou_active);
             const routeName = activeRoute?.rou?.rou_name || 'Sin ruta';
+            const isSelected = selectedKeys.includes(item.adr_uuid);
             return {
               key: item.adr_uuid,
               title: item.cus?.cus_fullname || '',
               description: item.adr_address || '',
               tag: routeName,
-              disabled: !item.adr_active // opcional: deshabilitar si está inactivo
+              direction: isSelected ? 'right' : 'left',
+              disabled: !item.adr_active
             } as TransferItem;
           });
         } else {
@@ -516,8 +531,8 @@ export class MassiveWorksComponent {
 
     // Caso múltiple: varias direcciones
     const selectedUuids = this.list
-      .filter(item => item.direction === 'right')
-      .map((item: any) => item.key);
+      .filter(item => item['direction'] === 'right')
+      .map((item: any) => item['key']);
 
     const selectedAddresses = this.addresses.filter(adr =>
       selectedUuids.includes(adr.adr_uuid)
