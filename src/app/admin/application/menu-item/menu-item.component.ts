@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, RouterLink, Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { FormsModule, NgForm } from '@angular/forms';
 import { HeaderComponent } from '../../../shared/components/header/header.component';
 import { PageNavTabsComponent } from '../../../shared/components/page-nav-tabs/page-nav-tabs.component';
@@ -12,7 +12,6 @@ import { PermissionsService } from '../../../core/services/permissions.service';
 @Component({
   selector: 'app-menu-item',
   imports: [
-    RouterLink,
     FormsModule,
     HeaderComponent,
     PageNavTabsComponent,
