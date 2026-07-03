@@ -38,6 +38,7 @@ export interface WorkInterface {
     mitm_uuid: string | null,
     mitm: ModelItemInterface | null,
     wrk_order: number | null,
+    wrk_defaultroute?: string | null,
 	wrk_createdat: Date | null,
     wrk_updatedat: Date | null,
     workDetails?: WorkDetailInterface[],
