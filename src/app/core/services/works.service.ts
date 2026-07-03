@@ -249,4 +249,10 @@ export class WorksService {
 
     return this._http.get<WorkResults>(`${environment.apiUrl}works-by-address/${cmp_uuid}`, { headers, params });
   }
+
+  public updateWorksOrder(cmp_uuid: string, orders: { wrk_uuid: string, wrk_order: number }[]): Observable<any> {
+    const headers = new HttpHeaders().set('content-type', 'application/json');
+    const body = JSON.stringify({ orders });
+    return this._http.put(`${environment.apiUrl}works/bulk-order/${cmp_uuid}`, body, { headers });
+  }
 }
