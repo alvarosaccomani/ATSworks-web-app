@@ -87,6 +87,7 @@ export class MassiveWorksComponent {
   public totalAddresses = 0;
   public currentAddressIndex = 0;
   public list: TransferItem[] = [];
+  public existingWorksAddressUuids: string[] = [];
   public currentCustomerName: string | null = null;
   public $asTransferItems = (data: unknown): TransferItem[] => data as TransferItem[];
 
@@ -153,17 +154,17 @@ export class MassiveWorksComponent {
   // SETTER: Recibe el String del input y lo convierte a objeto Date para tu interfaz
   set workDateProxy(value: string) {
     if (value) {
-      // Creamos la fecha añadiendo la hora para asegurar que sea la fecha local correcta
-      // Truco: agregar 'T00:00:00' fuerza la interpretación local en la mayoría de navegadores
-      // o usar split para construirla manualmente es lo más seguro.
       const parts = value.split('-');
       const year = parseInt(parts[0], 10);
       const month = parseInt(parts[1], 10) - 1; // Meses en JS son 0-11
       const day = parseInt(parts[2], 10);
-      
+
       this.work.wrk_workdate = new Date(year, month, day);
+      this.loadExistingWorks();
     } else {
       this.work.wrk_workdate = null;
+      this.existingWorksAddressUuids = [];
+      this.refreshAddressesList();
     }
   }
 
@@ -313,19 +314,7 @@ export class MassiveWorksComponent {
           });
 
           this.addresses = mergedAddresses;
-          this.list = this.addresses.map(item => {
-            const activeRoute = (item.cus as any)?.customerRoutes?.find((cr: any) => cr.cusrou_active);
-            const routeName = activeRoute?.rou?.rou_name || 'Sin ruta';
-            const isSelected = selectedKeys.includes(item.adr_uuid);
-            return {
-              key: item.adr_uuid,
-              title: item.cus?.cus_fullname || '',
-              description: item.adr_address || '',
-              tag: routeName,
-              direction: isSelected ? 'right' : 'left',
-              disabled: !item.adr_active
-            } as TransferItem;
-          });
+          this.refreshAddressesList();
         } else {
           //this.status = 'error'
         }
@@ -339,6 +328,62 @@ export class MassiveWorksComponent {
         }
       }
     )
+  }
+
+  public refreshAddressesList(preserveManualSelection: boolean = true): void {
+    const selectedItems = (preserveManualSelection && this.list) ? this.list.filter(item => item['direction'] === 'right') : [];
+    const selectedKeys = selectedItems.map(item => item['key']);
+
+    this.list = this.addresses.map(item => {
+      const activeRoute = (item.cus as any)?.customerRoutes?.find((cr: any) => cr.cusrou_active);
+      const routeName = activeRoute?.rou?.rou_name || 'Sin ruta';
+      const isAlreadyScheduled = item.adr_uuid ? this.existingWorksAddressUuids.includes(item.adr_uuid) : false;
+      const isSelected = (preserveManualSelection && item.adr_uuid ? selectedKeys.includes(item.adr_uuid) : false) || isAlreadyScheduled;
+      return {
+        key: item.adr_uuid || '',
+        title: item.cus?.cus_fullname || '',
+        description: item.adr_address || '',
+        tag: routeName,
+        direction: isSelected ? 'right' : 'left',
+        disabled: isAlreadyScheduled || !item.adr_active
+      } as TransferItem;
+    });
+  }
+
+  public loadExistingWorks(): void {
+    if (!this.work.cmp_uuid || !this.work.wrk_workdate || !this.work.mitm_uuid) {
+      this.existingWorksAddressUuids = [];
+      this.refreshAddressesList(false);
+      return;
+    }
+
+    const dateStr = this.workDateProxy;
+    this.isLoading = true;
+    this._worksService.getWorks(
+      this.work.cmp_uuid,
+      dateStr,
+      dateStr,
+      undefined,
+      undefined,
+      1,
+      1000,
+      'wrk_order',
+      'ASC'
+    ).subscribe({
+      next: (response) => {
+        this.isLoading = false;
+        const works = response.data || [];
+        const filtered = works.filter(w => w.mitm_uuid === this.work.mitm_uuid);
+        this.existingWorksAddressUuids = filtered.map(w => w.adr_uuid || '').filter(uuid => !!uuid);
+        this.refreshAddressesList(false);
+      },
+      error: (err) => {
+        this.isLoading = false;
+        console.error("Error al cargar trabajos existentes:", err);
+        this.existingWorksAddressUuids = [];
+        this.refreshAddressesList(false);
+      }
+    });
   }
 
   private getUsersOperatorWork(cmp_uuid: string) {
@@ -399,6 +444,7 @@ export class MassiveWorksComponent {
     );
     if (selectedModelItem) {
       this.setModelItem(selectedModelItem);
+      this.loadExistingWorks();
     }
   }
 
@@ -531,7 +577,7 @@ export class MassiveWorksComponent {
 
     // Caso múltiple: varias direcciones
     const selectedUuids = this.list
-      .filter(item => item['direction'] === 'right')
+      .filter(item => item['direction'] === 'right' && !this.existingWorksAddressUuids.includes(item['key']))
       .map((item: any) => item['key']);
 
     const selectedAddresses = this.addresses.filter(adr =>
