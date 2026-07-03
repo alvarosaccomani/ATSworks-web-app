@@ -31,6 +31,7 @@ export class CustomersOrderComponent implements OnInit {
   public isLoading: boolean = false;
   public isLoadingRoutes: boolean = false;
   public searchRoute: string = '';
+  public loadedRoute: string = '';
   private cmp_uuid!: string;
 
   public headerConfig: any = {
@@ -72,23 +73,28 @@ export class CustomersOrderComponent implements OnInit {
 
   ngOnInit(): void {
     this.cmp_uuid = this._sessionService.getCompany().cmp_uuid;
-    this.getCustomers();
     this.getRoutes(this.cmp_uuid);
 
     this._sharedDataService.selectedCompany$.subscribe((company) => {
       if (company) {
         this.cmp_uuid = company.cmp_uuid;
-        this.getCustomers();
+        this.searchRoute = '';
+        this.loadedRoute = '';
+        this.customers = [];
+        this.getRoutes(this.cmp_uuid);
       }
     });
   }
 
   public getCustomers(): void {
+    if (!this.searchRoute) {
+      return;
+    }
     this.isLoading = true;
-    // Pedimos una cantidad mayor para ordenar (ej: 100) y ordenamos por cus_order
-    this._customersService.getCustomers(this.cmp_uuid, undefined, undefined, (this.searchRoute ? this.searchRoute : undefined), 1, 100, 'cus_order', 'ASC').subscribe(
+    this._customersService.getCustomers(this.cmp_uuid, undefined, undefined, this.searchRoute, 1, 100, 'cus_order', 'ASC').subscribe(
       (response: CustomerResults) => {
         this.customers = response.data;
+        this.loadedRoute = this.searchRoute;
         this.isLoading = false;
       },
       (error) => {
@@ -117,6 +123,12 @@ export class CustomersOrderComponent implements OnInit {
         }
       }
     )
+  }
+
+  public clearSearch(): void {
+    this.searchRoute = '';
+    this.loadedRoute = '';
+    this.customers = [];
   }
 
   public onSaveOrder(): void {
