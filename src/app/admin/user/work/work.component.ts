@@ -163,15 +163,13 @@ export class WorkComponent {
   // SETTER: Recibe el String del input y lo convierte a objeto Date para tu interfaz
   set workDateProxy(value: string) {
     if (value) {
-      // Creamos la fecha añadiendo la hora para asegurar que sea la fecha local correcta
-      // Truco: agregar 'T00:00:00' fuerza la interpretación local en la mayoría de navegadores
-      // o usar split para construirla manualmente es lo más seguro.
       const parts = value.split('-');
       const year = parseInt(parts[0], 10);
       const month = parseInt(parts[1], 10) - 1; // Meses en JS son 0-11
       const day = parseInt(parts[2], 10);
       
       this.work.wrk_workdate = new Date(year, month, day);
+      this.checkForExistingWork();
     } else {
       this.work.wrk_workdate = null;
     }
@@ -247,6 +245,47 @@ export class WorkComponent {
     )
   }
 
+  public checkForExistingWork(): void {
+    if (this.work.wrk_uuid !== 'new') return;
+    if (!this.work.cmp_uuid || !this.work.adr_uuid || !this.work.wrk_workdate || !this.work.mitm_uuid) return;
+
+    const dateStr = this.workDateProxy;
+    this._worksService.getWorks(
+      this.work.cmp_uuid,
+      dateStr,
+      dateStr,
+      undefined,
+      undefined,
+      1,
+      100,
+      'wrk_order',
+      'ASC'
+    ).subscribe({
+      next: (response) => {
+        const works = response.data || [];
+        const existingWork = works.find(
+          w => w.adr_uuid === this.work.adr_uuid && w.mitm_uuid === this.work.mitm_uuid
+        );
+        if (existingWork) {
+          this._messageService.info(
+            "Trabajo Existente",
+            "Ya existe un trabajo agendado para este cliente, rubro y fecha. Cargando datos para edición..."
+          );
+          this.headerConfig = {
+            title: "ACTUALIZAR TRABAJO",
+            description: "Ficha para actualizar un Trabajo.",
+            icon: "fas fa-sync-alt fa-fw"
+          };
+          this.work.wrk_uuid = existingWork.wrk_uuid;
+          this.getWorkById(this.work.cmp_uuid!, existingWork.wrk_uuid!);
+        }
+      },
+      error: (err) => {
+        console.error("Error al comprobar trabajo existente:", err);
+      }
+    });
+  }
+
   private getModelItems(cmp_uuid: string) {
     if (this._connectionService.isOnline()) {
       this._modelsItemsService.getModelItems(cmp_uuid).subscribe(
@@ -261,6 +300,7 @@ export class WorkComponent {
               let modelItem = this.modelItems[0];
               this.work.mitm_uuid = modelItem.mitm_uuid;
               this.setModelItem(modelItem);
+              this.checkForExistingWork();
             }
           }
         },
@@ -278,6 +318,7 @@ export class WorkComponent {
             let modelItem = this.modelItems[0];
             this.work.mitm_uuid = modelItem.mitm_uuid;
             this.setModelItem(modelItem);
+            this.checkForExistingWork();
           }
         },
         error: (err) => {
@@ -515,6 +556,7 @@ export class WorkComponent {
     );
     if (selectedModelItem) {
       this.setModelItem(selectedModelItem);
+      this.checkForExistingWork();
     }
   }
 
@@ -528,6 +570,7 @@ export class WorkComponent {
       this.work.wrk_address = selectedAddress.adr_address;
       this.work.wrk_lat = selectedAddress.adr_lat;
       this.work.wrk_lng = selectedAddress.adr_lng;
+      this.checkForExistingWork();
     }
   }
 
