@@ -534,6 +534,9 @@ export class MassiveWorksComponent {
     this.currentAddressIndex = 0;
     this.progress = 0;
 
+    const selectedRoute = this.routes.find(r => r.rou_uuid === this.routeName);
+    const selectedRouteName = selectedRoute?.rou_name || null;
+
     try {
       for (const address of selectedAddresses) {
         this.work.adr_uuid = address.adr_uuid;
@@ -542,8 +545,22 @@ export class MassiveWorksComponent {
         this.work.wrk_lng = address.adr_lng;
         this.work.wrk_customer = address.cus?.cus_fullname || null;
         this.work.wrk_phone = address.cus?.cus_phone || null;
-        this.work.wrk_route = (address.cus as any)?.customerRoutes?.find((cr: any) => cr.cusrou_active)?.rou?.rou_name || null;
-        this.work.wrk_order = address.cus?.cus_order || null;
+
+        const activeRelation = ((address.cus as any)?.customerRoutes?.find((cr: any) => cr.rou_uuid === this.routeName && cr.cusrou_active))
+          || (address.cus as any)?.customerRoutes?.find((cr: any) => cr.cusrou_active);
+
+        const customerRouteName = activeRelation?.rou?.rou_name || null;
+
+        if (this.routeName && selectedRouteName && customerRouteName !== selectedRouteName) {
+          this.work.wrk_route = selectedRouteName;
+          this.work.wrk_defaultroute = customerRouteName;
+          this.work.wrk_order = null;
+        } else {
+          this.work.wrk_route = selectedRouteName || customerRouteName;
+          this.work.wrk_defaultroute = null;
+          const order = activeRelation?.cusrou_order;
+          this.work.wrk_order = (order && order > 0) ? order : null;
+        }
 
         await this.insertWork(formWork); // ✅ espera cada inserción
 
