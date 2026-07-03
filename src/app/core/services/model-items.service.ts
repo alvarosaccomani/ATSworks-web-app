@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { ModelItemResults } from '../interfaces/model-item';
@@ -15,12 +15,19 @@ export class ModelItemsService {
 
   public getModelItems(cmp_uuid: string, filter?: string, page?: number, perPage?: number): Observable<ModelItemResults> {
     let headers = new HttpHeaders().set('content-type','application/json');
+    let params = new HttpParams();
 
-    if(page && perPage) {
-      filter = `${filter}/${page}/${perPage}`;
+    if (filter) {
+      params = params.set('filter', filter);
+    }
+    if (page) {
+      params = params.set('page', page.toString());
+    }
+    if (perPage) {
+      params = params.set('perPage', perPage.toString());
     }
 
-    return this._http.get<ModelItemResults>(environment.apiUrl + 'model-items/' + cmp_uuid + '/' + filter, {headers:headers})
+    return this._http.get<ModelItemResults>(environment.apiUrl + 'model-items/' + cmp_uuid, { headers, params })
   }
 
   public getModelItemById(cmp_uuid: string, itm_uuid: string, cmpitm_uuid: string, mitm_uuid: string): Observable<any> {
