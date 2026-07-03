@@ -549,8 +549,8 @@ export class WorkComponent {
     this.getModelItemById(this.work.cmp_uuid!, this.work.itm_uuid!, this.work.cmpitm_uuid!, this.work.mitm_uuid!);
   }
 
-  public onModelItemChange(event: Event): void {
-    const selectedValue = (event.target as HTMLSelectElement).value;
+  public onModelItemChange(selectedValue: string | null): void {
+    if (!selectedValue) return;
     const selectedModelItem = this.modelItems.find(
       (modelItem: ModelItemInterface) => modelItem.mitm_uuid === selectedValue
     );
@@ -560,8 +560,8 @@ export class WorkComponent {
     }
   }
 
-  public onAddressChange(event: Event): void {
-    const selectedValue = (event.target as HTMLSelectElement).value;
+  public onAddressChange(selectedValue: string | null): void {
+    if (!selectedValue) return;
     const selectedAddress = this.addresses.find(
       (address: AddressInterface) => address.adr_uuid === selectedValue
     );
@@ -574,44 +574,20 @@ export class WorkComponent {
     }
   }
 
-  public onWorkOperator1Change(event: Event): void {
-    const selectedValue = (event.target as HTMLSelectElement).value;
-    const selectedOperator = this.usersOperatorWork.find(
-      (operator: UserRolCompanyInterface) => operator.usr_uuid === selectedValue
-    );
-    if (selectedOperator) {
-      this.work.wrk_operator_uuid1 = selectedOperator.usr_uuid;
-    }
+  public onWorkOperator1Change(selectedValue: string | null): void {
+    this.work.wrk_operator_uuid1 = selectedValue || null;
   }
 
-  public onWorkOperator2Change(event: Event): void {
-    const selectedValue = (event.target as HTMLSelectElement).value;
-    const selectedOperator = this.usersOperatorWork.find(
-      (operator: UserRolCompanyInterface) => operator.usr_uuid === selectedValue
-    );
-    if (selectedOperator) {
-      this.work.wrk_operator_uuid2 = selectedOperator.usr_uuid;
-    }
+  public onWorkOperator2Change(selectedValue: string | null): void {
+    this.work.wrk_operator_uuid2 = selectedValue || null;
   }
 
-  public onWorkOperator3Change(event: Event): void {
-    const selectedValue = (event.target as HTMLSelectElement).value;
-    const selectedOperator = this.usersOperatorWork.find(
-      (operator: UserRolCompanyInterface) => operator.usr_uuid === selectedValue
-    );
-    if (selectedOperator) {
-      this.work.wrk_operator_uuid3 = selectedOperator.usr_uuid;
-    }
+  public onWorkOperator3Change(selectedValue: string | null): void {
+    this.work.wrk_operator_uuid3 = selectedValue || null;
   }
 
-  public onWorkOperator4Change(event: Event): void {
-    const selectedValue = (event.target as HTMLSelectElement).value;
-    const selectedOperator = this.usersOperatorWork.find(
-      (operator: UserRolCompanyInterface) => operator.usr_uuid === selectedValue
-    );
-    if (selectedOperator) {
-      this.work.wrk_operator_uuid4 = selectedOperator.usr_uuid;
-    }
+  public onWorkOperator4Change(selectedValue: string | null): void {
+    this.work.wrk_operator_uuid4 = selectedValue || null;
   }
 
   private validate(): boolean {

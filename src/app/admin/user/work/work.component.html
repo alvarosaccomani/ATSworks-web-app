@@ -136,20 +136,21 @@
                                 Modelo Rubro
                             </label>
                             <!-- [disabled]="modelItems.length === 1" -->
-                            <select 
-                                class="form-control" 
-                                name="mitm_uuid"
+                            <nz-select
+                                nzPlaceHolder="Seleccione una opción"
+                                nzAllowClear
+                                nzShowSearch
                                 [(ngModel)]="work.mitm_uuid"
-                                (change)="onModelItemChange($event)">
-                                <option value="" selected="" disabled="">Seleccione una opción</option>
+                                [ngModelOptions]="{standalone: true}"
+                                (ngModelChange)="onModelItemChange($event)"
+                                style="width: 100%;"
+                                >
                                 @for(modelItem of modelItems; track modelItem.mitm_uuid) {
                                     @if(modelItem){
-                                        <option [value]="modelItem.mitm_uuid">
-                                            {{modelItem.mitm_name}}
-                                        </option>
+                                        <nz-option [nzValue]="modelItem.mitm_uuid" [nzLabel]="modelItem.mitm_name"></nz-option>
                                     }
                                 }
-                            </select>
+                            </nz-select>
                         </div>                        
                     </div>
                     <div class="col-12 col-md-4">
@@ -185,6 +186,7 @@
                                     [(ngModel)]="selectedCustomerUuid"
                                     [ngModelOptions]="{standalone: true}"
                                     (ngModelChange)="onCustomerSelected($event)"
+                                    style="width: 100%;"
                                     >
                                     @if (!isLoadingCustomers) {
                                         @for(customer of customers; track customer.cus_uuid) {
@@ -214,6 +216,7 @@
                                     nzShowSearch
                                     [(ngModel)]="routeName"
                                     [ngModelOptions]="{standalone: true}"
+                                    style="width: 100%;"
                                     >
                                     @if (!isLoadingRoutes) {
                                         @for(route of routes; track route.rou_uuid) {
@@ -237,21 +240,22 @@
                                     class="bmd-label-floating">
                                     Direccion
                                 </label>
-                                <select 
-                                    class="form-control" 
-                                    name="adr_uuid"
-                                    [disabled]="!customer || addresses.length === 0"
+                                <nz-select
+                                    nzPlaceHolder="Seleccione una opción"
+                                    nzAllowClear
+                                    nzShowSearch
                                     [(ngModel)]="work.adr_uuid"
-                                    (change)="onAddressChange($event)">
-                                    <option value="" selected="" disabled="">Seleccione una opción</option>
+                                    [ngModelOptions]="{standalone: true}"
+                                    (ngModelChange)="onAddressChange($event)"
+                                    [nzDisabled]="!customer || addresses.length === 0"
+                                    style="width: 100%;"
+                                    >
                                     @for(address of addresses; track address.adr_uuid) {
                                         @if(address){
-                                            <option [value]="address.adr_uuid">
-                                                {{address.adr_address}}
-                                            </option>
+                                            <nz-option [nzValue]="address.adr_uuid" [nzLabel]="address.adr_address"></nz-option>
                                         }
                                     }
-                                </select>
+                                </nz-select>
                             </div>                        
                         </div>
                     </div>
@@ -341,24 +345,24 @@
                                 class="bmd-label-floating">
                                 Usuario 1
                             </label>
-                            <select 
-                                class="form-control" 
-                                name="wrk_operator_uuid1"
+                            <nz-select
+                                nzPlaceHolder="Seleccione una opción"
+                                nzAllowClear
+                                nzShowSearch
                                 [(ngModel)]="work.wrk_operator_uuid1"
-                                (change)="onWorkOperator1Change($event)">
-                                <option value="" selected="" disabled="">Seleccione una opción</option>
+                                [ngModelOptions]="{standalone: true}"
+                                (ngModelChange)="onWorkOperator1Change($event)"
+                                style="width: 100%;"
+                                >
                                 @for(userOperatorWork of getFilteredOperators('op1'); track userOperatorWork.usr?.usr_uuid) {
                                     @if(userOperatorWork){
-                                        <option [value]="userOperatorWork.usr?.usr_uuid">
-                                            @if(userOperatorWork.usr?.usr_surname || userOperatorWork.usr?.usr_name) {
-                                                {{userOperatorWork.usr?.usr_surname}}, {{userOperatorWork.usr?.usr_name}}
-                                            } @else {
-                                                {{userOperatorWork.usr?.usr_nick}}
-                                            }
-                                        </option>
+                                        <nz-option 
+                                            [nzValue]="userOperatorWork.usr?.usr_uuid" 
+                                            [nzLabel]="(userOperatorWork.usr?.usr_surname || userOperatorWork.usr?.usr_name) ? (userOperatorWork.usr?.usr_surname + ', ' + userOperatorWork.usr?.usr_name) : (userOperatorWork.usr?.usr_nick || '')"
+                                            ></nz-option>
                                     }
                                 }
-                            </select>
+                            </nz-select>
                         </div>
                     </div>
                     <div class="col-12 col-md-6">
@@ -368,24 +372,24 @@
                                 class="bmd-label-floating">
                                 Usuario 2
                             </label>
-                            <select 
-                                class="form-control" 
-                                name="wrk_operator_uuid2"
+                            <nz-select
+                                nzPlaceHolder="Seleccione una opción"
+                                nzAllowClear
+                                nzShowSearch
                                 [(ngModel)]="work.wrk_operator_uuid2"
-                                (change)="onWorkOperator2Change($event)">
-                                <option value="" selected="" disabled="">Seleccione una opción</option>
+                                [ngModelOptions]="{standalone: true}"
+                                (ngModelChange)="onWorkOperator2Change($event)"
+                                style="width: 100%;"
+                                >
                                 @for(userOperatorWork of getFilteredOperators('op2'); track userOperatorWork.usr?.usr_uuid) {
                                     @if(userOperatorWork){
-                                        <option [value]="userOperatorWork.usr?.usr_uuid">
-                                            @if(userOperatorWork.usr?.usr_surname || userOperatorWork.usr?.usr_name) {
-                                                {{userOperatorWork.usr?.usr_surname}}, {{userOperatorWork.usr?.usr_name}}
-                                            } @else {
-                                                {{userOperatorWork.usr?.usr_nick}}
-                                            }
-                                        </option>
+                                        <nz-option 
+                                            [nzValue]="userOperatorWork.usr?.usr_uuid" 
+                                            [nzLabel]="(userOperatorWork.usr?.usr_surname || userOperatorWork.usr?.usr_name) ? (userOperatorWork.usr?.usr_surname + ', ' + userOperatorWork.usr?.usr_name) : (userOperatorWork.usr?.usr_nick || '')"
+                                            ></nz-option>
                                     }
                                 }
-                            </select>
+                            </nz-select>
                         </div>
                     </div>
                 </div>
@@ -397,24 +401,24 @@
                                 class="bmd-label-floating">
                                 Usuario 3
                             </label>
-                            <select 
-                                class="form-control" 
-                                name="wrk_operator_uuid3"
+                            <nz-select
+                                nzPlaceHolder="Seleccione una opción"
+                                nzAllowClear
+                                nzShowSearch
                                 [(ngModel)]="work.wrk_operator_uuid3"
-                                (change)="onWorkOperator3Change($event)">
-                                <option value="" selected="" disabled="">Seleccione una opción</option>
+                                [ngModelOptions]="{standalone: true}"
+                                (ngModelChange)="onWorkOperator3Change($event)"
+                                style="width: 100%;"
+                                >
                                 @for(userOperatorWork of getFilteredOperators('op3'); track userOperatorWork.usr?.usr_uuid) {
                                     @if(userOperatorWork){
-                                        <option [value]="userOperatorWork.usr?.usr_uuid">
-                                            @if(userOperatorWork.usr?.usr_surname || userOperatorWork.usr?.usr_name) {
-                                                {{userOperatorWork.usr?.usr_surname}}, {{userOperatorWork.usr?.usr_name}}
-                                            } @else {
-                                                {{userOperatorWork.usr?.usr_nick}}
-                                            }
-                                        </option>
+                                        <nz-option 
+                                            [nzValue]="userOperatorWork.usr?.usr_uuid" 
+                                            [nzLabel]="(userOperatorWork.usr?.usr_surname || userOperatorWork.usr?.usr_name) ? (userOperatorWork.usr?.usr_surname + ', ' + userOperatorWork.usr?.usr_name) : (userOperatorWork.usr?.usr_nick || '')"
+                                            ></nz-option>
                                     }
                                 }
-                            </select>
+                            </nz-select>
                         </div>
                     </div>
                     <div class="col-12 col-md-6">
@@ -424,24 +428,24 @@
                                 class="bmd-label-floating">
                                 Usuario 4
                             </label>
-                            <select 
-                                class="form-control" 
-                                name="wrk_operator_uuid4"
+                            <nz-select
+                                nzPlaceHolder="Seleccione una opción"
+                                nzAllowClear
+                                nzShowSearch
                                 [(ngModel)]="work.wrk_operator_uuid4"
-                                (change)="onWorkOperator4Change($event)">
-                                <option value="" selected="" disabled="">Seleccione una opción</option>
+                                [ngModelOptions]="{standalone: true}"
+                                (ngModelChange)="onWorkOperator4Change($event)"
+                                style="width: 100%;"
+                                >
                                 @for(userOperatorWork of getFilteredOperators('op4'); track userOperatorWork.usr?.usr_uuid) {
                                     @if(userOperatorWork){
-                                        <option [value]="userOperatorWork.usr?.usr_uuid">
-                                            @if(userOperatorWork.usr?.usr_surname || userOperatorWork.usr?.usr_name) {
-                                                {{userOperatorWork.usr?.usr_surname}}, {{userOperatorWork.usr?.usr_name}}
-                                            } @else {
-                                                {{userOperatorWork.usr?.usr_nick}}
-                                            }
-                                        </option>
+                                        <nz-option 
+                                            [nzValue]="userOperatorWork.usr?.usr_uuid" 
+                                            [nzLabel]="(userOperatorWork.usr?.usr_surname || userOperatorWork.usr?.usr_name) ? (userOperatorWork.usr?.usr_surname + ', ' + userOperatorWork.usr?.usr_name) : (userOperatorWork.usr?.usr_nick || '')"
+                                            ></nz-option>
                                     }
                                 }
-                            </select>
+                            </nz-select>
                         </div>
                     </div>                    
                     <!-- <div class="col-12 col-md-6">
