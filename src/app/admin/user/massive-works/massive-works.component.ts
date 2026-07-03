@@ -88,6 +88,8 @@ export class MassiveWorksComponent {
   public currentAddressIndex = 0;
   public list: TransferItem[] = [];
   public existingWorksAddressUuids: string[] = [];
+  public isRouteDisabled = false;
+  public isOperatorsDisabled = false;
   public currentCustomerName: string | null = null;
   public $asTransferItems = (data: unknown): TransferItem[] => data as TransferItem[];
 
@@ -169,6 +171,10 @@ export class MassiveWorksComponent {
   }
 
   public workInit(): void {
+    this.isOperatorsDisabled = false;
+    this.isRouteDisabled = false;
+    this.existingWorksAddressUuids = [];
+    this.routeName = '';
     this.work = {
       cmp_uuid: null,
       wrk_uuid: 'new',
@@ -353,6 +359,8 @@ export class MassiveWorksComponent {
   public loadExistingWorks(): void {
     if (!this.work.cmp_uuid || !this.work.wrk_workdate || !this.work.mitm_uuid) {
       this.existingWorksAddressUuids = [];
+      this.isOperatorsDisabled = false;
+      this.isRouteDisabled = false;
       this.refreshAddressesList(false);
       return;
     }
@@ -375,12 +383,35 @@ export class MassiveWorksComponent {
         const works = response.data || [];
         const filtered = works.filter(w => w.mitm_uuid === this.work.mitm_uuid);
         this.existingWorksAddressUuids = filtered.map(w => w.adr_uuid || '').filter(uuid => !!uuid);
+
+        if (filtered.length > 0) {
+          const firstWork = filtered[0];
+          this.work.wrk_operator_uuid1 = firstWork.wrk_operator_uuid1 || null;
+          this.work.wrk_operator_uuid2 = firstWork.wrk_operator_uuid2 || null;
+          this.work.wrk_operator_uuid3 = firstWork.wrk_operator_uuid3 || null;
+          this.work.wrk_operator_uuid4 = firstWork.wrk_operator_uuid4 || null;
+          this.isOperatorsDisabled = true;
+
+          if (firstWork.wrk_route) {
+            const matchingRoute = this.routes.find(r => r.rou_name === firstWork.wrk_route);
+            if (matchingRoute) {
+              this.routeName = matchingRoute.rou_uuid;
+            }
+          }
+          this.isRouteDisabled = true;
+        } else {
+          this.isOperatorsDisabled = false;
+          this.isRouteDisabled = false;
+        }
+
         this.refreshAddressesList(false);
       },
       error: (err) => {
         this.isLoading = false;
         console.error("Error al cargar trabajos existentes:", err);
         this.existingWorksAddressUuids = [];
+        this.isOperatorsDisabled = false;
+        this.isRouteDisabled = false;
         this.refreshAddressesList(false);
       }
     });
