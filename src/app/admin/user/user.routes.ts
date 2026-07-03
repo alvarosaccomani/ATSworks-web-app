@@ -15,6 +15,7 @@ import { ModelItemComponent } from './model-item/model-item.component';
 import { WorksComponent } from './works/works.component';
 import { PendingWorksComponent } from './pending-works/pending-works.component';
 import { WorkComponent } from './work/work.component';
+import { WorksOrderComponent } from './works-order/works-order.component';
 import { WorkScheduleComponent } from './work-schedule/work-schedule.component';
 import { MassiveWorksComponent } from './massive-works/massive-works.component';
 import { MapWorksComponent } from './map-works/map-works.component';
@@ -42,6 +43,7 @@ export const USER_ROUTES: Routes = [
             { path: 'works', component: WorksComponent },
             { path: 'pending-works', component: PendingWorksComponent },
             { path: 'work/:wrk_uuid', component: WorkComponent },
+            { path: 'works-order', component: WorksOrderComponent },
             { path: 'work-schedule', component: WorkScheduleComponent },
             { path: 'massive-works', component: MassiveWorksComponent },
             { path: 'map-works', component: MapWorksComponent },

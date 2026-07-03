@@ -86,6 +86,11 @@ export class WorksComponent {
        url: ['/admin/user/work-schedule'],
        icon: "fas fa-calendar fa-fw",
        title: "CALENDARIO DE TRABAJOS"
+    },
+    {
+       url: ['/admin/user/works-order'],
+       icon: "fas fa-sort-amount-down fa-fw",
+       title: "ORDENAR TRABAJOS"
     }
   ]
 
