@@ -52,32 +52,38 @@
                     <div class="col-12 col-md-6">
                         <div class="form-group">
                             <label for="mnu_parent_uuid" class="bmd-label-floating">Menú Superior (Padre)</label>
-                            <select 
-                                class="form-control" 
+                            <nz-select 
                                 name="mnu_parent_uuid" 
                                 id="mnu_parent_uuid" 
-                                [(ngModel)]="menu.mnu_parent_uuid">
-                                <option value="">[ Ninguno (Menú de Nivel Superior) ]</option>
+                                [(ngModel)]="menu.mnu_parent_uuid"
+                                [ngModelOptions]="{standalone: true}"
+                                nzPlaceHolder="[ Ninguno (Menú de Nivel Superior) ]"
+                                nzAllowClear
+                                nzShowSearch
+                                style="width: 100%;">
                                 @for(parent of parentMenus; track parent.mnu_uuid) {
-                                    <option [value]="parent.mnu_uuid">{{ parent.mnu_title }}</option>
+                                    <nz-option [nzValue]="parent.mnu_uuid" [nzLabel]="parent.mnu_title"></nz-option>
                                 }
-                            </select>
+                            </nz-select>
                         </div>
                     </div>
 
                     <div class="col-12 col-md-6">
                         <div class="form-group">
                             <label for="per_uuid" class="bmd-label-floating">Permiso Asociado (Acceso)</label>
-                            <select 
-                                class="form-control" 
+                            <nz-select 
                                 name="per_uuid" 
                                 id="per_uuid" 
-                                [(ngModel)]="menu.per_uuid">
-                                <option value="">[ Ninguno (Acceso público/libre) ]</option>
+                                [(ngModel)]="menu.per_uuid"
+                                [ngModelOptions]="{standalone: true}"
+                                nzPlaceHolder="[ Ninguno (Acceso público/libre) ]"
+                                nzAllowClear
+                                nzShowSearch
+                                style="width: 100%;">
                                 @for(permission of permissions; track permission.per_uuid) {
-                                    <option [value]="permission.per_uuid">{{ permission.per_slug }} ({{ permission.per_description }})</option>
+                                    <nz-option [nzValue]="permission.per_uuid" [nzLabel]="permission.per_slug + ' (' + permission.per_description + ')'"></nz-option>
                                 }
-                            </select>
+                            </nz-select>
                         </div>
                     </div>
 

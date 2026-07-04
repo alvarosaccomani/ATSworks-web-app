@@ -11,6 +11,7 @@ import { PermissionsService } from '../../../core/services/permissions.service';
 
 @Component({
   selector: 'app-menu-item',
+  standalone: true,
   imports: [
     FormsModule,
     HeaderComponent,
