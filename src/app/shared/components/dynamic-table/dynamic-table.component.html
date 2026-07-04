@@ -36,18 +36,17 @@
                         <td [style.width]="column.width">
                             @if(column.isSelect) {
                                 <!-- Campo de tipo select -->
-                                <select
+                                <nz-select
                                     #firstInput
                                     [ngModel]="column.linkedProperty ? newRow[column.linkedProperty] : newRow[column.key]"
-                                    (ngModelChange)="column.linkedProperty ? (newRow[column.linkedProperty] = $event) : (newRow[column.key] = $event)"
-                                    class="form-control"
+                                    (ngModelChange)="onSelectChange($event, column, editingRowIndex)"
                                     (blur)="validateField(column)"
-                                    (change)="onSelectChange($event, column, editingRowIndex)"
+                                    style="width: 100%;"
                                 >
                                     @for(option of resolvedOptions[column.key]; track option) {
-                                        <option [value]="option.value">{{ option.label }}</option>
+                                        <nz-option [nzValue]="option.value" [nzLabel]="option.label"></nz-option>
                                     }
-                                </select>
+                                </nz-select>
                             } @else {
                                 <!-- Campo de tipo input -->
                                 <input
@@ -124,18 +123,17 @@
                     <td [style.width]="column.width">
                         @if(column.isSelect) {
                             <!-- Campo de tipo select -->
-                            <select
+                            <nz-select
                                 #firstInput
                                 [ngModel]="column.linkedProperty ? newRow[column.linkedProperty] : newRow[column.key]"
-                                (ngModelChange)="column.linkedProperty ? (newRow[column.linkedProperty] = $event) : (newRow[column.key] = $event)"
-                                class="form-control"
+                                (ngModelChange)="onSelectChange($event, column, $index)"
                                 (blur)="validateField(column)"
-                                (change)="onSelectChange($event, column, $index)"
+                                style="width: 100%;"
                                 >
                                 @for(option of resolvedOptions[column.key]; track option) {
-                                    <option [value]="option.value">{{ option.label }}</option>
+                                    <nz-option [nzValue]="option.value" [nzLabel]="option.label"></nz-option>
                                 }
-                            </select>
+                            </nz-select>
                         } @else {
                             <!-- Campo de tipo input -->
                             <input

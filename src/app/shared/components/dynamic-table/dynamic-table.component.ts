@@ -3,6 +3,7 @@ import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 
 import { FormsModule } from '@angular/forms';
 import { Observable } from 'rxjs';
+import { NzSelectModule } from 'ng-zorro-antd/select';
 
 interface TableColumn {
   key: string; // Nombre de la propiedad en los datos
@@ -35,8 +36,10 @@ interface TableColumn {
 
 @Component({
   selector: 'app-dynamic-table',
+  standalone: true,
   imports: [
-    FormsModule
+    FormsModule,
+    NzSelectModule
 ],
   templateUrl: './dynamic-table.component.html',
   styleUrl: './dynamic-table.component.scss'
@@ -473,15 +476,19 @@ export class DynamicTableComponent {
   /**
    * Maneja el cambio en un campo de tipo select.
    */
-  public onSelectChange(event: Event, column: TableColumn, index: number): void {
-    const selectedValue = (event.target as HTMLSelectElement).value; // Este sigue siendo el UUID
-    const data = this.resolvedOptions[column.key].filter(e => e.value === selectedValue)[0]["data"];
+  public onSelectChange(selectedValue: string | null, column: TableColumn, index: number | null): void {
+    if (!selectedValue) return;
+    const option = this.resolvedOptions[column.key].find(e => e.value === selectedValue);
+    if (!option) return;
+    const data = option["data"];
 
     // Actualiza el valor del campo principal
     if (this.isAddingRow) {
       this.newRow[column.key] = data;
     } else {
-      this.data[index][column.key] = data;
+      if (index !== null) {
+        this.data[index][column.key] = data;
+      }
       this.newRow[column.key] = data;
     }
 
@@ -490,7 +497,9 @@ export class DynamicTableComponent {
       if (this.isAddingRow) {
         this.newRow[column.linkedProperty] = selectedValue;
       } else {
-        this.data[index][column.linkedProperty] = selectedValue;
+        if (index !== null) {
+          this.data[index][column.linkedProperty] = selectedValue;
+        }
         this.newRow[column.linkedProperty] = selectedValue;
       }
     }
