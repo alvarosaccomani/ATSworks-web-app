@@ -82,15 +82,15 @@
                     <nz-form-item>
                         <nz-form-label nzFor="mety_active">Estado</nz-form-label>
                         <nz-form-control>
-                            <select 
-                                class="form-control"
+                            <nz-select 
                                 id="mety_active" 
                                 name="mety_active" 
                                 [(ngModel)]="metricType.mety_active"
-                                style="height: 45px; border-radius: 4px; border-color: #d1d5db; width: 100%; padding: 0 10px;">
-                                <option [ngValue]="true">Activo</option>
-                                <option [ngValue]="false">Inactivo</option>
-                            </select>
+                                [ngModelOptions]="{standalone: true}"
+                                style="width: 100%;">
+                                <nz-option [nzValue]="true" nzLabel="Activo"></nz-option>
+                                <nz-option [nzValue]="false" nzLabel="Inactivo"></nz-option>
+                            </nz-select>
                         </nz-form-control>
                     </nz-form-item>
                 </div>
