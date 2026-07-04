@@ -122,6 +122,10 @@ export class MapWorksComponent implements OnInit, OnDestroy {
             if (this.recorridos.length > 0) {
               this.selectedRecorridoId = this.recorridos[0].id;
             }
+            if (this.map && this.map.loaded()) {
+              this.renderClusteredMarkers();
+              this.ajustarCamaraAMarcadores();
+            }
           }
         },
         error => {
@@ -190,8 +194,12 @@ export class MapWorksComponent implements OnInit, OnDestroy {
       zoom: 11
     });
 
+    this.map.addControl(new maplibregl.NavigationControl(), 'top-right');
+    this.map.addControl(new maplibregl.FullscreenControl(), 'top-right');
+
     this.map.on('load', () => {
       this.renderClusteredMarkers();
+      this.ajustarCamaraAMarcadores();
     });
 
     this.map.on('click', (e) => {
@@ -506,6 +514,7 @@ export class MapWorksComponent implements OnInit, OnDestroy {
     }
 
     this.renderClusteredMarkers();
+    this.ajustarCamaraAMarcadores();
   }
 
   public togglePolylinesVisibility(): void {
@@ -513,6 +522,26 @@ export class MapWorksComponent implements OnInit, OnDestroy {
       const visibility = this.showPolylines ? 'visible' : 'none';
       this.map.setLayoutProperty('recorrido-lines-layer', 'visibility', visibility);
     }
+  }
+
+  public ajustarCamaraAMarcadores(): void {
+    if (!this.map) return;
+
+    const activeRecorridos = this.recorridos.filter(r => r.visible !== false);
+    const allClientes = activeRecorridos
+      .flatMap(r => r.clientes)
+      .filter(cliente => cliente.lat != null && cliente.lng != null);
+
+    if (allClientes.length === 0) return;
+
+    const bounds = new maplibregl.LngLatBounds();
+    allClientes.forEach(c => bounds.extend([c.lng!, c.lat!]));
+
+    this.map.fitBounds(bounds, {
+      padding: 50,
+      maxZoom: 15,
+      essential: true
+    });
   }
 
   private abrirPopupCliente(cliente: Cliente): void {
