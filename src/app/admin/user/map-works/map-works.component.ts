@@ -94,6 +94,12 @@ export class MapWorksComponent implements OnInit, OnDestroy {
   public clienteSeleccionado: Cliente | null = null;
   private marcadorTemporal: maplibregl.Marker | null = null;
   private activePopup: maplibregl.Popup | null = null;
+  private lockedSelection: boolean = false;
+  private onPopupClose = () => {
+    this.lockedSelection = false;
+    this.clienteSeleccionado = null;
+    this.refreshHighlightStyle();
+  };
   private routeColors: string[] = [
     '#3b82f6', // Azul
     '#10b981', // Verde
@@ -490,9 +496,34 @@ export class MapWorksComponent implements OnInit, OnDestroy {
     // Interacción
     this.map.on('click', 'unclustered-point', (e) => {
       const props = e.features?.[0].properties as any;
-      this.clienteSeleccionado = props;
+      this.lockedSelection = true;
       this.centrarEnCliente(props, false); // Evitamos re-disparar el popup desde centrarEnCliente
       this.abrirPopupCliente(props);
+      this.refreshHighlightStyle();
+    });
+
+    this.map.on('mouseenter', 'unclustered-point', (e) => {
+      this.map.getCanvas().style.cursor = 'pointer';
+      
+      if (this.lockedSelection) return;
+
+      const props = e.features?.[0].properties as any;
+      this.clienteSeleccionado = props;
+      this.abrirPopupCliente(props);
+      this.refreshHighlightStyle();
+    });
+
+    this.map.on('mouseleave', 'unclustered-point', () => {
+      this.map.getCanvas().style.cursor = '';
+      
+      if (this.lockedSelection) return;
+
+      if (this.activePopup) {
+        this.activePopup.off('close', this.onPopupClose);
+        this.activePopup.remove();
+        this.activePopup = null;
+      }
+      this.clienteSeleccionado = null;
       this.refreshHighlightStyle();
     });
 
@@ -576,6 +607,7 @@ export class MapWorksComponent implements OnInit, OnDestroy {
 
   private abrirPopupCliente(cliente: Cliente): void {
     if (this.activePopup) {
+      this.activePopup.off('close', this.onPopupClose);
       this.activePopup.remove();
     }
 
@@ -603,10 +635,7 @@ export class MapWorksComponent implements OnInit, OnDestroy {
       .setHTML(popupHtml)
       .addTo(this.map);
 
-    this.activePopup.on('close', () => {
-      this.clienteSeleccionado = null;
-      this.refreshHighlightStyle();
-    });
+    this.activePopup.on('close', this.onPopupClose);
   }
 
   private refreshHighlightStyle(): void {
@@ -639,6 +668,7 @@ export class MapWorksComponent implements OnInit, OnDestroy {
   public centrarEnCliente(cliente: Cliente, dispararPopup: boolean = true): void {
     if (cliente.lat == null || cliente.lng == null) return;
 
+    this.lockedSelection = true;
     this.clienteSeleccionado = cliente;
     this.map.flyTo({
       center: [cliente.lng, cliente.lat],
