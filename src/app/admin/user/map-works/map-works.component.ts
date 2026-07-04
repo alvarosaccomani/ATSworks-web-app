@@ -95,6 +95,7 @@ export class MapWorksComponent implements OnInit, OnDestroy {
   private marcadorTemporal: maplibregl.Marker | null = null;
   private activePopup: maplibregl.Popup | null = null;
   private lockedSelection: boolean = false;
+  private hoveredRouteId: string | null = null;
   private onPopupClose = () => {
     this.lockedSelection = false;
     this.clienteSeleccionado = null;
@@ -407,8 +408,18 @@ export class MapWorksComponent implements OnInit, OnDestroy {
       },
       paint: {
         'line-color': ['coalesce', ['get', 'routeColor'], '#3b82f6'],
-        'line-width': 3,
-        'line-opacity': 0.6
+        'line-width': [
+          'case',
+          ['==', ['get', 'recorridoId'], this.hoveredRouteId || ''],
+          6,
+          3
+        ],
+        'line-opacity': [
+          'case',
+          ['==', ['get', 'recorridoId'], this.hoveredRouteId || ''],
+          1.0,
+          0.6
+        ]
       }
     });
 
@@ -553,6 +564,103 @@ export class MapWorksComponent implements OnInit, OnDestroy {
         console.error('Error al expandir cluster:', err);
       }
     });
+
+    // Interacción en aerolíneas / polilíneas (mostrar distancia al hacer hover y resaltar la línea)
+    this.map.on('mouseenter', 'recorrido-lines-layer', (e: any) => {
+      this.map.getCanvas().style.cursor = 'pointer';
+      const features = e.features || this.map.queryRenderedFeatures(e.point, { layers: ['recorrido-lines-layer'] });
+      const recorridoId = features?.[0]?.properties?.['recorridoId'];
+      console.info('Polyline mouseenter:', recorridoId);
+      if (recorridoId) {
+        this.hoveredRouteId = recorridoId;
+        this.refreshLinesStyle();
+      }
+    });
+
+    this.map.on('mousemove', 'recorrido-lines-layer', (e: any) => {
+      const features = e.features || this.map.queryRenderedFeatures(e.point, { layers: ['recorrido-lines-layer'] });
+      if (!features || !features.length) return;
+
+      const recorridoId = features[0].properties?.['recorridoId'];
+      console.info('Polyline mousemove:', recorridoId);
+      if (recorridoId && recorridoId !== this.hoveredRouteId) {
+        this.hoveredRouteId = recorridoId;
+        this.refreshLinesStyle();
+      }
+
+      if (this.lockedSelection) return;
+
+      const recorrido = this.recorridos.find(r => r.id === recorridoId);
+      if (!recorrido || recorrido.clientes.length < 2) return;
+
+      const clientesValidos = recorrido.clientes.filter(c => c.lat != null && c.lng != null);
+      if (clientesValidos.length < 2) return;
+
+      const px = e.lngLat.lng;
+      const py = e.lngLat.lat;
+
+      let minDistance = Infinity;
+      let closestSegmentIdx = -1;
+
+      for (let i = 0; i < clientesValidos.length - 1; i++) {
+        const c1 = clientesValidos[i];
+        const c2 = clientesValidos[i + 1];
+        const dist = this.obtenerDistanciaPuntoASegmento(px, py, c1.lng!, c1.lat!, c2.lng!, c2.lat!);
+        if (dist < minDistance) {
+          minDistance = dist;
+          closestSegmentIdx = i;
+        }
+      }
+
+      if (closestSegmentIdx !== -1) {
+        const c1 = clientesValidos[closestSegmentIdx];
+        const c2 = clientesValidos[closestSegmentIdx + 1];
+        const distanciaReal = this.calcularDistanciaHaversine(c1.lat!, c1.lng!, c2.lat!, c2.lng!);
+
+        const popupHtml = `
+          <div style="font-family: 'Outfit', sans-serif; padding: 5px; color: #1e293b; min-width: 180px;">
+            <div style="font-size: 11px; font-weight: 600; color: #64748b; margin-bottom: 4px; display: flex; align-items: center; gap: 4px;">
+              <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background-color: ${recorrido.color || '#3b82f6'};"></span>
+              Ruta: ${recorrido.nombre}
+            </div>
+            <div style="font-size: 11px; margin-bottom: 2px;">
+              <strong>Desde (${c1.orden}):</strong> ${c1.nombre}
+            </div>
+            <div style="font-size: 11px; margin-bottom: 6px;">
+              <strong>Hacia (${c2.orden}):</strong> ${c2.nombre}
+            </div>
+            <div style="border-top: 1px solid #e2e8f0; padding-top: 4px; font-size: 12px; color: #0f172a; display: flex; align-items: center; gap: 6px;">
+              <i class="fas fa-route" style="color: #10b981;"></i>
+              <strong>Distancia:</strong> ${distanciaReal.toFixed(2)} km
+            </div>
+          </div>
+        `;
+
+        if (this.activePopup) {
+          this.activePopup.off('close', this.onPopupClose);
+          this.activePopup.remove();
+        }
+
+        this.activePopup = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 10 })
+          .setLngLat(e.lngLat)
+          .setHTML(popupHtml)
+          .addTo(this.map);
+      }
+    });
+
+    this.map.on('mouseleave', 'recorrido-lines-layer', () => {
+      this.map.getCanvas().style.cursor = '';
+      this.hoveredRouteId = null;
+      this.refreshLinesStyle();
+
+      if (this.lockedSelection) return;
+
+      if (this.activePopup) {
+        this.activePopup.off('close', this.onPopupClose);
+        this.activePopup.remove();
+        this.activePopup = null;
+      }
+    });
   }
 
   // === INTERACCIÓN ===
@@ -665,6 +773,26 @@ export class MapWorksComponent implements OnInit, OnDestroy {
     ]);
   }
 
+  private refreshLinesStyle(): void {
+    if (!this.map || !this.map.getLayer('recorrido-lines-layer')) return;
+    
+    const hoveredId = this.hoveredRouteId || '';
+    
+    this.map.setPaintProperty('recorrido-lines-layer', 'line-width', [
+      'case',
+      ['==', ['get', 'recorridoId'], hoveredId],
+      6,
+      3
+    ]);
+
+    this.map.setPaintProperty('recorrido-lines-layer', 'line-opacity', [
+      'case',
+      ['==', ['get', 'recorridoId'], hoveredId],
+      1.0,
+      0.6
+    ]);
+  }
+
   public centrarEnCliente(cliente: Cliente, dispararPopup: boolean = true): void {
     if (cliente.lat == null || cliente.lng == null) return;
 
@@ -681,5 +809,34 @@ export class MapWorksComponent implements OnInit, OnDestroy {
     if (dispararPopup) {
       this.abrirPopupCliente(cliente);
     }
+  }
+
+  private calcularDistanciaHaversine(lat1: number, lon1: number, lat2: number, lon2: number): number {
+    const R = 6371; // Radio de la Tierra en km
+    const dLat = (lat2 - lat1) * Math.PI / 180;
+    const dLon = (lon2 - lon1) * Math.PI / 180;
+    const a = 
+      Math.sin(dLat/2) * Math.sin(dLat/2) +
+      Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * 
+      Math.sin(dLon/2) * Math.sin(dLon/2);
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    return R * c; // en km
+  }
+
+  private obtenerDistanciaPuntoASegmento(px: number, py: number, ax: number, ay: number, bx: number, by: number): number {
+    const dx = bx - ax;
+    const dy = by - ay;
+    if (dx === 0 && dy === 0) {
+      return Math.sqrt((px - ax) ** 2 + (py - ay) ** 2);
+    }
+    
+    // Proyección de P sobre el segmento AB
+    const t = ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy);
+    const clampedT = Math.max(0, Math.min(1, t));
+    
+    const closestX = ax + clampedT * dx;
+    const closestY = ay + clampedT * dy;
+    
+    return Math.sqrt((px - closestX) ** 2 + (py - closestY) ** 2);
   }
 }
