@@ -31,6 +31,7 @@ import { PouchdbService } from '../../../core/services/pouchdb.service';
 
 @Component({
   selector: 'app-work',
+  standalone: true,
   imports: [
     FormsModule,    
     NzRadioModule,
