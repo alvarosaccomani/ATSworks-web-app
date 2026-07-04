@@ -82,7 +82,13 @@
       <div class="recorrido">
         <h4 (click)="toggleRecorrido(recorrido.id)"
             [class.expandido]="recorridoExpandidoId === recorrido.id">
-          {{ recorrido.nombre }}
+          <span>{{ recorrido.nombre }}</span>
+          <span 
+              (click)="toggleRouteVisibility(recorrido, $event)" 
+              style="margin-left: auto; margin-right: 10px; cursor: pointer; color: #9ca3af; font-size: 14px;"
+              title="Alternar visibilidad del recorrido en el mapa">
+              <i class="fas" [class.fa-eye]="recorrido.visible !== false" [class.fa-eye-slash]="recorrido.visible === false"></i>
+          </span>
         </h4>
         @if (recorridoExpandidoId === recorrido.id || !recorridoExpandidoId) {
           <ul>

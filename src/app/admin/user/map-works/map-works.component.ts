@@ -18,6 +18,7 @@ interface Recorrido {
   nombre: string;
   clientes: Cliente[];
   color?: string;
+  visible?: boolean;
 }
 
 export interface MapStyleOption {
@@ -158,7 +159,8 @@ export class MapWorksComponent implements OnInit, OnDestroy {
           id: rouUuid,
           nombre: rouName,
           clientes: [],
-          color: this.routeColors[colorIndex]
+          color: this.routeColors[colorIndex],
+          visible: true
         });
       }
 
@@ -314,7 +316,10 @@ export class MapWorksComponent implements OnInit, OnDestroy {
     if (this.map.getSource('clientes')) this.map.removeSource('clientes');
     if (this.map.getSource('recorrido-lines')) this.map.removeSource('recorrido-lines');
 
-    const allClientes = this.recorridos
+    // Filtrar recorridos visibles
+    const activeRecorridos = this.recorridos.filter(r => r.visible !== false);
+
+    const allClientes = activeRecorridos
       .flatMap(r => r.clientes)
       .filter(cliente => cliente.lat != null && cliente.lng != null);
 
@@ -341,7 +346,7 @@ export class MapWorksComponent implements OnInit, OnDestroy {
     // 1. Trazado de líneas de recorrido
     const linesGeojson = {
       type: 'FeatureCollection' as const,
-      features: this.recorridos.map(recorrido => {
+      features: activeRecorridos.map(recorrido => {
         const coords = recorrido.clientes
           .filter(c => c.lng != null && c.lat != null)
           .map(c => [c.lng!, c.lat!]);
@@ -409,6 +414,8 @@ export class MapWorksComponent implements OnInit, OnDestroy {
       }
     });
 
+    const selectedId = this.clienteSeleccionado?.id || '';
+
     // Puntos individuales
     this.map.addLayer({
       id: 'unclustered-point',
@@ -417,9 +424,24 @@ export class MapWorksComponent implements OnInit, OnDestroy {
       filter: ['!', ['has', 'point_count']],
       paint: {
         'circle-color': ['coalesce', ['get', 'routeColor'], '#0074d9'],
-        'circle-radius': 8,
-        'circle-stroke-width': 2,
-        'circle-stroke-color': '#fff'
+        'circle-radius': [
+          'case',
+          ['==', ['get', 'id'], selectedId],
+          12,
+          8
+        ],
+        'circle-stroke-width': [
+          'case',
+          ['==', ['get', 'id'], selectedId],
+          4,
+          2
+        ],
+        'circle-stroke-color': [
+          'case',
+          ['==', ['get', 'id'], selectedId],
+          '#ffeb3b',
+          '#fff'
+        ]
       }
     });
 
@@ -429,6 +451,7 @@ export class MapWorksComponent implements OnInit, OnDestroy {
       this.clienteSeleccionado = props;
       this.centrarEnCliente(props, false); // Evitamos re-disparar el popup desde centrarEnCliente
       this.abrirPopupCliente(props);
+      this.refreshHighlightStyle();
     });
 
     this.map.on('click', 'clusters', async (e) => {
@@ -464,6 +487,23 @@ export class MapWorksComponent implements OnInit, OnDestroy {
     this.recorridoExpandidoId = this.recorridoExpandidoId === id ? null : id;
   }
 
+  public toggleRouteVisibility(recorrido: Recorrido, event: Event): void {
+    event.stopPropagation();
+    recorrido.visible = recorrido.visible !== false ? false : true;
+    
+    // Si ocultamos el recorrido, cerramos el popup si correspondía a un cliente de este recorrido
+    if (this.activePopup && !recorrido.visible) {
+      const isClientInRoute = recorrido.clientes.some(c => c.id === this.clienteSeleccionado?.id);
+      if (isClientInRoute) {
+        this.activePopup.remove();
+        this.activePopup = null;
+        this.clienteSeleccionado = null;
+      }
+    }
+
+    this.renderClusteredMarkers();
+  }
+
   private abrirPopupCliente(cliente: Cliente): void {
     if (this.activePopup) {
       this.activePopup.remove();
@@ -486,6 +526,38 @@ export class MapWorksComponent implements OnInit, OnDestroy {
       .setLngLat([cliente.lng!, cliente.lat!])
       .setHTML(popupHtml)
       .addTo(this.map);
+
+    this.activePopup.on('close', () => {
+      this.clienteSeleccionado = null;
+      this.refreshHighlightStyle();
+    });
+  }
+
+  private refreshHighlightStyle(): void {
+    if (!this.map || !this.map.getLayer('unclustered-point')) return;
+    
+    const selectedId = this.clienteSeleccionado?.id || '';
+    
+    this.map.setPaintProperty('unclustered-point', 'circle-radius', [
+      'case',
+      ['==', ['get', 'id'], selectedId],
+      12,
+      8
+    ]);
+    
+    this.map.setPaintProperty('unclustered-point', 'circle-stroke-width', [
+      'case',
+      ['==', ['get', 'id'], selectedId],
+      4,
+      2
+    ]);
+    
+    this.map.setPaintProperty('unclustered-point', 'circle-stroke-color', [
+      'case',
+      ['==', ['get', 'id'], selectedId],
+      '#ffeb3b',
+      '#ffffff'
+    ]);
   }
 
   public centrarEnCliente(cliente: Cliente, dispararPopup: boolean = true): void {
@@ -497,6 +569,8 @@ export class MapWorksComponent implements OnInit, OnDestroy {
       zoom: 14,
       essential: true
     });
+
+    this.refreshHighlightStyle();
 
     if (dispararPopup) {
       this.abrirPopupCliente(cliente);
