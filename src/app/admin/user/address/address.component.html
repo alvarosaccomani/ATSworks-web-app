@@ -188,20 +188,21 @@
                                     class="bmd-label-floating">
                                     Plan de Suscripción
                                 </label>
-                                <select 
-                                    class="form-control" 
+                                <nz-select 
                                     name="subp_uuid"
                                     [(ngModel)]="address.subp_uuid"
-                                    (change)="onSubscriptionPlanChange($event)">
-                                    <option value="" selected="" disabled="">Seleccione una opción</option>
+                                    [ngModelOptions]="{standalone: true}"
+                                    (ngModelChange)="onSubscriptionPlanChange($event)"
+                                    nzPlaceHolder="Seleccione una opción"
+                                    nzAllowClear
+                                    nzShowSearch
+                                    style="width: 100%;">
                                     @for(subscriptionPlan of subscriptionsPlans; track subscriptionPlan.subp_uuid) {
                                         @if(subscriptionPlan){
-                                            <option [value]="subscriptionPlan.subp_uuid">
-                                                {{subscriptionPlan.subp_name}}
-                                            </option>
+                                            <nz-option [nzValue]="subscriptionPlan.subp_uuid" [nzLabel]="subscriptionPlan.subp_name"></nz-option>
                                         }
                                     }
-                                </select>
+                                </nz-select>
                             </div>
                         </div>
                     }

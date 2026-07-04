@@ -11,12 +11,16 @@ import { AddressesService } from '../../../core/services/addresses.service';
 import { SubscriptionPlansService } from '../../../core/services/subscription-plans.service';
 import { SharedDataService } from '../../../core/services/shared-data.service';
 
+import { NzSelectModule } from 'ng-zorro-antd/select';
+
 @Component({
   selector: 'app-address',
+  standalone: true,
   imports: [
     FormsModule,
     HeaderComponent,
-    MapPickerComponent
+    MapPickerComponent,
+    NzSelectModule
   ],
   templateUrl: './address.component.html',
   styleUrl: './address.component.scss'
@@ -139,8 +143,7 @@ export class AddressComponent {
     )
   }
 
-  public onSubscriptionPlanChange(event: Event): void {
-    const selectedValue = (event.target as HTMLSelectElement).value;
+  public onSubscriptionPlanChange(selectedValue: string | null): void {
     const selectedSubscriptionPlan = this.subscriptionsPlans.find(
       (selectedSubscriptionPlan: SubscriptionPlanInterface) => selectedSubscriptionPlan.subp_uuid === selectedValue
     );
