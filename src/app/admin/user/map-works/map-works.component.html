@@ -2,97 +2,109 @@
 <div class="map-container">
   <!-- Sidebar izquierdo -->
   <div class="sidebar">
-    <!-- Selector de estilos -->
-    <div class="style-selector">
-      <label>Estilo del mapa:</label>
-      <nz-select
-        [ngModel]="selectedStyleUrl"
-        (ngModelChange)="changeMapStyle($event)"
-        nzShowSearch 
-        nzAllowClear 
-        nzPlaceHolder="Seleccionar estilo del mapa"
-        >
-        <!-- Template para el valor seleccionado -->
-        <ng-template nzCustomTemplate let-selected>
-          @if (selected) {
-            @let style = getStyleByValue(selected);
-            <div class="select-style-option">
-              <img [src]="style?.imageUrl" [alt]="style?.name" />
-              <span>{{ style?.name }}</span>
-            </div>
-          }
-        </ng-template>
-
-        <!-- Opciones -->
-        @for (style of mapStyles; track style.value) {
-          <nz-option [nzValue]="style.value" [nzLabel]="style.name" nzCustomContent>
-            <ng-container>
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <img [src]="style.imageUrl" [alt]="style.name" width="20" height="20" />
-                <span>{{ style.name }}</span>
-              </div>
-            </ng-container>
-          </nz-option>
-        }
-      </nz-select>
+    <!-- Configuración del Mapa (Collapsible) -->
+    <div class="config-header" (click)="isConfigExpanded = !isConfigExpanded" style="display: flex; align-items: center; justify-content: space-between; cursor: pointer; padding: 10px 0; border-bottom: 1px solid rgba(0, 0, 0, 0.08); margin-bottom: 15px; user-select: none;">
+      <span style="font-weight: bold; font-size: 13px; color: #374151; display: flex; align-items: center; gap: 8px;">
+        <i class="fas fa-cog" style="color: #6b7280;"></i> Configuración del mapa
+      </span>
+      <i class="fas" [class.fa-chevron-down]="!isConfigExpanded" [class.fa-chevron-up]="isConfigExpanded" style="color: #9ca3af; font-size: 11px; transition: transform 0.2s;"></i>
     </div>
-    
-    <!-- Control de líneas de recorrido -->
-    <div class="polyline-control" style="margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid rgba(0, 0, 0, 0.06);">
-      <label style="display: block; font-weight: bold; margin-bottom: 8px;">Líneas de recorrido:</label>
-      <div style="display: flex; gap: 15px; align-items: center;">
-        <label style="font-size: 13px; color: #4b5563; cursor: pointer; display: flex; align-items: center; gap: 4px; margin-bottom: 0;">
-          <input 
-            type="radio" 
-            name="showPolylines" 
-            [value]="true" 
-            [(ngModel)]="showPolylines" 
-            (change)="togglePolylinesVisibility()">
-          Mostrar
-        </label>
-        <label style="font-size: 13px; color: #4b5563; cursor: pointer; display: flex; align-items: center; gap: 4px; margin-bottom: 0;">
-          <input 
-            type="radio" 
-            name="showPolylines" 
-            [value]="false" 
-            [(ngModel)]="showPolylines" 
-            (change)="togglePolylinesVisibility()">
-          Ocultar
-        </label>
+
+    @if (isConfigExpanded) {
+      <div class="config-content" style="margin-bottom: 20px; animation: fadeIn 0.2s ease-out;">
+        <!-- Selector de estilos -->
+        <div class="style-selector" style="margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid rgba(0, 0, 0, 0.06);">
+          <label style="display: block; font-weight: bold; margin-bottom: 8px;">Estilo del mapa:</label>
+          <nz-select
+            [ngModel]="selectedStyleUrl"
+            (ngModelChange)="changeMapStyle($event)"
+            nzShowSearch 
+            nzAllowClear 
+            nzPlaceHolder="Seleccionar estilo del mapa"
+            >
+            <!-- Template para el valor seleccionado -->
+            <ng-template nzCustomTemplate let-selected>
+              @if (selected) {
+                @let style = getStyleByValue(selected);
+                <div class="select-style-option">
+                  <img [src]="style?.imageUrl" [alt]="style?.name" />
+                  <span>{{ style?.name }}</span>
+                </div>
+              }
+            </ng-template>
+
+            <!-- Opciones -->
+            @for (style of mapStyles; track style.value) {
+              <nz-option [nzValue]="style.value" [nzLabel]="style.name" nzCustomContent>
+                <ng-container>
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <img [src]="style.imageUrl" [alt]="style.name" width="20" height="20" />
+                    <span>{{ style.name }}</span>
+                  </div>
+                </ng-container>
+              </nz-option>
+            }
+          </nz-select>
+        </div>
+        
+        <!-- Control de líneas de recorrido -->
+        <div class="polyline-control" style="margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid rgba(0, 0, 0, 0.06);">
+          <label style="display: block; font-weight: bold; margin-bottom: 8px;">Líneas de recorrido:</label>
+          <div style="display: flex; gap: 15px; align-items: center;">
+            <label style="font-size: 13px; color: #4b5563; cursor: pointer; display: flex; align-items: center; gap: 4px; margin-bottom: 0;">
+              <input 
+                type="radio" 
+                name="showPolylines" 
+                [value]="true" 
+                [(ngModel)]="showPolylines" 
+                (change)="togglePolylinesVisibility()">
+              Mostrar
+            </label>
+            <label style="font-size: 13px; color: #4b5563; cursor: pointer; display: flex; align-items: center; gap: 4px; margin-bottom: 0;">
+              <input 
+                type="radio" 
+                name="showPolylines" 
+                [value]="false" 
+                [(ngModel)]="showPolylines" 
+                (change)="togglePolylinesVisibility()">
+              Ocultar
+            </label>
+          </div>
+        </div>
+
+        <!-- Distancia entre puntos -->
+        <div class="distance-control" style="margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid rgba(0, 0, 0, 0.06);">
+          <label style="font-size: 13px; font-weight: bold; color: #4b5563; cursor: pointer; display: flex; align-items: center; gap: 6px; margin-bottom: 0;">
+            <input 
+              type="checkbox" 
+              [(ngModel)]="showSegmentDistances" 
+              (change)="toggleSegmentDistancesVisibility()">
+            Mostrar distancia entre puntos
+          </label>
+        </div>
+
+        <!-- Mostrar leyenda en el mapa -->
+        <div class="legend-control" style="margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid rgba(0, 0, 0, 0.06);">
+          <label style="font-size: 13px; font-weight: bold; color: #4b5563; cursor: pointer; display: flex; align-items: center; gap: 6px; margin-bottom: 0;">
+            <input 
+              type="checkbox" 
+              [(ngModel)]="showLegend">
+            Mostrar leyenda en el mapa
+          </label>
+        </div>
+
+        <!-- Modo Edición -->
+        <div class="edition-control" style="margin-bottom: 0; padding-bottom: 0;">
+          <label style="font-size: 13px; font-weight: bold; color: #e11d48; cursor: pointer; display: flex; align-items: center; gap: 6px; margin-bottom: 0;">
+            <input 
+              type="checkbox" 
+              [(ngModel)]="isEditionMode"
+              (change)="onEditionModeChange()">
+            Modo Edición (crear clientes)
+          </label>
+        </div>
       </div>
-    </div>
-
-    <!-- Distancia entre puntos -->
-    <div class="distance-control" style="margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid rgba(0, 0, 0, 0.06);">
-      <label style="font-size: 13px; font-weight: bold; color: #4b5563; cursor: pointer; display: flex; align-items: center; gap: 6px; margin-bottom: 0;">
-        <input 
-          type="checkbox" 
-          [(ngModel)]="showSegmentDistances" 
-          (change)="toggleSegmentDistancesVisibility()">
-        Mostrar distancia entre puntos
-      </label>
-    </div>
-
-    <!-- Mostrar leyenda en el mapa -->
-    <div class="legend-control" style="margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid rgba(0, 0, 0, 0.06);">
-      <label style="font-size: 13px; font-weight: bold; color: #4b5563; cursor: pointer; display: flex; align-items: center; gap: 6px; margin-bottom: 0;">
-        <input 
-          type="checkbox" 
-          [(ngModel)]="showLegend">
-        Mostrar leyenda en el mapa
-      </label>
-    </div>
-
-    <!-- Modo Edición -->
-    <div class="edition-control" style="margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid rgba(0, 0, 0, 0.06);">
-      <label style="font-size: 13px; font-weight: bold; color: #e11d48; cursor: pointer; display: flex; align-items: center; gap: 6px; margin-bottom: 0;">
-        <input 
-          type="checkbox" 
-          [(ngModel)]="isEditionMode"
-          (change)="onEditionModeChange()">
-        Modo Edición (crear clientes)
-      </label>
-    </div>
+    }
 
     @if (busquedaDireccion) {
       <!-- Búsqueda de dirección -->

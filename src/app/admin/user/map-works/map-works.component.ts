@@ -83,6 +83,7 @@ export class MapWorksComponent implements OnInit, OnDestroy {
   public showSegmentDistances: boolean = false;
   public showLegend: boolean = true;
   public isEditionMode: boolean = false;
+  public isConfigExpanded: boolean = false;
 
   // Variables para filtros
   public searchWorkState: string = "bcaa7b3b-cdbf-4b02-8a91-78a67b5aa823";

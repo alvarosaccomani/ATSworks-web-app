@@ -367,3 +367,37 @@ nz-select {
     }
   }
 }
+
+.config-header {
+  transition: all 0.2s ease;
+  
+  span {
+    transition: color 0.2s ease;
+  }
+  
+  i.fa-cog {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), color 0.2s ease;
+  }
+}
+
+.config-header:hover {
+  span {
+    color: #0074d9 !important;
+  }
+  
+  i.fa-cog {
+    color: #0074d9 !important;
+    transform: rotate(45deg);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
