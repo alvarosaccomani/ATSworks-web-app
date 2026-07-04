@@ -15,13 +15,17 @@ import { DetailModelItemsService } from '../../../core/services/detail-model-ite
 import { DataTypesService } from '../../../core/services/data-types.service';
 import { MetricsTypesService } from '../../../core/services/metrics-types.service';
 
+import { NzSelectModule } from 'ng-zorro-antd/select';
+
 @Component({
   selector: 'app-model-item',
+  standalone: true,
   imports: [
     FormsModule,
     HeaderComponent,
     DynamicTableComponent,
-    PageNavTabsComponent
+    PageNavTabsComponent,
+    NzSelectModule
   ],
   templateUrl: './model-item.component.html',
   styleUrl: './model-item.component.scss'
@@ -179,8 +183,7 @@ export class ModelItemComponent {
     )
   }
 
-  public onCompanyItemChange(event: Event): void {
-    const selectedValue = (event.target as HTMLSelectElement).value;
+  public onCompanyItemChange(selectedValue: string | null): void {
     const selectedItemCompany = this.companyItems.find(
       (companyItem: any) => companyItem.itm.itm_uuid === selectedValue
     );

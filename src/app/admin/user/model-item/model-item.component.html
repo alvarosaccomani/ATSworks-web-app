@@ -69,20 +69,21 @@
                                 class="bmd-label-floating">
                                 Item
                             </label>
-                            <select 
-                                class="form-control" 
+                            <nz-select 
                                 name="itm_uuid"
                                 [(ngModel)]="modelItem.itm_uuid"
-                                (change)="onCompanyItemChange($event)">
-                                <option value="" selected="" disabled="">Seleccione una opción</option>
+                                [ngModelOptions]="{standalone: true}"
+                                (ngModelChange)="onCompanyItemChange($event)"
+                                nzPlaceHolder="Seleccione una opción"
+                                nzAllowClear
+                                nzShowSearch
+                                style="width: 100%;">
                                 @for(companyItem of companyItems; track companyItem.cmpitm_uuid) {
                                     @if(companyItem){
-                                        <option [value]="companyItem.itm.itm_uuid">
-                                            {{companyItem.itm.itm_name}}
-                                        </option>
+                                        <nz-option [nzValue]="companyItem.itm.itm_uuid" [nzLabel]="companyItem.itm.itm_name"></nz-option>
                                     }
                                 }
-                            </select>
+                            </nz-select>
                         </div>                        
                     </div>
                     <div class="col-12 col-md-6">
