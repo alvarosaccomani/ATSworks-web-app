@@ -62,12 +62,15 @@
       @if (clienteTemporal) {
         <div class="guardar-cliente">
           <p>¿Agregar "{{ clienteTemporal.nombre }}"?</p>
-          <select #recorridoSelect>
+          <nz-select 
+            [(ngModel)]="selectedRecorridoId"
+            [ngModelOptions]="{standalone: true}"
+            style="width: 120px; margin-right: 8px;">
             @for (r of recorridos; track r.id) {
-              <option [value]="r.id">{{ r.nombre }}</option>
+              <nz-option [nzValue]="r.id" [nzLabel]="r.nombre"></nz-option>
             }
-          </select>
-          <button (click)="guardarCliente(clienteTemporal!, recorridoSelect.value)">Guardar</button>
+          </nz-select>
+          <button (click)="guardarCliente(clienteTemporal!, selectedRecorridoId)">Guardar</button>
           <button (click)="clienteTemporal = null">Cancelar</button>
         </div>
       }

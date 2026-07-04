@@ -27,6 +27,7 @@ export interface MapStyleOption {
 
 @Component({
   selector: 'app-map-works',
+  standalone: true,
   imports: [
     FormsModule,
     NzSelectModule
@@ -72,6 +73,7 @@ export class MapWorksComponent implements OnInit, OnDestroy {
   public page: number = 1; //Page number we are on. Will be 1 the first time the component is loaded (<li> hidden)
   public perPage: number = 10; //Number of items displayed per page
   public numElements!: number; //Total existing items
+  public selectedRecorridoId: string = "r1";
 
   // Variables para filtros
   public searchWorkState: string = "bcaa7b3b-cdbf-4b02-8a91-78a67b5aa823";
@@ -103,6 +105,9 @@ export class MapWorksComponent implements OnInit, OnDestroy {
           console.info(response);
           if(response.data) {
             this.recorridos = this.convertirAPendientes(response.data);
+            if (this.recorridos.length > 0) {
+              this.selectedRecorridoId = this.recorridos[0].id;
+            }
           }
         },
         error => {
