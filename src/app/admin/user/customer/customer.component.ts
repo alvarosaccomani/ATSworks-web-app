@@ -26,6 +26,7 @@ import { NzSelectModule } from 'ng-zorro-antd/select';
 
 @Component({
   selector: 'app-customer',
+  standalone: true,
   imports: [
     RouterLink,
     FormsModule,
@@ -312,8 +313,7 @@ export class CustomerComponent {
     }
   }
 
-  public onRouteChange(event: Event): void {
-    const selectedValue = (event.target as HTMLSelectElement).value;
+  public onRouteChange(selectedValue: string | null): void {
     const selectedRoute = this.routes.find(
       (selectedRoute: RouteInterface) => selectedRoute.rou_uuid === selectedValue
     );
@@ -322,8 +322,7 @@ export class CustomerComponent {
     }
   }
 
-  public onPaymentMethodChange(event: Event): void {
-    const selectedValue = (event.target as HTMLSelectElement).value;
+  public onPaymentMethodChange(selectedValue: string | null): void {
     const selectedPaymentMethod = this.paymentMethods.find(
       (selectedPaymentMethod: PaymentMethodInterface) => selectedPaymentMethod.pmt_uuid === selectedValue
     );
@@ -332,8 +331,7 @@ export class CustomerComponent {
     }
   }
 
-  public onSubscriptionPlanChange(event: Event): void {
-    const selectedValue = (event.target as HTMLSelectElement).value;
+  public onSubscriptionPlanChange(selectedValue: string | null): void {
     const selectedSubscriptionPlan = this.subscriptionsPlans.find(
       (selectedSubscriptionPlan: SubscriptionPlanInterface) => selectedSubscriptionPlan.subp_uuid === selectedValue
     );

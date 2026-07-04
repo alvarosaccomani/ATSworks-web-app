@@ -153,20 +153,21 @@
                                 class="bmd-label-floating">
                                 Forma de Cobro
                             </label>
-                            <select 
-                                class="form-control" 
+                            <nz-select 
                                 name="pmt_uuid"
                                 [(ngModel)]="customer.pmt_uuid"
-                                (change)="onPaymentMethodChange($event)">
-                                <option value="" selected="" disabled="">Seleccione una opción</option>
+                                [ngModelOptions]="{standalone: true}"
+                                (ngModelChange)="onPaymentMethodChange($event)"
+                                nzPlaceHolder="Seleccione una opción"
+                                nzAllowClear
+                                nzShowSearch
+                                style="width: 100%;">
                                 @for(paymentMethod of paymentMethods; track paymentMethod.pmt_uuid) {
                                     @if(paymentMethod){
-                                        <option [value]="paymentMethod.pmt_uuid">
-                                            {{paymentMethod.pmt_name}}
-                                        </option>
+                                        <nz-option [nzValue]="paymentMethod.pmt_uuid" [nzLabel]="paymentMethod.pmt_name"></nz-option>
                                     }
                                 }
-                            </select>
+                            </nz-select>
                         </div>
                     </div>
                     <div class="col-12 col-md-4">
@@ -210,20 +211,21 @@
                                     class="bmd-label-floating">
                                     Plan de Suscripción
                                 </label>
-                                <select 
-                                    class="form-control" 
+                                <nz-select 
                                     name="subp_uuid"
                                     [(ngModel)]="customer.subp_uuid"
-                                    (change)="onSubscriptionPlanChange($event)">
-                                    <option value="" selected="" disabled="">Seleccione una opción</option>
+                                    [ngModelOptions]="{standalone: true}"
+                                    (ngModelChange)="onSubscriptionPlanChange($event)"
+                                    nzPlaceHolder="Seleccione una opción"
+                                    nzAllowClear
+                                    nzShowSearch
+                                    style="width: 100%;">
                                     @for(subscriptionPlan of subscriptionsPlans; track subscriptionPlan.subp_uuid) {
                                         @if(subscriptionPlan){
-                                            <option [value]="subscriptionPlan.subp_uuid">
-                                                {{subscriptionPlan.subp_name}}
-                                            </option>
+                                            <nz-option [nzValue]="subscriptionPlan.subp_uuid" [nzLabel]="subscriptionPlan.subp_name"></nz-option>
                                         }
                                     }
-                                </select>
+                                </nz-select>
                             </div>
                         </div>
                     }
