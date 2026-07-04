@@ -139,6 +139,11 @@
                   [class.seleccionado]="clienteSeleccionado?.id === cliente.id"
                   [class.sin-coordenadas]="cliente.lat == null || cliente.lng == null">
                 {{ cliente.nombre }}
+                @if (cliente.pendingWorksCount && cliente.pendingWorksCount > 0) {
+                  <span style="font-weight: normal; color: #9ca3af; font-size: 11px; margin-left: 4px;" title="Trabajos pendientes">
+                    ({{ cliente.pendingWorksCount }})
+                  </span>
+                }
               </li>
             }
           </ul>

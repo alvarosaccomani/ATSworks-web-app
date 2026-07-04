@@ -11,6 +11,7 @@ export interface Cliente {
   nombre: string;
   lat: number | null;
   lng: number | null;
+  pendingWorksCount?: number;
 }
 
 interface Recorrido {
@@ -171,16 +172,19 @@ export class MapWorksComponent implements OnInit, OnDestroy {
 
       const recorrido = recorridosMap.get(rouUuid)!;
 
-      // Evitar duplicados de cliente en el mismo recorrido
-      const clienteYaExiste = recorrido.clientes.some((c: any) => c.id === clienteId);
-      if (!clienteYaExiste) {
-        recorrido.clientes.push({
+      // Crear o recuperar el cliente en el recorrido
+      let cliente = recorrido.clientes.find((c: any) => c.id === clienteId);
+      if (!cliente) {
+        cliente = {
           id: clienteId,
           nombre: clienteNombre,
           lat,
-          lng
-        });
+          lng,
+          pendingWorksCount: 0
+        };
+        recorrido.clientes.push(cliente);
       }
+      cliente.pendingWorksCount!++;
     }
 
     return Array.from(recorridosMap.values());
@@ -559,6 +563,12 @@ export class MapWorksComponent implements OnInit, OnDestroy {
           <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background-color: ${recorrido?.color || '#3b82f6'};"></span>
           <strong>Recorrido:</strong> ${recorridoName}
         </p>
+        ${cliente.pendingWorksCount ? `
+          <p style="margin: 4px 0 0 0; font-size: 11px; color: #64748b; display: flex; align-items: center; gap: 4px;">
+            <i class="fas fa-tasks" style="color: #3b82f6; width: 12px; text-align: center;"></i>
+            <strong>Pendientes:</strong> ${cliente.pendingWorksCount}
+          </p>
+        ` : ''}
       </div>
     `;
 
