@@ -87,8 +87,9 @@
         @if (recorridoExpandidoId === recorrido.id || !recorridoExpandidoId) {
           <ul>
             @for (cliente of recorrido.clientes; track cliente.id) {
-              <li (click)="centrarEnCliente(cliente)"
-                  [class.seleccionado]="clienteSeleccionado?.id === cliente.id">
+              <li (click)="cliente.lat != null && cliente.lng != null ? centrarEnCliente(cliente) : null"
+                  [class.seleccionado]="clienteSeleccionado?.id === cliente.id"
+                  [class.sin-coordenadas]="cliente.lat == null || cliente.lng == null">
                 {{ cliente.nombre }}
               </li>
             }

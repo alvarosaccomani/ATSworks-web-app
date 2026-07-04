@@ -170,6 +170,24 @@
   padding-left: 16px;
 }
 
+.sidebar li.sin-coordenadas {
+  color: #ef4444;
+  cursor: not-allowed;
+}
+
+.sidebar li.sin-coordenadas:hover {
+  background: rgba(239, 68, 68, 0.04);
+  color: #ef4444;
+  padding-left: 12px;
+}
+
+.sidebar li.sin-coordenadas.seleccionado {
+  background: rgba(239, 68, 68, 0.06);
+  color: #ef4444;
+  border-left-color: #ef4444;
+  padding-left: 12px;
+}
+
 .style-selector {
   margin-bottom: 20px;
   padding-bottom: 16px;

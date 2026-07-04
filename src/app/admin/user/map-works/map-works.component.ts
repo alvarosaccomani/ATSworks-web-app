@@ -17,6 +17,7 @@ interface Recorrido {
   id: string;
   nombre: string;
   clientes: Cliente[];
+  color?: string;
 }
 
 export interface MapStyleOption {
@@ -88,6 +89,17 @@ export class MapWorksComponent implements OnInit, OnDestroy {
   public recorridoExpandidoId: string | null = null;
   public clienteSeleccionado: Cliente | null = null;
   private marcadorTemporal: maplibregl.Marker | null = null;
+  private activePopup: maplibregl.Popup | null = null;
+  private routeColors: string[] = [
+    '#3b82f6', // Azul
+    '#10b981', // Verde
+    '#f59e0b', // Naranja
+    '#ef4444', // Rojo
+    '#8b5cf6', // Violeta
+    '#ec4899', // Rosa
+    '#14b8a6', // Turquesa
+    '#6b7280'  // Gris
+  ];
 
   constructor(
     private _sessionService: SessionService,
@@ -141,10 +153,12 @@ export class MapWorksComponent implements OnInit, OnDestroy {
 
       // Crear o recuperar el recorrido
       if (!recorridosMap.has(rouUuid)) {
+        const colorIndex = recorridosMap.size % this.routeColors.length;
         recorridosMap.set(rouUuid, {
           id: rouUuid,
           nombre: rouName,
-          clientes: []
+          clientes: [],
+          color: this.routeColors[colorIndex]
         });
       }
 
@@ -294,10 +308,11 @@ export class MapWorksComponent implements OnInit, OnDestroy {
   // === CLUSTERING ===
   private renderClusteredMarkers(): void {
     // Limpiar capas anteriores
-    ['clusters', 'cluster-count', 'unclustered-point'].forEach(id => {
+    ['clusters', 'cluster-count', 'unclustered-point', 'recorrido-lines-layer'].forEach(id => {
       if (this.map.getLayer(id)) this.map.removeLayer(id);
     });
     if (this.map.getSource('clientes')) this.map.removeSource('clientes');
+    if (this.map.getSource('recorrido-lines')) this.map.removeSource('recorrido-lines');
 
     const allClientes = this.recorridos
       .flatMap(r => r.clientes)
@@ -305,20 +320,63 @@ export class MapWorksComponent implements OnInit, OnDestroy {
 
     const geojson = {
       type: 'FeatureCollection' as const,
-      features: allClientes.map(cliente => ({
-        type: 'Feature' as const,
-        properties: {
-          ...cliente,
-          lat: cliente.lat!, // ahora sabemos que no es null
-          lng: cliente.lng!
-        },
-        geometry: {
-          type: 'Point' as const,
-          coordinates: [cliente.lng!, cliente.lat!] // ← sin null
-        }
-      }))
+      features: allClientes.map(cliente => {
+        const recorrido = this.recorridos.find(r => r.clientes.some(c => c.id === cliente.id));
+        return {
+          type: 'Feature' as const,
+          properties: {
+            ...cliente,
+            lat: cliente.lat!,
+            lng: cliente.lng!,
+            routeColor: recorrido?.color || '#0074d9'
+          },
+          geometry: {
+            type: 'Point' as const,
+            coordinates: [cliente.lng!, cliente.lat!]
+          }
+        };
+      })
     };
 
+    // 1. Trazado de líneas de recorrido
+    const linesGeojson = {
+      type: 'FeatureCollection' as const,
+      features: this.recorridos.map(recorrido => {
+        const coords = recorrido.clientes
+          .filter(c => c.lng != null && c.lat != null)
+          .map(c => [c.lng!, c.lat!]);
+        
+        return {
+          type: 'Feature' as const,
+          properties: {
+            recorridoId: recorrido.id,
+            routeColor: recorrido.color || '#3b82f6'
+          },
+          geometry: {
+            type: 'LineString' as const,
+            coordinates: coords
+          }
+        };
+      })
+    };
+
+    this.map.addSource('recorrido-lines', {
+      type: 'geojson',
+      data: linesGeojson
+    });
+
+    this.map.addLayer({
+      id: 'recorrido-lines-layer',
+      type: 'line',
+      source: 'recorrido-lines',
+      paint: {
+        'line-color': ['coalesce', ['get', 'routeColor'], '#3b82f6'],
+        'line-width': 3,
+        'line-opacity': 0.6
+      }
+    });
+
+    // 2. Fuente de clientes
     this.map.addSource('clientes', {
       type: 'geojson',
       data: geojson,
@@ -358,7 +416,7 @@ export class MapWorksComponent implements OnInit, OnDestroy {
       source: 'clientes',
       filter: ['!', ['has', 'point_count']],
       paint: {
-        'circle-color': '#0074d9',
+        'circle-color': ['coalesce', ['get', 'routeColor'], '#0074d9'],
         'circle-radius': 8,
         'circle-stroke-width': 2,
         'circle-stroke-color': '#fff'
@@ -367,9 +425,10 @@ export class MapWorksComponent implements OnInit, OnDestroy {
 
     // Interacción
     this.map.on('click', 'unclustered-point', (e) => {
-      const props = e.features?.[0].properties as Cliente;
+      const props = e.features?.[0].properties as any;
       this.clienteSeleccionado = props;
-      this.centrarEnCliente(props);
+      this.centrarEnCliente(props, false); // Evitamos re-disparar el popup desde centrarEnCliente
+      this.abrirPopupCliente(props);
     });
 
     this.map.on('click', 'clusters', async (e) => {
@@ -405,7 +464,31 @@ export class MapWorksComponent implements OnInit, OnDestroy {
     this.recorridoExpandidoId = this.recorridoExpandidoId === id ? null : id;
   }
 
-  public centrarEnCliente(cliente: Cliente): void {
+  private abrirPopupCliente(cliente: Cliente): void {
+    if (this.activePopup) {
+      this.activePopup.remove();
+    }
+
+    const recorrido = this.recorridos.find(r => r.clientes.some(c => c.id === cliente.id));
+    const recorridoName = recorrido?.nombre || 'Sin Recorrido';
+
+    const popupHtml = `
+      <div style="font-family: 'Outfit', sans-serif; padding: 5px; color: #1e293b; min-width: 150px;">
+        <h5 style="margin: 0 0 5px 0; font-size: 13px; font-weight: 600; color: #0f172a;">${cliente.nombre}</h5>
+        <p style="margin: 0; font-size: 11px; color: #64748b; display: flex; align-items: center; gap: 4px;">
+          <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background-color: ${recorrido?.color || '#3b82f6'};"></span>
+          <strong>Recorrido:</strong> ${recorridoName}
+        </p>
+      </div>
+    `;
+
+    this.activePopup = new maplibregl.Popup({ closeButton: true, closeOnClick: true, offset: 10 })
+      .setLngLat([cliente.lng!, cliente.lat!])
+      .setHTML(popupHtml)
+      .addTo(this.map);
+  }
+
+  public centrarEnCliente(cliente: Cliente, dispararPopup: boolean = true): void {
     if (cliente.lat == null || cliente.lng == null) return;
 
     this.clienteSeleccionado = cliente;
@@ -414,5 +497,9 @@ export class MapWorksComponent implements OnInit, OnDestroy {
       zoom: 14,
       essential: true
     });
+
+    if (dispararPopup) {
+      this.abrirPopupCliente(cliente);
+    }
   }
 }
