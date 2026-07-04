@@ -12,6 +12,7 @@ export interface Cliente {
   lat: number | null;
   lng: number | null;
   pendingWorksCount?: number;
+  orden?: number;
 }
 
 interface Recorrido {
@@ -187,7 +188,14 @@ export class MapWorksComponent implements OnInit, OnDestroy {
       cliente.pendingWorksCount!++;
     }
 
-    return Array.from(recorridosMap.values());
+    const recorridos = Array.from(recorridosMap.values());
+    for (const rec of recorridos) {
+      rec.clientes.forEach((cli, idx) => {
+        cli.orden = idx + 1;
+      });
+    }
+
+    return recorridos;
   }
 
   public initializeMap(): void {
@@ -323,7 +331,7 @@ export class MapWorksComponent implements OnInit, OnDestroy {
   // === CLUSTERING ===
   private renderClusteredMarkers(): void {
     // Limpiar capas anteriores
-    ['clusters', 'cluster-count', 'unclustered-point', 'recorrido-lines-layer'].forEach(id => {
+    ['clusters', 'cluster-count', 'unclustered-point', 'unclustered-point-label', 'recorrido-lines-layer'].forEach(id => {
       if (this.map.getLayer(id)) this.map.removeLayer(id);
     });
     if (this.map.getSource('clientes')) this.map.removeSource('clientes');
@@ -346,7 +354,8 @@ export class MapWorksComponent implements OnInit, OnDestroy {
             ...cliente,
             lat: cliente.lat!,
             lng: cliente.lng!,
-            routeColor: recorrido?.color || '#0074d9'
+            routeColor: recorrido?.color || '#0074d9',
+            orden: String(cliente.orden || '')
           },
           geometry: {
             type: 'Point' as const,
@@ -458,6 +467,23 @@ export class MapWorksComponent implements OnInit, OnDestroy {
           '#ffeb3b',
           '#fff'
         ]
+      }
+    });
+
+    // Etiquetas de número de orden centrado en el punto
+    this.map.addLayer({
+      id: 'unclustered-point-label',
+      type: 'symbol',
+      source: 'clientes',
+      filter: ['!', ['has', 'point_count']],
+      layout: {
+        'text-field': ['get', 'orden'],
+        'text-size': 9,
+        'text-allow-overlap': true,
+        'text-ignore-placement': true
+      },
+      paint: {
+        'text-color': '#ffffff'
       }
     });
 
