@@ -80,6 +80,7 @@ export class MapWorksComponent implements OnInit, OnDestroy {
   public selectedRecorridoId: string = "r1";
   public showPolylines: boolean = true;
   public showSegmentDistances: boolean = false;
+  public showLegend: boolean = true;
 
   // Variables para filtros
   public searchWorkState: string = "bcaa7b3b-cdbf-4b02-8a91-78a67b5aa823";
@@ -896,5 +897,16 @@ export class MapWorksComponent implements OnInit, OnDestroy {
     const closestY = ay + clampedT * dy;
     
     return Math.sqrt((px - closestX) ** 2 + (py - closestY) ** 2);
+  }
+
+  public get activeRecorridosConColor(): { id: string; nombre: string; color: string; clientesCount: number }[] {
+    return this.recorridos
+      .filter(r => r.visible !== false)
+      .map(r => ({
+        id: r.id,
+        nombre: r.nombre,
+        color: r.color || '#3b82f6',
+        clientesCount: r.clientes.length
+      }));
   }
 }

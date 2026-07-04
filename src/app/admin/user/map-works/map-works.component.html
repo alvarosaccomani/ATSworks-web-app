@@ -73,6 +73,16 @@
       </label>
     </div>
 
+    <!-- Mostrar leyenda en el mapa -->
+    <div class="legend-control" style="margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid rgba(0, 0, 0, 0.06);">
+      <label style="font-size: 13px; font-weight: bold; color: #4b5563; cursor: pointer; display: flex; align-items: center; gap: 6px; margin-bottom: 0;">
+        <input 
+          type="checkbox" 
+          [(ngModel)]="showLegend">
+        Mostrar leyenda en el mapa
+      </label>
+    </div>
+
     @if (busquedaDireccion) {
       <!-- Búsqueda de dirección -->
       <div class="search-box">
@@ -163,6 +173,24 @@
     }
   </div>
 
-  <!-- Mapa -->
-  <div #map id="map"></div>
+  <!-- Mapa y Leyenda -->
+  <div class="map-wrapper">
+    <div #map id="map"></div>
+
+    <!-- Leyenda Flotante -->
+    @if (showLegend && activeRecorridosConColor.length > 0) {
+      <div class="map-legend">
+        <h4>Recorridos</h4>
+        <ul>
+          @for (rec of activeRecorridosConColor; track rec.id) {
+            <li>
+              <span [style.background-color]="rec.color" class="legend-color-dot"></span>
+              <span class="legend-route-name">{{ rec.nombre }}</span>
+              <span class="legend-count">({{ rec.clientesCount }})</span>
+            </li>
+          }
+        </ul>
+      </div>
+    }
+  </div>
 </div>
