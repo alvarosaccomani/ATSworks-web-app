@@ -21,6 +21,7 @@ interface Recorrido {
   clientes: Cliente[];
   color?: string;
   visible?: boolean;
+  expanded?: boolean;
 }
 
 export interface MapStyleOption {
@@ -93,7 +94,6 @@ export class MapWorksComponent implements OnInit, OnDestroy {
   public busqueda = '';
   public resultados: GeocodingResult[] = [];
   public clienteTemporal: Cliente | null = null;
-  public recorridoExpandidoId: string | null = null;
   public clienteSeleccionado: Cliente | null = null;
   private marcadorTemporal: maplibregl.Marker | null = null;
   private activePopup: maplibregl.Popup | null = null;
@@ -170,18 +170,20 @@ export class MapWorksComponent implements OnInit, OnDestroy {
       if (!clienteId) continue;
 
       // Crear o recuperar el recorrido
-      if (!recorridosMap.has(rouUuid)) {
+      const key = rouUuid || 'sin-recorrido';
+      if (!recorridosMap.has(key)) {
         const colorIndex = recorridosMap.size % this.routeColors.length;
-        recorridosMap.set(rouUuid, {
-          id: rouUuid,
+        recorridosMap.set(key, {
+          id: key,
           nombre: rouName,
           clientes: [],
           color: this.routeColors[colorIndex],
-          visible: true
+          visible: true,
+          expanded: true
         });
       }
 
-      const recorrido = recorridosMap.get(rouUuid)!;
+      const recorrido = recorridosMap.get(key)!;
 
       // Crear o recuperar el cliente en el recorrido
       let cliente = recorrido.clientes.find((c: any) => c.id === clienteId);
@@ -354,24 +356,26 @@ export class MapWorksComponent implements OnInit, OnDestroy {
     if (this.map.getSource('recorrido-lines')) this.map.removeSource('recorrido-lines');
     if (this.map.getSource('segment-midpoints')) this.map.removeSource('segment-midpoints');
 
-    // Filtrar recorridos visibles
+    // Filtrar recorridos visibles y mapear sus clientes adjuntando el color e ID de su recorrido
     const activeRecorridos = this.recorridos.filter(r => r.visible !== false);
 
     const allClientes = activeRecorridos
-      .flatMap(r => r.clientes)
+      .flatMap(r => r.clientes.map(c => ({
+        ...c,
+        routeId: r.id,
+        routeColor: r.color || '#0074d9'
+      })))
       .filter(cliente => cliente.lat != null && cliente.lng != null);
 
     const geojson = {
       type: 'FeatureCollection' as const,
       features: allClientes.map(cliente => {
-        const recorrido = this.recorridos.find(r => r.clientes.some(c => c.id === cliente.id));
         return {
           type: 'Feature' as const,
           properties: {
             ...cliente,
             lat: cliente.lat!,
             lng: cliente.lng!,
-            routeColor: recorrido?.color || '#0074d9',
             orden: String(cliente.orden || '')
           },
           geometry: {
@@ -726,13 +730,16 @@ export class MapWorksComponent implements OnInit, OnDestroy {
   }
 
   // === INTERACCIÓN ===
-  public toggleRecorrido(id: string): void {
-    this.recorridoExpandidoId = this.recorridoExpandidoId === id ? null : id;
+  public toggleRecorrido(recorrido: Recorrido): void {
+    console.info('toggleRecorrido clicked for recorrido:', recorrido.nombre, 'New state:', !recorrido.expanded);
+    recorrido.expanded = !recorrido.expanded;
   }
 
   public toggleRouteVisibility(recorrido: Recorrido, event: Event): void {
     event.stopPropagation();
+    console.info('toggleRouteVisibility clicked for recorrido:', recorrido.nombre, 'ID:', recorrido.id, 'Current visible state:', recorrido.visible !== false);
     recorrido.visible = recorrido.visible !== false ? false : true;
+    console.info('New visible state:', recorrido.visible);
     
     // Si ocultamos el recorrido, cerramos el popup si correspondía a un cliente de este recorrido
     if (this.activePopup && !recorrido.visible) {
@@ -785,7 +792,8 @@ export class MapWorksComponent implements OnInit, OnDestroy {
       this.activePopup.remove();
     }
 
-    const recorrido = this.recorridos.find(r => r.clientes.some(c => c.id === cliente.id));
+    const routeId = (cliente as any).routeId || '';
+    const recorrido = this.recorridos.find(r => r.id === routeId) || this.recorridos.find(r => r.clientes.some(c => c.id === cliente.id));
     const recorridoName = recorrido?.nombre || 'Sin Recorrido';
 
     const popupHtml = `

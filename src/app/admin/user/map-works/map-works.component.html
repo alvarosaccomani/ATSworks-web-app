@@ -123,7 +123,7 @@
             [(ngModel)]="selectedRecorridoId"
             [ngModelOptions]="{standalone: true}"
             style="width: 120px; margin-right: 8px;">
-            @for (r of recorridos; track r.id) {
+            @for (r of recorridos; track $index) {
               <nz-option [nzValue]="r.id" [nzLabel]="r.nombre"></nz-option>
             }
           </nz-select>
@@ -147,10 +147,10 @@
       </button>
     </div>
 
-    @for (recorrido of recorridos; track recorrido.id) {
+    @for (recorrido of recorridos; track $index) {
       <div class="recorrido">
-        <h4 (click)="toggleRecorrido(recorrido.id)"
-            [class.expandido]="recorridoExpandidoId === recorrido.id"
+        <h4 (click)="toggleRecorrido(recorrido)"
+            [class.expandido]="recorrido.expanded"
             style="display: flex; align-items: center; gap: 8px; padding-right: 25px;">
           <span [style.background-color]="recorrido.color" style="display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;"></span>
           <span style="flex-grow: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
@@ -164,7 +164,7 @@
               <i class="fas" [class.fa-eye]="recorrido.visible !== false" [class.fa-eye-slash]="recorrido.visible === false"></i>
           </span>
         </h4>
-        @if (recorridoExpandidoId === recorrido.id || !recorridoExpandidoId) {
+        @if (recorrido.expanded) {
           <ul>
             @for (cliente of recorrido.clientes; track cliente.id) {
               <li (click)="cliente.lat != null && cliente.lng != null ? centrarEnCliente(cliente) : null"
@@ -193,7 +193,7 @@
       <div class="map-legend">
         <h4>Recorridos</h4>
         <ul>
-          @for (rec of activeRecorridosConColor; track rec.id) {
+          @for (rec of activeRecorridosConColor; track $index) {
             <li>
               <span [style.background-color]="rec.color" class="legend-color-dot"></span>
               <span class="legend-route-name">{{ rec.nombre }}</span>
