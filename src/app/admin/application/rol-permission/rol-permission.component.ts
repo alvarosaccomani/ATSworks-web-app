@@ -11,13 +11,16 @@ import { MessageService } from '../../../core/services/message.service';
 import { RolPermissionsService } from '../../../core/services/rol-permissions.service';
 import { RolesService } from '../../../core/services/roles.service';
 import { PermissionsService } from '../../../core/services/permissions.service';
+import { NzSelectModule } from 'ng-zorro-antd/select';
 
 @Component({
   selector: 'app-rol-permission',
+  standalone: true,
   imports: [
     FormsModule,
     HeaderComponent,
-    PageNavTabsComponent
+    PageNavTabsComponent,
+    NzSelectModule
   ],
   templateUrl: './rol-permission.component.html',
   styleUrl: './rol-permission.component.scss'
@@ -158,8 +161,7 @@ export class RolPermissionComponent {
     )
   }
 
-  public onRolChange(event: Event): void {
-    const selectedValue = (event.target as HTMLSelectElement).value;
+  public onRolChange(selectedValue: string | null): void {
     const selectedRol = this.roles.find(
       (selectedRol: RolInterface) => selectedRol.rol_uuid === selectedValue
     );
@@ -168,8 +170,7 @@ export class RolPermissionComponent {
     }
   }
 
-  public onPermissionChange(event: Event): void {
-    const selectedValue = (event.target as HTMLSelectElement).value;
+  public onPermissionChange(selectedValue: string | null): void {
     const selectedPermission = this.permissions.find(
       (selectedPermission: PermissionInterface) => selectedPermission.per_uuid === selectedValue
     );

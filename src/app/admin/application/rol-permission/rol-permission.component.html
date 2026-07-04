@@ -21,20 +21,21 @@
                                 class="bmd-label-floating">
                                 Rol
                             </label>
-                            <select 
-                                class="form-control" 
+                            <nz-select 
                                 name="rol_uuid"
                                 [(ngModel)]="rolPermission.rol_uuid"
-                                (change)="onRolChange($event)">
-                                <option value="" selected="" disabled="">Seleccione una opción</option>
+                                [ngModelOptions]="{standalone: true}"
+                                (ngModelChange)="onRolChange($event)"
+                                nzPlaceHolder="Seleccione una opción"
+                                nzAllowClear
+                                nzShowSearch
+                                style="width: 100%;">
                                 @for(rol of roles; track rol.rol_uuid) {
                                     @if(rol){
-                                        <option [value]="rol.rol_uuid">
-                                            {{rol.rol_name}}
-                                        </option>
+                                        <nz-option [nzValue]="rol.rol_uuid" [nzLabel]="rol.rol_name"></nz-option>
                                     }
                                 }
-                            </select>
+                            </nz-select>
                         </div>
                     </div>
                     <div class="col-12 col-md-6">
@@ -44,20 +45,21 @@
                                 class="bmd-label-floating">
                                 Permiso
                             </label>
-                            <select 
-                                class="form-control" 
+                            <nz-select 
                                 name="per_uuid"
                                 [(ngModel)]="rolPermission.per_uuid"
-                                (change)="onPermissionChange($event)">
-                                <option value="" selected="" disabled="">Seleccione una opción</option>
+                                [ngModelOptions]="{standalone: true}"
+                                (ngModelChange)="onPermissionChange($event)"
+                                nzPlaceHolder="Seleccione una opción"
+                                nzAllowClear
+                                nzShowSearch
+                                style="width: 100%;">
                                 @for(permission of permissions; track permission.per_uuid) {
                                     @if(permission){
-                                        <option [value]="permission.per_uuid">
-                                            {{permission.per_slug}}
-                                        </option>
+                                        <nz-option [nzValue]="permission.per_uuid" [nzLabel]="permission.per_slug"></nz-option>
                                     }
                                 }
-                            </select>
+                            </nz-select>
                         </div>
                     </div>
                 </div>
