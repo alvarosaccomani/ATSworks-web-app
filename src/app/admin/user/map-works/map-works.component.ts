@@ -81,6 +81,7 @@ export class MapWorksComponent implements OnInit, OnDestroy {
   public showPolylines: boolean = true;
   public showSegmentDistances: boolean = false;
   public showLegend: boolean = true;
+  public isEditionMode: boolean = false;
 
   // Variables para filtros
   public searchWorkState: string = "bcaa7b3b-cdbf-4b02-8a91-78a67b5aa823";
@@ -224,6 +225,12 @@ export class MapWorksComponent implements OnInit, OnDestroy {
     });
 
     this.map.on('click', (e) => {
+      if (!this.isEditionMode) return;
+
+      // Ignorar clics en marcadores o clusters existentes
+      const features = this.map.queryRenderedFeatures(e.point, { layers: ['unclustered-point', 'clusters'] });
+      if (features && features.length > 0) return;
+
       const { lng, lat } = e.lngLat;
 
       // Opcional: mostrar marcador temporal
@@ -908,5 +915,15 @@ export class MapWorksComponent implements OnInit, OnDestroy {
         color: r.color || '#3b82f6',
         clientesCount: r.clientes.length
       }));
+  }
+
+  public onEditionModeChange(): void {
+    if (!this.isEditionMode) {
+      this.clienteTemporal = null;
+      if (this.marcadorTemporal) {
+        this.marcadorTemporal.remove();
+        this.marcadorTemporal = null;
+      }
+    }
   }
 }
