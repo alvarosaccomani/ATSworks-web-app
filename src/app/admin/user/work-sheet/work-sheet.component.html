@@ -100,18 +100,17 @@
                                                 >
                                         }
                                         @case ('array') {
-                                            <select 
-                                                class="form-control" 
+                                            <nz-select 
                                                 name="wrkd_value" 
-                                                [class.is-invalid-field]="!workDetailsDetail.wrkd_value"
                                                 [(ngModel)]="workDetailsDetail.wrkd_value"
-                                                (change)="onValueChangeList($event, workDetailsDetail!)">
+                                                [ngModelOptions]="{standalone: true}"
+                                                (ngModelChange)="onValueChangeList($event, workDetailsDetail!)"
+                                                nzPlaceHolder="Seleccione una opción"
+                                                style="width: 100%;">
                                                 @for(arrayValue of findDetailModelItemArrayValues(workDetailsDetail.wrkd_key!); track arrayValue.id) {
-                                                    <option [value]="arrayValue.value">
-                                                        {{arrayValue.value}}
-                                                    </option>
+                                                    <nz-option [nzValue]="arrayValue.value" [nzLabel]="arrayValue.value"></nz-option>
                                                 }
-                                            </select>
+                                            </nz-select>
                                         }
                                         @default {
                                             <div class="text-muted small">
@@ -228,17 +227,17 @@
                                                 >
                                         }
                                         @case ('array') {
-                                            <select 
-                                                class="form-control" 
+                                            <nz-select 
                                                 name="wrkd_value" 
                                                 [(ngModel)]="workDetailObservation.wrkd_value"
-                                                (change)="onValueChangeList($event, workDetailObservation!)">
+                                                [ngModelOptions]="{standalone: true}"
+                                                (ngModelChange)="onValueChangeList($event, workDetailObservation!)"
+                                                nzPlaceHolder="Seleccione una opción"
+                                                style="width: 100%;">
                                                 @for(arrayValue of findDetailModelItemArrayValues(workDetailObservation.wrkd_key!); track arrayValue.id) {
-                                                    <option [value]="arrayValue.value">
-                                                        {{arrayValue.value}}
-                                                    </option>
+                                                    <nz-option [nzValue]="arrayValue.value" [nzLabel]="arrayValue.value"></nz-option>
                                                 }
-                                            </select>
+                                            </nz-select>
                                         }
                                         @default {
                                             <div class="text-muted small">

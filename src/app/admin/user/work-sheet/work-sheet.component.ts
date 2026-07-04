@@ -15,13 +15,17 @@ import { WorksAttachmentsService } from '../../../core/services/works-attachment
 import { PouchdbService } from '../../../core/services/pouchdb.service';
 import { ConnectionService } from '../../../core/services/connection.service';
 
+import { NzSelectModule } from 'ng-zorro-antd/select';
+
 @Component({
   selector: 'app-work-sheet',
+  standalone: true,
   imports: [
     FormsModule,
     HeaderComponent,
     MultiStepComponent,
-    CameraComponent
+    CameraComponent,
+    NzSelectModule
   ],
   templateUrl: './work-sheet.component.html',
   styleUrl: './work-sheet.component.scss'
@@ -351,8 +355,7 @@ export class WorkSheetComponent {
     this.updateWorkDetail(workDetail);
   }
 
-  public onValueChangeList(event: Event, workDetail: WorkDetailInterface): void {
-    const selected = (event.target as HTMLSelectElement).value;
+  public onValueChangeList(selected: string | null, workDetail: WorkDetailInterface): void {
     const selectedValue = this.findDetailModelItemArrayValues(workDetail.wrkd_key!)?.find(
       (itm: any) => itm.value === selected
     );
