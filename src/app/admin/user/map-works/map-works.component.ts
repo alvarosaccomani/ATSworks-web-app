@@ -79,6 +79,7 @@ export class MapWorksComponent implements OnInit, OnDestroy {
   public numElements!: number; //Total existing items
   public selectedRecorridoId: string = "r1";
   public showPolylines: boolean = true;
+  public showSegmentDistances: boolean = false;
 
   // Variables para filtros
   public searchWorkState: string = "bcaa7b3b-cdbf-4b02-8a91-78a67b5aa823";
@@ -338,11 +339,12 @@ export class MapWorksComponent implements OnInit, OnDestroy {
   // === CLUSTERING ===
   private renderClusteredMarkers(): void {
     // Limpiar capas anteriores
-    ['clusters', 'cluster-count', 'unclustered-point', 'unclustered-point-label', 'recorrido-lines-layer'].forEach(id => {
+    ['clusters', 'cluster-count', 'unclustered-point', 'unclustered-point-label', 'recorrido-lines-layer', 'segment-midpoint-labels'].forEach(id => {
       if (this.map.getLayer(id)) this.map.removeLayer(id);
     });
     if (this.map.getSource('clientes')) this.map.removeSource('clientes');
     if (this.map.getSource('recorrido-lines')) this.map.removeSource('recorrido-lines');
+    if (this.map.getSource('segment-midpoints')) this.map.removeSource('segment-midpoints');
 
     // Filtrar recorridos visibles
     const activeRecorridos = this.recorridos.filter(r => r.visible !== false);
@@ -503,6 +505,58 @@ export class MapWorksComponent implements OnInit, OnDestroy {
         'text-color': '#ffffff'
       }
     });
+
+    // 3. Mostrar distancias entre puntos (midpoints) si showSegmentDistances es true
+    if (this.showSegmentDistances) {
+      const midpointsFeatures = [];
+      for (const recorrido of activeRecorridos) {
+        const clientesValidos = recorrido.clientes.filter(c => c.lat != null && c.lng != null);
+        for (let i = 0; i < clientesValidos.length - 1; i++) {
+          const c1 = clientesValidos[i];
+          const c2 = clientesValidos[i + 1];
+          const dist = this.calcularDistanciaHaversine(c1.lat!, c1.lng!, c2.lat!, c2.lng!);
+          const midLat = (c1.lat! + c2.lat!) / 2;
+          const midLng = (c1.lng! + c2.lng!) / 2;
+
+          midpointsFeatures.push({
+            type: 'Feature' as const,
+            properties: {
+              distanceText: `${dist.toFixed(1)} km`,
+              routeColor: recorrido.color || '#3b82f6'
+            },
+            geometry: {
+              type: 'Point' as const,
+              coordinates: [midLng, midLat]
+            }
+          });
+        }
+      }
+
+      this.map.addSource('segment-midpoints', {
+        type: 'geojson',
+        data: {
+          type: 'FeatureCollection',
+          features: midpointsFeatures
+        }
+      });
+
+      this.map.addLayer({
+        id: 'segment-midpoint-labels',
+        type: 'symbol',
+        source: 'segment-midpoints',
+        layout: {
+          'text-field': ['get', 'distanceText'],
+          'text-size': 9,
+          'text-allow-overlap': false,
+          'text-ignore-placement': false
+        },
+        paint: {
+          'text-color': '#475569',
+          'text-halo-color': '#ffffff',
+          'text-halo-width': 2
+        }
+      });
+    }
 
     // Interacción
     this.map.on('click', 'unclustered-point', (e) => {
@@ -691,6 +745,10 @@ export class MapWorksComponent implements OnInit, OnDestroy {
       const visibility = this.showPolylines ? 'visible' : 'none';
       this.map.setLayoutProperty('recorrido-lines-layer', 'visibility', visibility);
     }
+  }
+
+  public toggleSegmentDistancesVisibility(): void {
+    this.renderClusteredMarkers();
   }
 
   public ajustarCamaraAMarcadores(): void {

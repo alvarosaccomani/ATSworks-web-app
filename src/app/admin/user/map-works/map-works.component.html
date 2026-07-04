@@ -62,6 +62,17 @@
       </div>
     </div>
 
+    <!-- Distancia entre puntos -->
+    <div class="distance-control" style="margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid rgba(0, 0, 0, 0.06);">
+      <label style="font-size: 13px; font-weight: bold; color: #4b5563; cursor: pointer; display: flex; align-items: center; gap: 6px; margin-bottom: 0;">
+        <input 
+          type="checkbox" 
+          [(ngModel)]="showSegmentDistances" 
+          (change)="toggleSegmentDistancesVisibility()">
+        Mostrar distancia entre puntos
+      </label>
+    </div>
+
     @if (busquedaDireccion) {
       <!-- Búsqueda de dirección -->
       <div class="search-box">
