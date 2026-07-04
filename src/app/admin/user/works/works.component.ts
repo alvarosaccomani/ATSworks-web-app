@@ -19,6 +19,7 @@ import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-works',
+  standalone: true,
   imports: [
     FormsModule,
     AsyncPipe,
