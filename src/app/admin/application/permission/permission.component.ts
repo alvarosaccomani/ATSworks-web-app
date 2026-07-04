@@ -11,13 +11,16 @@ import { MessageService } from '../../../core/services/message.service';
 import { PermissionsService } from '../../../core/services/permissions.service';
 import { ResourcesTypesService } from '../../../core/services/resources-types.service';
 import { ResourcesModulesService } from '../../../core/services/resources-modules.service';
+import { NzSelectModule } from 'ng-zorro-antd/select';
 
 @Component({
   selector: 'app-permission',
+  standalone: true,
   imports: [
     FormsModule,
     HeaderComponent,
-    PageNavTabsComponent
+    PageNavTabsComponent,
+    NzSelectModule
   ],
   templateUrl: './permission.component.html',
   styleUrl: './permission.component.scss'
@@ -155,8 +158,7 @@ export class PermissionComponent {
     )
   }
   
-  public onResourceTypeChange(event: Event): void {
-    const selectedValue = (event.target as HTMLSelectElement).value;
+  public onResourceTypeChange(selectedValue: string | null): void {
     const selectedResourceType = this.resourcesTypes.find(
       (selectedResourceType: ResourceTypeInterface) => selectedResourceType.rety_uuid === selectedValue
     );
@@ -165,8 +167,7 @@ export class PermissionComponent {
     }
   }
 
-  public onResourceModuleChange(event: Event): void {
-    const selectedValue = (event.target as HTMLSelectElement).value;
+  public onResourceModuleChange(selectedValue: string | null): void {
     const selectedResourceModule = this.resourcesModules.find(
       (selectedResourceModule: ResourceModuleInterface) => selectedResourceModule.remo_uuid === selectedValue
     );

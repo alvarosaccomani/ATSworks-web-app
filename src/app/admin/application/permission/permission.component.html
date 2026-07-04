@@ -72,20 +72,21 @@
                                 class="bmd-label-floating">
                                 Tipo de Recurso
                             </label>
-                            <select 
-                                class="form-control" 
+                            <nz-select 
                                 name="rety_uuid"
                                 [(ngModel)]="permission.rety_uuid"
-                                (change)="onResourceTypeChange($event)">
-                                <option value="" selected="" disabled="">Seleccione una opción</option>
+                                [ngModelOptions]="{standalone: true}"
+                                (ngModelChange)="onResourceTypeChange($event)"
+                                nzPlaceHolder="Seleccione una opción"
+                                nzAllowClear
+                                nzShowSearch
+                                style="width: 100%;">
                                 @for(resourceType of resourcesTypes; track resourceType.rety_uuid) {
                                     @if(resourceType){
-                                        <option [value]="resourceType.rety_uuid">
-                                            {{resourceType.rety_name}}
-                                        </option>
+                                        <nz-option [nzValue]="resourceType.rety_uuid" [nzLabel]="resourceType.rety_name"></nz-option>
                                     }
                                 }
-                            </select>
+                            </nz-select>
                         </div>
                     </div>
                     <div class="col-12 col-md-6">
@@ -95,20 +96,21 @@
                                 class="bmd-label-floating">
                                 Tipo de Modulo
                             </label>
-                            <select 
-                                class="form-control" 
+                            <nz-select 
                                 name="remo_uuid"
                                 [(ngModel)]="permission.remo_uuid"
-                                (change)="onResourceModuleChange($event)">
-                                <option value="" selected="" disabled="">Seleccione una opción</option>
+                                [ngModelOptions]="{standalone: true}"
+                                (ngModelChange)="onResourceModuleChange($event)"
+                                nzPlaceHolder="Seleccione una opción"
+                                nzAllowClear
+                                nzShowSearch
+                                style="width: 100%;">
                                 @for(resourceModule of resourcesModules; track resourceModule.remo_uuid) {
                                     @if(resourceModule){
-                                        <option [value]="resourceModule.remo_uuid">
-                                            {{resourceModule.remo_name}}
-                                        </option>
+                                        <nz-option [nzValue]="resourceModule.remo_uuid" [nzLabel]="resourceModule.remo_name"></nz-option>
                                     }
                                 }
-                            </select>
+                            </nz-select>
                         </div>
                     </div>
                 </div>
