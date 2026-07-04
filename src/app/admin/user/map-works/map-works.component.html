@@ -36,6 +36,31 @@
         }
       </nz-select>
     </div>
+    
+    <!-- Control de líneas de recorrido -->
+    <div class="polyline-control" style="margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid rgba(0, 0, 0, 0.06);">
+      <label style="display: block; font-weight: bold; margin-bottom: 8px;">Líneas de recorrido:</label>
+      <div style="display: flex; gap: 15px; align-items: center;">
+        <label style="font-size: 13px; color: #4b5563; cursor: pointer; display: flex; align-items: center; gap: 4px; margin-bottom: 0;">
+          <input 
+            type="radio" 
+            name="showPolylines" 
+            [value]="true" 
+            [(ngModel)]="showPolylines" 
+            (change)="togglePolylinesVisibility()">
+          Mostrar
+        </label>
+        <label style="font-size: 13px; color: #4b5563; cursor: pointer; display: flex; align-items: center; gap: 4px; margin-bottom: 0;">
+          <input 
+            type="radio" 
+            name="showPolylines" 
+            [value]="false" 
+            [(ngModel)]="showPolylines" 
+            (change)="togglePolylinesVisibility()">
+          Ocultar
+        </label>
+      </div>
+    </div>
 
     @if (busquedaDireccion) {
       <!-- Búsqueda de dirección -->

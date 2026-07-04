@@ -76,6 +76,7 @@ export class MapWorksComponent implements OnInit, OnDestroy {
   public perPage: number = 10; //Number of items displayed per page
   public numElements!: number; //Total existing items
   public selectedRecorridoId: string = "r1";
+  public showPolylines: boolean = true;
 
   // Variables para filtros
   public searchWorkState: string = "bcaa7b3b-cdbf-4b02-8a91-78a67b5aa823";
@@ -374,6 +375,9 @@ export class MapWorksComponent implements OnInit, OnDestroy {
       id: 'recorrido-lines-layer',
       type: 'line',
       source: 'recorrido-lines',
+      layout: {
+        'visibility': this.showPolylines ? 'visible' : 'none'
+      },
       paint: {
         'line-color': ['coalesce', ['get', 'routeColor'], '#3b82f6'],
         'line-width': 3,
@@ -502,6 +506,13 @@ export class MapWorksComponent implements OnInit, OnDestroy {
     }
 
     this.renderClusteredMarkers();
+  }
+
+  public togglePolylinesVisibility(): void {
+    if (this.map && this.map.getLayer('recorrido-lines-layer')) {
+      const visibility = this.showPolylines ? 'visible' : 'none';
+      this.map.setLayoutProperty('recorrido-lines-layer', 'visibility', visibility);
+    }
   }
 
   private abrirPopupCliente(cliente: Cliente): void {
