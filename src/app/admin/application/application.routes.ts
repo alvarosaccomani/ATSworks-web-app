@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 
+import { CompanySettingsComponent } from './company-settings/company-settings.component';
 import { ResourcesModulesComponent } from './resources-modules/resources-modules.component';
 import { ResourceModuleComponent } from './resource-module/resource-module.component';
 import { PermissionsComponent } from './permissions/permissions.component';
@@ -21,6 +22,7 @@ export const APPLICATION_ROUTES: Routes = [
         path: '',
         component: ApplicationLayoutComponent,
         children: [
+            { path: 'company-settings/:cmp_uuid', component: CompanySettingsComponent },
             { path: 'resources-modules', component: ResourcesModulesComponent},
             { path: 'resource-module/:remo_uuid', component: ResourceModuleComponent},
             { path: 'permissions', component: PermissionsComponent},
