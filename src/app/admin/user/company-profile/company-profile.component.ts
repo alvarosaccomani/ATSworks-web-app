@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { FormsModule, NgForm } from '@angular/forms';
 import { CompanyInterface } from '../../../core/interfaces/company';
 import { MessageService } from '../../../core/services/message.service';
@@ -8,7 +8,8 @@ import { CompaniesService } from '../../../core/services/companies.service';
 @Component({
   selector: 'app-company-profile',
   imports: [
-    FormsModule
+    FormsModule,
+    RouterLink
   ],
   templateUrl: './company-profile.component.html',
   styleUrl: './company-profile.component.scss'

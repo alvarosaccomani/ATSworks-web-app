@@ -125,6 +125,14 @@
                         <i class="fas fa-sync-alt"></i> &nbsp; ACTUALIZAR
                     }
                 </button>
+                &nbsp; &nbsp;
+                <button 
+                    type="button" 
+                    class="btn btn-raised btn-info btn-sm"
+                    [routerLink]="['/admin/application/company-settings', company.cmp_uuid]"
+                    >
+                    <i class="fas fa-cogs"></i> &nbsp; CONFIGURACIONES AVANZADAS
+                </button>
             }
         </p>
     </form>

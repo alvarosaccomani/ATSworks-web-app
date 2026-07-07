@@ -87,18 +87,23 @@ export class MenuService {
     });
   }
 
+  private updateItemUrls(item: MenuItem): MenuItem {
+    const updatedItem = { ...item };
+    if ((updatedItem.appPermission === 'menu.empresa' || updatedItem.url === '/admin/user/company-profile') && this.currentCompany) {
+      updatedItem.url = `/admin/user/company-profile/${this.currentCompany}`;
+    }
+    if ((updatedItem.appPermission === 'menu.company-settings' || updatedItem.url === '/admin/application/company-settings') && this.currentCompany) {
+      updatedItem.url = `/admin/application/company-settings/${this.currentCompany}`;
+    }
+    if (updatedItem.submenu) {
+      updatedItem.submenu = updatedItem.submenu.map(child => this.updateItemUrls(child));
+    }
+    return updatedItem;
+  }
+
   // Método para obtener los items del sidebar con URLs actualizadas
   private getSidebarItemsWithUpdatedUrls(): MenuItem[] {
-    return this.sidebarItems.map(item => {
-      // Si es el item de Empresa, actualizar la URL con la compañía actual
-      if ((item.appPermission === 'menu.empresa' || item.url === '/admin/user/company-profile') && this.currentCompany) {
-        return {
-          ...item,
-          url: `/admin/user/company-profile/${this.currentCompany}`
-        };
-      }
-      return item;
-    });
+    return this.sidebarItems.map(item => this.updateItemUrls(item));
   }
 
   // Actualizar items del sidebar con URLs correctas
@@ -130,6 +135,8 @@ export class MenuService {
               let url = dbMenu.mnu_route || '';
               if (dbMenu.mnu_cod === 'menu.empresa' || url === '/admin/user/company-profile') {
                 url = `/admin/user/company-profile/${cmp_uuid}`;
+              } else if (dbMenu.mnu_cod === 'menu.company-settings' || url === '/admin/application/company-settings') {
+                url = `/admin/application/company-settings/${cmp_uuid}`;
               }
 
               return {
