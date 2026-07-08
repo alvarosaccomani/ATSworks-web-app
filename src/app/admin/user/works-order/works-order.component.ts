@@ -8,6 +8,7 @@ import { WorkStatesService } from '../../../core/services/work-states.service';
 import { SessionService } from '../../../core/services/session.service';
 import { MessageService } from '../../../core/services/message.service';
 import { SharedDataService } from '../../../core/services/shared-data.service';
+import { SettingsStateService } from '../../../core/services/settings-state.service';
 import { WorkInterface, WorkResults } from '../../../core/interfaces/work';
 
 @Component({
@@ -42,24 +43,24 @@ export class WorksOrderComponent implements OnInit {
       title: "NUEVO TRABAJO"
     },
     {
-       url: ['/admin/user/works'],
-       icon: "fas fa-clipboard-list fa-fw",
-       title: "LISTA DE TRABAJOS"
+      url: ['/admin/user/works'],
+      icon: "fas fa-clipboard-list fa-fw",
+      title: "LISTA DE TRABAJOS"
     },
     {
-       url: ['/admin/user/pending-works'],
-       icon: "fas fa-hand-holding-usd fa-fw",
-       title: "TRABAJOS PENDIENTES"
+      url: ['/admin/user/pending-works'],
+      icon: "fas fa-hand-holding-usd fa-fw",
+      title: "TRABAJOS PENDIENTES"
     },
     {
-       url: ['/admin/user/work-schedule'],
-       icon: "fas fa-calendar fa-fw",
-       title: "CALENDARIO DE TRABAJOS"
+      url: ['/admin/user/work-schedule'],
+      icon: "fas fa-calendar fa-fw",
+      title: "CALENDARIO DE TRABAJOS"
     },
     {
-       url: ['/admin/user/works-order'],
-       icon: "fas fa-sort-amount-down fa-fw",
-       title: "ORDENAR TRABAJOS"
+      url: ['/admin/user/works-order'],
+      icon: "fas fa-sort-amount-down fa-fw",
+      title: "ORDENAR TRABAJOS"
     }
   ];
 
@@ -68,7 +69,8 @@ export class WorksOrderComponent implements OnInit {
     private _messageService: MessageService,
     private _worksService: WorksService,
     private _workStatesService: WorkStatesService,
-    private _sharedDataService: SharedDataService
+    private _sharedDataService: SharedDataService,
+    private _settingsState: SettingsStateService
   ) { }
 
   ngOnInit(): void {
@@ -213,5 +215,83 @@ export class WorksOrderComponent implements OnInit {
     const date = new Date(Date.UTC(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2])));
     const days = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
     return days[date.getUTCDay()];
+  }
+
+  public get isTpsEnabled(): boolean {
+    return this._settingsState.getBooleanSetting('ALLOW_TPS_ORDER', false);
+  }
+
+  public sortByTps(): void {
+    if (this.works.length < 3) {
+      this._messageService.warning("Información", "Se necesitan al menos 3 trabajos con coordenadas para optimizar la ruta.");
+      return;
+    }
+
+    this.isLoading = true;
+
+    // 1. Asociamos coordenadas y filtramos
+    const locatable = this.works.filter(w => {
+      const lat = w.wrk_lat ?? w.adr?.adr_lat;
+      const lng = w.wrk_lng ?? w.adr?.adr_lng;
+      return lat !== null && lat !== undefined && lng !== null && lng !== undefined;
+    });
+
+    const nonLocatable = this.works.filter(w => {
+      const lat = w.wrk_lat ?? w.adr?.adr_lat;
+      const lng = w.wrk_lng ?? w.adr?.adr_lng;
+      return lat === null || lat === undefined || lng === null || lng === undefined;
+    });
+
+    if (locatable.length < 2) {
+      this.isLoading = false;
+      this._messageService.warning("Optimización cancelada", "No hay suficientes trabajos con coordenadas válidas para calcular distancias.");
+      return;
+    }
+
+    // 2. Vecino Más Cercano (Nearest Neighbor Heuristic TSP)
+    const optimized: WorkInterface[] = [];
+    let unvisited = [...locatable];
+
+    // Empezamos con el primer trabajo
+    let current = unvisited.shift()!;
+    optimized.push(current);
+
+    const getDistance = (lat1: number, lon1: number, lat2: number, lon2: number) => {
+      const R = 6371; // Radio de la Tierra en km
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+                Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                Math.sin(dLon/2) * Math.sin(dLon/2);
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+    };
+
+    while (unvisited.length > 0) {
+      const currLat = current.wrk_lat ?? current.adr?.adr_lat!;
+      const currLng = current.wrk_lng ?? current.adr?.adr_lng!;
+      
+      let nearestIdx = 0;
+      let minDist = Infinity;
+
+      for (let i = 0; i < unvisited.length; i++) {
+        const targetLat = unvisited[i].wrk_lat ?? unvisited[i].adr?.adr_lat!;
+        const targetLng = unvisited[i].wrk_lng ?? unvisited[i].adr?.adr_lng!;
+        const dist = getDistance(currLat, currLng, targetLat, targetLng);
+        if (dist < minDist) {
+          minDist = dist;
+          nearestIdx = i;
+        }
+      }
+
+      current = unvisited.splice(nearestIdx, 1)[0];
+      optimized.push(current);
+    }
+
+    // Unimos los optimizados con los que no tienen ubicación al final
+    this.works = [...optimized, ...nonLocatable];
+    this.reassignOrderValues();
+    this.isLoading = false;
+
+    this._messageService.success("Optimizado", `Se optimizó la secuencia de ${locatable.length} trabajos geolocalizados.`);
   }
 }
