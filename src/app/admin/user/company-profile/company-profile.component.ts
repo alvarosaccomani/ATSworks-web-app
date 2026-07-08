@@ -1,26 +1,39 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { FormsModule, NgForm } from '@angular/forms';
+import { Location } from '@angular/common';
 import { CompanyInterface } from '../../../core/interfaces/company';
 import { MessageService } from '../../../core/services/message.service';
 import { CompaniesService } from '../../../core/services/companies.service';
+import { HeaderComponent } from '../../../shared/components/header/header.component';
+import { NzFormModule } from 'ng-zorro-antd/form';
+import { NzInputModule } from 'ng-zorro-antd/input';
+import { NzButtonModule } from 'ng-zorro-antd/button';
+import { NzIconModule } from 'ng-zorro-antd/icon';
 
 @Component({
   selector: 'app-company-profile',
   imports: [
     FormsModule,
-    RouterLink
+    RouterLink,
+    HeaderComponent,
+    NzFormModule,
+    NzInputModule,
+    NzButtonModule,
+    NzIconModule
   ],
   templateUrl: './company-profile.component.html',
   styleUrl: './company-profile.component.scss'
 })
-export class CompanyProfileComponent {
+export class CompanyProfileComponent implements OnInit {
 
   public company!: CompanyInterface;
   public isLoading: boolean = false;
+  public headerConfig: any = {};
 
   constructor(
     private _route: ActivatedRoute,
+    private _location: Location,
     private _messageService: MessageService,
     private _companiesService: CompaniesService
   ) {
@@ -31,22 +44,33 @@ export class CompanyProfileComponent {
   ngOnInit(): void {
     this._route.params.subscribe( (params) => {
       if(params['cmp_uuid'] && params['cmp_uuid'] != 'new') {
+        this.headerConfig = {
+          title: "ACTUALIZAR EMPRESA",
+          description: "Actualizar la información de la empresa.",
+          icon: "fas fa-building fa-fw"
+        };
         this.company.cmp_uuid = params['cmp_uuid'];
         this.getCompanyById(this.company.cmp_uuid!);
+      } else {
+        this.headerConfig = {
+          title: "NUEVA EMPRESA",
+          description: "Registrar una nueva empresa en el sistema.",
+          icon: "fas fa-plus fa-fw"
+        };
       }
     });
   }
 
   public companyInit(): void {
     this.company = {
-      cmp_uuid: null,
+      cmp_uuid: 'new',
       cmp_name: null,
       cmp_address: null,
       cmp_phone: null,
       cmp_email: null,
       cmp_createdat: null,
       cmp_updatedat: null
-    }
+    };
   }
 
   private getCompanyById(cmp_uuid: string): void {
@@ -55,19 +79,12 @@ export class CompanyProfileComponent {
         if(response.success) {
           console.info(response.data);
           this.company = response.data;
-        } else {
-          //this.status = 'error'
         }
       },
       (error: any) => {
-        let errorMessage = <any>error;
-        console.log(errorMessage);
-
-        if(errorMessage != null) {
-          //this.status = 'error'
-        }
+        console.error('Error fetching company details:', error);
       }
-    )
+    );
   }
 
   private validate(): boolean {
@@ -110,57 +127,44 @@ export class CompanyProfileComponent {
     this.isLoading = true;
     this._companiesService.updateCompany(formCompany.form.value).subscribe(
       response => {
+        this.isLoading = false;
         if(response.success) {
-          this.isLoading = false;
-          const company = response.company;
           this._messageService.success(
             "Informacion", 
             "La Empresa fue actualizada correctamente."
           );
-        } else {
-          this.isLoading = false;
-          //this.status = 'error'
         }
       },
       error => {
         this.isLoading = false;
-        let errorMessage = <any>error;
-        console.log(errorMessage);
-        if(errorMessage != null) {
-          //this.status = 'error'
-        }
+        console.error('Error updating company:', error);
       }
-    )
+    );
   }
 
   private async insertCompany(formCompany: NgForm): Promise<void> {
     this.isLoading = true;
-      this._companiesService.saveCompany(formCompany.form.value).subscribe(
-        response => {
-          if(response.success) {
-            this.isLoading = false;
-            const company = response.company;
-            this._messageService.success(
-              "Informacion", 
-              "La Empresa fue agregada correctamente."
-            );
-          } else {
-            this.isLoading = false;
-            //this.status = 'error'
-          }
-        },
-        error =>{
-            this.isLoading = false;
-            let errorMessage = <any>error;
-            console.log(errorMessage);
-            if(errorMessage != null) {
-              this._messageService.error(
-                "Error", 
-                errorMessage.error.error
-              );
-            }
+    this._companiesService.saveCompany(formCompany.form.value).subscribe(
+      response => {
+        this.isLoading = false;
+        if(response.success) {
+          this._messageService.success(
+            "Informacion", 
+            "La Empresa fue agregada correctamente."
+          );
         }
-      )
+      },
+      error => {
+        this.isLoading = false;
+        console.error('Error inserting company:', error);
+        if(error != null && error.error && error.error.error) {
+          this._messageService.error(
+            "Error", 
+            error.error.error
+          );
+        }
+      }
+    );
   }
 
   public onSaveCompany(formCompany: NgForm): void {
@@ -171,5 +175,9 @@ export class CompanyProfileComponent {
         this.insertCompany(formCompany);
       }
     }
+  }
+
+  public goBack(): void {
+    this._location.back();
   }
 }

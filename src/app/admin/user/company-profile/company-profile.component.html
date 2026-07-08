@@ -1,139 +1,155 @@
 <!-- Page header -->
-<div class="full-box page-header">
-    <h3 class="text-left">
-        <i class="fas fa-building fa-fw"></i> &nbsp; INFORMACÓN DE LA EMPRESA
-    </h3>
-    <p class="text-justify">
-        Datos de la empresa.
-    </p>
-</div>
+<app-header [config]="headerConfig"></app-header>
 
-<!--CONTENT-->
-<div class="container-fluid">
-    <form 
-        name="formCompany" 
-        #formCompany="ngForm"
-        class="form-neon" 
-        autocomplete="off">
-        <fieldset>
-            @if(company.cmp_uuid === "new") {
-                <legend><i class="far fa-building"></i> &nbsp; Información de la empresa</legend>
-            } @else {
-                <legend><i class="far fa-building"></i> &nbsp;Actualizar Información de la empresa</legend>
-            }
-            <div class="container-fluid">
-                <div class="row">
-                    <div class="col-12 col-md-6">
-                        <div class="form-group">
-                            <label 
-                                for="cmp_name" 
-                                class="bmd-label-floating"
-                                >
-                                Nombre de la empresa
-                            </label>
-                            <input 
-                                type="text" 
-                                class="form-control" 
-                                id="cmp_name" 
-                                name="cmp_name"
-                                [(ngModel)]="company.cmp_name">
-                        </div>
-                    </div>
-                    <div class="col-12 col-md-6">
-                        <div class="form-group">
-                            <label 
-                                for="cmp_email" 
-                                class="bmd-label-floating">
-                                Correo
-                            </label>
-                            <input 
-                                type="email" 
-                                class="form-control" 
-                                id="cmp_email" 
-                                name="cmp_email" 
-                                [(ngModel)]="company.cmp_email">
-                        </div>
-                    </div>
-                    <div class="col-12 col-md-6">
-                        <div class="form-group">
-                            <label 
-                                for="cmp_phone" 
-                                class="bmd-label-floating">
-                                Telefono
-                            </label>
-                            <input 
-                                type="text" 
-                                class="form-control" 
-                                id="cmp_phone" 
-                                name="cmp_phone" 
-                                [(ngModel)]="company.cmp_phone">
-                        </div>
-                    </div>
-                    <div class="col-12 col-md-6">
-                        <div class="form-group">
-                            <label 
-                                for="cmp_email" 
-                                class="bmd-label-floating">
-                                Dirección
-                            </label>
-                            <input 
-                                type="text" 
-                                class="form-control" 
-                                name="cmp_email" 
-                                id="cmp_email" 
-                                [(ngModel)]="company.cmp_email">
-                        </div>
-                    </div>
+<div class="company-form-container">
+    <div class="company-card">
+        <div class="company-card-header">
+            <i class="fas fa-building header-icon"></i>
+            <span class="header-title">Detalles de la Empresa</span>
+        </div>
+        
+        <form 
+            nz-form 
+            nzLayout="vertical"
+            name="formCompany"
+            #formCompany="ngForm" 
+            autocomplete="off"
+            class="modern-form">
+            
+            <!-- Campo oculto para UUID -->
+            <input type="hidden" name="cmp_uuid" [(ngModel)]="company.cmp_uuid">
+
+            <div class="row">
+                <!-- Nombre de la Empresa -->
+                <div class="col-12 col-md-6">
+                    <nz-form-item>
+                        <nz-form-label nzRequired nzFor="cmp_name">Nombre de la Empresa</nz-form-label>
+                        <nz-form-control nzErrorTip="Por favor ingrese el nombre de la empresa">
+                            <nz-input-group [nzPrefix]="prefixIconBuilding">
+                                <input 
+                                    nz-input 
+                                    type="text" 
+                                    id="cmp_name" 
+                                    name="cmp_name"
+                                    placeholder="Ej: Mi Empresa S.A."
+                                    [(ngModel)]="company.cmp_name"
+                                    required />
+                            </nz-input-group>
+                            <ng-template #prefixIconBuilding><span nz-icon nzType="bank"></span></ng-template>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+
+                <!-- Correo Electrónico -->
+                <div class="col-12 col-md-6">
+                    <nz-form-item>
+                        <nz-form-label nzFor="cmp_email">Correo Electrónico</nz-form-label>
+                        <nz-form-control>
+                            <nz-input-group [nzPrefix]="prefixIconMail">
+                                <input 
+                                    nz-input 
+                                    type="email" 
+                                    id="cmp_email" 
+                                    name="cmp_email" 
+                                    placeholder="contacto@empresa.com"
+                                    [(ngModel)]="company.cmp_email" />
+                            </nz-input-group>
+                            <ng-template #prefixIconMail><span nz-icon nzType="mail"></span></ng-template>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+
+                <!-- Teléfono -->
+                <div class="col-12 col-md-6">
+                    <nz-form-item>
+                        <nz-form-label nzFor="cmp_phone">Teléfono</nz-form-label>
+                        <nz-form-control>
+                            <nz-input-group [nzPrefix]="prefixIconPhone">
+                                <input 
+                                    nz-input 
+                                    type="text" 
+                                    id="cmp_phone" 
+                                    name="cmp_phone" 
+                                    placeholder="Ej: +54 11 1234-5678"
+                                    [(ngModel)]="company.cmp_phone" />
+                            </nz-input-group>
+                            <ng-template #prefixIconPhone><span nz-icon nzType="phone"></span></ng-template>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+
+                <!-- Dirección (CORREGIDO BINDING) -->
+                <div class="col-12 col-md-6">
+                    <nz-form-item>
+                        <nz-form-label nzFor="cmp_address">Dirección</nz-form-label>
+                        <nz-form-control>
+                            <nz-input-group [nzPrefix]="prefixIconHome">
+                                <input 
+                                    nz-input 
+                                    type="text" 
+                                    id="cmp_address" 
+                                    name="cmp_address" 
+                                    placeholder="Ej: Av. Siempreviva 742"
+                                    [(ngModel)]="company.cmp_address" />
+                            </nz-input-group>
+                            <ng-template #prefixIconHome><span nz-icon nzType="home"></span></ng-template>
+                        </nz-form-control>
+                    </nz-form-item>
                 </div>
             </div>
-        </fieldset>
-        <br><br><br>
-        <p class="text-center" style="margin-top: 40px;">
-            @if(company.cmp_uuid === "new") {
-                <button 
-                    type="reset" 
-                    class="btn btn-raised btn-secondary btn-sm"
-                    (click)="companyInit()"
-                    >
-                    <i class="fas fa-paint-roller"></i> &nbsp; LIMPIAR
-                </button>
-                &nbsp; &nbsp;
-                <button 
-                    type="submit" 
-                    class="btn btn-raised btn-info btn-sm"
-                    (click)="onSaveCompany(formCompany)"
-                    [disabled]="isLoading"
-                    >
-                    @if(isLoading) {
-                        <span class="spinner spinner-sm me-2"></span>
-                        <span>Procesando...</span>
-                    } @else {
-                        <i class="far fa-save"></i> &nbsp; GUARDAR
-                    }
-                </button>
-            } @else {
-                <button 
-                    type="submit" 
-                    class="btn btn-raised btn-success btn-sm"
-                    (click)="onSaveCompany(formCompany)"
-                    [disabled]="isLoading"
-                    >
-                    @if(isLoading) {
-                        <span class="spinner spinner-sm me-2"></span>
-                        <span>Procesando...</span>
-                    } @else {
-                        <i class="fas fa-sync-alt"></i> &nbsp; ACTUALIZAR
-                    }
-                </button>
-                &nbsp; &nbsp;
-                <button 
-                    type="button" 
-                    class="btn btn-raised btn-info btn-sm"
-                    [routerLink]="['/admin/application/company-settings', company.cmp_uuid]"
-                    >
-                    <i class="fas fa-cogs"></i> &nbsp; CONFIGURACIONES AVANZADAS
-                </button>
-            }
-        </p>
-    </form>
+
+            <div class="form-actions mt-4">
+                @if(company.cmp_uuid === "new") {
+                    <button 
+                        nz-button 
+                        nzType="default" 
+                        type="button"
+                        class="action-btn clear-btn"
+                        (click)="companyInit()">
+                        <span nz-icon nzType="rest"></span> LIMPIAR FORMULARIO
+                    </button>
+                    
+                    <button 
+                        nz-button 
+                        nzType="primary" 
+                        type="submit"
+                        class="action-btn save-btn"
+                        (click)="onSaveCompany(formCompany)"
+                        [nzLoading]="isLoading">
+                        <span nz-icon nzType="save"></span> REGISTRAR EMPRESA
+                    </button>
+                } @else {
+                    <div class="d-flex align-items-center">
+                        <button 
+                            nz-button 
+                            nzType="default" 
+                            type="button"
+                            class="action-btn back-btn mr-2"
+                            (click)="goBack()">
+                            <span nz-icon nzType="arrow-left"></span> VOLVER
+                        </button>
+                        
+                        <button 
+                            nz-button 
+                            nzType="default" 
+                            type="button"
+                            class="action-btn settings-btn"
+                            [routerLink]="['/admin/application/company-settings', company.cmp_uuid]">
+                            <span nz-icon nzType="setting"></span> CONFIGURACIONES AVANZADAS
+                        </button>
+                    </div>
+
+                    <button 
+                        nz-button 
+                        nzType="primary" 
+                        type="submit"
+                        class="action-btn update-btn"
+                        (click)="onSaveCompany(formCompany)"
+                        [nzLoading]="isLoading">
+                        <span nz-icon nzType="sync"></span> ACTUALIZAR EMPRESA
+                    </button>
+                }
+            </div>
+        </form>
+    </div>
 </div>
