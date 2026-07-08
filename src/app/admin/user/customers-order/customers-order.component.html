@@ -41,6 +41,12 @@
                         style="margin: 0 5px 0 0;">
                         <i class="far fa-trash-alt"></i> &nbsp; LIMPIAR
                     </button>
+                    @if (isTpsEnabled && searchRoute && searchRoute === loadedRoute && customers.length > 0) {
+                        <button type="button" (click)="sortByTps()" class="btn btn-raised btn-primary"
+                            style="margin: 0 5px 0 0; background-color: var(--accent-color); border-color: var(--accent-color);">
+                            <i class="fas fa-route"></i> &nbsp; OPTIMIZAR RUTA (TPS)
+                        </button>
+                    }
                     <button type="button" class="btn btn-raised btn-success" (click)="onSaveOrder()" style="margin: 0"
                         [disabled]="isLoading || !searchRoute || searchRoute !== loadedRoute">
                         <i class="fas fa-save"></i> &nbsp; GUARDAR CAMBIOS
