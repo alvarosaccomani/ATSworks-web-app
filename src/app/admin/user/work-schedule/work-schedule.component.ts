@@ -63,7 +63,7 @@ export class WorkScheduleComponent {
     {
       url: ['/admin/user/pending-works'],
       icon: "fas fa-hand-holding-usd fa-fw",
-      title: "TRABAJOS PENDIENTES"
+      title: "TRABAJOS A REALIZAR"
     },
     {
       url: ['/admin/user/work-schedule'],
