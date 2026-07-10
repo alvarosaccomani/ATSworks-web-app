@@ -3,17 +3,37 @@
 
 <app-page-nav-tabs [data]="dataTabs"></app-page-nav-tabs>
 
-<!--CONTENT-->
+<!-- Tab Selector -->
+<div class="container-fluid mb-4">
+    <div class="d-flex justify-content-center">
+        <div class="btn-group" role="group" aria-label="Trabajos a Realizar Selector">
+            <button type="button" class="btn btn-raised" 
+                [class.btn-primary]="activeTab === 'pendiente'"
+                [class.btn-secondary]="activeTab !== 'pendiente'"
+                (click)="onTabChange('pendiente')"
+                style="margin: 0; padding: 12px 24px; font-weight: 600; border-top-right-radius: 0; border-bottom-right-radius: 0; background-color: activeTab === 'pendiente' ? 'var(--accent-color)' : '#e2e8f0';">
+                <i class="fas fa-hourglass-half mr-2"></i> PENDIENTES
+            </button>
+            <button type="button" class="btn btn-raised" 
+                [class.btn-primary]="activeTab === 'reprogramar'"
+                [class.btn-secondary]="activeTab !== 'reprogramar'"
+                (click)="onTabChange('reprogramar')"
+                style="margin: 0; padding: 12px 24px; font-weight: 600; border-top-left-radius: 0; border-bottom-left-radius: 0;">
+                <i class="fas fa-redo-alt mr-2"></i> A RECUPERAR / REPROGRAMAR
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- CONTENT -->
 <div class="container-fluid">
-    <form 
-        class="form-neon"
-        autocomplete="off">
+    <form class="form-neon" autocomplete="off">
         <div class="container-fluid">
             <div class="row align-items-end">
 
                 <div class="col-12 col-md-9">
                     <div class="row">
-                        <div class="col-12 col-md-3">
+                        <div class="col-12 col-md-4">
                             <div class="form-group">
                                 <label for="inputFilter" class="bmd-label-floating">Recorrido:</label>
                                 <nz-select
@@ -22,6 +42,7 @@
                                     nzShowSearch
                                     [(ngModel)]="searchRoute"
                                     [ngModelOptions]="{standalone: true}"
+                                    style="width: 100%;"
                                     >
                                     @if (!isLoadingRoutes) {
                                         @for(route of routes; track route.rou_uuid) {
@@ -31,7 +52,7 @@
                                         }
                                     } @else {
                                         <nz-option nzDisabled nzCustomContent>
-                                        <nz-icon nzType="loading" class="loading-icon" />
+                                            <nz-icon nzType="loading" class="loading-icon" />
                                             Cargando Recorridos...
                                         </nz-option>
                                     }
@@ -72,7 +93,7 @@
             </div>           
             <div class="col-12">
                 <p class="text-center" style="margin-top: 15px;">
-                    <button type="submit"  (click)="filter()" class="btn btn-raised btn-info" style="margin: 0 5px 0 0;">
+                    <button type="submit" (click)="filter()" class="btn btn-raised btn-info" style="margin: 0 5px 0 0;">
                         <i class="fas fa-search"></i> &nbsp; BUSCAR
                     </button>
                     <button type="button" (click)="clearSearch()" class="btn btn-raised btn-danger" style="margin: 0;">
@@ -84,12 +105,36 @@
     </form>
 </div>
 
+<!-- Bulk Actions Bar for Rescheduling -->
+@if (activeTab === 'reprogramar' && works.length > 0) {
+    <div class="container-fluid mb-3">
+        <div class="alert alert-dark d-flex flex-wrap align-items-center justify-content-between" role="alert" style="border-radius: 6px; border: 1px solid #4b5563; background-color: #1e293b; color: #f1f5f9; padding: 15px;">
+            <div class="d-flex align-items-center flex-wrap" style="gap: 15px;">
+                <i class="fas fa-tasks fa-lg text-primary mr-2"></i>
+                <span class="mr-3">Seleccionados: <strong class="badge badge-primary" style="font-size: 0.95rem; padding: 5px 10px;">{{ getSelectedWorksCount() }}</strong></span>
+                <div class="form-group d-inline-flex align-items-center m-0">
+                    <label class="mr-2 mb-0" style="font-size: 0.85rem; font-weight: 500; color: #94a3b8; white-space: nowrap;">Nueva fecha:</label>
+                    <input type="date" class="form-control text-white" [(ngModel)]="rescheduleDate" style="background-color: #2e3542; border: 1px solid #4b5563; border-radius: 4px; padding: 5px 10px; width: 160px; height: 35px;" />
+                </div>
+            </div>
+            <button type="button" class="btn btn-raised btn-success m-0" (click)="onBulkReschedule()" [disabled]="!hasSelectedWorks">
+                <i class="fas fa-calendar-check mr-2"></i> REPROGRAMAR SELECCIONADOS
+            </button>
+        </div>
+    </div>
+}
+
 <div class="container-fluid">
-    @if(works$ | async; as works) {
+    @if(works && works.length > 0) {
         <div class="table-responsive desktop-only-view">
             <table class="table table-dark table-sm">
                 <thead>
                     <tr class="text-center roboto-medium">
+                        @if (activeTab === 'reprogramar') {
+                            <th style="width: 50px;">
+                                <input type="checkbox" [checked]="isAllSelected" (change)="toggleSelectAll()" style="width: 18px; height: 18px; cursor: pointer;" />
+                            </th>
+                        }
                         <th>#</th>
                         <th>CLIENTE</th>
                         <th>RECORRIDO</th>
@@ -103,8 +148,13 @@
                     </tr>
                 </thead>
                 <tbody>                    
-                    @for(work of works.data; track work.wrk_uuid) {
-                        <tr class="text-center" >
+                    @for(work of works; track work.wrk_uuid) {
+                        <tr class="text-center">
+                            @if (activeTab === 'reprogramar') {
+                                <td>
+                                    <input type="checkbox" [(ngModel)]="selectedWorkUuids[work.wrk_uuid!]" (change)="checkSelectionState()" style="width: 18px; height: 18px; cursor: pointer;" />
+                                </td>
+                            }
                             <td>{{$index + 1}}</td>
                             @if(work.wrk_customer) {
                                 <td>
@@ -123,16 +173,18 @@
                             }
                             <td>{{work.wrk_workdate | date: 'dd/MM/yyyy'}}</td>
                             <td>{{work.mitm?.mitm_name}}</td>
-                            <td>{{work.wrks?.wrks_name}}</td>
+                            <td>
+                                <span class="badge" [style.background-color]="work.wrks?.wrks_bkcolor || '#374151'" [style.color]="work.wrks?.wrks_frcolor || '#ffffff'" style="padding: 6px 12px; border-radius: 12px;">
+                                    {{work.wrks?.wrks_name}}
+                                </span>
+                            </td>
                             <td>{{work.wrk_description}}</td>
                             <td>
                                  @if(work.wrks?.wrks_name === "Pendiente" || work.wrks?.wrks_name === "A Recuperar/Reprogramar") {
                                     <a [routerLink]="['/admin/user/work-sheet', work.wrk_uuid]" class="btn btn-info">
                                         <i class="fas fa-file-pdf"></i>	
                                     </a>
-                                }
-                                @else
-                                {
+                                } @else {
                                     <a [routerLink]="['/admin/user/work-sheet-view', work.wrk_uuid]" class="btn btn-info">
                                         <i class="fas fa-file-pdf"></i>	
                                     </a>
@@ -161,11 +213,14 @@
 
         <!-- Vista Móvil (Tarjetas / Cards) -->
         <div class="mobile-works-list mobile-only-view">
-            @for (work of works.data; track work.wrk_uuid) {
+            @for (work of works; track work.wrk_uuid) {
                 <div class="mobile-work-card">
                     <!-- Cabecera de la Tarjeta (Cliente y Recorrido) -->
                     <div class="card-header">
-                        <div class="client-badge-wrapper">
+                        <div class="client-badge-wrapper d-flex align-items-center">
+                            @if (activeTab === 'reprogramar') {
+                                <input type="checkbox" [(ngModel)]="selectedWorkUuids[work.wrk_uuid!]" (change)="checkSelectionState()" style="margin-right: 12px; width: 20px; height: 20px; cursor: pointer;" />
+                            }
                             @if (work.wrk_customer) {
                                 <span class="works-eventual-client">
                                     {{ work.wrk_customer }}
@@ -193,7 +248,11 @@
                         </div>
                         <div class="detail-item">
                             <i class="fas fa-info-circle"></i>
-                            <span><strong>Estado:</strong> {{ work.wrks?.wrks_name || 'Pendiente' }}</span>
+                            <span><strong>Estado:</strong> 
+                                <span class="badge" [style.background-color]="work.wrks?.wrks_bkcolor || '#374151'" [style.color]="work.wrks?.wrks_frcolor || '#ffffff'" style="margin-left: 5px;">
+                                    {{ work.wrks?.wrks_name || 'Pendiente' }}
+                                </span>
+                            </span>
                         </div>
                         @if (work.wrk_description) {
                             <div class="detail-item">
@@ -203,7 +262,7 @@
                         }
                     </div>
 
-                    <!-- Pie de la Tarjeta (Acciones: Planilla + Editar + Eliminar) -->
+                    <!-- Pie de la Tarjeta (Acciones) -->
                     <div class="card-footer-actions">
                         <!-- Botón de Planilla -->
                         @if (work.wrks?.wrks_name === "Pendiente" || work.wrks?.wrks_name === "A Recuperar/Reprogramar") {
@@ -229,14 +288,23 @@
                 </div>
             }
         </div>
-        @if(works.totalPages > 1) {
+        
+        @if(totalPages > 1) {
             <app-pagination
                 (paginaEmitter)="goToPage($event)"
                 [page]="page"
-                [totalPages]="works.totalPages"
+                [totalPages]="totalPages"
                 [numElements]="numElements"
                 >
             </app-pagination>
         }
+    } @else {
+        <div class="text-center py-5 text-muted bg-dark rounded" style="border: 1px solid rgba(255, 255, 255, 0.05); margin-top: 20px;">
+            <i class="fas fa-hourglass-half fa-3x mb-3" style="color: #6c757d; opacity: 0.5;"></i>
+            <h5 class="text-white mb-2">No se encontraron trabajos</h5>
+            <p class="mb-0 text-muted" style="max-width: 400px; margin: 0 auto; font-size: 0.9rem;">
+                No hay trabajos registrados en el estado <strong>{{ activeTab === 'pendiente' ? 'Pendiente' : 'A Recuperar/Reprogramar' }}</strong> para el recorrido seleccionado.
+            </p>
+        </div>
     }
 </div>
