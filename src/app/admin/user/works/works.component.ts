@@ -4,6 +4,8 @@ import { AsyncPipe, DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Observable } from 'rxjs';
 import { NzSelectModule } from 'ng-zorro-antd/select';
+import { NzButtonModule } from 'ng-zorro-antd/button';
+import { NzIconModule } from 'ng-zorro-antd/icon';
 import { HeaderComponent } from '../../../shared/components/header/header.component';
 import { PageNavTabsComponent } from '../../../shared/components/page-nav-tabs/page-nav-tabs.component';
 import { WorksService } from '../../../core/services/works.service';
@@ -26,6 +28,8 @@ import Swal from 'sweetalert2';
     DatePipe,
     RouterLink,
     NzSelectModule,
+    NzButtonModule,
+    NzIconModule,
     HeaderComponent,
     PageNavTabsComponent,
     PaginationComponent
@@ -81,7 +85,7 @@ export class WorksComponent {
     {
        url: ['/admin/user/pending-works'],
        icon: "fas fa-hand-holding-usd fa-fw",
-       title: "TRABAJOS PENDIENTES"
+       title: "TRABAJOS A REALIZAR"
     },
     {
        url: ['/admin/user/work-schedule'],

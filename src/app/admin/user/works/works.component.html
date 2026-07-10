@@ -351,16 +351,14 @@
                             style="background-color: #2e3542; border: 1px solid #4b5563; border-radius: 4px; padding: 8px; font-size: 14px; width: 100%; resize: vertical;"></textarea>
                     </div>
                     <button 
+                        nz-button 
+                        nzType="primary" 
                         type="button" 
-                        class="btn btn-raised btn-primary btn-block w-100" 
-                        [disabled]="isSavingState" 
+                        class="w-100"
+                        [nzLoading]="isSavingState" 
                         (click)="saveDrawerState()"
-                        style="margin-top: 10px;">
-                        @if(isSavingState) {
-                            <i class="fas fa-spinner fa-spin"></i> Guardando...
-                        } @else {
-                            <i class="fas fa-save"></i> Guardar Cambios
-                        }
+                        style="margin-top: 10px; height: 40px; font-weight: 600;">
+                        <span nz-icon nzType="save"></span> Guardar Cambios
                     </button>
                 </div>
             }
@@ -397,7 +395,7 @@
                                     <div class="timeline-body">
                                         <p class="timeline-comment">{{history.wrkh_comment || 'Sin comentarios.'}}</p>
                                         <div class="timeline-user">
-                                            <i class="far fa-user"></i> <span>Por: {{history.usr?.usr_name}} {{history.usr?.usr_surname}}</span>
+                                            <i class="far fa-user"></i> <span>Por: {{history.usr ? (history.usr.usr_name + ' ' + history.usr.usr_surname) : 'Sistema / Automático'}}</span>
                                         </div>
                                     </div>
                                 </div>
