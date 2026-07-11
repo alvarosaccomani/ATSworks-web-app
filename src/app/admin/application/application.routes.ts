@@ -12,6 +12,7 @@ import { MenuItemsComponent } from './menu-items/menu-items.component';
 import { MenuItemComponent } from './menu-item/menu-item.component';
 import { UsersComponent } from './users/users.component';
 import { UserComponent } from './user/user.component';
+import { UserRolesCompanySettingsComponent } from './user-roles-company-settings/user-roles-company-settings.component';
 import { ItemsComponent } from './items/items.component';
 import { ItemComponent } from './item/item.component';
 import { MetricsTypesComponent } from './metrics-types/metrics-types.component';
@@ -33,6 +34,7 @@ export const APPLICATION_ROUTES: Routes = [
             { path: 'menu-item/:mnu_uuid', component: MenuItemComponent},
             { path: 'users', component: UsersComponent},
             { path: 'user/:usr_uuid', component: UserComponent},
+            { path: 'user-roles-company-settings/:cmp_uuid/:usr_uuid/:rol_uuid', component: UserRolesCompanySettingsComponent },
             { path: 'items', component: ItemsComponent},
             { path: 'item/:itm_uuid', component: ItemComponent},
             { path: 'metrics-types', component: MetricsTypesComponent},
