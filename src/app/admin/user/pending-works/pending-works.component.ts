@@ -55,9 +55,10 @@ export class PendingWorksComponent implements OnInit {
   public works: WorkInterface[] = [];
   public routes: RouteInterface[] = [];
 
-  // Selección masiva y fecha de reprogramación
+  // Selección masiva y fecha/recorrido de reprogramación
   public selectedWorkUuids: { [key: string]: boolean } = {};
   public rescheduleDate: string = "";
+  public rescheduleRoute: string = "";
   public isAllSelected: boolean = false;
 
   public isLoading: boolean = false;
@@ -164,6 +165,7 @@ export class PendingWorksComponent implements OnInit {
     this.searchWorkState = this.activeTab === 'pendiente' ? this.pendingStateUuid : this.reprogramStateUuid;
     this.selectedWorkUuids = {};
     this.isAllSelected = false;
+    this.rescheduleRoute = "";
   }
 
   public loadPendingWorks(pageNumber: number = this.page): void {
@@ -258,9 +260,15 @@ export class PendingWorksComponent implements OnInit {
       return;
     }
 
+    let swalText = `Por favor ingrese un comentario o motivo para reprogramar los ${selectedIds.length} trabajos seleccionados a la fecha ${this.rescheduleDate}`;
+    if (this.rescheduleRoute) {
+      swalText += ` y al recorrido "${this.rescheduleRoute}"`;
+    }
+    swalText += ':';
+
     Swal.fire({
       title: 'Reprogramar Selección',
-      text: `Por favor ingrese un comentario o motivo para reprogramar los ${selectedIds.length} trabajos seleccionados:`,
+      text: swalText,
       input: 'text',
       inputPlaceholder: 'Escribí el motivo acá...',
       showCancelButton: true,
@@ -287,7 +295,8 @@ export class PendingWorksComponent implements OnInit {
             ...work,
             wrks_uuid: this.pendingStateUuid, // Vuelve a Pendiente
             wrk_workdate: new Date(this.rescheduleDate),
-            comment: comment
+            wrk_route: this.rescheduleRoute ? this.rescheduleRoute : work?.wrk_route,
+            wrkh_comment: comment
           };
           return this._worksService.updateWork(payload);
         });

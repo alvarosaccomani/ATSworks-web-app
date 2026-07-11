@@ -144,7 +144,12 @@
                                         {{work.adr?.cus?.cus_fullname}}
                                     </span>
                                 </td>
-                                <td>{{work.adr?.cus?.rou?.rou_name}}</td>
+                                <td>
+                                    {{work.wrk_route || work.adr?.cus?.rou?.rou_name}}
+                                    @if (work.wrk_route && work.adr?.cus?.rou?.rou_name && work.wrk_route !== work.adr?.cus?.rou?.rou_name) {
+                                        <i class="fas fa-exclamation-triangle text-warning ml-1" title="Recorrido modificado (Predeterminado: {{work.adr?.cus?.rou?.rou_name}})"></i>
+                                    }
+                                </td>
                             }
                             <td>{{work.wrk_workdate | date: 'dd/MM/yyyy'}}</td>
                             <td>{{work.mitm?.mitm_name}}</td>
@@ -229,7 +234,10 @@
                             }
                         </div>
                         <span class="route-tag">
-                            <i class="fas fa-route"></i> {{ work.adr?.cus?.rou?.rou_name || 'Sin Ruta' }}
+                            <i class="fas fa-route"></i> {{ work.wrk_route || work.adr?.cus?.rou?.rou_name || 'Sin Ruta' }}
+                            @if (work.wrk_route && work.adr?.cus?.rou?.rou_name && work.wrk_route !== work.adr?.cus?.rou?.rou_name) {
+                                <i class="fas fa-exclamation-triangle text-warning ml-1" title="Recorrido modificado (Predeterminado: {{work.adr?.cus?.rou?.rou_name}})"></i>
+                            }
                         </span>
                     </div>
 
@@ -323,7 +331,12 @@
         @if(selectedWorkForHistory) {
             <div class="work-summary-info">
                 <h4>{{selectedWorkForHistory.twrk_uuid === "96c9c123-721d-4cd8-8d2a-f66c111dc3c2" ? selectedWorkForHistory.wrk_customer : selectedWorkForHistory.adr?.cus?.cus_fullname}}</h4>
-                <p><i class="fas fa-route"></i> {{selectedWorkForHistory.adr?.cus?.rou?.rou_name || 'Sin Ruta'}}</p>
+                <p>
+                    <i class="fas fa-route"></i> {{selectedWorkForHistory.wrk_route || selectedWorkForHistory.adr?.cus?.rou?.rou_name || 'Sin Ruta'}}
+                    @if (selectedWorkForHistory.wrk_route && selectedWorkForHistory.adr?.cus?.rou?.rou_name && selectedWorkForHistory.wrk_route !== selectedWorkForHistory.adr?.cus?.rou?.rou_name) {
+                        <i class="fas fa-exclamation-triangle text-warning ml-1" title="Recorrido modificado (Predeterminado: {{selectedWorkForHistory.adr?.cus?.rou?.rou_name}})"></i>
+                    }
+                </p>
                 <p><i class="far fa-calendar-alt"></i> {{selectedWorkForHistory.wrk_workdate | date: 'dd/MM/yyyy'}}</p>
             </div>
             
@@ -393,6 +406,22 @@
                                         </small>
                                     </div>
                                     <div class="timeline-body">
+                                        @if (history.wrkh_olddate && history.wrkh_newdate && history.wrkh_olddate !== history.wrkh_newdate) {
+                                            <div class="timeline-reschedule-badge mb-1">
+                                                <i class="far fa-calendar-alt"></i> &nbsp; Fecha: 
+                                                <span class="badge badge-secondary" style="background-color: #4b5563; font-size: 0.75rem;">{{history.wrkh_olddate | date: 'dd/MM/yyyy':'UTC'}}</span>
+                                                <i class="fas fa-arrow-right mx-1" style="color: #6366f1;"></i>
+                                                <span class="badge badge-primary" style="background-color: #6366f1; font-size: 0.75rem;">{{history.wrkh_newdate | date: 'dd/MM/yyyy':'UTC'}}</span>
+                                            </div>
+                                        }
+                                        @if (history.wrkh_oldroute && history.wrkh_newroute && history.wrkh_oldroute !== history.wrkh_newroute) {
+                                            <div class="timeline-reschedule-badge mb-2">
+                                                <i class="fas fa-route"></i> &nbsp; Recorrido: 
+                                                <span class="badge badge-secondary" style="background-color: #4b5563; font-size: 0.75rem;">{{history.wrkh_oldroute}}</span>
+                                                <i class="fas fa-arrow-right mx-1" style="color: #6366f1;"></i>
+                                                <span class="badge badge-primary" style="background-color: #6366f1; font-size: 0.75rem;">{{history.wrkh_newroute}}</span>
+                                            </div>
+                                        }
                                         <p class="timeline-comment">{{history.wrkh_comment || 'Sin comentarios.'}}</p>
                                         <div class="timeline-user">
                                             <i class="far fa-user"></i> <span>Por: {{history.usr ? (history.usr.usr_name + ' ' + history.usr.usr_surname) : 'Sistema / Automático'}}</span>

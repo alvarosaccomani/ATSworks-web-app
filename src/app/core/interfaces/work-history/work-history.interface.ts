@@ -9,6 +9,10 @@ export interface WorkHistoryInterface {
   usr_uuid: string;
   wrkh_comment: string;
   wrkh_createdat: string; // Formateada como ISO string
+  wrkh_olddate?: string | null;
+  wrkh_newdate?: string | null;
+  wrkh_oldroute?: string | null;
+  wrkh_newroute?: string | null;
   wrks?: WorkStateInterface | null;
   usr?: Partial<UserInterface> | null;
 }

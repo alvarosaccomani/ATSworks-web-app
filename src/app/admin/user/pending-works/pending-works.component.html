@@ -116,6 +116,17 @@
                     <label class="mr-2 mb-0" style="font-size: 0.85rem; font-weight: 500; color: #94a3b8; white-space: nowrap;">Nueva fecha:</label>
                     <input type="date" class="form-control text-white" [(ngModel)]="rescheduleDate" style="background-color: #2e3542; border: 1px solid #4b5563; border-radius: 4px; padding: 5px 10px; width: 160px; height: 35px;" />
                 </div>
+                <div class="form-group d-inline-flex align-items-center m-0">
+                    <label class="mr-2 mb-0" style="font-size: 0.85rem; font-weight: 500; color: #94a3b8; white-space: nowrap;">Nuevo recorrido:</label>
+                    <select class="form-control text-white" [(ngModel)]="rescheduleRoute" style="background-color: #2e3542; border: 1px solid #4b5563; border-radius: 4px; padding: 5px 10px; width: 180px; height: 35px;">
+                        <option value="">(Sin cambiar)</option>
+                        @for(route of routes; track route.rou_uuid) {
+                            @if(route){
+                                <option [value]="route.rou_name">{{route.rou_name}}</option>
+                            }
+                        }
+                    </select>
+                </div>
             </div>
             <button type="button" class="btn btn-raised btn-success m-0" (click)="onBulkReschedule()" [disabled]="!hasSelectedWorks">
                 <i class="fas fa-calendar-check mr-2"></i> REPROGRAMAR SELECCIONADOS
@@ -162,14 +173,19 @@
                                         {{work.wrk_customer}}
                                     </span>
                                 </td>
-                                <td>&nbsp;</td>
+                                <td>{{work.wrk_route}}</td>
                             } @else {
                                 <td>
                                     <span class="works-fixed-client">
                                         {{work.adr?.cus?.cus_fullname}}
                                     </span>
                                 </td>
-                                <td>{{work.adr?.cus?.rou?.rou_name}}</td>
+                                <td>
+                                    {{work.wrk_route || work.adr?.cus?.rou?.rou_name}}
+                                    @if (work.wrk_route && work.adr?.cus?.rou?.rou_name && work.wrk_route !== work.adr?.cus?.rou?.rou_name) {
+                                        <i class="fas fa-exclamation-triangle text-warning ml-1" title="Recorrido modificado (Predeterminado: {{work.adr?.cus?.rou?.rou_name}})"></i>
+                                    }
+                                </td>
                             }
                             <td>{{work.wrk_workdate | date: 'dd/MM/yyyy'}}</td>
                             <td>{{work.mitm?.mitm_name}}</td>
@@ -232,7 +248,10 @@
                             }
                         </div>
                         <span class="route-tag">
-                            <i class="fas fa-route"></i> {{ work.adr?.cus?.rou?.rou_name || 'Sin Ruta' }}
+                            <i class="fas fa-route"></i> {{ work.wrk_route || work.adr?.cus?.rou?.rou_name || 'Sin Ruta' }}
+                            @if (work.wrk_route && work.adr?.cus?.rou?.rou_name && work.wrk_route !== work.adr?.cus?.rou?.rou_name) {
+                                <i class="fas fa-exclamation-triangle text-warning ml-1" title="Recorrido modificado (Predeterminado: {{work.adr?.cus?.rou?.rou_name}})"></i>
+                            }
                         </span>
                     </div>
 

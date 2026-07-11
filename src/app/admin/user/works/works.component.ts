@@ -273,7 +273,7 @@ export class WorksComponent {
     const updatedFields = {
       ...work,
       wrks_uuid: this.drawerStatusUuid,
-      comment: this.drawerComment.trim()
+      wrkh_comment: this.drawerComment.trim()
     };
 
     this._worksService.updateWork(updatedFields).subscribe({
@@ -339,7 +339,7 @@ export class WorksComponent {
         const updatedFields = {
           ...work,
           wrks_uuid: newStatusUuid,
-          comment: comment
+          wrkh_comment: comment
         };
 
         this._worksService.updateWork(updatedFields).subscribe({
