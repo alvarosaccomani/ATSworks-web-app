@@ -22,4 +22,9 @@ export class RolesService {
   
       return this._http.get<RolResults>(environment.apiUrl + 'roles/' + filter, {headers:headers})
     }
+
+    public getRolById(rol_uuid: string): Observable<any> {
+      let headers = new HttpHeaders().set('content-type','application/json');
+      return this._http.get<any>(environment.apiUrl + 'rol/' + rol_uuid, {headers:headers});
+    }
 }
