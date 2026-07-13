@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { AsyncPipe } from '@angular/common';
+import { AsyncPipe, UpperCasePipe } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { FormsModule, NgForm } from '@angular/forms';
 import { from, of } from 'rxjs';
@@ -27,6 +27,8 @@ import { UserRolesCompanyService } from '../../../core/services/user-roles-compa
   selector: 'app-user',
   imports: [
     AsyncPipe,
+    UpperCasePipe,
+    RouterLink,
     FormsModule,
     NzIconModule,
     NzRadioModule,
@@ -55,6 +57,7 @@ export class UserComponent {
   public isLoading: boolean = false;
   public usr_password_repeat!: string;
   public headerConfig: any = {};
+  public rolesList: any[] = [];
   public dataTabs: any = [
     {
       url: ['/admin/application/user', 'new'],
@@ -110,6 +113,16 @@ export class UserComponent {
     });
     this.companies$ = this._companiesService.getCompanies();
     this.roles$ = this._rolesService.getRoles('');
+    this.roles$.subscribe(response => {
+      if (response && response.data) {
+        this.rolesList = response.data;
+      }
+    });
+  }
+
+  public getRoleName(rolUuid: string): string {
+    const rol = this.rolesList.find(r => r.rol_uuid === rolUuid);
+    return rol ? rol.rol_name : '';
   }
 
   public userInit(): void {
@@ -141,10 +154,7 @@ export class UserComponent {
         if(response.success) {
           console.info(response.data);
           this.user = response.data;
-          if(!this.sysadmin)
-          {
-            this.getUserRoles(this.cmp_uuid, usr_uuid);
-          }
+          this.getUserRoles(this.selectedCompany || this.cmp_uuid, usr_uuid);
         } else {
           //this.status = 'error'
         }
