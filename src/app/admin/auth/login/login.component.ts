@@ -1,20 +1,22 @@
 import { Component, OnInit } from '@angular/core';
-
+import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
 import { Router } from '@angular/router';
 import { SessionService } from '../../../core/services/session.service';
-import { UsersService } from '../../../core/services/users.service';
+import { AuthService } from '../../../core/services/auth.service';
 import { AuthenticationInterface } from '../../../core/interfaces/authentication.interface';
 
 @Component({
   selector: 'app-login',
+  standalone: true,
   imports: [
+    CommonModule,
     FormsModule
-],
+  ],
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss'
 })
-export class LoginComponent {
+export class LoginComponent implements OnInit {
 
   public user: AuthenticationInterface;
   public status: string = "";
@@ -27,7 +29,7 @@ export class LoginComponent {
   constructor(
     private _router: Router,
     private _sessionService: SessionService,
-    private _usersService: UsersService
+    private _authService: AuthService
   ) {
     this.user = {
       usr_user: '',
@@ -40,6 +42,18 @@ export class LoginComponent {
 
   ngOnInit(): void {
     this.isLoading = false;
+    this.checkAppConfig();
+  }
+
+  private checkAppConfig(): void {
+    this._authService.getAppConfig().subscribe({
+      next: (data: any) => {
+        if (data.success && data.app_login_mode === 'central' && data.central_login_url) {
+          window.location.href = data.central_login_url;
+        }
+      },
+      error: (err) => console.error('Error al obtener la configuración SSO:', err)
+    });
   }
 
   public togglePasswordVisibility(): void {
@@ -65,35 +79,39 @@ export class LoginComponent {
   public onLogin(formLogin: NgForm): void {
     if(this.validate()) {      
       this.isLoading = true;
-      this._usersService.login(formLogin.form.value).subscribe(
-        response => {
+      this._authService.login(formLogin.form.value).subscribe({
+        next: (response: any) => {
           this.identity = response.data;
           if(!this.identity || !this.identity.usr_uuid) {
             this.status = 'error';
           } else {
             //persist user data
             this._sessionService.setIdentity(JSON.stringify(this.identity));
+
+            // Enviar evento de login exitoso al Kernel Central
+            this._authService.logAuth(this.identity.usr_uuid, 'Works').subscribe({
+              error: (err: any) => console.error('Error al enviar log a Central:', err)
+            });
+
             //get token
             this.getToken();
           }
           this.isLoading = false;
         },
-        error =>{
+        error: (err: any) => {
           this.isLoading = false;
-          let errorMessage = <any>error;
-          console.log(errorMessage);
-          if(errorMessage != null) {
-              this.status = 'error';
-              this.errorMessage = errorMessage.error.error;
-          }
+          console.error(err);
+          const errMsg = err.error?.error || err.error?.message || 'Error de conexión con el servidor';
+          this.status = 'error';
+          this.errorMessage = errMsg;
         }
-      )
+      });
     }
   }
 
   private getToken(): void {
-    this._usersService.login(this.user, 'true').subscribe(
-      response => {
+    this._authService.login(this.user, 'true').subscribe({
+      next: (response: any) => {
         this.token = response.data.token;
         if(this.token.length <= 0) {
             this.status = 'error';
@@ -104,14 +122,10 @@ export class LoginComponent {
             this._router.navigate(['/admin/user/no-company']);
         }
       },
-      error =>{
-        let errorMessage = <any>error;
-        console.log(errorMessage);
-        if(errorMessage != null) {
-            this.status = 'error';
-        }
+      error: (err: any) => {
+        console.error(err);
+        this.status = 'error';
       }
-    )
+    });
   }
-
 }
