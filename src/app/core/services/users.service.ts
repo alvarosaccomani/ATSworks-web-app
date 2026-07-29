@@ -17,16 +17,7 @@ export class UsersService {
     private _sessionService: SessionService
   ) { }
 
-  public login(user: any, gettoken: string | null = null): Observable<any> {
-    if(gettoken != null) {
-      user.gettoken = gettoken;
-    }
 
-    let params = JSON.stringify(user);
-    let headers = new HttpHeaders().set('content-type','application/json');
-
-    return this._http.post(environment.apiUrl + 'login', params, {headers:headers});
-  }
 
   public getIdentity()  {
     let identity = this._sessionService.getIdentity();
