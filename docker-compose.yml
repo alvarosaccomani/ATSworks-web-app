@@ -3,6 +3,7 @@ version: '3.8'
 
 services:
   atsworks-web-app:
+    container_name: atsworks-web-app
     build:
       context: .
       dockerfile: Dockerfile
