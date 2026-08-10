@@ -682,46 +682,64 @@ export class WorkComponent {
     this.isLoading = true;
     this._worksService.updateWork(this.work).subscribe(
       response => {
+        this.isLoading = false;
         if(response.success) {
-          this.isLoading = false;
-          const modelItem = response.data;
-          this.onSaveWorkDetails(modelItem.cmp_uuid, modelItem.wrk_uuid);
+          this._messageService.success(
+            "¡Éxito!", 
+            "El Trabajo fue modificado correctamente.",
+            () => {
+              this._router.navigate(['/admin/user/works']);
+            }
+          );
         } else {
-          this.isLoading = false;
-          //this.status = 'error'
+          this._messageService.error(
+            "Error",
+            response.message || "Ocurrió un error al actualizar el trabajo."
+          );
         }
       },
       error => {
         this.isLoading = false;
         let errorMessage = <any>error;
-        console.log(errorMessage);
-        if(errorMessage != null) {
-          //this.status = 'error'
-        }
+        console.error(errorMessage);
+        this._messageService.error(
+          "Error",
+          errorMessage?.error?.error || "Error al actualizar el trabajo."
+        );
       }
     )
   }
 
   private async insertWork(formWork: NgForm): Promise<void> {
     this.isLoading = true;
-      this._worksService.saveWork(this.work).subscribe(
-        response => {
-          this.isLoading = false;
-          const modelItem = response.data;
-          this.onSaveWorkDetails(modelItem.cmp_uuid, modelItem.wrk_uuid);
-        },
-        error =>{
-            this.isLoading = false;
-            let errorMessage = <any>error;
-            console.log(errorMessage);
-            if(errorMessage != null) {
-                this._messageService.error(
-                  "Error", 
-                  errorMessage.error.error
-                );
+    this._worksService.saveWork(this.work).subscribe(
+      response => {
+        this.isLoading = false;
+        if(response.success) {
+          this._messageService.success(
+            "¡Éxito!", 
+            "El Trabajo fue agregado correctamente.",
+            () => {
+              this._router.navigate(['/admin/user/works']);
             }
+          );
+        } else {
+          this._messageService.error(
+            "Error",
+            response.message || "Ocurrió un error al agregar el trabajo."
+          );
         }
-      )
+      },
+      error => {
+        this.isLoading = false;
+        let errorMessage = <any>error;
+        console.error(errorMessage);
+        this._messageService.error(
+          "Error",
+          errorMessage?.error?.error || "Error al agregar el trabajo."
+        );
+      }
+    )
   }
 
   public onSaveWork(formWork: NgForm): void {
@@ -732,72 +750,6 @@ export class WorkComponent {
       } else {
         this.insertWork(formWork);
       }
-    }
-  }
-  
-  public onSaveWorkDetails(cmp_uuid: string, wrk_uuid: string): void {
-    // Verificar si hay elementos en workDetails
-    if (this.work.workDetails?.length) {
-      this.work.workDetails.forEach((e) => {
-        e.cmp_uuid = cmp_uuid;
-        e.wrk_uuid = wrk_uuid
-      });
-      // Convertir el array en un observable
-      from(this.work.workDetails)
-        .pipe(
-          // Procesar cada elemento del array
-          mergeMap((workDetail: WorkDetailInterface) => {
-            // Si es un nuevo registro, asignar la fecha de creación
-            if (workDetail.wrkd_createdat === null) {
-              workDetail.wrkd_createdat = new Date();
-            }
-  
-            // Determinar si es una inserción o una actualización
-            if (!workDetail.wrkd_uuid) {
-              // Inserción
-              return this._worksDetailsService.insertWorkDetail(workDetail).pipe(
-                catchError((error) => {
-                  console.error('Error al insertar:', error);
-                  return of(null); // Devolver un Observable vacío en caso de error
-                })
-              );
-            } else {
-              // Actualización 
-              return this._worksDetailsService.updateWorkDetail(workDetail).pipe(
-                catchError((error) => {
-                  console.error('Error al actualizar:', error);
-                  return of(null); // Devolver un Observable vacío en caso de error
-                })
-              );
-              return of(null); // Devolver un Observable vacío si no hay actualización
-            }
-          }),
-          // Agrupar todas las respuestas en un solo array
-          toArray()
-        )
-        .subscribe({
-          next: (responses) => {
-            console.log('Respuestas de las llamadas:', responses);
-          },
-          error: (error) => {
-            this.isLoading = false;
-            console.error('Error al procesar las llamadas:', error);
-          },
-          complete: () => {
-            this.isLoading = false;
-            console.log('Proceso completado.');
-            this._messageService.success(
-              "¡Éxito!", 
-              "El Trabajo fue agregado/modificado correctamente.",
-              () => {
-                this._router.navigate(['/admin/user/works']);
-              }
-            );
-          }
-        });
-    } else {
-      console.warn('No hay elementos en workDetails para procesar.');
-      this.isLoading = false;
     }
   }
 
