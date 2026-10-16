@@ -1,60 +1,107 @@
 import { Injectable, NgZone } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
+import { BehaviorSubject, Observable } from 'rxjs';
+import { environment } from '../../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class UpdateService {
-
   private updateAvailableSubject = new BehaviorSubject<boolean>(false);
-  public updateAvailable$ = this.updateAvailableSubject.asObservable();
+  public updateAvailable$: Observable<boolean> = this.updateAvailableSubject.asObservable();
+
+  private waitingWorker: ServiceWorker | null = null;
+  private isRefreshing = false;
+  private isUpdatePromptActive = false;
 
   constructor(private ngZone: NgZone) {
-    if ('serviceWorker' in navigator) {
-      this.checkForUpdates();
+    if ('serviceWorker' in navigator && environment.production) {
+      this.initServiceWorker();
     }
   }
 
-  private checkForUpdates(): void {
-    navigator.serviceWorker.ready.then((registration) => {
-      // Verificar actualizaciones periódicamente (ej: cada 5 minutos)
-      setInterval(() => {
-        registration.update();
-      }, 5 * 60 * 1000);
+  private initServiceWorker(): void {
+    // 1. Controllerchange listener: reload exactly once when the new worker takes control
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (this.isRefreshing) return;
+      this.isRefreshing = true;
+      window.location.reload();
+    });
 
-      // Escuchar cuando hay una nueva versión disponible
-      registration.addEventListener('updatefound', () => {
-        const newWorker = registration.installing;
-
-        if (newWorker) {
-          newWorker.addEventListener('statechange', () => {
-            // Cuando el nuevo SW está listo para activarse
-            if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
-              this.ngZone.run(() => {
-                this.updateAvailableSubject.next(true);
-              });
-            }
-          });
+    // 2. Register Service Worker without forced startup updates
+    navigator.serviceWorker.register('/service-worker.js')
+      .then((registration) => {
+        // Case A: A worker is already waiting (e.g. from a previous session or page navigation)
+        if (registration.waiting) {
+          this.promptUserForUpdate(registration.waiting);
+          return;
         }
+
+        // Case B: A worker is currently installing
+        if (registration.installing) {
+          this.trackInstallingWorker(registration.installing);
+        }
+
+        // Case C: A new worker update is found in the background
+        registration.addEventListener('updatefound', () => {
+          if (registration.installing) {
+            this.trackInstallingWorker(registration.installing);
+          }
+        });
+
+        // Check for updates when user returns to the tab (without spamming on startup)
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible') {
+            registration.update().catch((err) => {
+              console.warn('[UpdateService] Error checking for updates on tab focus:', err);
+            });
+          }
+        });
+      })
+      .catch((error) => {
+        console.error('[UpdateService] Error registering Service Worker:', error);
       });
+  }
+
+  private trackInstallingWorker(worker: ServiceWorker): void {
+    worker.addEventListener('statechange', () => {
+      // Prompt only once installed and an existing active controller is present (real update)
+      if (worker.state === 'installed' && navigator.serviceWorker.controller) {
+        this.promptUserForUpdate(worker);
+      }
     });
   }
 
-  // Recargar la página y activar la nueva versión
+  private promptUserForUpdate(worker: ServiceWorker): void {
+    this.waitingWorker = worker;
+
+    // Deduplicate notifications to prevent multiple modal / banner openings
+    if (this.isUpdatePromptActive) return;
+    this.isUpdatePromptActive = true;
+
+    this.ngZone.run(() => {
+      this.updateAvailableSubject.next(true);
+    });
+  }
+
   public reloadApp(): void {
+    if (this.waitingWorker) {
+      this.waitingWorker.postMessage({ type: 'SKIP_WAITING' });
+      return;
+    }
+
+    // Fallback: search registration if waitingWorker reference was lost
     navigator.serviceWorker.getRegistration().then((registration) => {
-      if (registration && registration.waiting) {
-        // Saltar el waiting y activar el nuevo SW
-        registration.waiting.postMessage({ type: 'SKIP_WAITING' });
-        
-        // Recargar la página
+      if (registration?.waiting) {
+        this.waitingWorker = registration.waiting;
+        this.waitingWorker.postMessage({ type: 'SKIP_WAITING' });
+      } else {
         window.location.reload();
       }
     });
   }
 
-  // Descartar la actualización (opcional)
   public dismissUpdate(): void {
+    this.isUpdatePromptActive = false;
     this.updateAvailableSubject.next(false);
   }
 }
