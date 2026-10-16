@@ -2,8 +2,10 @@
     <div class="update-banner">
         <p class="message">🎉 ¡Nueva versión disponible!</p>
         <div class="buttons-container">
-            <button class="button-reload" (click)="reload()">Actualizar ahora</button>
-            <button class="button-dismiss" (click)="dismiss()">Más tarde</button>
+            <button class="button-reload" [disabled]="isUpdating" (click)="reload()">
+                {{ isUpdating ? 'Actualizando...' : 'Actualizar ahora' }}
+            </button>
+            <button class="button-dismiss" [disabled]="isUpdating" (click)="dismiss()">Más tarde</button>
         </div>
     </div>
 }
