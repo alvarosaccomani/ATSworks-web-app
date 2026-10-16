@@ -1,6 +1,11 @@
 import { Directive, Input, TemplateRef, ViewContainerRef, inject } from '@angular/core';
 import { AppPermissionsService } from '../../core/services/app-permissions.service';
 
+/**
+ * @description Directiva estructural para el control de acceso en la interfaz de usuario basado en permisos (`RBAC`).
+ * Evalúa si el usuario activo cuenta con el permiso identificado por el slug (`*appHasPermission="'slug_permiso'"`).
+ * Si el usuario posee el permiso, instancia la plantilla en el DOM; caso contrario, limpia el contenedor destruyendo el elemento.
+ */
 @Directive({
   selector: '[appHasPermission]',
   standalone: true

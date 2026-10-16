@@ -1,0 +1,34 @@
+[
+  {
+    "title": "01. Authentication and Access Control",
+    "file": "01-authentication-and-access.md"
+  },
+  {
+    "title": "02. Dashboard and Real-Time Metrics",
+    "file": "02-dashboard-and-metrics.md"
+  },
+  {
+    "title": "03. Comprehensive Work Orders Management",
+    "file": "03-work-orders-management.md"
+  },
+  {
+    "title": "04. Field Worksheet and Mobile Operations",
+    "file": "04-field-worksheet-and-mobile-operations.md"
+  },
+  {
+    "title": "05. Interactive Map and Geographic Routing",
+    "file": "05-interactive-map-and-geographic-routing.md"
+  },
+  {
+    "title": "06. Customers, Addresses and Routes",
+    "file": "06-customers-addresses-and-routes.md"
+  },
+  {
+    "title": "07. Customer Self-Service Portal",
+    "file": "07-customer-self-service-portal.md"
+  },
+  {
+    "title": "08. System Administration and Security",
+    "file": "08-system-administration-and-security.md"
+  }
+]

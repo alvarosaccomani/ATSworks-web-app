@@ -17,6 +17,12 @@ import { ConnectionService } from '../../../core/services/connection.service';
 
 import { NzSelectModule } from 'ng-zorro-antd/select';
 
+/**
+ * @description Componente interactivo de Hoja de Trabajo y parte de servicio técnico en campo.
+ * Implementa un flujo estructurado en pasos secuenciales (`MultiStepComponent`), captura de evidencia fotográfica
+ * inicial y final con cámara (`CameraComponent`), carga de especificaciones técnicas y mediciones,
+ * y persistencia offline resiliente mediante `PouchdbService` con sincronización automática.
+ */
 @Component({
   selector: 'app-work-sheet',
   standalone: true,

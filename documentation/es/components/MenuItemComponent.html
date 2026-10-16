@@ -1,0 +1,1913 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>atsworks-web-app documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    
+<!-- ATSworks Compodoc Language Switcher Styles -->
+<style id="compodoc-lang-select-styles">
+  .compodoc-lang-container {
+    position: fixed;
+    top: 12px;
+    right: 65px;
+    z-index: 10001;
+    display: inline-flex;
+    align-items: center;
+  }
+  #compodoc-lang-select {
+    background: #ffffff;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+    outline: none;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  #compodoc-lang-select:hover {
+    border-color: #94a3b8;
+  }
+  body.dark #compodoc-lang-select {
+    background: #1e293b;
+    color: #f8fafc;
+    border: 1px solid #475569;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+  }
+  body.dark #compodoc-lang-select:hover {
+    border-color: #64748b;
+  }
+  @media (max-width: 768px) {
+    .compodoc-lang-container {
+      top: 9px;
+      right: 48px;
+    }
+    #compodoc-lang-select {
+      font-size: 11px;
+      padding: 2px 6px;
+    }
+  }
+</style>
+
+</head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">atsworks-web-app documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Escribe para buscar">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Componentes</li>
+  <li class="breadcrumb-item"
+  >
+  MenuItemComponent</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/admin/application/menu-item/menu-item.component.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" class="nav-link"
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+
+
+    <p class="comment">
+        <h3>Implementa</h3>
+    </p>
+    <p class="comment">
+                    <code><a href="https://angular.dev/api/core/OnInit" target="_blank" >OnInit</a></code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Meta datos</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-menu-item</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                        <div>        <code><a href="https://angular.dev/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
+</div>
+                        <div>        <code><a href="../components/HeaderComponent.html" target="_self" >HeaderComponent</a></code>
+</div>
+                        <div>        <code><a href="../components/PageNavTabsComponent.html" target="_self" >PageNavTabsComponent</a></code>
+</div>
+                        <div>    <code>NzSelectModule</code>
+</div>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./menu-item.component.scss</code></td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./menu-item.component.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./menu-item.component.scss</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+        <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <p class="comment"><i>No hay resultados que coincidan.</i></p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="https://angular.dev/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../components/HeaderComponent.html" target="_self" >HeaderComponent</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../components/PageNavTabsComponent.html" target="_self" >PageNavTabsComponent</a></code>
+                                </li>
+                                <li>
+                                        <code>NzSelectModule</code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/core/OnInit" target="_blank" >OnInit</a></code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+</div>
+
+    <div class="tab-pane fade " id="api">    <section data-compodoc="block-index">
+    <h3 id="index">Índice</h3>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Propiedades</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#dataTabs" >dataTabs</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#headerConfig" >headerConfig</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#isLoading" >isLoading</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#menu" >menu</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#parentMenus" >parentMenus</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#permissions" >permissions</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Métodos</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#getMenuById" >getMenuById</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#getParentMenus" >getParentMenus</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#getPermissions" >getPermissions</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#insertMenu" >insertMenu</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#menuInit" >menuInit</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#onSaveMenu" >onSaveMenu</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#updateMenu" >updateMenu</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#validate" >validate</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+
+
+
+
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(_route: <a href="https://angular.dev/api/router/ActivatedRoute" target="_blank">ActivatedRoute</a>, _router: <a href="https://angular.dev/api/router/Router" target="_blank">Router</a>, _messageService: <a href="../injectables/MessageService.html" target="_self">MessageService</a>, _appMenusService: <a href="../injectables/AppMenusService.html" target="_self">AppMenusService</a>, _permissionsService: <a href="../injectables/PermissionsService.html" target="_self">PermissionsService</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Definido en <a href="" data-line="43" class="link-to-prism">src/app/admin/application/menu-item/menu-item.component.ts:43</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parámetros :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Nombre</td>
+                                                    <td>Tipo</td>
+                                                <td>Opcional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>_route</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.dev/api/router/ActivatedRoute" target="_blank" >ActivatedRoute</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>_router</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.dev/api/router/Router" target="_blank" >Router</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>_messageService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/MessageService.html" target="_self" >MessageService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>_appMenusService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/AppMenusService.html" target="_self" >AppMenusService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>_permissionsService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/PermissionsService.html" target="_self" >PermissionsService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Métodos
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getMenuById"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>getMenuById</b></span>
+                        <a href="#getMenuById"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>getMenuById(mnu_uuid: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido en <a href="" data-line="127"
+                                    class="link-to-prism">src/app/admin/application/menu-item/menu-item.component.ts:127</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parámetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nombre</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>mnu_uuid</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Devuelve : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getParentMenus"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>getParentMenus</b></span>
+                        <a href="#getParentMenus"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>getParentMenus()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido en <a href="" data-line="100"
+                                    class="link-to-prism">src/app/admin/application/menu-item/menu-item.component.ts:100</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Devuelve : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getPermissions"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>getPermissions</b></span>
+                        <a href="#getPermissions"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>getPermissions()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido en <a href="" data-line="114"
+                                    class="link-to-prism">src/app/admin/application/menu-item/menu-item.component.ts:114</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Devuelve : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="insertMenu"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>insertMenu</b></span>
+                        <a href="#insertMenu"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>insertMenu(menu: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido en <a href="" data-line="207"
+                                    class="link-to-prism">src/app/admin/application/menu-item/menu-item.component.ts:207</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parámetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nombre</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>menu</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Devuelve : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="menuInit"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>menuInit</b></span>
+                        <a href="#menuInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>menuInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido en <a href="" data-line="78"
+                                    class="link-to-prism">src/app/admin/application/menu-item/menu-item.component.ts:78</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Devuelve : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido en <a href="" data-line="55"
+                                    class="link-to-prism">src/app/admin/application/menu-item/menu-item.component.ts:55</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Devuelve : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onSaveMenu"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>onSaveMenu</b></span>
+                        <a href="#onSaveMenu"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>onSaveMenu(formMenu: <a href="https://angular.dev/api/forms/NgForm" target="_blank">NgForm</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido en <a href="" data-line="159"
+                                    class="link-to-prism">src/app/admin/application/menu-item/menu-item.component.ts:159</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parámetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nombre</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>formMenu</td>
+                                            <td>
+                                                            <code><a href="https://angular.dev/api/forms/NgForm" target="_blank" >NgForm</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Devuelve : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="updateMenu"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>updateMenu</b></span>
+                        <a href="#updateMenu"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>updateMenu(menu: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido en <a href="" data-line="185"
+                                    class="link-to-prism">src/app/admin/application/menu-item/menu-item.component.ts:185</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parámetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nombre</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>menu</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Devuelve : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="validate"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>validate</b></span>
+                        <a href="#validate"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>validate()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido en <a href="" data-line="143"
+                                    class="link-to-prism">src/app/admin/application/menu-item/menu-item.component.ts:143</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Devuelve : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Propiedades
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="dataTabs"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>dataTabs</b></span>
+                        <a href="#dataTabs"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor por defecto : </i><code>[
+    {
+      url: [&#x27;/admin/application/menu-item&#x27;, &#x27;new&#x27;],
+      icon: &quot;fas fa-plus fa-fw&quot;,
+      title: &quot;AGREGAR MENU&quot;
+    },
+    {
+      url: [&#x27;/admin/application/menu-items&#x27;],
+      icon: &quot;fas fa-clipboard-list fa-fw&quot;,
+      title: &quot;LISTA DE MENUS&quot;
+    }
+  ]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido en <a href="" data-line="32" class="link-to-prism">src/app/admin/application/menu-item/menu-item.component.ts:32</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="headerConfig"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>headerConfig</b></span>
+                        <a href="#headerConfig"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor por defecto : </i><code>{}</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido en <a href="" data-line="30" class="link-to-prism">src/app/admin/application/menu-item/menu-item.component.ts:30</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isLoading"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>isLoading</b></span>
+                        <a href="#isLoading"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor por defecto : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido en <a href="" data-line="29" class="link-to-prism">src/app/admin/application/menu-item/menu-item.component.ts:29</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="menu"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>menu</b></span>
+                        <a href="#menu"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="../interfaces/MenuInterface.html" target="_self" >MenuInterface</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido en <a href="" data-line="26" class="link-to-prism">src/app/admin/application/menu-item/menu-item.component.ts:26</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="parentMenus"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>parentMenus</b></span>
+                        <a href="#parentMenus"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="../interfaces/MenuInterface.html" target="_self" >MenuInterface[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor por defecto : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido en <a href="" data-line="27" class="link-to-prism">src/app/admin/application/menu-item/menu-item.component.ts:27</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="permissions"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>permissions</b></span>
+                        <a href="#permissions"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor por defecto : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido en <a href="" data-line="28" class="link-to-prism">src/app/admin/application/menu-item/menu-item.component.ts:28</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, OnInit } from &#x27;@angular/core&#x27;;
+import { ActivatedRoute, Router } from &#x27;@angular/router&#x27;;
+import { FormsModule, NgForm } from &#x27;@angular/forms&#x27;;
+import { HeaderComponent } from &#x27;../../../shared/components/header/header.component&#x27;;
+import { PageNavTabsComponent } from &#x27;../../../shared/components/page-nav-tabs/page-nav-tabs.component&#x27;;
+import { MenuInterface } from &#x27;../../../core/interfaces/menu/menu.interface&#x27;;
+import { AppMenusService } from &#x27;../../../core/services/app-menus.service&#x27;;
+import { MessageService } from &#x27;../../../core/services/message.service&#x27;;
+import { NzSelectModule } from &#x27;ng-zorro-antd/select&#x27;;
+import { PermissionsService } from &#x27;../../../core/services/permissions.service&#x27;;
+
+@Component({
+  selector: &#x27;app-menu-item&#x27;,
+  standalone: true,
+  imports: [
+    FormsModule,
+    HeaderComponent,
+    PageNavTabsComponent,
+    NzSelectModule
+  ],
+  templateUrl: &#x27;./menu-item.component.html&#x27;,
+  styleUrl: &#x27;./menu-item.component.scss&#x27;
+})
+export class MenuItemComponent implements OnInit {
+
+  public menu!: MenuInterface;
+  public parentMenus: MenuInterface[] &#x3D; [];
+  public permissions: any[] &#x3D; [];
+  public isLoading: boolean &#x3D; false;
+  public headerConfig: any &#x3D; {};
+  
+  public dataTabs: any &#x3D; [
+    {
+      url: [&#x27;/admin/application/menu-item&#x27;, &#x27;new&#x27;],
+      icon: &quot;fas fa-plus fa-fw&quot;,
+      title: &quot;AGREGAR MENU&quot;
+    },
+    {
+      url: [&#x27;/admin/application/menu-items&#x27;],
+      icon: &quot;fas fa-clipboard-list fa-fw&quot;,
+      title: &quot;LISTA DE MENUS&quot;
+    }
+  ];
+
+  constructor(
+    private _route: ActivatedRoute,
+    private _router: Router,
+    private _messageService: MessageService,
+    private _appMenusService: AppMenusService,
+    private _permissionsService: PermissionsService
+  ) {
+    this.menuInit();
+  }
+
+  ngOnInit(): void {
+    this.getParentMenus();
+    this.getPermissions();
+
+    this._route.params.subscribe((params) &#x3D;&gt; {
+      if (params[&#x27;mnu_uuid&#x27;] &amp;&amp; params[&#x27;mnu_uuid&#x27;] !&#x3D;&#x3D; &#x27;new&#x27;) {
+        this.headerConfig &#x3D; {
+          title: &quot;ACTUALIZAR MENU&quot;,
+          description: &quot;Ficha para actualizar un elemento de menú.&quot;,
+          icon: &quot;fas fa-sync-alt fa-fw&quot;
+        };
+        this.menu.mnu_uuid &#x3D; params[&#x27;mnu_uuid&#x27;];
+        this.getMenuById(params[&#x27;mnu_uuid&#x27;]);
+      } else {
+        this.headerConfig &#x3D; {
+          title: &quot;AGREGAR MENU&quot;,
+          description: &quot;Ficha para agregar un elemento de menú.&quot;,
+          icon: &quot;fas fa-plus fa-fw&quot;
+        };
+      }
+    });
+  }
+
+  public menuInit(): void {
+    this.menu &#x3D; {
+      mnu_uuid: &#x27;new&#x27;,
+      mnu_parent_uuid: &#x27;&#x27;,
+      mnu_cod: &#x27;&#x27;,
+      mnu_title: &#x27;&#x27;,
+      mnu_description: &#x27;&#x27;,
+      mnu_icon: &#x27;&#x27;,
+      mnu_route: &#x27;&#x27;,
+      mnu_order: 0,
+      mnu_itemactive: true,
+      mnu_active: true,
+      mnu_showifcompanyactive: false,
+      mnu_createdat: null,
+      mnu_updatedat: null,
+      per_uuid: &#x27;&#x27;,
+      mnu_dashboardicon: &#x27;&#x27;,
+      mnu_showondashboard: false,
+      mnu_dashboardtitle: &#x27;&#x27;
+    };
+  }
+
+  private getParentMenus(): void {
+    this._appMenusService.getMenus().subscribe({
+      next: (response) &#x3D;&gt; {
+        if (response &amp;&amp; response.data) {
+          // Excluimos el propio menú para evitar auto-referencia, pero permitimos cualquier nivel como padre
+          this.parentMenus &#x3D; response.data.filter(m &#x3D;&gt; m.mnu_uuid !&#x3D;&#x3D; this.menu.mnu_uuid);
+        }
+      },
+      error: (err) &#x3D;&gt; {
+        console.error(&quot;Error al obtener menús padres:&quot;, err);
+      }
+    });
+  }
+
+  private getPermissions(): void {
+    this._permissionsService.getPermissions().subscribe({
+      next: (response) &#x3D;&gt; {
+        if (response &amp;&amp; response.data) {
+          this.permissions &#x3D; response.data;
+        }
+      },
+      error: (err) &#x3D;&gt; {
+        console.error(&quot;Error al obtener lista de permisos:&quot;, err);
+      }
+    });
+  }
+
+  private getMenuById(mnu_uuid: string): void {
+    this._appMenusService.getMenuById(mnu_uuid).subscribe({
+      next: (response) &#x3D;&gt; {
+        if (response.success &amp;&amp; response.data) {
+          this.menu &#x3D; response.data;
+          // Volvemos a filtrar los padres para excluir al elemento actual
+          this.parentMenus &#x3D; this.parentMenus.filter(m &#x3D;&gt; m.mnu_uuid !&#x3D;&#x3D; this.menu.mnu_uuid);
+        }
+      },
+      error: (err) &#x3D;&gt; {
+        console.error(&quot;Error al obtener menú:&quot;, err);
+        this._messageService.error(&quot;Error&quot;, &quot;No se pudo recuperar el elemento de menú.&quot;);
+      }
+    });
+  }
+
+  private validate(): boolean {
+    if (!this.menu.mnu_title) {
+      this._messageService.error(&quot;Error&quot;, &quot;El título del menú es obligatorio.&quot;);
+      return false;
+    }
+    if (this.menu.mnu_title.length &gt; 255) {
+      this._messageService.error(&quot;Error&quot;, &quot;El título no puede superar los 255 caracteres.&quot;);
+      return false;
+    }
+    if (this.menu.mnu_order &#x3D;&#x3D;&#x3D; undefined || this.menu.mnu_order &#x3D;&#x3D;&#x3D; null) {
+      this._messageService.error(&quot;Error&quot;, &quot;El orden es obligatorio.&quot;);
+      return false;
+    }
+    return true;
+  }
+
+  public onSaveMenu(formMenu: NgForm): void {
+    if (!this.validate()) return;
+
+    this.isLoading &#x3D; true;
+    const payload &#x3D; { ...this.menu };
+    // Si mnu_parent_uuid es vacío, lo enviamos como null para evitar problemas en base de datos
+    if (!payload.mnu_parent_uuid) {
+      payload.mnu_parent_uuid &#x3D; null;
+    }
+    if (!payload.per_uuid) {
+      payload.per_uuid &#x3D; null;
+    }
+    if (!payload.mnu_dashboardicon) {
+      payload.mnu_dashboardicon &#x3D; null;
+    }
+    if (!payload.mnu_dashboardtitle) {
+      payload.mnu_dashboardtitle &#x3D; null;
+    }
+
+    if (this.menu.mnu_uuid &amp;&amp; this.menu.mnu_uuid !&#x3D;&#x3D; &#x27;new&#x27;) {
+      this.updateMenu(payload);
+    } else {
+      this.insertMenu(payload);
+    }
+  }
+
+  private updateMenu(menu: any): void {
+    this._appMenusService.updateMenu(menu).subscribe({
+      next: (response) &#x3D;&gt; {
+        this.isLoading &#x3D; false;
+        if (response.success) {
+          this._messageService.success(
+            &quot;Información&quot;,
+            &quot;El Menú fue actualizado correctamente.&quot;,
+            () &#x3D;&gt; {
+              this._router.navigate([&#x27;/admin/application/menu-items&#x27;]);
+            }
+          );
+        }
+      },
+      error: (err) &#x3D;&gt; {
+        this.isLoading &#x3D; false;
+        console.error(&quot;Error al actualizar menú:&quot;, err);
+        this._messageService.error(&quot;Error&quot;, err.error.error || &quot;Ocurrió un error al actualizar el menú.&quot;);
+      }
+    });
+  }
+
+  private insertMenu(menu: any): void {
+    // Quitamos la propiedad mnu_uuid para que el backend la genere
+    const { mnu_uuid, ...newMenu } &#x3D; menu;
+
+    this._appMenusService.saveMenu(newMenu).subscribe({
+      next: (response) &#x3D;&gt; {
+        this.isLoading &#x3D; false;
+        if (response.success) {
+          this._messageService.success(
+            &quot;Información&quot;,
+            &quot;El Menú fue agregado correctamente.&quot;,
+            () &#x3D;&gt; {
+              this._router.navigate([&#x27;/admin/application/menu-items&#x27;]);
+            }
+          );
+        }
+      },
+      error: (err) &#x3D;&gt; {
+        this.isLoading &#x3D; false;
+        console.error(&quot;Error al guardar menú:&quot;, err);
+        this._messageService.error(&quot;Error&quot;, err.error.error || &quot;Ocurrió un error al guardar el menú.&quot;);
+      }
+    });
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;!-- Page header --&gt;
+&lt;app-header [config]&#x3D;&quot;headerConfig&quot;&gt;&lt;/app-header&gt;
+
+&lt;app-page-nav-tabs [data]&#x3D;&quot;dataTabs&quot;&gt;&lt;/app-page-nav-tabs&gt;
+
+&lt;!-- Content here--&gt;
+&lt;div class&#x3D;&quot;container-fluid&quot;&gt;
+    &lt;form 
+        #formMenu&#x3D;&quot;ngForm&quot; 
+        (ngSubmit)&#x3D;&quot;onSaveMenu(formMenu)&quot; 
+        class&#x3D;&quot;form-neon&quot; 
+        autocomplete&#x3D;&quot;off&quot;&gt;
+        
+        &lt;fieldset&gt;
+            &lt;legend&gt;&lt;i class&#x3D;&quot;fas fa-compass&quot;&gt;&lt;/i&gt; &amp;nbsp; Información del Menú&lt;/legend&gt;
+            &lt;div class&#x3D;&quot;container-fluid&quot;&gt;
+                &lt;div [hidden]&#x3D;&quot;true&quot; class&#x3D;&quot;row&quot;&gt;
+                    &lt;div class&#x3D;&quot;col-12 col-md-3&quot;&gt;
+                        &lt;div class&#x3D;&quot;form-group&quot;&gt;
+                            &lt;label for&#x3D;&quot;mnu_uuid&quot; class&#x3D;&quot;bmd-label-floating&quot;&gt;mnu_uuid&lt;/label&gt;
+                            &lt;input type&#x3D;&quot;text&quot; class&#x3D;&quot;form-control&quot; name&#x3D;&quot;mnu_uuid&quot; id&#x3D;&quot;mnu_uuid&quot; [(ngModel)]&#x3D;&quot;menu.mnu_uuid&quot;&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div class&#x3D;&quot;row&quot;&gt;
+                    
+                    &lt;div class&#x3D;&quot;col-12 col-md-6&quot;&gt;
+                        &lt;div class&#x3D;&quot;form-group&quot;&gt;
+                            &lt;label for&#x3D;&quot;mnu_title&quot; class&#x3D;&quot;bmd-label-floating&quot;&gt;Título&lt;/label&gt;
+                            &lt;input 
+                                type&#x3D;&quot;text&quot; 
+                                class&#x3D;&quot;form-control&quot; 
+                                name&#x3D;&quot;mnu_title&quot; 
+                                id&#x3D;&quot;mnu_title&quot; 
+                                [(ngModel)]&#x3D;&quot;menu.mnu_title&quot; 
+                                required&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+
+                    &lt;div class&#x3D;&quot;col-12 col-md-6&quot;&gt;
+                        &lt;div class&#x3D;&quot;form-group&quot;&gt;
+                            &lt;label for&#x3D;&quot;mnu_cod&quot; class&#x3D;&quot;bmd-label-floating&quot;&gt;Código identificador&lt;/label&gt;
+                            &lt;input 
+                                type&#x3D;&quot;text&quot; 
+                                class&#x3D;&quot;form-control&quot; 
+                                name&#x3D;&quot;mnu_cod&quot; 
+                                id&#x3D;&quot;mnu_cod&quot; 
+                                [(ngModel)]&#x3D;&quot;menu.mnu_cod&quot;&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+
+                    &lt;div class&#x3D;&quot;col-12 col-md-6&quot;&gt;
+                        &lt;div class&#x3D;&quot;form-group&quot;&gt;
+                            &lt;label for&#x3D;&quot;mnu_parent_uuid&quot; class&#x3D;&quot;bmd-label-floating&quot;&gt;Menú Superior (Padre)&lt;/label&gt;
+                            &lt;nz-select 
+                                name&#x3D;&quot;mnu_parent_uuid&quot; 
+                                id&#x3D;&quot;mnu_parent_uuid&quot; 
+                                [(ngModel)]&#x3D;&quot;menu.mnu_parent_uuid&quot;
+                                [ngModelOptions]&#x3D;&quot;{standalone: true}&quot;
+                                nzPlaceHolder&#x3D;&quot;[ Ninguno (Menú de Nivel Superior) ]&quot;
+                                nzAllowClear
+                                nzShowSearch
+                                style&#x3D;&quot;width: 100%;&quot;&gt;
+                                @for(parent of parentMenus; track parent.mnu_uuid) {
+                                    &lt;nz-option [nzValue]&#x3D;&quot;parent.mnu_uuid&quot; [nzLabel]&#x3D;&quot;parent.mnu_title&quot;&gt;&lt;/nz-option&gt;
+                                }
+                            &lt;/nz-select&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+
+                    &lt;div class&#x3D;&quot;col-12 col-md-6&quot;&gt;
+                        &lt;div class&#x3D;&quot;form-group&quot;&gt;
+                            &lt;label for&#x3D;&quot;per_uuid&quot; class&#x3D;&quot;bmd-label-floating&quot;&gt;Permiso Asociado (Acceso)&lt;/label&gt;
+                            &lt;nz-select 
+                                name&#x3D;&quot;per_uuid&quot; 
+                                id&#x3D;&quot;per_uuid&quot; 
+                                [(ngModel)]&#x3D;&quot;menu.per_uuid&quot;
+                                [ngModelOptions]&#x3D;&quot;{standalone: true}&quot;
+                                nzPlaceHolder&#x3D;&quot;[ Ninguno (Acceso público/libre) ]&quot;
+                                nzAllowClear
+                                nzShowSearch
+                                style&#x3D;&quot;width: 100%;&quot;&gt;
+                                @for(permission of permissions; track permission.per_uuid) {
+                                    &lt;nz-option [nzValue]&#x3D;&quot;permission.per_uuid&quot; [nzLabel]&#x3D;&quot;permission.per_slug + &#x27; (&#x27; + permission.per_description + &#x27;)&#x27;&quot;&gt;&lt;/nz-option&gt;
+                                }
+                            &lt;/nz-select&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+
+                    &lt;div class&#x3D;&quot;col-12 col-md-6&quot;&gt;
+                        &lt;div class&#x3D;&quot;form-group&quot;&gt;
+                            &lt;label for&#x3D;&quot;mnu_route&quot; class&#x3D;&quot;bmd-label-floating&quot;&gt;Ruta / Enlace&lt;/label&gt;
+                            &lt;input 
+                                type&#x3D;&quot;text&quot; 
+                                class&#x3D;&quot;form-control&quot; 
+                                name&#x3D;&quot;mnu_route&quot; 
+                                id&#x3D;&quot;mnu_route&quot; 
+                                [(ngModel)]&#x3D;&quot;menu.mnu_route&quot;&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+
+                    &lt;div class&#x3D;&quot;col-12 col-md-6&quot;&gt;
+                        &lt;div class&#x3D;&quot;form-group&quot;&gt;
+                            &lt;label for&#x3D;&quot;mnu_icon&quot; class&#x3D;&quot;bmd-label-floating&quot;&gt;Icono del Sidebar (Clase FontAwesome)&lt;/label&gt;
+                            &lt;input 
+                                type&#x3D;&quot;text&quot; 
+                                class&#x3D;&quot;form-control&quot; 
+                                name&#x3D;&quot;mnu_icon&quot; 
+                                id&#x3D;&quot;mnu_icon&quot; 
+                                [(ngModel)]&#x3D;&quot;menu.mnu_icon&quot;&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+
+                    &lt;div class&#x3D;&quot;col-12 col-md-6&quot;&gt;
+                        &lt;div class&#x3D;&quot;form-group&quot;&gt;
+                            &lt;label for&#x3D;&quot;mnu_dashboardicon&quot; class&#x3D;&quot;bmd-label-floating&quot;&gt;Icono del Dashboard (Opcional)&lt;/label&gt;
+                            &lt;input 
+                                type&#x3D;&quot;text&quot; 
+                                class&#x3D;&quot;form-control&quot; 
+                                name&#x3D;&quot;mnu_dashboardicon&quot; 
+                                id&#x3D;&quot;mnu_dashboardicon&quot; 
+                                [(ngModel)]&#x3D;&quot;menu.mnu_dashboardicon&quot;&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+
+                    &lt;div class&#x3D;&quot;col-12 col-md-6&quot;&gt;
+                        &lt;div class&#x3D;&quot;form-group&quot;&gt;
+                            &lt;label for&#x3D;&quot;mnu_dashboardtitle&quot; class&#x3D;&quot;bmd-label-floating&quot;&gt;Título del Dashboard (Opcional)&lt;/label&gt;
+                            &lt;input 
+                                type&#x3D;&quot;text&quot; 
+                                class&#x3D;&quot;form-control&quot; 
+                                name&#x3D;&quot;mnu_dashboardtitle&quot; 
+                                id&#x3D;&quot;mnu_dashboardtitle&quot; 
+                                [(ngModel)]&#x3D;&quot;menu.mnu_dashboardtitle&quot;&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+
+                    &lt;div class&#x3D;&quot;col-12 col-md-6&quot;&gt;
+                        &lt;div class&#x3D;&quot;form-group&quot;&gt;
+                            &lt;label for&#x3D;&quot;mnu_order&quot; class&#x3D;&quot;bmd-label-floating&quot;&gt;Orden numérico&lt;/label&gt;
+                            &lt;input 
+                                type&#x3D;&quot;number&quot; 
+                                class&#x3D;&quot;form-control&quot; 
+                                name&#x3D;&quot;mnu_order&quot; 
+                                id&#x3D;&quot;mnu_order&quot; 
+                                [(ngModel)]&#x3D;&quot;menu.mnu_order&quot; 
+                                required
+                                min&#x3D;&quot;0&quot;&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+
+                    &lt;div class&#x3D;&quot;col-12&quot;&gt;
+                        &lt;div class&#x3D;&quot;form-group&quot;&gt;
+                            &lt;label for&#x3D;&quot;mnu_description&quot; class&#x3D;&quot;bmd-label-floating&quot;&gt;Descripción&lt;/label&gt;
+                            &lt;textarea 
+                                class&#x3D;&quot;form-control&quot; 
+                                name&#x3D;&quot;mnu_description&quot; 
+                                id&#x3D;&quot;mnu_description&quot; 
+                                rows&#x3D;&quot;3&quot; 
+                                [(ngModel)]&#x3D;&quot;menu.mnu_description&quot;&gt;&lt;/textarea&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/fieldset&gt;
+
+        &lt;br&gt;
+
+        &lt;fieldset&gt;
+            &lt;legend&gt;&lt;i class&#x3D;&quot;fas fa-toggle-on&quot;&gt;&lt;/i&gt; &amp;nbsp; Configuración y Visibilidad&lt;/legend&gt;
+            &lt;div class&#x3D;&quot;container-fluid&quot;&gt;
+                &lt;div class&#x3D;&quot;row&quot;&gt;
+                    
+                    &lt;div class&#x3D;&quot;col-12 col-md-3&quot;&gt;
+                        &lt;div class&#x3D;&quot;form-group&quot;&gt;
+                            &lt;label for&#x3D;&quot;mnu_itemactive&quot; class&#x3D;&quot;bmd-label-floating&quot;&gt;Item visible en navegación&lt;/label&gt;
+                            &lt;input 
+                                type&#x3D;&quot;checkbox&quot; 
+                                class&#x3D;&quot;form-control&quot; 
+                                id&#x3D;&quot;mnu_itemactive&quot; 
+                                name&#x3D;&quot;mnu_itemactive&quot; 
+                                [(ngModel)]&#x3D;&quot;menu.mnu_itemactive&quot;&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+
+                    &lt;div class&#x3D;&quot;col-12 col-md-3&quot;&gt;
+                        &lt;div class&#x3D;&quot;form-group&quot;&gt;
+                            &lt;label for&#x3D;&quot;mnu_active&quot; class&#x3D;&quot;bmd-label-floating&quot;&gt;Habilitado / Activo&lt;/label&gt;
+                            &lt;input 
+                                type&#x3D;&quot;checkbox&quot; 
+                                class&#x3D;&quot;form-control&quot; 
+                                id&#x3D;&quot;mnu_active&quot; 
+                                name&#x3D;&quot;mnu_active&quot; 
+                                [(ngModel)]&#x3D;&quot;menu.mnu_active&quot;&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+
+                    &lt;div class&#x3D;&quot;col-12 col-md-3&quot;&gt;
+                        &lt;div class&#x3D;&quot;form-group&quot;&gt;
+                            &lt;label for&#x3D;&quot;mnu_showifcompanyactive&quot; class&#x3D;&quot;bmd-label-floating&quot;&gt;Requiere empresa activa&lt;/label&gt;
+                            &lt;input 
+                                type&#x3D;&quot;checkbox&quot; 
+                                class&#x3D;&quot;form-control&quot; 
+                                id&#x3D;&quot;mnu_showifcompanyactive&quot; 
+                                name&#x3D;&quot;mnu_showifcompanyactive&quot; 
+                                [(ngModel)]&#x3D;&quot;menu.mnu_showifcompanyactive&quot;&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+
+                    &lt;div class&#x3D;&quot;col-12 col-md-3&quot;&gt;
+                        &lt;div class&#x3D;&quot;form-group&quot;&gt;
+                            &lt;label for&#x3D;&quot;mnu_showondashboard&quot; class&#x3D;&quot;bmd-label-floating&quot;&gt;Mostrar en Dashboard&lt;/label&gt;
+                            &lt;input 
+                                type&#x3D;&quot;checkbox&quot; 
+                                class&#x3D;&quot;form-control&quot; 
+                                id&#x3D;&quot;mnu_showondashboard&quot; 
+                                name&#x3D;&quot;mnu_showondashboard&quot; 
+                                [(ngModel)]&#x3D;&quot;menu.mnu_showondashboard&quot;&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/fieldset&gt;
+
+        &lt;p class&#x3D;&quot;text-center&quot; style&#x3D;&quot;margin-top: 40px;&quot;&gt;
+            @if(menu.mnu_uuid &#x3D;&#x3D;&#x3D; &quot;new&quot;) {
+                &lt;button 
+                    type&#x3D;&quot;reset&quot; 
+                    class&#x3D;&quot;btn btn-raised btn-secondary btn-sm&quot;
+                    (click)&#x3D;&quot;menuInit()&quot;
+                    &gt;
+                    &lt;i class&#x3D;&quot;fas fa-paint-roller&quot;&gt;&lt;/i&gt; &amp;nbsp; LIMPIAR
+                &lt;/button&gt;
+                &amp;nbsp; &amp;nbsp;
+                &lt;button 
+                    type&#x3D;&quot;submit&quot; 
+                    class&#x3D;&quot;btn btn-raised btn-info btn-sm&quot;
+                    [disabled]&#x3D;&quot;isLoading || formMenu.invalid&quot;
+                    &gt;
+                    @if(isLoading) {
+                        &lt;span class&#x3D;&quot;spinner spinner-sm me-2&quot;&gt;&lt;/span&gt;
+                        &lt;span&gt;Procesando...&lt;/span&gt;
+                    } @else {
+                        &lt;i class&#x3D;&quot;far fa-save&quot;&gt;&lt;/i&gt; &amp;nbsp; GUARDAR
+                    }
+                &lt;/button&gt;
+            } @else {
+                &lt;button 
+                    type&#x3D;&quot;submit&quot; 
+                    class&#x3D;&quot;btn btn-raised btn-success btn-sm&quot;
+                    [disabled]&#x3D;&quot;isLoading || formMenu.invalid&quot;
+                    &gt;
+                    @if(isLoading) {
+                        &lt;span class&#x3D;&quot;spinner spinner-sm me-2&quot;&gt;&lt;/span&gt;
+                        &lt;span&gt;Procesando...&lt;/span&gt;
+                    } @else {
+                        &lt;i class&#x3D;&quot;fas fa-sync-alt&quot;&gt;&lt;/i&gt; &amp;nbsp; ACTUALIZAR
+                    }
+                &lt;/button&gt;
+            }
+        &lt;/p&gt;
+
+    &lt;/form&gt;
+&lt;/div&gt;
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./menu-item.component.scss</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">/* MenuItem Component Styles (empty to inherit global theme styles) */
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Leyenda</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Elemento Html</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Componente</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Elemento Html con directiva</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><!-- Page header --><app-header [config]="headerConfig"></app-header><app-page-nav-tabs [data]="dataTabs"></app-page-nav-tabs><!-- Content here--><div class="container-fluid">    <form         #formMenu="ngForm"         (ngSubmit)="onSaveMenu(formMenu)"         class="form-neon"         autocomplete="off">                <fieldset>            <legend><i class="fas fa-compass"></i> &nbsp; Información del Menú</legend>            <div class="container-fluid">                <div [hidden]="true" class="row">                    <div class="col-12 col-md-3">                        <div class="form-group">                            <label for="mnu_uuid" class="bmd-label-floating">mnu_uuid</label>                            <input type="text" class="form-control" name="mnu_uuid" id="mnu_uuid" [(ngModel)]="menu.mnu_uuid">                        </div>                    </div>                </div>                <div class="row">                                        <div class="col-12 col-md-6">                        <div class="form-group">                            <label for="mnu_title" class="bmd-label-floating">Título</label>                            <input                                 type="text"                                 class="form-control"                                 name="mnu_title"                                 id="mnu_title"                                 [(ngModel)]="menu.mnu_title"                                 required>                        </div>                    </div>                    <div class="col-12 col-md-6">                        <div class="form-group">                            <label for="mnu_cod" class="bmd-label-floating">Código identificador</label>                            <input                                 type="text"                                 class="form-control"                                 name="mnu_cod"                                 id="mnu_cod"                                 [(ngModel)]="menu.mnu_cod">                        </div>                    </div>                    <div class="col-12 col-md-6">                        <div class="form-group">                            <label for="mnu_parent_uuid" class="bmd-label-floating">Menú Superior (Padre)</label>                            <nz-select                                 name="mnu_parent_uuid"                                 id="mnu_parent_uuid"                                 [(ngModel)]="menu.mnu_parent_uuid"                                [ngModelOptions]="{standalone: true}"                                nzPlaceHolder="[ Ninguno (Menú de Nivel Superior) ]"                                nzAllowClear                                nzShowSearch                                style="width: 100%;">                                @for(parent of parentMenus; track parent.mnu_uuid) {                                    <nz-option [nzValue]="parent.mnu_uuid" [nzLabel]="parent.mnu_title"></nz-option>                                }                            </nz-select>                        </div>                    </div>                    <div class="col-12 col-md-6">                        <div class="form-group">                            <label for="per_uuid" class="bmd-label-floating">Permiso Asociado (Acceso)</label>                            <nz-select                                 name="per_uuid"                                 id="per_uuid"                                 [(ngModel)]="menu.per_uuid"                                [ngModelOptions]="{standalone: true}"                                nzPlaceHolder="[ Ninguno (Acceso público/libre) ]"                                nzAllowClear                                nzShowSearch                                style="width: 100%;">                                @for(permission of permissions; track permission.per_uuid) {                                    <nz-option [nzValue]="permission.per_uuid" [nzLabel]="permission.per_slug + \' (\' + permission.per_description + \')\'"></nz-option>                                }                            </nz-select>                        </div>                    </div>                    <div class="col-12 col-md-6">                        <div class="form-group">                            <label for="mnu_route" class="bmd-label-floating">Ruta / Enlace</label>                            <input                                 type="text"                                 class="form-control"                                 name="mnu_route"                                 id="mnu_route"                                 [(ngModel)]="menu.mnu_route">                        </div>                    </div>                    <div class="col-12 col-md-6">                        <div class="form-group">                            <label for="mnu_icon" class="bmd-label-floating">Icono del Sidebar (Clase FontAwesome)</label>                            <input                                 type="text"                                 class="form-control"                                 name="mnu_icon"                                 id="mnu_icon"                                 [(ngModel)]="menu.mnu_icon">                        </div>                    </div>                    <div class="col-12 col-md-6">                        <div class="form-group">                            <label for="mnu_dashboardicon" class="bmd-label-floating">Icono del Dashboard (Opcional)</label>                            <input                                 type="text"                                 class="form-control"                                 name="mnu_dashboardicon"                                 id="mnu_dashboardicon"                                 [(ngModel)]="menu.mnu_dashboardicon">                        </div>                    </div>                    <div class="col-12 col-md-6">                        <div class="form-group">                            <label for="mnu_dashboardtitle" class="bmd-label-floating">Título del Dashboard (Opcional)</label>                            <input                                 type="text"                                 class="form-control"                                 name="mnu_dashboardtitle"                                 id="mnu_dashboardtitle"                                 [(ngModel)]="menu.mnu_dashboardtitle">                        </div>                    </div>                    <div class="col-12 col-md-6">                        <div class="form-group">                            <label for="mnu_order" class="bmd-label-floating">Orden numérico</label>                            <input                                 type="number"                                 class="form-control"                                 name="mnu_order"                                 id="mnu_order"                                 [(ngModel)]="menu.mnu_order"                                 required                                min="0">                        </div>                    </div>                    <div class="col-12">                        <div class="form-group">                            <label for="mnu_description" class="bmd-label-floating">Descripción</label>                            <textarea                                 class="form-control"                                 name="mnu_description"                                 id="mnu_description"                                 rows="3"                                 [(ngModel)]="menu.mnu_description"></textarea>                        </div>                    </div>                </div>            </div>        </fieldset>        <br>        <fieldset>            <legend><i class="fas fa-toggle-on"></i> &nbsp; Configuración y Visibilidad</legend>            <div class="container-fluid">                <div class="row">                                        <div class="col-12 col-md-3">                        <div class="form-group">                            <label for="mnu_itemactive" class="bmd-label-floating">Item visible en navegación</label>                            <input                                 type="checkbox"                                 class="form-control"                                 id="mnu_itemactive"                                 name="mnu_itemactive"                                 [(ngModel)]="menu.mnu_itemactive">                        </div>                    </div>                    <div class="col-12 col-md-3">                        <div class="form-group">                            <label for="mnu_active" class="bmd-label-floating">Habilitado / Activo</label>                            <input                                 type="checkbox"                                 class="form-control"                                 id="mnu_active"                                 name="mnu_active"                                 [(ngModel)]="menu.mnu_active">                        </div>                    </div>                    <div class="col-12 col-md-3">                        <div class="form-group">                            <label for="mnu_showifcompanyactive" class="bmd-label-floating">Requiere empresa activa</label>                            <input                                 type="checkbox"                                 class="form-control"                                 id="mnu_showifcompanyactive"                                 name="mnu_showifcompanyactive"                                 [(ngModel)]="menu.mnu_showifcompanyactive">                        </div>                    </div>                    <div class="col-12 col-md-3">                        <div class="form-group">                            <label for="mnu_showondashboard" class="bmd-label-floating">Mostrar en Dashboard</label>                            <input                                 type="checkbox"                                 class="form-control"                                 id="mnu_showondashboard"                                 name="mnu_showondashboard"                                 [(ngModel)]="menu.mnu_showondashboard">                        </div>                    </div>                </div>            </div>        </fieldset>        <p class="text-center" style="margin-top: 40px;">            @if(menu.mnu_uuid === "new") {                <button                     type="reset"                     class="btn btn-raised btn-secondary btn-sm"                    (click)="menuInit()"                    >                    <i class="fas fa-paint-roller"></i> &nbsp; LIMPIAR                </button>                &nbsp; &nbsp;                <button                     type="submit"                     class="btn btn-raised btn-info btn-sm"                    [disabled]="isLoading || formMenu.invalid"                    >                    @if(isLoading) {                        <span class="spinner spinner-sm me-2"></span>                        <span>Procesando...</span>                    } @else {                        <i class="far fa-save"></i> &nbsp; GUARDAR                    }                </button>            } @else {                <button                     type="submit"                     class="btn btn-raised btn-success btn-sm"                    [disabled]="isLoading || formMenu.invalid"                    >                    @if(isLoading) {                        <span class="spinner spinner-sm me-2"></span>                        <span>Procesando...</span>                    } @else {                        <i class="fas fa-sync-alt"></i> &nbsp; ACTUALIZAR                    }                </button>            }        </p>    </form></div></div>'
+    var COMPONENTS = [{'name': 'AddressComponent', 'selector': 'app-address'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'ApplicationLayoutComponent', 'selector': 'app-application-layout'},{'name': 'AuthLayoutComponent', 'selector': 'app-auth-layout'},{'name': 'CameraComponent', 'selector': 'app-camera'},{'name': 'CompanyProfileComponent', 'selector': 'app-company-profile'},{'name': 'CompanySettingsComponent', 'selector': 'app-company-settings'},{'name': 'CustomerComponent', 'selector': 'app-customer'},{'name': 'CustomerLayoutComponent', 'selector': 'app-customer-layout'},{'name': 'CustomersComponent', 'selector': 'app-customers'},{'name': 'CustomersOrderComponent', 'selector': 'app-customers-order'},{'name': 'CustomerWorksComponent', 'selector': 'app-customer-works'},{'name': 'CustomerWorksComponent', 'selector': 'app-customer-works'},{'name': 'DashboardComponent', 'selector': 'app-dashboard'},{'name': 'DynamicTableComponent', 'selector': 'app-dynamic-table'},{'name': 'HeaderComponent', 'selector': 'app-header'},{'name': 'ImageComponent', 'selector': 'app-image'},{'name': 'ItemComponent', 'selector': 'app-item'},{'name': 'ItemsComponent', 'selector': 'app-items'},{'name': 'LoginComponent', 'selector': 'app-login'},{'name': 'MapPickerComponent', 'selector': 'app-map-picker'},{'name': 'MapWorksComponent', 'selector': 'app-map-works'},{'name': 'MassiveWorksComponent', 'selector': 'app-massive-works'},{'name': 'MenuItemComponent', 'selector': 'app-menu-item'},{'name': 'MenuItemsComponent', 'selector': 'app-menu-items'},{'name': 'MetricsTypesComponent', 'selector': 'app-metrics-types'},{'name': 'MetricTypeComponent', 'selector': 'app-metric-type'},{'name': 'ModelItemComponent', 'selector': 'app-model-item'},{'name': 'ModelsItemsComponent', 'selector': 'app-models-items'},{'name': 'MultiStepComponent', 'selector': 'app-multi-step'},{'name': 'NavBarComponent', 'selector': 'app-nav-bar'},{'name': 'NoCompanyComponent', 'selector': 'app-no-company'},{'name': 'PageNavTabsComponent', 'selector': 'app-page-nav-tabs'},{'name': 'PaginationComponent', 'selector': 'app-pagination'},{'name': 'PendingWorksComponent', 'selector': 'app-pending-works'},{'name': 'PermissionComponent', 'selector': 'app-permission'},{'name': 'PermissionsComponent', 'selector': 'app-permissions'},{'name': 'ResourceModuleComponent', 'selector': 'app-resource-module'},{'name': 'ResourcesModulesComponent', 'selector': 'app-resources-modules'},{'name': 'RolPermissionComponent', 'selector': 'app-rol-permission'},{'name': 'RolPermissionsComponent', 'selector': 'app-rol-permissions'},{'name': 'RouteComponent', 'selector': 'app-route'},{'name': 'RoutesComponent', 'selector': 'app-routes'},{'name': 'SideBarComponent', 'selector': 'app-side-bar'},{'name': 'SsoCallbackComponent', 'selector': 'app-sso-callback'},{'name': 'UpdateNotificationComponent', 'selector': 'app-update-notification'},{'name': 'UserComponent', 'selector': 'app-user'},{'name': 'UserComponent', 'selector': 'app-user'},{'name': 'UserLayoutComponent', 'selector': 'app-user-layout'},{'name': 'UserRolesCompanySettingsComponent', 'selector': 'app-user-roles-company-settings'},{'name': 'UsersComponent', 'selector': 'app-users'},{'name': 'UserWorksComponent', 'selector': 'app-user-works'},{'name': 'WorkComponent', 'selector': 'app-work'},{'name': 'WorkScheduleComponent', 'selector': 'app-work-schedule'},{'name': 'WorksComponent', 'selector': 'app-works'},{'name': 'WorkSheetComponent', 'selector': 'app-work-sheet'},{'name': 'WorkSheetViewComponent', 'selector': 'app-work-sheet-view'},{'name': 'WorksOrderComponent', 'selector': 'app-works-order'}];
+    var DIRECTIVES = [{'name': 'HasPermissionDirective', 'selector': '[appHasPermission]'}];
+    var ACTUAL_COMPONENT = {'name': 'MenuItemComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> comparación de resultados "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No hay resultados que coincidan "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          
+<div class="compodoc-lang-container">
+  <select id="compodoc-lang-select" aria-label="Seleccionar idioma / Select language / Selecionar idioma">
+    <option value="es" selected>🇪🇸 Español</option><option value="en" >🇺🇸 English</option><option value="pt" >🇧🇷 Português</option>
+  </select>
+</div>
+
+<label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'MenuItemComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    
+<!-- ATSworks Compodoc Language Switcher Script -->
+<script id="compodoc-lang-select-script">
+(function() {
+  var currentLang = "es";
+  var additionalMap = {"01.-autenticación-y-control-de-acceso.html":{"es":"01.-autenticación-y-control-de-acceso.html","en":"01.-authentication-and-access-control.html","pt":"01.-autenticação-e-controle-de-acesso.html"},"01.-authentication-and-access-control.html":{"es":"01.-autenticación-y-control-de-acceso.html","en":"01.-authentication-and-access-control.html","pt":"01.-autenticação-e-controle-de-acesso.html"},"01.-autenticação-e-controle-de-acesso.html":{"es":"01.-autenticación-y-control-de-acceso.html","en":"01.-authentication-and-access-control.html","pt":"01.-autenticação-e-controle-de-acesso.html"},"02.-dashboard-y-métricas-en-tiempo-real.html":{"es":"02.-dashboard-y-métricas-en-tiempo-real.html","en":"02.-dashboard-and-real-time-metrics.html","pt":"02.-dashboard-e-métricas-em-tempo-real.html"},"02.-dashboard-and-real-time-metrics.html":{"es":"02.-dashboard-y-métricas-en-tiempo-real.html","en":"02.-dashboard-and-real-time-metrics.html","pt":"02.-dashboard-e-métricas-em-tempo-real.html"},"02.-dashboard-e-métricas-em-tempo-real.html":{"es":"02.-dashboard-y-métricas-en-tiempo-real.html","en":"02.-dashboard-and-real-time-metrics.html","pt":"02.-dashboard-e-métricas-em-tempo-real.html"},"03.-gestión-integral-de-órdenes-de-trabajo.html":{"es":"03.-gestión-integral-de-órdenes-de-trabajo.html","en":"03.-comprehensive-work-orders-management.html","pt":"03.-gestão-integral-de-ordens-de-serviço.html"},"03.-comprehensive-work-orders-management.html":{"es":"03.-gestión-integral-de-órdenes-de-trabajo.html","en":"03.-comprehensive-work-orders-management.html","pt":"03.-gestão-integral-de-ordens-de-serviço.html"},"03.-gestão-integral-de-ordens-de-serviço.html":{"es":"03.-gestión-integral-de-órdenes-de-trabajo.html","en":"03.-comprehensive-work-orders-management.html","pt":"03.-gestão-integral-de-ordens-de-serviço.html"},"04.-hoja-de-trabajo-y-operaciones-de-campo.html":{"es":"04.-hoja-de-trabajo-y-operaciones-de-campo.html","en":"04.-field-worksheet-and-mobile-operations.html","pt":"04.-folha-de-trabalho-e-operações-de-campo.html"},"04.-field-worksheet-and-mobile-operations.html":{"es":"04.-hoja-de-trabajo-y-operaciones-de-campo.html","en":"04.-field-worksheet-and-mobile-operations.html","pt":"04.-folha-de-trabalho-e-operações-de-campo.html"},"04.-folha-de-trabalho-e-operações-de-campo.html":{"es":"04.-hoja-de-trabajo-y-operaciones-de-campo.html","en":"04.-field-worksheet-and-mobile-operations.html","pt":"04.-folha-de-trabalho-e-operações-de-campo.html"},"05.-mapa-interactivo-y-ruteo-geográfico.html":{"es":"05.-mapa-interactivo-y-ruteo-geográfico.html","en":"05.-interactive-map-and-geographic-routing.html","pt":"05.-mapa-interativo-e-roteamento-geográfico.html"},"05.-interactive-map-and-geographic-routing.html":{"es":"05.-mapa-interactivo-y-ruteo-geográfico.html","en":"05.-interactive-map-and-geographic-routing.html","pt":"05.-mapa-interativo-e-roteamento-geográfico.html"},"05.-mapa-interativo-e-roteamento-geográfico.html":{"es":"05.-mapa-interactivo-y-ruteo-geográfico.html","en":"05.-interactive-map-and-geographic-routing.html","pt":"05.-mapa-interativo-e-roteamento-geográfico.html"},"06.-clientes,-direcciones-y-recorridos.html":{"es":"06.-clientes,-direcciones-y-recorridos.html","en":"06.-customers,-addresses-and-routes.html","pt":"06.-clientes,-endereços-e-rotas.html"},"06.-customers,-addresses-and-routes.html":{"es":"06.-clientes,-direcciones-y-recorridos.html","en":"06.-customers,-addresses-and-routes.html","pt":"06.-clientes,-endereços-e-rotas.html"},"06.-clientes,-endereços-e-rotas.html":{"es":"06.-clientes,-direcciones-y-recorridos.html","en":"06.-customers,-addresses-and-routes.html","pt":"06.-clientes,-endereços-e-rotas.html"},"07.-portal-de-autoservicio-para-clientes.html":{"es":"07.-portal-de-autoservicio-para-clientes.html","en":"07.-customer-self-service-portal.html","pt":"07.-portal-de-autoatendimento-do-cliente.html"},"07.-customer-self-service-portal.html":{"es":"07.-portal-de-autoservicio-para-clientes.html","en":"07.-customer-self-service-portal.html","pt":"07.-portal-de-autoatendimento-do-cliente.html"},"07.-portal-de-autoatendimento-do-cliente.html":{"es":"07.-portal-de-autoservicio-para-clientes.html","en":"07.-customer-self-service-portal.html","pt":"07.-portal-de-autoatendimento-do-cliente.html"},"08.-administración-del-sistema-y-seguridad.html":{"es":"08.-administración-del-sistema-y-seguridad.html","en":"08.-system-administration-and-security.html","pt":"08.-administração-do-sistema-e-segurança.html"},"08.-system-administration-and-security.html":{"es":"08.-administración-del-sistema-y-seguridad.html","en":"08.-system-administration-and-security.html","pt":"08.-administração-do-sistema-e-segurança.html"},"08.-administração-do-sistema-e-segurança.html":{"es":"08.-administración-del-sistema-y-seguridad.html","en":"08.-system-administration-and-security.html","pt":"08.-administração-do-sistema-e-segurança.html"}};
+
+  function initLangSwitcher() {
+    var select = document.getElementById('compodoc-lang-select');
+    if (!select) return;
+
+    select.value = currentLang;
+    select.addEventListener('change', function() {
+      var targetLang = this.value;
+      if (targetLang === currentLang) return;
+
+      try {
+        localStorage.setItem('compodoc_preferred_lang', targetLang);
+      } catch(e) {}
+
+      var depth = (typeof COMPODOC_CURRENT_PAGE_DEPTH !== 'undefined') ? COMPODOC_CURRENT_PAGE_DEPTH : 0;
+      var pathToRoot = '';
+      for (var i = 0; i < depth; i++) {
+        pathToRoot += '../';
+      }
+
+      var currentUrl = (typeof COMPODOC_CURRENT_PAGE_URL !== 'undefined') ? COMPODOC_CURRENT_PAGE_URL : 'index.html';
+      var targetUrl = currentUrl;
+
+      if (currentUrl.indexOf('additional-documentation/') === 0) {
+        var currentFilename = currentUrl.replace('additional-documentation/', '');
+        if (additionalMap && additionalMap[currentFilename] && additionalMap[currentFilename][targetLang]) {
+          targetUrl = 'additional-documentation/' + additionalMap[currentFilename][targetLang];
+        }
+      }
+
+      var newLocation = pathToRoot + '../' + targetLang + '/' + targetUrl;
+      window.location.href = newLocation;
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initLangSwitcher);
+  } else {
+    initLangSwitcher();
+  }
+})();
+</script>
+
+</body>
+</html>

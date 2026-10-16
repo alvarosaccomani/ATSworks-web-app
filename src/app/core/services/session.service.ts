@@ -1,13 +1,25 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 
+/**
+ * @description Estructura de datos que encapsula el estado de autenticación y contexto de sesión del usuario.
+ */
 export interface SessionData {
+  /** Identidad y perfil del usuario autenticado. */
   identity?: any;
+  /** Datos de la empresa / tenant activo seleccionado. */
   company?: any;
+  /** Token JWT Bearer emitido por el backend. */
   token?: string;
+  /** Catálogo de ítems y rubros asignados a la empresa activa. */
   companyItems?: any[];
 }
 
+/**
+ * @description Servicio central de administración de la sesión de usuario y persistencia en LocalStorage.
+ * Administra el token de autenticación JWT, perfil del usuario actual, empresa activa y emite
+ * cambios de estado a través del observable reactivo `session$`.
+ */
 @Injectable({
   providedIn: 'root'
 })

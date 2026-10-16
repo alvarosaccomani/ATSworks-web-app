@@ -29,6 +29,12 @@ import { WorksDetailsService } from '../../../core/services/works-details.servic
 import { ConnectionService } from '../../../core/services/connection.service';
 import { PouchdbService } from '../../../core/services/pouchdb.service';
 
+/**
+ * @description Componente de formulario ABM (Alta, Baja y Modificación) para la creación y edición de Órdenes de Trabajo.
+ * Gestiona la selección de modalidad de cliente (fijo o eventual), asignación de recorridos/zonas logísticas,
+ * selección de sucursales/direcciones, vinculación de rubros/modelos de ítem con instanciación de tablas dinámicas
+ * (`DynamicTableComponent`) y asignación concurrente de hasta 4 operarios técnicos.
+ */
 @Component({
   selector: 'app-work',
   standalone: true,

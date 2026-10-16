@@ -7,6 +7,12 @@ import { WorkResults } from '../interfaces/work';
 import { ConnectionService } from './connection.service';
 import { PouchdbService } from './pouchdb.service';
 
+/**
+ * @description Servicio principal de gestión de Órdenes de Trabajo (OT).
+ * Centraliza las operaciones CRUD contra el backend de la API y proporciona soporte híbrido
+ * online/offline sincronizando las órdenes locales mediante `PouchdbService` y evaluando la conectividad
+ * en tiempo real a través de `ConnectionService`.
+ */
 @Injectable({
   providedIn: 'root'
 })
@@ -18,6 +24,20 @@ export class WorksService {
     private _pouchdbService: PouchdbService
   ) { }
 
+  /**
+   * @description Obtiene el listado general paginado y filtrado de órdenes de trabajo para una empresa dada.
+   * 
+   * @param cmp_uuid Identificador UUID de la empresa.
+   * @param wrk_dateFrom Fecha de inicio para el rango de búsqueda (opcional).
+   * @param wrk_dateTo Fecha final para el rango de búsqueda (opcional).
+   * @param wrk_fullname Filtro de texto por nombre o razón social del cliente (opcional).
+   * @param wrks_uuid Identificador UUID del estado de trabajo a filtrar (opcional).
+   * @param page Número de página solicitada (opcional).
+   * @param perPage Cantidad de registros por página (opcional).
+   * @param field_order Campo de la entidad por el cual ordenar los resultados (opcional).
+   * @param wrk_orderby Dirección del ordenamiento: 'ASC' o 'DESC' (opcional).
+   * @returns {Observable<WorkResults>} Flujo observable con la respuesta paginada y colección de trabajos.
+   */
   public getWorks(cmp_uuid: string, wrk_dateFrom?: string, wrk_dateTo?: string, wrk_fullname?: string, wrks_uuid?: string, page?: number, perPage?: number, field_order?: string, wrk_orderby?: string): Observable<WorkResults> {
     const headers = new HttpHeaders().set('content-type', 'application/json');
 

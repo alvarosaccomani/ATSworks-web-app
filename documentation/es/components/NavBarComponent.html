@@ -1,0 +1,1814 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>atsworks-web-app documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    
+<!-- ATSworks Compodoc Language Switcher Styles -->
+<style id="compodoc-lang-select-styles">
+  .compodoc-lang-container {
+    position: fixed;
+    top: 12px;
+    right: 65px;
+    z-index: 10001;
+    display: inline-flex;
+    align-items: center;
+  }
+  #compodoc-lang-select {
+    background: #ffffff;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+    outline: none;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  #compodoc-lang-select:hover {
+    border-color: #94a3b8;
+  }
+  body.dark #compodoc-lang-select {
+    background: #1e293b;
+    color: #f8fafc;
+    border: 1px solid #475569;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+  }
+  body.dark #compodoc-lang-select:hover {
+    border-color: #64748b;
+  }
+  @media (max-width: 768px) {
+    .compodoc-lang-container {
+      top: 9px;
+      right: 48px;
+    }
+    #compodoc-lang-select {
+      font-size: 11px;
+      padding: 2px 6px;
+    }
+  }
+</style>
+
+</head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">atsworks-web-app documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Escribe para buscar">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Componentes</li>
+  <li class="breadcrumb-item"
+  >
+  NavBarComponent</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/shared/components/nav-bar/nav-bar.component.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" class="nav-link"
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+
+
+    <p class="comment">
+        <h3>Implementa</h3>
+    </p>
+    <p class="comment">
+                    <code><a href="https://angular.dev/api/core/OnInit" target="_blank" >OnInit</a></code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Meta datos</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-nav-bar</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                        <div>        <code><a href="https://angular.dev/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/router/RouterLink" target="_blank" >RouterLink</a></code>
+</div>
+                        <div>    <code>NzSelectModule</code>
+</div>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./nav-bar.component.scss</code></td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./nav-bar.component.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./nav-bar.component.scss</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+        <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="../components/ApplicationLayoutComponent.html" target="_self" >ApplicationLayoutComponent</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../components/CustomerLayoutComponent.html" target="_self" >CustomerLayoutComponent</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../components/UserLayoutComponent.html" target="_self" >UserLayoutComponent</a></code>
+                                </li>
+                        </ul>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="https://angular.dev/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/router/RouterLink" target="_blank" >RouterLink</a></code>
+                                </li>
+                                <li>
+                                        <code>NzSelectModule</code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/core/OnInit" target="_blank" >OnInit</a></code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+</div>
+
+    <div class="tab-pane fade " id="api">    <section data-compodoc="block-index">
+    <h3 id="index">Índice</h3>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Propiedades</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#company" >company</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#companyItems$" >companyItems$</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#hasMultipleContexts" >hasMultipleContexts</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#isCustomer" >isCustomer</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#selectedCompany" >selectedCompany</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#userRolesCompany" >userRolesCompany</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#userRolesCompany$" >userRolesCompany$</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Métodos</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#checkIsCustomer" >checkIsCustomer</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#groupByCompany" >groupByCompany</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#hasAdminRole" >hasAdminRole</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#onCompanyChange" >onCompanyChange</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#showCloseNavBar" >showCloseNavBar</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Entradas</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">I</span><a href="#identity" >identity</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+
+
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Accesorios</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--accessor" aria-hidden="true">A</span>
+                                <a href="#currentContext" >currentContext</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(_router: <a href="https://angular.dev/api/router/Router" target="_blank">Router</a>, _route: <a href="../injectables/RouteService.html" target="_self">RouteService</a>, _sessionService: <a href="../injectables/SessionService.html" target="_self">SessionService</a>, _sharedDataService: <a href="../injectables/SharedDataService.html" target="_self">SharedDataService</a>, _messageService: <a href="../injectables/MessageService.html" target="_self">MessageService</a>, _menuService: <a href="../injectables/MenuService.html" target="_self">MenuService</a>, _userRolesCompanyService: <a href="../injectables/UserRolesCompanyService.html" target="_self">UserRolesCompanyService</a>, _companyItemsService: <a href="../injectables/CompanyItemsService.html" target="_self">CompanyItemsService</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Definido en <a href="" data-line="43" class="link-to-prism">src/app/shared/components/nav-bar/nav-bar.component.ts:43</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parámetros :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Nombre</td>
+                                                    <td>Tipo</td>
+                                                <td>Opcional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>_router</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.dev/api/router/Router" target="_blank" >Router</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>_route</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/RouteService.html" target="_self" >RouteService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>_sessionService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/SessionService.html" target="_self" >SessionService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>_sharedDataService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/SharedDataService.html" target="_self" >SharedDataService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>_messageService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/MessageService.html" target="_self" >MessageService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>_menuService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/MenuService.html" target="_self" >MenuService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>_userRolesCompanyService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/UserRolesCompanyService.html" target="_self" >UserRolesCompanyService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>_companyItemsService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/CompanyItemsService.html" target="_self" >CompanyItemsService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+    <section data-compodoc="block-inputs">
+    <h3 id="inputs">Entradas</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="identity"></a>
+                        <b>identity</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="../interfaces/UserInterface.html" target="_self" >UserInterface</a></code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Definido en <a href="" data-line="33" class="link-to-prism">src/app/shared/components/nav-bar/nav-bar.component.ts:33</a></div>
+                            </td>
+                        </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Métodos
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="checkIsCustomer"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>checkIsCustomer</b></span>
+                        <a href="#checkIsCustomer"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>checkIsCustomer()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido en <a href="" data-line="123"
+                                    class="link-to-prism">src/app/shared/components/nav-bar/nav-bar.component.ts:123</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Devuelve : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="groupByCompany"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>groupByCompany</b></span>
+                        <a href="#groupByCompany"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>groupByCompany(data: any[])</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido en <a href="" data-line="150"
+                                    class="link-to-prism">src/app/shared/components/nav-bar/nav-bar.component.ts:150</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parámetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nombre</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>data</td>
+                                            <td>
+                                                        <code>any[]</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Devuelve : </b>    <code>any[]</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="hasAdminRole"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>hasAdminRole</b></span>
+                        <a href="#hasAdminRole"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>hasAdminRole()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido en <a href="" data-line="138"
+                                    class="link-to-prism">src/app/shared/components/nav-bar/nav-bar.component.ts:138</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Devuelve : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido en <a href="" data-line="56"
+                                    class="link-to-prism">src/app/shared/components/nav-bar/nav-bar.component.ts:56</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Devuelve : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onCompanyChange"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>onCompanyChange</b></span>
+                        <a href="#onCompanyChange"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>onCompanyChange(event: string | Event)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido en <a href="" data-line="174"
+                                    class="link-to-prism">src/app/shared/components/nav-bar/nav-bar.component.ts:174</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parámetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nombre</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                        <code>string | Event</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Devuelve : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="showCloseNavBar"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>showCloseNavBar</b></span>
+                        <a href="#showCloseNavBar"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>showCloseNavBar()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido en <a href="" data-line="146"
+                                    class="link-to-prism">src/app/shared/components/nav-bar/nav-bar.component.ts:146</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Devuelve : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Propiedades
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="company"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>company</b></span>
+                        <a href="#company"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido en <a href="" data-line="34" class="link-to-prism">src/app/shared/components/nav-bar/nav-bar.component.ts:34</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="companyItems$"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>companyItems$</b></span>
+                        <a href="#companyItems$"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>    <code>Observable&lt;CompanyItemResults&gt;</code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido en <a href="" data-line="38" class="link-to-prism">src/app/shared/components/nav-bar/nav-bar.component.ts:38</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="hasMultipleContexts"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>hasMultipleContexts</b></span>
+                        <a href="#hasMultipleContexts"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor por defecto : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido en <a href="" data-line="40" class="link-to-prism">src/app/shared/components/nav-bar/nav-bar.component.ts:40</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isCustomer"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>isCustomer</b></span>
+                        <a href="#isCustomer"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor por defecto : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido en <a href="" data-line="39" class="link-to-prism">src/app/shared/components/nav-bar/nav-bar.component.ts:39</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selectedCompany"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>selectedCompany</b></span>
+                        <a href="#selectedCompany"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido en <a href="" data-line="35" class="link-to-prism">src/app/shared/components/nav-bar/nav-bar.component.ts:35</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="userRolesCompany"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>userRolesCompany</b></span>
+                        <a href="#userRolesCompany"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido en <a href="" data-line="37" class="link-to-prism">src/app/shared/components/nav-bar/nav-bar.component.ts:37</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="userRolesCompany$"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>userRolesCompany$</b></span>
+                        <a href="#userRolesCompany$"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>    <code>Observable&lt;UserRolCompanyResults&gt;</code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido en <a href="" data-line="36" class="link-to-prism">src/app/shared/components/nav-bar/nav-bar.component.ts:36</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-accessors">
+    <h3 id="accessors">
+        Accesorios
+    </h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="currentContext"></a>
+                        <span class="name"><b>currentContext</b><a href="#currentContext"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>currentContext()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Definido en <a href="" data-line="41" class="link-to-prism">src/app/shared/components/nav-bar/nav-bar.component.ts:41</a></div>
+                                </td>
+                            </tr>
+
+            </tbody>
+        </table>
+</section>
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, OnInit, Input } from &#x27;@angular/core&#x27;;
+import { Router, RouterLink } from &#x27;@angular/router&#x27;;
+import { FormsModule } from &#x27;@angular/forms&#x27;;
+import { Observable } from &#x27;rxjs&#x27;;
+import { UserInterface } from &#x27;../../../core/interfaces/user&#x27;;
+import { UserRolesCompanyService } from &#x27;../../../core/services/user-roles-company.service&#x27;;
+import { UserRolCompanyResults } from &#x27;../../../core/interfaces/user-rol-company&#x27;;
+import { CompanyItemResults } from &#x27;../../../core/interfaces/company-item&#x27;;
+import { RouteService } from &#x27;../../../core/services/route.service&#x27;;
+import { SessionService } from &#x27;../../../core/services/session.service&#x27;;
+import { SharedDataService } from &#x27;../../../core/services/shared-data.service&#x27;;
+import { MenuService } from &#x27;../../../core/services/menu.service&#x27;;
+import { MessageService } from &#x27;../../../core/services/message.service&#x27;;
+import { CompanyItemsService } from &#x27;../../../core/services/company-items.service&#x27;;
+import { NzSelectModule } from &#x27;ng-zorro-antd/select&#x27;;
+
+
+declare var $:any;
+
+@Component({
+  selector: &#x27;app-nav-bar&#x27;,
+  imports: [
+    FormsModule,
+    RouterLink,
+    NzSelectModule
+
+  ],
+  templateUrl: &#x27;./nav-bar.component.html&#x27;,
+  styleUrl: &#x27;./nav-bar.component.scss&#x27;
+})
+export class NavBarComponent implements OnInit {
+
+  @Input() identity!: UserInterface;
+  public company!: any;
+  public selectedCompany!: any;
+  public userRolesCompany$!: Observable&lt;UserRolCompanyResults&gt;;
+  public userRolesCompany!: any;
+  public companyItems$!: Observable&lt;CompanyItemResults&gt;;
+  public isCustomer: boolean &#x3D; false;
+  public hasMultipleContexts: boolean &#x3D; false;
+  public get currentContext(): &#x27;admin&#x27; | &#x27;customer&#x27; {
+    return this._router.url.includes(&#x27;/customer&#x27;) ? &#x27;customer&#x27; : &#x27;admin&#x27;;
+  }
+
+  constructor(
+    private _router: Router,
+    private _route: RouteService,
+    private _sessionService: SessionService,
+    private _sharedDataService: SharedDataService,
+    private _messageService: MessageService,
+    private _menuService: MenuService,
+    private _userRolesCompanyService: UserRolesCompanyService,
+    private _companyItemsService: CompanyItemsService
+  ) { }
+
+  ngOnInit(): void {
+    /*  Exit system buttom */
+    $(&#x27;.btn-exit-system&#x27;).on(&#x27;click&#x27;, (e: any) &#x3D;&gt; {
+      e.preventDefault();
+      this._messageService.showCustomMessage({
+          title: &quot;¿Estás seguro de cerrar la sesión?&quot;,
+          type: &quot;question&quot;,
+          text: &quot;Estás a punto de cerrar la sesión y salir del sistema.&quot;,
+          showCancelButton: true,
+          confirmButtonColor: &#x27;#3085d6&#x27;,
+          cancelButtonColor: &#x27;#d33&#x27;,
+          confirmButtonText: &quot;Sí, cerrar sesión&quot;,
+          cancelButtonText: &quot;Cancelar&quot;
+        },
+        (result: any) &#x3D;&gt; {
+          if (result.value) {
+            localStorage.clear();
+            this._router.navigate([&#x27;/auth/login&#x27;]);
+          }
+        }
+      );
+    });
+
+    if(this.identity) {
+      this.userRolesCompany$ &#x3D; this._userRolesCompanyService.getUserRolesCompanyByUser(this.identity.usr_uuid!);
+      this.userRolesCompany$.subscribe((userRolesCompany: any) &#x3D;&gt; {
+        this.userRolesCompany &#x3D; this.groupByCompany(userRolesCompany.data);
+        if(this.userRolesCompany.length &#x3D;&#x3D;&#x3D; 1) {
+          this.company &#x3D; this.userRolesCompany[0];
+          this.selectedCompany &#x3D; this.company.cmp_uuid;
+          this._sessionService.setCompany(JSON.stringify(this.company));
+          this.checkIsCustomer();
+        }
+        //Obtengo Company Items
+        this.companyItems$ &#x3D; this._companyItemsService.getCompanyItems(userRolesCompany.data[0].cmp.cmp_uuid!);
+        this.companyItems$.subscribe((companyItems: any) &#x3D;&gt; {
+          this._sessionService.setCompanyItems(companyItems.data);
+        });
+
+        if(!this.selectedCompany) {
+          this._router.navigate([&#x27;/admin/user/no-company&#x27;]);
+        } else {
+          // Inicializar el menú con los datos del usuario
+          this._menuService.initialize(
+            this.userRolesCompany[0].roles.map((item: any) &#x3D;&gt; item.rol_name),
+            this.selectedCompany
+          );
+          
+          if(this._route.getCurrentRoute() &#x3D;&#x3D;&#x3D; &#x27;/admin/user/dashboard&#x27; || this._route.getCurrentRoute() &#x3D;&#x3D;&#x3D; &#x27;/admin/user/no-company&#x27;) {
+            if (this.isCustomer &amp;&amp; !this.hasAdminRole()) {
+              this._router.navigate([&#x27;/customer/customer-works&#x27;]);
+            } else {
+              this._router.navigate([&#x27;/admin/user/dashboard&#x27;]);
+            }
+          }
+        }
+      });
+    }
+
+    this.company &#x3D; this._sessionService.getCompany();
+    if(this.company) {
+      this.selectedCompany &#x3D; this.company.cmp_uuid;
+      this._sharedDataService.setSelectedCompany(this.company);
+      this.checkIsCustomer();
+    }
+  }
+
+  private checkIsCustomer(): void {
+    if (this.company &amp;&amp; this.company.roles) {
+      const roles &#x3D; this.company.roles.map((r: any) &#x3D;&gt; r.rol_name.toLowerCase());
+      
+      this.isCustomer &#x3D; roles.some((r: string) &#x3D;&gt; r.includes(&#x27;client&#x27;) || r.includes(&#x27;cliente&#x27;));
+      
+      const hasAdmin &#x3D; roles.some((r: string) &#x3D;&gt; !r.includes(&#x27;client&#x27;) &amp;&amp; !r.includes(&#x27;cliente&#x27;));
+      
+      this.hasMultipleContexts &#x3D; this.isCustomer &amp;&amp; hasAdmin;
+    } else {
+      this.isCustomer &#x3D; false;
+      this.hasMultipleContexts &#x3D; false;
+    }
+  }
+
+  public hasAdminRole(): boolean {
+    if (!this.company || !this.company.roles) return false;
+    return this.company.roles.some((r: any) &#x3D;&gt; {
+      const name &#x3D; r.rol_name.toLowerCase();
+      return !name.includes(&#x27;client&#x27;) &amp;&amp; !name.includes(&#x27;cliente&#x27;);
+    });
+  }
+
+  public showCloseNavBar(): void {
+    this._sharedDataService.toggleSidebarVisibility();
+  }
+
+  public groupByCompany(data: any[]): any[] {
+    const grouped &#x3D; new Map();
+
+    data.forEach((item) &#x3D;&gt; {
+      const cmpUuid &#x3D; item.cmp.cmp_uuid;
+
+      if (!grouped.has(cmpUuid)) {
+        grouped.set(cmpUuid, {
+          cmp_uuid: item.cmp.cmp_uuid,
+          cmp_name: item.cmp.cmp_name,
+          roles: [],
+        });
+      }
+
+      grouped.get(cmpUuid).roles.push({
+        rol_uuid: item.rol.rol_uuid,
+        rol_name: item.rol.rol_name,
+        rolpers: item.rolpers.map((e: any) &#x3D;&gt; e.per.per_slug)
+      });
+    });
+
+    return Array.from(grouped.values());
+  }
+
+  public onCompanyChange(event: string | Event): void {
+    const selectedValue &#x3D; typeof event &#x3D;&#x3D;&#x3D; &#x27;string&#x27; ? event : (event.target as HTMLSelectElement).value;
+    const selectedCompany &#x3D; this.userRolesCompany.find(
+      (company: any) &#x3D;&gt; company.cmp_uuid &#x3D;&#x3D;&#x3D; selectedValue
+    );
+    if (selectedCompany) {
+      let company &#x3D; selectedCompany;
+      this._sessionService.setCompany(JSON.stringify(company));
+      
+      // Inicializar el menú con los datos del usuario
+      this._menuService.initialize(
+        company.roles.map((item: any) &#x3D;&gt; item.rol_name),
+        company.cmp_uuid
+      );
+
+      //Obtengo Company Items
+      this.companyItems$ &#x3D; this._companyItemsService.getCompanyItems(company.cmp_uuid!);
+      this.companyItems$.subscribe((companyItems: any) &#x3D;&gt; {
+        this._sessionService.setCompanyItems(companyItems.data);
+      });
+      this._sharedDataService.setSelectedCompany(selectedCompany);
+      this.checkIsCustomer();
+      
+      if (this.isCustomer &amp;&amp; !this.hasAdminRole()) {
+        this._router.navigate([&#x27;/customer/customer-works&#x27;]);
+      } else {
+        this._router.navigate([&#x27;/admin/user/dashboard&#x27;]);
+      }
+    }
+  }
+
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;nav class&#x3D;&quot;navbar-info-container&quot;&gt;
+    &lt;div class&#x3D;&quot;navbar-left&quot;&gt;
+    @if(currentContext &#x3D;&#x3D;&#x3D; &#x27;admin&#x27;) {
+        &lt;a class&#x3D;&quot;nav-icon-btn&quot; (click)&#x3D;&quot;showCloseNavBar()&quot; title&#x3D;&quot;Menú&quot;&gt;
+            &lt;i class&#x3D;&quot;fas fa-bars&quot;&gt;&lt;/i&gt;
+        &lt;/a&gt;
+    }
+    &lt;/div&gt;
+
+    &lt;div class&#x3D;&quot;navbar-right&quot;&gt;
+        @if(userRolesCompany) {
+            &lt;div class&#x3D;&quot;company-selector-wrapper&quot;&gt;
+                &lt;i class&#x3D;&quot;fas fa-building select-icon&quot;&gt;&lt;/i&gt;
+                &lt;nz-select 
+                    class&#x3D;&quot;select-rol-modern&quot; 
+                    [(ngModel)]&#x3D;&quot;selectedCompany&quot;
+                    (ngModelChange)&#x3D;&quot;onCompanyChange($event)&quot;
+                    nzShowSearch
+                    nzBorderless
+                    [nzPlaceHolder]&#x3D;&quot;&#x27;Seleccionar Empresa&#x27;&quot;&gt;
+                    @for(userRolCompany of userRolesCompany; track userRolCompany.rol_uuid) {
+                        @if(userRolCompany){
+                            &lt;nz-option [nzValue]&#x3D;&quot;userRolCompany.cmp_uuid&quot; [nzLabel]&#x3D;&quot;userRolCompany.cmp_name&quot;&gt;&lt;/nz-option&gt;
+                        }
+                    }
+                &lt;/nz-select&gt;
+            &lt;/div&gt;
+        }
+
+        @if(hasMultipleContexts) {
+            &lt;div class&#x3D;&quot;context-switcher&quot;&gt;
+                @if(currentContext &#x3D;&#x3D;&#x3D; &#x27;admin&#x27;) {
+                    &lt;a class&#x3D;&quot;nav-icon-btn switcher-btn&quot; routerLink&#x3D;&quot;/customer/customer-works&quot; title&#x3D;&quot;Cambiar a Vista Cliente&quot;&gt;
+                        &lt;i class&#x3D;&quot;fas fa-user-tag&quot;&gt;&lt;/i&gt;
+                        &lt;span class&#x3D;&quot;switcher-text&quot;&gt;Vista Cliente&lt;/span&gt;
+                    &lt;/a&gt;
+                } @else {
+                    &lt;a class&#x3D;&quot;nav-icon-btn switcher-btn&quot; routerLink&#x3D;&quot;/admin/user/dashboard&quot; title&#x3D;&quot;Cambiar a Vista Admin&quot;&gt;
+                        &lt;i class&#x3D;&quot;fas fa-user-shield&quot;&gt;&lt;/i&gt;
+                        &lt;span class&#x3D;&quot;switcher-text&quot;&gt;Vista Admin&lt;/span&gt;
+                    &lt;/a&gt;
+                }
+            &lt;/div&gt;
+        }
+
+        &lt;div class&#x3D;&quot;nav-actions&quot;&gt;
+            &lt;a class&#x3D;&quot;nav-icon-btn&quot; 
+               [routerLink]&#x3D;&quot;isCustomer &amp;&amp; !hasAdminRole() ? [&#x27;/customer/user&#x27;] : [&#x27;/admin/application/user&#x27;, identity.usr_uuid]&quot; 
+               title&#x3D;&quot;Configuración&quot;&gt;
+                &lt;i class&#x3D;&quot;fas fa-user-cog&quot;&gt;&lt;/i&gt;
+            &lt;/a&gt;
+            &lt;a href&#x3D;&quot;#&quot; class&#x3D;&quot;nav-icon-btn btn-exit-system logout-btn&quot; title&#x3D;&quot;Cerrar Sesión&quot;&gt;
+                &lt;i class&#x3D;&quot;fas fa-power-off&quot;&gt;&lt;/i&gt;
+            &lt;/a&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/nav&gt;</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./nav-bar.component.scss</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">.navbar-info-container {
+    height: 60px; // Aumentamos ligeramente el alto para un aire más premium
+    background-color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.5rem;
+    border-bottom: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    z-index: 100;
+}
+
+.navbar-left, .navbar-right {
+    display: flex;
+    align-items: center;
+}
+
+.navbar-right {
+    gap: 1.5rem;
+}
+
+.nav-icon-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 4px; // Cambiado de 50% a 4px
+    color: var(--accent-color);
+    font-size: 1.1rem;
+    transition: all 0.2s ease-in-out;
+    cursor: pointer;
+    text-decoration: none;
+
+    &amp;:hover {
+        background-color: rgba(37, 53, 86, 0.05);
+        color: var(--color-three);
+        transform: scale(1.05);
+    }
+
+    &amp;.logout-btn:hover {
+        background-color: rgba(236, 82, 82, 0.1);
+        color: var(--color-three);
+    }
+}
+
+.company-selector-wrapper {
+    display: flex;
+    align-items: center;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px; // Cambiado de 50px a 4px
+    padding: 0 0.75rem;
+    height: 40px;
+    transition: all 0.2s ease;
+
+    &amp;:hover {
+        border-color: var(--color-three);
+        background-color: #ffffff;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+
+
+    .select-icon {
+        color: #94a3b8;
+        font-size: 0.9rem;
+        margin-right: 0.75rem;
+        margin-top: 0.50rem;
+    }
+}
+
+.select-rol-modern {
+    border: none;
+    background: transparent;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--accent-color);
+    outline: none;
+    min-width: 180px;
+    cursor: pointer;
+
+    ::ng-deep {
+        .ant-select-selector {
+            background-color: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            height: 40px !important;
+            display: flex !important;
+            align-items: center !important;
+        }
+        .ant-select-selection-item, 
+        .ant-select-selection-placeholder {
+            color: var(--accent-color) !important;
+            font-weight: 500;
+            line-height: 40px !important;
+            display: flex !important;
+            align-items: center !important;
+        }
+        .ant-select-selection-search {
+            display: flex !important;
+            align-items: center !important;
+        }
+
+    }
+}
+
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border-left: 1px solid #e2e8f0;
+    padding-left: 1rem;
+}
+
+.context-switcher {
+    display: flex;
+    align-items: center;
+
+    .switcher-btn {
+        width: auto;
+        padding: 0 0.75rem;
+        gap: 8px;
+        background-color: #f1f5f9;
+        color: var(--color-three);
+        font-weight: 600;
+        font-size: 0.85rem;
+        border: 1px solid #e2e8f0;
+
+        &amp;:hover {
+            background-color: var(--color-three);
+            color: #ffffff;
+            border-color: var(--color-three);
+        }
+    }
+
+    .switcher-text {
+        display: inline;
+    }
+}
+
+// Mobile alignment
+@media (max-width: 768px) {
+    .navbar-info-container {
+        padding: 0 0.75rem;
+        height: 55px; // Ligeramente más compacto en móvil
+    }
+    
+    .navbar-right {
+        gap: 0.5rem; // Reducir separación general
+    }
+    
+    .company-selector-wrapper {
+        padding: 0 0.5rem;
+        max-width: 130px; // Evitar que empuje a los otros elementos
+        height: 36px;
+        
+        .select-icon {
+            margin-right: 0.4rem;
+        }
+    }
+    
+    .select-rol-modern {
+        min-width: 80px;
+        font-size: 0.8rem;
+        
+        ::ng-deep {
+            .ant-select-selector {
+                height: 36px !important;
+            }
+            .ant-select-selection-item, 
+            .ant-select-selection-placeholder {
+                line-height: 36px !important;
+            }
+        }
+    }
+
+    .context-switcher {
+        .switcher-btn {
+            width: 36px;
+            height: 36px;
+            padding: 0;
+            justify-content: center;
+        }
+        .switcher-text {
+            display: none !important; // Forzar para ganarle a la especificidad anidada
+        }
+    }
+
+    .nav-actions {
+        padding-left: 0.5rem;
+        gap: 0.25rem;
+        
+        .nav-icon-btn {
+            width: 36px;
+            height: 36px;
+        }
+    }
+}</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Leyenda</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Elemento Html</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Componente</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Elemento Html con directiva</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><nav class="navbar-info-container">    <div class="navbar-left">    @if(currentContext === \'admin\') {        <a class="nav-icon-btn" (click)="showCloseNavBar()" title="Menú">            <i class="fas fa-bars"></i>        </a>    }    </div>    <div class="navbar-right">        @if(userRolesCompany) {            <div class="company-selector-wrapper">                <i class="fas fa-building select-icon"></i>                <nz-select                     class="select-rol-modern"                     [(ngModel)]="selectedCompany"                    (ngModelChange)="onCompanyChange($event)"                    nzShowSearch                    nzBorderless                    [nzPlaceHolder]="\'Seleccionar Empresa\'">                    @for(userRolCompany of userRolesCompany; track userRolCompany.rol_uuid) {                        @if(userRolCompany){                            <nz-option [nzValue]="userRolCompany.cmp_uuid" [nzLabel]="userRolCompany.cmp_name"></nz-option>                        }                    }                </nz-select>            </div>        }        @if(hasMultipleContexts) {            <div class="context-switcher">                @if(currentContext === \'admin\') {                    <a class="nav-icon-btn switcher-btn" routerLink="/customer/customer-works" title="Cambiar a Vista Cliente">                        <i class="fas fa-user-tag"></i>                        <span class="switcher-text">Vista Cliente</span>                    </a>                } @else {                    <a class="nav-icon-btn switcher-btn" routerLink="/admin/user/dashboard" title="Cambiar a Vista Admin">                        <i class="fas fa-user-shield"></i>                        <span class="switcher-text">Vista Admin</span>                    </a>                }            </div>        }        <div class="nav-actions">            <a class="nav-icon-btn"                [routerLink]="isCustomer && !hasAdminRole() ? [\'/customer/user\'] : [\'/admin/application/user\', identity.usr_uuid]"                title="Configuración">                <i class="fas fa-user-cog"></i>            </a>            <a href="#" class="nav-icon-btn btn-exit-system logout-btn" title="Cerrar Sesión">                <i class="fas fa-power-off"></i>            </a>        </div>    </div></nav></div>'
+    var COMPONENTS = [{'name': 'AddressComponent', 'selector': 'app-address'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'ApplicationLayoutComponent', 'selector': 'app-application-layout'},{'name': 'AuthLayoutComponent', 'selector': 'app-auth-layout'},{'name': 'CameraComponent', 'selector': 'app-camera'},{'name': 'CompanyProfileComponent', 'selector': 'app-company-profile'},{'name': 'CompanySettingsComponent', 'selector': 'app-company-settings'},{'name': 'CustomerComponent', 'selector': 'app-customer'},{'name': 'CustomerLayoutComponent', 'selector': 'app-customer-layout'},{'name': 'CustomersComponent', 'selector': 'app-customers'},{'name': 'CustomersOrderComponent', 'selector': 'app-customers-order'},{'name': 'CustomerWorksComponent', 'selector': 'app-customer-works'},{'name': 'CustomerWorksComponent', 'selector': 'app-customer-works'},{'name': 'DashboardComponent', 'selector': 'app-dashboard'},{'name': 'DynamicTableComponent', 'selector': 'app-dynamic-table'},{'name': 'HeaderComponent', 'selector': 'app-header'},{'name': 'ImageComponent', 'selector': 'app-image'},{'name': 'ItemComponent', 'selector': 'app-item'},{'name': 'ItemsComponent', 'selector': 'app-items'},{'name': 'LoginComponent', 'selector': 'app-login'},{'name': 'MapPickerComponent', 'selector': 'app-map-picker'},{'name': 'MapWorksComponent', 'selector': 'app-map-works'},{'name': 'MassiveWorksComponent', 'selector': 'app-massive-works'},{'name': 'MenuItemComponent', 'selector': 'app-menu-item'},{'name': 'MenuItemsComponent', 'selector': 'app-menu-items'},{'name': 'MetricsTypesComponent', 'selector': 'app-metrics-types'},{'name': 'MetricTypeComponent', 'selector': 'app-metric-type'},{'name': 'ModelItemComponent', 'selector': 'app-model-item'},{'name': 'ModelsItemsComponent', 'selector': 'app-models-items'},{'name': 'MultiStepComponent', 'selector': 'app-multi-step'},{'name': 'NavBarComponent', 'selector': 'app-nav-bar'},{'name': 'NoCompanyComponent', 'selector': 'app-no-company'},{'name': 'PageNavTabsComponent', 'selector': 'app-page-nav-tabs'},{'name': 'PaginationComponent', 'selector': 'app-pagination'},{'name': 'PendingWorksComponent', 'selector': 'app-pending-works'},{'name': 'PermissionComponent', 'selector': 'app-permission'},{'name': 'PermissionsComponent', 'selector': 'app-permissions'},{'name': 'ResourceModuleComponent', 'selector': 'app-resource-module'},{'name': 'ResourcesModulesComponent', 'selector': 'app-resources-modules'},{'name': 'RolPermissionComponent', 'selector': 'app-rol-permission'},{'name': 'RolPermissionsComponent', 'selector': 'app-rol-permissions'},{'name': 'RouteComponent', 'selector': 'app-route'},{'name': 'RoutesComponent', 'selector': 'app-routes'},{'name': 'SideBarComponent', 'selector': 'app-side-bar'},{'name': 'SsoCallbackComponent', 'selector': 'app-sso-callback'},{'name': 'UpdateNotificationComponent', 'selector': 'app-update-notification'},{'name': 'UserComponent', 'selector': 'app-user'},{'name': 'UserComponent', 'selector': 'app-user'},{'name': 'UserLayoutComponent', 'selector': 'app-user-layout'},{'name': 'UserRolesCompanySettingsComponent', 'selector': 'app-user-roles-company-settings'},{'name': 'UsersComponent', 'selector': 'app-users'},{'name': 'UserWorksComponent', 'selector': 'app-user-works'},{'name': 'WorkComponent', 'selector': 'app-work'},{'name': 'WorkScheduleComponent', 'selector': 'app-work-schedule'},{'name': 'WorksComponent', 'selector': 'app-works'},{'name': 'WorkSheetComponent', 'selector': 'app-work-sheet'},{'name': 'WorkSheetViewComponent', 'selector': 'app-work-sheet-view'},{'name': 'WorksOrderComponent', 'selector': 'app-works-order'}];
+    var DIRECTIVES = [{'name': 'HasPermissionDirective', 'selector': '[appHasPermission]'}];
+    var ACTUAL_COMPONENT = {'name': 'NavBarComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> comparación de resultados "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No hay resultados que coincidan "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          
+<div class="compodoc-lang-container">
+  <select id="compodoc-lang-select" aria-label="Seleccionar idioma / Select language / Selecionar idioma">
+    <option value="es" selected>🇪🇸 Español</option><option value="en" >🇺🇸 English</option><option value="pt" >🇧🇷 Português</option>
+  </select>
+</div>
+
+<label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'NavBarComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    
+<!-- ATSworks Compodoc Language Switcher Script -->
+<script id="compodoc-lang-select-script">
+(function() {
+  var currentLang = "es";
+  var additionalMap = {"01.-autenticación-y-control-de-acceso.html":{"es":"01.-autenticación-y-control-de-acceso.html","en":"01.-authentication-and-access-control.html","pt":"01.-autenticação-e-controle-de-acesso.html"},"01.-authentication-and-access-control.html":{"es":"01.-autenticación-y-control-de-acceso.html","en":"01.-authentication-and-access-control.html","pt":"01.-autenticação-e-controle-de-acesso.html"},"01.-autenticação-e-controle-de-acesso.html":{"es":"01.-autenticación-y-control-de-acceso.html","en":"01.-authentication-and-access-control.html","pt":"01.-autenticação-e-controle-de-acesso.html"},"02.-dashboard-y-métricas-en-tiempo-real.html":{"es":"02.-dashboard-y-métricas-en-tiempo-real.html","en":"02.-dashboard-and-real-time-metrics.html","pt":"02.-dashboard-e-métricas-em-tempo-real.html"},"02.-dashboard-and-real-time-metrics.html":{"es":"02.-dashboard-y-métricas-en-tiempo-real.html","en":"02.-dashboard-and-real-time-metrics.html","pt":"02.-dashboard-e-métricas-em-tempo-real.html"},"02.-dashboard-e-métricas-em-tempo-real.html":{"es":"02.-dashboard-y-métricas-en-tiempo-real.html","en":"02.-dashboard-and-real-time-metrics.html","pt":"02.-dashboard-e-métricas-em-tempo-real.html"},"03.-gestión-integral-de-órdenes-de-trabajo.html":{"es":"03.-gestión-integral-de-órdenes-de-trabajo.html","en":"03.-comprehensive-work-orders-management.html","pt":"03.-gestão-integral-de-ordens-de-serviço.html"},"03.-comprehensive-work-orders-management.html":{"es":"03.-gestión-integral-de-órdenes-de-trabajo.html","en":"03.-comprehensive-work-orders-management.html","pt":"03.-gestão-integral-de-ordens-de-serviço.html"},"03.-gestão-integral-de-ordens-de-serviço.html":{"es":"03.-gestión-integral-de-órdenes-de-trabajo.html","en":"03.-comprehensive-work-orders-management.html","pt":"03.-gestão-integral-de-ordens-de-serviço.html"},"04.-hoja-de-trabajo-y-operaciones-de-campo.html":{"es":"04.-hoja-de-trabajo-y-operaciones-de-campo.html","en":"04.-field-worksheet-and-mobile-operations.html","pt":"04.-folha-de-trabalho-e-operações-de-campo.html"},"04.-field-worksheet-and-mobile-operations.html":{"es":"04.-hoja-de-trabajo-y-operaciones-de-campo.html","en":"04.-field-worksheet-and-mobile-operations.html","pt":"04.-folha-de-trabalho-e-operações-de-campo.html"},"04.-folha-de-trabalho-e-operações-de-campo.html":{"es":"04.-hoja-de-trabajo-y-operaciones-de-campo.html","en":"04.-field-worksheet-and-mobile-operations.html","pt":"04.-folha-de-trabalho-e-operações-de-campo.html"},"05.-mapa-interactivo-y-ruteo-geográfico.html":{"es":"05.-mapa-interactivo-y-ruteo-geográfico.html","en":"05.-interactive-map-and-geographic-routing.html","pt":"05.-mapa-interativo-e-roteamento-geográfico.html"},"05.-interactive-map-and-geographic-routing.html":{"es":"05.-mapa-interactivo-y-ruteo-geográfico.html","en":"05.-interactive-map-and-geographic-routing.html","pt":"05.-mapa-interativo-e-roteamento-geográfico.html"},"05.-mapa-interativo-e-roteamento-geográfico.html":{"es":"05.-mapa-interactivo-y-ruteo-geográfico.html","en":"05.-interactive-map-and-geographic-routing.html","pt":"05.-mapa-interativo-e-roteamento-geográfico.html"},"06.-clientes,-direcciones-y-recorridos.html":{"es":"06.-clientes,-direcciones-y-recorridos.html","en":"06.-customers,-addresses-and-routes.html","pt":"06.-clientes,-endereços-e-rotas.html"},"06.-customers,-addresses-and-routes.html":{"es":"06.-clientes,-direcciones-y-recorridos.html","en":"06.-customers,-addresses-and-routes.html","pt":"06.-clientes,-endereços-e-rotas.html"},"06.-clientes,-endereços-e-rotas.html":{"es":"06.-clientes,-direcciones-y-recorridos.html","en":"06.-customers,-addresses-and-routes.html","pt":"06.-clientes,-endereços-e-rotas.html"},"07.-portal-de-autoservicio-para-clientes.html":{"es":"07.-portal-de-autoservicio-para-clientes.html","en":"07.-customer-self-service-portal.html","pt":"07.-portal-de-autoatendimento-do-cliente.html"},"07.-customer-self-service-portal.html":{"es":"07.-portal-de-autoservicio-para-clientes.html","en":"07.-customer-self-service-portal.html","pt":"07.-portal-de-autoatendimento-do-cliente.html"},"07.-portal-de-autoatendimento-do-cliente.html":{"es":"07.-portal-de-autoservicio-para-clientes.html","en":"07.-customer-self-service-portal.html","pt":"07.-portal-de-autoatendimento-do-cliente.html"},"08.-administración-del-sistema-y-seguridad.html":{"es":"08.-administración-del-sistema-y-seguridad.html","en":"08.-system-administration-and-security.html","pt":"08.-administração-do-sistema-e-segurança.html"},"08.-system-administration-and-security.html":{"es":"08.-administración-del-sistema-y-seguridad.html","en":"08.-system-administration-and-security.html","pt":"08.-administração-do-sistema-e-segurança.html"},"08.-administração-do-sistema-e-segurança.html":{"es":"08.-administración-del-sistema-y-seguridad.html","en":"08.-system-administration-and-security.html","pt":"08.-administração-do-sistema-e-segurança.html"}};
+
+  function initLangSwitcher() {
+    var select = document.getElementById('compodoc-lang-select');
+    if (!select) return;
+
+    select.value = currentLang;
+    select.addEventListener('change', function() {
+      var targetLang = this.value;
+      if (targetLang === currentLang) return;
+
+      try {
+        localStorage.setItem('compodoc_preferred_lang', targetLang);
+      } catch(e) {}
+
+      var depth = (typeof COMPODOC_CURRENT_PAGE_DEPTH !== 'undefined') ? COMPODOC_CURRENT_PAGE_DEPTH : 0;
+      var pathToRoot = '';
+      for (var i = 0; i < depth; i++) {
+        pathToRoot += '../';
+      }
+
+      var currentUrl = (typeof COMPODOC_CURRENT_PAGE_URL !== 'undefined') ? COMPODOC_CURRENT_PAGE_URL : 'index.html';
+      var targetUrl = currentUrl;
+
+      if (currentUrl.indexOf('additional-documentation/') === 0) {
+        var currentFilename = currentUrl.replace('additional-documentation/', '');
+        if (additionalMap && additionalMap[currentFilename] && additionalMap[currentFilename][targetLang]) {
+          targetUrl = 'additional-documentation/' + additionalMap[currentFilename][targetLang];
+        }
+      }
+
+      var newLocation = pathToRoot + '../' + targetLang + '/' + targetUrl;
+      window.location.href = newLocation;
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initLangSwitcher);
+  } else {
+    initLangSwitcher();
+  }
+})();
+</script>
+
+</body>
+</html>

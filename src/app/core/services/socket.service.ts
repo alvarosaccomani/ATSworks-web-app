@@ -3,6 +3,11 @@ import { io, Socket } from 'socket.io-client';
 import { Observable, Subject } from 'rxjs';
 import { environment } from '../../../environments/environment';
 
+/**
+ * @description Servicio de comunicación bidireccional en tiempo real basado en Socket.IO.
+ * Establece la conexión de WebSocket contra el servidor backend, permitiendo escuchar eventos
+ * en tiempo real (`onEvent`) y emitir mensajes (`emitEvent`) con desconexión segura en `ngOnDestroy`.
+ */
 @Injectable({
   providedIn: 'root'
 })

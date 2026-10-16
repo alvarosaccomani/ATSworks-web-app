@@ -1,0 +1,2008 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>atsworks-web-app documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    
+<!-- ATSworks Compodoc Language Switcher Styles -->
+<style id="compodoc-lang-select-styles">
+  .compodoc-lang-container {
+    position: fixed;
+    top: 12px;
+    right: 65px;
+    z-index: 10001;
+    display: inline-flex;
+    align-items: center;
+  }
+  #compodoc-lang-select {
+    background: #ffffff;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+    outline: none;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  #compodoc-lang-select:hover {
+    border-color: #94a3b8;
+  }
+  body.dark #compodoc-lang-select {
+    background: #1e293b;
+    color: #f8fafc;
+    border: 1px solid #475569;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+  }
+  body.dark #compodoc-lang-select:hover {
+    border-color: #64748b;
+  }
+  @media (max-width: 768px) {
+    .compodoc-lang-container {
+      top: 9px;
+      right: 48px;
+    }
+    #compodoc-lang-select {
+      font-size: 11px;
+      padding: 2px 6px;
+    }
+  }
+</style>
+
+</head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">atsworks-web-app documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Digite para pesquisar">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Componentes</li>
+  <li class="breadcrumb-item"
+  >
+  RolPermissionComponent</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/admin/application/rol-permission/rol-permission.component.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" class="nav-link"
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+
+
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-rol-permission</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                        <div>        <code><a href="https://angular.dev/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
+</div>
+                        <div>        <code><a href="../components/HeaderComponent.html" target="_self" >HeaderComponent</a></code>
+</div>
+                        <div>        <code><a href="../components/PageNavTabsComponent.html" target="_self" >PageNavTabsComponent</a></code>
+</div>
+                        <div>    <code>NzSelectModule</code>
+</div>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./rol-permission.component.scss</code></td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./rol-permission.component.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./rol-permission.component.scss</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+        <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <p class="comment"><i>Nenhum resultado correspondente.</i></p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="https://angular.dev/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../components/HeaderComponent.html" target="_self" >HeaderComponent</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../components/PageNavTabsComponent.html" target="_self" >PageNavTabsComponent</a></code>
+                                </li>
+                                <li>
+                                        <code>NzSelectModule</code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+</div>
+
+    <div class="tab-pane fade " id="api">    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Propriedades</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#dataTabs" >dataTabs</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#headerConfig" >headerConfig</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#isLoading" >isLoading</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#permissions" >permissions</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#roles" >roles</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#rolPermission" >rolPermission</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#rolPermissionUpdate" >rolPermissionUpdate</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Métodos</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#getPermissions" >getPermissions</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#getRoles" >getRoles</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#getRolPermissionById" >getRolPermissionById</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Async</span>
+                                <a href="#insertRolPermission" >insertRolPermission</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#onPermissionChange" >onPermissionChange</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#onRolChange" >onRolChange</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#onSaveRolPermission" >onSaveRolPermission</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#rolPermissionInit" >rolPermissionInit</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Async</span>
+                                <a href="#updateRolPermission" >updateRolPermission</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#validate" >validate</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+
+
+
+
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Construtor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(_route: <a href="https://angular.dev/api/router/ActivatedRoute" target="_blank">ActivatedRoute</a>, _router: <a href="https://angular.dev/api/router/Router" target="_blank">Router</a>, _sessionService: <a href="../injectables/SessionService.html" target="_self">SessionService</a>, _messageService: <a href="../injectables/MessageService.html" target="_self">MessageService</a>, _rolPermissionsService: <a href="../injectables/RolPermissionsService.html" target="_self">RolPermissionsService</a>, _rolesService: <a href="../injectables/RolesService.html" target="_self">RolesService</a>, _permissionsService: <a href="../injectables/PermissionsService.html" target="_self">PermissionsService</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="47" class="link-to-prism">src/app/admin/application/rol-permission/rol-permission.component.ts:47</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parâmetros :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Nome</td>
+                                                    <td>Tipo</td>
+                                                <td>Opcional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>_route</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.dev/api/router/ActivatedRoute" target="_blank" >ActivatedRoute</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            Não
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>_router</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.dev/api/router/Router" target="_blank" >Router</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            Não
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>_sessionService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/SessionService.html" target="_self" >SessionService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            Não
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>_messageService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/MessageService.html" target="_self" >MessageService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            Não
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>_rolPermissionsService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/RolPermissionsService.html" target="_self" >RolPermissionsService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            Não
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>_rolesService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/RolesService.html" target="_self" >RolesService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            Não
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>_permissionsService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/PermissionsService.html" target="_self" >PermissionsService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            Não
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Métodos
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getPermissions"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>getPermissions</b></span>
+                        <a href="#getPermissions"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>getPermissions()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="122"
+                                    class="link-to-prism">src/app/admin/application/rol-permission/rol-permission.component.ts:122</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getRoles"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>getRoles</b></span>
+                        <a href="#getRoles"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>getRoles()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="101"
+                                    class="link-to-prism">src/app/admin/application/rol-permission/rol-permission.component.ts:101</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getRolPermissionById"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>getRolPermissionById</b></span>
+                        <a href="#getRolPermissionById"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>getRolPermissionById(cmp_uuid: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, cus_uuid: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="143"
+                                    class="link-to-prism">src/app/admin/application/rol-permission/rol-permission.component.ts:143</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parâmetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nome</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>cmp_uuid</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>cus_uuid</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="insertRolPermission"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Async</span>
+                        <span ><b>insertRolPermission</b></span>
+                        <a href="#insertRolPermission"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>insertRolPermission(formRolPermission: <a href="https://angular.dev/api/forms/NgForm" target="_blank">NgForm</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="226"
+                                    class="link-to-prism">src/app/admin/application/rol-permission/rol-permission.component.ts:226</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parâmetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nome</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>formRolPermission</td>
+                                            <td>
+                                                            <code><a href="https://angular.dev/api/forms/NgForm" target="_blank" >NgForm</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Retorna : </b>    <code>Promise&lt;void&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="62"
+                                    class="link-to-prism">src/app/admin/application/rol-permission/rol-permission.component.ts:62</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onPermissionChange"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>onPermissionChange</b></span>
+                        <a href="#onPermissionChange"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>onPermissionChange(selectedValue: string | null)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="173"
+                                    class="link-to-prism">src/app/admin/application/rol-permission/rol-permission.component.ts:173</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parâmetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nome</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>selectedValue</td>
+                                            <td>
+                                                        <code>string | null</code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onRolChange"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>onRolChange</b></span>
+                        <a href="#onRolChange"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>onRolChange(selectedValue: string | null)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="164"
+                                    class="link-to-prism">src/app/admin/application/rol-permission/rol-permission.component.ts:164</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parâmetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nome</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>selectedValue</td>
+                                            <td>
+                                                        <code>string | null</code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onSaveRolPermission"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>onSaveRolPermission</b></span>
+                        <a href="#onSaveRolPermission"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>onSaveRolPermission(formRolPermission: <a href="https://angular.dev/api/forms/NgForm" target="_blank">NgForm</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="265"
+                                    class="link-to-prism">src/app/admin/application/rol-permission/rol-permission.component.ts:265</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parâmetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nome</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>formRolPermission</td>
+                                            <td>
+                                                            <code><a href="https://angular.dev/api/forms/NgForm" target="_blank" >NgForm</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="rolPermissionInit"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>rolPermissionInit</b></span>
+                        <a href="#rolPermissionInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>rolPermissionInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="90"
+                                    class="link-to-prism">src/app/admin/application/rol-permission/rol-permission.component.ts:90</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="updateRolPermission"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Async</span>
+                        <span ><b>updateRolPermission</b></span>
+                        <a href="#updateRolPermission"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>updateRolPermission(formRolPermission: <a href="https://angular.dev/api/forms/NgForm" target="_blank">NgForm</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="202"
+                                    class="link-to-prism">src/app/admin/application/rol-permission/rol-permission.component.ts:202</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parâmetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nome</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>formRolPermission</td>
+                                            <td>
+                                                            <code><a href="https://angular.dev/api/forms/NgForm" target="_blank" >NgForm</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Retorna : </b>    <code>Promise&lt;void&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="validate"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>validate</b></span>
+                        <a href="#validate"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>validate()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="182"
+                                    class="link-to-prism">src/app/admin/application/rol-permission/rol-permission.component.ts:182</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Propriedades
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="dataTabs"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>dataTabs</b></span>
+                        <a href="#dataTabs"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor padrão : </i><code>[
+    {
+      url: [&#x27;/admin/application/rol-permission&#x27;, &#x27;new&#x27;, &#x27;&#x27;],
+      icon: &quot;fas fa-plus fa-fw&quot;,
+      title: &quot;AGREGAR PERMISO DE ROL&quot;
+    },
+    {
+       url: [&#x27;/admin/application/rol-permissions&#x27;],
+       icon: &quot;fas fa-clipboard-list fa-fw&quot;,
+       title: &quot;LISTA DE PERMISOS DE ROLES&quot;
+    }
+  ]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="36" class="link-to-prism">src/app/admin/application/rol-permission/rol-permission.component.ts:36</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="headerConfig"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>headerConfig</b></span>
+                        <a href="#headerConfig"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor padrão : </i><code>{}</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="35" class="link-to-prism">src/app/admin/application/rol-permission/rol-permission.component.ts:35</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isLoading"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>isLoading</b></span>
+                        <a href="#isLoading"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor padrão : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="34" class="link-to-prism">src/app/admin/application/rol-permission/rol-permission.component.ts:34</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="permissions"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>permissions</b></span>
+                        <a href="#permissions"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="../interfaces/PermissionInterface.html" target="_self" >PermissionInterface[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor padrão : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="33" class="link-to-prism">src/app/admin/application/rol-permission/rol-permission.component.ts:33</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="roles"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>roles</b></span>
+                        <a href="#roles"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="../interfaces/RolInterface.html" target="_self" >RolInterface[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor padrão : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="32" class="link-to-prism">src/app/admin/application/rol-permission/rol-permission.component.ts:32</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="rolPermission"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>rolPermission</b></span>
+                        <a href="#rolPermission"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="../interfaces/RolPermissionInterface.html" target="_self" >RolPermissionInterface</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="30" class="link-to-prism">src/app/admin/application/rol-permission/rol-permission.component.ts:30</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="rolPermissionUpdate"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>rolPermissionUpdate</b></span>
+                        <a href="#rolPermissionUpdate"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="31" class="link-to-prism">src/app/admin/application/rol-permission/rol-permission.component.ts:31</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component } from &#x27;@angular/core&#x27;;
+import { ActivatedRoute, Router } from &#x27;@angular/router&#x27;;
+import { FormsModule, NgForm } from &#x27;@angular/forms&#x27;;
+import { HeaderComponent } from &#x27;../../../shared/components/header/header.component&#x27;;
+import { PageNavTabsComponent } from &#x27;../../../shared/components/page-nav-tabs/page-nav-tabs.component&#x27;;
+import { RolPermissionInterface } from &#x27;../../../core/interfaces/rol-permission&#x27;;
+import { RolInterface } from &#x27;../../../core/interfaces/rol&#x27;;
+import { PermissionInterface } from &#x27;../../../core/interfaces/permission/permission.interface&#x27;;
+import { SessionService } from &#x27;../../../core/services/session.service&#x27;;
+import { MessageService } from &#x27;../../../core/services/message.service&#x27;;
+import { RolPermissionsService } from &#x27;../../../core/services/rol-permissions.service&#x27;;
+import { RolesService } from &#x27;../../../core/services/roles.service&#x27;;
+import { PermissionsService } from &#x27;../../../core/services/permissions.service&#x27;;
+import { NzSelectModule } from &#x27;ng-zorro-antd/select&#x27;;
+
+@Component({
+  selector: &#x27;app-rol-permission&#x27;,
+  standalone: true,
+  imports: [
+    FormsModule,
+    HeaderComponent,
+    PageNavTabsComponent,
+    NzSelectModule
+  ],
+  templateUrl: &#x27;./rol-permission.component.html&#x27;,
+  styleUrl: &#x27;./rol-permission.component.scss&#x27;
+})
+export class RolPermissionComponent {
+
+  public rolPermission!: RolPermissionInterface;
+  private rolPermissionUpdate: any;
+  public roles: RolInterface[] &#x3D; [];
+  public permissions: PermissionInterface[] &#x3D; [];
+  public isLoading: boolean &#x3D; false;
+  public headerConfig: any &#x3D; {};
+  public dataTabs: any &#x3D; [
+    {
+      url: [&#x27;/admin/application/rol-permission&#x27;, &#x27;new&#x27;, &#x27;&#x27;],
+      icon: &quot;fas fa-plus fa-fw&quot;,
+      title: &quot;AGREGAR PERMISO DE ROL&quot;
+    },
+    {
+       url: [&#x27;/admin/application/rol-permissions&#x27;],
+       icon: &quot;fas fa-clipboard-list fa-fw&quot;,
+       title: &quot;LISTA DE PERMISOS DE ROLES&quot;
+    }
+  ]
+
+  constructor(
+    private _route: ActivatedRoute,
+    private _router: Router,
+    private _sessionService: SessionService,
+    private _messageService: MessageService,
+    private _rolPermissionsService: RolPermissionsService,
+    private _rolesService: RolesService,
+    private _permissionsService: PermissionsService
+  ) {
+    this.isLoading &#x3D; false;
+    this.rolPermissionInit();
+  }
+
+  ngOnInit(): void {
+    this.getRoles();
+    this.getPermissions();
+
+    this._route.params.subscribe( (params) &#x3D;&gt; {
+      if(params[&#x27;rol_uuid&#x27;] &amp;&amp; params[&#x27;rol_uuid&#x27;] !&#x3D; &#x27;new&#x27; &amp;&amp; params[&#x27;per_uuid&#x27;] &amp;&amp; params[&#x27;per_uuid&#x27;] !&#x3D; &#x27;new&#x27;) {
+        this.headerConfig &#x3D; {
+          title: &quot;ACTUALIZAR PERMISO DE ROL&quot;,
+          description: &quot;Ficha para actualizar un Permiso de Rol.&quot;,
+          icon: &quot;fas fa-sync-alt fa-fw&quot;
+        }
+        this.rolPermission.rol_uuid &#x3D; params[&#x27;rol_uuid&#x27;];
+        this.rolPermission.per_uuid &#x3D; params[&#x27;per_uuid&#x27;];
+        this.rolPermissionUpdate &#x3D; {
+          rol_uuid: params[&#x27;rol_uuid&#x27;],
+          per_uuid: params[&#x27;per_uuid&#x27;]
+        }
+        this.getRolPermissionById(this.rolPermission.rol_uuid!, this.rolPermission.per_uuid!)
+      } else {
+        this.headerConfig &#x3D; {
+          title: &quot;AGREGAR PERMISO DE ROL&quot;,
+          description: &quot;Ficha para agregar un Permiso de Rol.&quot;,
+          icon: &quot;fas fa-plus fa-fw&quot;
+        }
+      }
+    });
+  }
+
+  public rolPermissionInit(): void {
+    this.rolPermission &#x3D; {
+      rol_uuid: &#x27;new&#x27;,
+      rol: null,
+      per_uuid: null,
+      per: null,
+      rolper_createdat: null,
+      rolper_updatedat: null
+    }
+  }
+  
+  private getRoles() {
+    this._rolesService.getRoles().subscribe(
+      (response: any) &#x3D;&gt; {
+        if(response.success) {
+          console.info(response.data);
+          this.roles &#x3D; response.data;
+        } else {
+          //this.status &#x3D; &#x27;error&#x27;
+        }
+      },
+      (error: any) &#x3D;&gt; {
+        let errorMessage &#x3D; &lt;any&gt;error;
+        console.log(errorMessage);
+
+        if(errorMessage !&#x3D; null) {
+          //this.status &#x3D; &#x27;error&#x27;
+        }
+      }
+    )
+  }
+
+  private getPermissions() {
+    this._permissionsService.getPermissions().subscribe(
+      (response: any) &#x3D;&gt; {
+        if(response.success) {
+          console.info(response.data);
+          this.permissions &#x3D; response.data;
+        } else {
+          //this.status &#x3D; &#x27;error&#x27;
+        }
+      },
+      (error: any) &#x3D;&gt; {
+        let errorMessage &#x3D; &lt;any&gt;error;
+        console.log(errorMessage);
+
+        if(errorMessage !&#x3D; null) {
+          //this.status &#x3D; &#x27;error&#x27;
+        }
+      }
+    )
+  }
+
+  private getRolPermissionById(cmp_uuid: string, cus_uuid: string): void {
+    this._rolPermissionsService.getRolPermissionById(cmp_uuid, cus_uuid).subscribe(
+      (response: any) &#x3D;&gt; {
+        if(response.success) {
+          console.info(response.data);
+          this.rolPermission &#x3D; response.data;
+        } else {
+          //this.status &#x3D; &#x27;error&#x27;
+        }
+      },
+      (error: any) &#x3D;&gt; {
+        let errorMessage &#x3D; &lt;any&gt;error;
+        console.log(errorMessage);
+
+        if(errorMessage !&#x3D; null) {
+          //this.status &#x3D; &#x27;error&#x27;
+        }
+      }
+    )
+  }
+
+  public onRolChange(selectedValue: string | null): void {
+    const selectedRol &#x3D; this.roles.find(
+      (selectedRol: RolInterface) &#x3D;&gt; selectedRol.rol_uuid &#x3D;&#x3D;&#x3D; selectedValue
+    );
+    if (selectedRol) {
+      //this.setModelItem(selectedRol);
+    }
+  }
+
+  public onPermissionChange(selectedValue: string | null): void {
+    const selectedPermission &#x3D; this.permissions.find(
+      (selectedPermission: PermissionInterface) &#x3D;&gt; selectedPermission.per_uuid &#x3D;&#x3D;&#x3D; selectedValue
+    );
+    if (selectedPermission) {
+      //this.setModelItem(selectedRol);
+    }
+  }
+
+  private validate(): boolean {
+    if(!this.rolPermission.rol_uuid) {
+      this._messageService.error(
+        &quot;Error&quot;, 
+        &quot;El rol no puede estar vacio.&quot;
+      );
+      return false;
+    }
+
+    if(!this.rolPermission.per_uuid) {
+      this._messageService.error(
+        &quot;Error&quot;, 
+        &quot;El permiso no puede estar vacio.&quot;
+      );
+      return false;
+    }
+
+    return true;
+  }
+
+  private async updateRolPermission(formRolPermission: NgForm): Promise&lt;void&gt; {
+    this.isLoading &#x3D; true;
+    this._rolPermissionsService.deleteRolPermission(this.rolPermissionUpdate.rol_uuid, this.rolPermissionUpdate.per_uuid).subscribe(
+      response &#x3D;&gt; {
+        if(response.success) {
+          this.isLoading &#x3D; false;
+          const rolPermission &#x3D; response.data;
+          this.insertRolPermission(formRolPermission);
+        } else {
+          this.isLoading &#x3D; false;
+          //this.status &#x3D; &#x27;error&#x27;
+        }
+      },
+      error &#x3D;&gt; {
+        this.isLoading &#x3D; false;
+        let errorMessage &#x3D; &lt;any&gt;error;
+        console.log(errorMessage);
+        if(errorMessage !&#x3D; null) {
+          //this.status &#x3D; &#x27;error&#x27;
+        }
+      }
+    )
+  }
+
+  private async insertRolPermission(formRolPermission: NgForm): Promise&lt;void&gt; {
+    this.isLoading &#x3D; true;
+      this._rolPermissionsService.saveRolPermission(formRolPermission.form.value).subscribe(
+        response &#x3D;&gt; {
+          if(response.success) {
+            this.isLoading &#x3D; false;
+            const rolPermission &#x3D; response.data;
+            let message &#x3D; &quot;&quot;;
+            if(!rolPermission.rolper_createdat) {
+              message &#x3D; &quot;El Permiso de Rol fue agregado correctamente.&quot;
+            } else {
+              message &#x3D; &quot;El Permiso de Rol fue editado correctamente.&quot;
+            }
+            this._messageService.success(
+              &quot;Informacion&quot;, 
+              message,
+              () &#x3D;&gt; {
+                this._router.navigate([&#x27;/admin/application/rol-permissions&#x27;]);
+              }
+            );
+          } else {
+            this.isLoading &#x3D; false;
+            //this.status &#x3D; &#x27;error&#x27;
+          }
+        },
+        error &#x3D;&gt;{
+            this.isLoading &#x3D; false;
+            let errorMessage &#x3D; &lt;any&gt;error;
+            console.log(errorMessage);
+            if(errorMessage !&#x3D; null) {
+              this._messageService.error(
+                &quot;Error&quot;, 
+                errorMessage.error.error
+              );
+            }
+        }
+      )
+  }
+
+  public onSaveRolPermission(formRolPermission: NgForm): void {
+    if(this.validate()) {
+      if(this.rolPermission.rolper_createdat) {
+        this.updateRolPermission(formRolPermission);
+      } else {
+        this.insertRolPermission(formRolPermission);
+      }
+    }
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;!-- Page header --&gt;
+&lt;app-header [config]&#x3D;&quot;headerConfig&quot;&gt;&lt;/app-header&gt;
+
+&lt;app-page-nav-tabs [data]&#x3D;&quot;dataTabs&quot;&gt;&lt;/app-page-nav-tabs&gt;
+
+&lt;!-- Content here--&gt;
+&lt;div class&#x3D;&quot;container-fluid&quot;&gt;
+    &lt;form 
+        name&#x3D;&quot;formRolPermission&quot;
+        #formRolPermission&#x3D;&quot;ngForm&quot;
+        class&#x3D;&quot;form-neon&quot;
+        autocomplete&#x3D;&quot;off&quot;&gt;
+        &lt;fieldset&gt;
+            &lt;legend&gt;&lt;i class&#x3D;&quot;fas fa-user&quot;&gt;&lt;/i&gt; &amp;nbsp; Información básica&lt;/legend&gt;
+            &lt;div class&#x3D;&quot;container-fluid&quot;&gt;
+                &lt;div class&#x3D;&quot;row&quot;&gt;
+                    &lt;div class&#x3D;&quot;col-12 col-md-6&quot;&gt;
+                        &lt;div class&#x3D;&quot;form-group&quot;&gt;
+                            &lt;label
+                                for&#x3D;&quot;rol_uuid&quot;
+                                class&#x3D;&quot;bmd-label-floating&quot;&gt;
+                                Rol
+                            &lt;/label&gt;
+                            &lt;nz-select 
+                                name&#x3D;&quot;rol_uuid&quot;
+                                [(ngModel)]&#x3D;&quot;rolPermission.rol_uuid&quot;
+                                [ngModelOptions]&#x3D;&quot;{standalone: true}&quot;
+                                (ngModelChange)&#x3D;&quot;onRolChange($event)&quot;
+                                nzPlaceHolder&#x3D;&quot;Seleccione una opción&quot;
+                                nzAllowClear
+                                nzShowSearch
+                                style&#x3D;&quot;width: 100%;&quot;&gt;
+                                @for(rol of roles; track rol.rol_uuid) {
+                                    @if(rol){
+                                        &lt;nz-option [nzValue]&#x3D;&quot;rol.rol_uuid&quot; [nzLabel]&#x3D;&quot;rol.rol_name&quot;&gt;&lt;/nz-option&gt;
+                                    }
+                                }
+                            &lt;/nz-select&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                    &lt;div class&#x3D;&quot;col-12 col-md-6&quot;&gt;
+                        &lt;div class&#x3D;&quot;form-group&quot;&gt;
+                            &lt;label 
+                                for&#x3D;&quot;per_uuid&quot; 
+                                class&#x3D;&quot;bmd-label-floating&quot;&gt;
+                                Permiso
+                            &lt;/label&gt;
+                            &lt;nz-select 
+                                name&#x3D;&quot;per_uuid&quot;
+                                [(ngModel)]&#x3D;&quot;rolPermission.per_uuid&quot;
+                                [ngModelOptions]&#x3D;&quot;{standalone: true}&quot;
+                                (ngModelChange)&#x3D;&quot;onPermissionChange($event)&quot;
+                                nzPlaceHolder&#x3D;&quot;Seleccione una opción&quot;
+                                nzAllowClear
+                                nzShowSearch
+                                style&#x3D;&quot;width: 100%;&quot;&gt;
+                                @for(permission of permissions; track permission.per_uuid) {
+                                    @if(permission){
+                                        &lt;nz-option [nzValue]&#x3D;&quot;permission.per_uuid&quot; [nzLabel]&#x3D;&quot;permission.per_slug&quot;&gt;&lt;/nz-option&gt;
+                                    }
+                                }
+                            &lt;/nz-select&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/fieldset&gt;
+        &lt;br&gt;&lt;br&gt;&lt;br&gt;
+        &lt;p class&#x3D;&quot;text-center&quot; style&#x3D;&quot;margin-top: 40px;&quot;&gt;
+            @if(!rolPermission.rolper_createdat) {
+                &lt;button 
+                    type&#x3D;&quot;reset&quot; 
+                    class&#x3D;&quot;btn btn-raised btn-secondary btn-sm&quot;
+                    (click)&#x3D;&quot;rolPermissionInit()&quot;
+                    &gt;
+                    &lt;i class&#x3D;&quot;fas fa-paint-roller&quot;&gt;&lt;/i&gt; &amp;nbsp; LIMPIAR
+                &lt;/button&gt;
+                &amp;nbsp; &amp;nbsp;
+                &lt;button 
+                    type&#x3D;&quot;submit&quot; 
+                    class&#x3D;&quot;btn btn-raised btn-info btn-sm&quot;
+                    (click)&#x3D;&quot;onSaveRolPermission(formRolPermission)&quot;
+                    [disabled]&#x3D;&quot;isLoading&quot;
+                    &gt;
+                    @if(isLoading) {
+                        &lt;span class&#x3D;&quot;spinner spinner-sm me-2&quot;&gt;&lt;/span&gt;
+                        &lt;span&gt;Procesando...&lt;/span&gt;
+                    } @else {
+                        &lt;i class&#x3D;&quot;far fa-save&quot;&gt;&lt;/i&gt; &amp;nbsp; GUARDAR
+                    }
+                &lt;/button&gt;
+            } @else {
+                &lt;button 
+                    type&#x3D;&quot;submit&quot; 
+                    class&#x3D;&quot;btn btn-raised btn-success btn-sm&quot;
+                    (click)&#x3D;&quot;onSaveRolPermission(formRolPermission)&quot;
+                    [disabled]&#x3D;&quot;isLoading&quot;
+                    &gt;
+                    @if(isLoading) {
+                        &lt;span class&#x3D;&quot;spinner spinner-sm me-2&quot;&gt;&lt;/span&gt;
+                        &lt;span&gt;Procesando...&lt;/span&gt;
+                    } @else {
+                        &lt;i class&#x3D;&quot;fas fa-sync-alt&quot;&gt;&lt;/i&gt; &amp;nbsp; ACTUALIZAR
+                    }
+                &lt;/button&gt;
+            }
+        &lt;/p&gt;
+    &lt;/form&gt;
+&lt;/div&gt;</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./rol-permission.component.scss</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss"></code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Elemento HTML</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Componente</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Elemento HTML com diretiva</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><!-- Page header --><app-header [config]="headerConfig"></app-header><app-page-nav-tabs [data]="dataTabs"></app-page-nav-tabs><!-- Content here--><div class="container-fluid">    <form         name="formRolPermission"        #formRolPermission="ngForm"        class="form-neon"        autocomplete="off">        <fieldset>            <legend><i class="fas fa-user"></i> &nbsp; Información básica</legend>            <div class="container-fluid">                <div class="row">                    <div class="col-12 col-md-6">                        <div class="form-group">                            <label                                for="rol_uuid"                                class="bmd-label-floating">                                Rol                            </label>                            <nz-select                                 name="rol_uuid"                                [(ngModel)]="rolPermission.rol_uuid"                                [ngModelOptions]="{standalone: true}"                                (ngModelChange)="onRolChange($event)"                                nzPlaceHolder="Seleccione una opción"                                nzAllowClear                                nzShowSearch                                style="width: 100%;">                                @for(rol of roles; track rol.rol_uuid) {                                    @if(rol){                                        <nz-option [nzValue]="rol.rol_uuid" [nzLabel]="rol.rol_name"></nz-option>                                    }                                }                            </nz-select>                        </div>                    </div>                    <div class="col-12 col-md-6">                        <div class="form-group">                            <label                                 for="per_uuid"                                 class="bmd-label-floating">                                Permiso                            </label>                            <nz-select                                 name="per_uuid"                                [(ngModel)]="rolPermission.per_uuid"                                [ngModelOptions]="{standalone: true}"                                (ngModelChange)="onPermissionChange($event)"                                nzPlaceHolder="Seleccione una opción"                                nzAllowClear                                nzShowSearch                                style="width: 100%;">                                @for(permission of permissions; track permission.per_uuid) {                                    @if(permission){                                        <nz-option [nzValue]="permission.per_uuid" [nzLabel]="permission.per_slug"></nz-option>                                    }                                }                            </nz-select>                        </div>                    </div>                </div>            </div>        </fieldset>        <br><br><br>        <p class="text-center" style="margin-top: 40px;">            @if(!rolPermission.rolper_createdat) {                <button                     type="reset"                     class="btn btn-raised btn-secondary btn-sm"                    (click)="rolPermissionInit()"                    >                    <i class="fas fa-paint-roller"></i> &nbsp; LIMPIAR                </button>                &nbsp; &nbsp;                <button                     type="submit"                     class="btn btn-raised btn-info btn-sm"                    (click)="onSaveRolPermission(formRolPermission)"                    [disabled]="isLoading"                    >                    @if(isLoading) {                        <span class="spinner spinner-sm me-2"></span>                        <span>Procesando...</span>                    } @else {                        <i class="far fa-save"></i> &nbsp; GUARDAR                    }                </button>            } @else {                <button                     type="submit"                     class="btn btn-raised btn-success btn-sm"                    (click)="onSaveRolPermission(formRolPermission)"                    [disabled]="isLoading"                    >                    @if(isLoading) {                        <span class="spinner spinner-sm me-2"></span>                        <span>Procesando...</span>                    } @else {                        <i class="fas fa-sync-alt"></i> &nbsp; ACTUALIZAR                    }                </button>            }        </p>    </form></div></div>'
+    var COMPONENTS = [{'name': 'AddressComponent', 'selector': 'app-address'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'ApplicationLayoutComponent', 'selector': 'app-application-layout'},{'name': 'AuthLayoutComponent', 'selector': 'app-auth-layout'},{'name': 'CameraComponent', 'selector': 'app-camera'},{'name': 'CompanyProfileComponent', 'selector': 'app-company-profile'},{'name': 'CompanySettingsComponent', 'selector': 'app-company-settings'},{'name': 'CustomerComponent', 'selector': 'app-customer'},{'name': 'CustomerLayoutComponent', 'selector': 'app-customer-layout'},{'name': 'CustomersComponent', 'selector': 'app-customers'},{'name': 'CustomersOrderComponent', 'selector': 'app-customers-order'},{'name': 'CustomerWorksComponent', 'selector': 'app-customer-works'},{'name': 'CustomerWorksComponent', 'selector': 'app-customer-works'},{'name': 'DashboardComponent', 'selector': 'app-dashboard'},{'name': 'DynamicTableComponent', 'selector': 'app-dynamic-table'},{'name': 'HeaderComponent', 'selector': 'app-header'},{'name': 'ImageComponent', 'selector': 'app-image'},{'name': 'ItemComponent', 'selector': 'app-item'},{'name': 'ItemsComponent', 'selector': 'app-items'},{'name': 'LoginComponent', 'selector': 'app-login'},{'name': 'MapPickerComponent', 'selector': 'app-map-picker'},{'name': 'MapWorksComponent', 'selector': 'app-map-works'},{'name': 'MassiveWorksComponent', 'selector': 'app-massive-works'},{'name': 'MenuItemComponent', 'selector': 'app-menu-item'},{'name': 'MenuItemsComponent', 'selector': 'app-menu-items'},{'name': 'MetricsTypesComponent', 'selector': 'app-metrics-types'},{'name': 'MetricTypeComponent', 'selector': 'app-metric-type'},{'name': 'ModelItemComponent', 'selector': 'app-model-item'},{'name': 'ModelsItemsComponent', 'selector': 'app-models-items'},{'name': 'MultiStepComponent', 'selector': 'app-multi-step'},{'name': 'NavBarComponent', 'selector': 'app-nav-bar'},{'name': 'NoCompanyComponent', 'selector': 'app-no-company'},{'name': 'PageNavTabsComponent', 'selector': 'app-page-nav-tabs'},{'name': 'PaginationComponent', 'selector': 'app-pagination'},{'name': 'PendingWorksComponent', 'selector': 'app-pending-works'},{'name': 'PermissionComponent', 'selector': 'app-permission'},{'name': 'PermissionsComponent', 'selector': 'app-permissions'},{'name': 'ResourceModuleComponent', 'selector': 'app-resource-module'},{'name': 'ResourcesModulesComponent', 'selector': 'app-resources-modules'},{'name': 'RolPermissionComponent', 'selector': 'app-rol-permission'},{'name': 'RolPermissionsComponent', 'selector': 'app-rol-permissions'},{'name': 'RouteComponent', 'selector': 'app-route'},{'name': 'RoutesComponent', 'selector': 'app-routes'},{'name': 'SideBarComponent', 'selector': 'app-side-bar'},{'name': 'SsoCallbackComponent', 'selector': 'app-sso-callback'},{'name': 'UpdateNotificationComponent', 'selector': 'app-update-notification'},{'name': 'UserComponent', 'selector': 'app-user'},{'name': 'UserComponent', 'selector': 'app-user'},{'name': 'UserLayoutComponent', 'selector': 'app-user-layout'},{'name': 'UserRolesCompanySettingsComponent', 'selector': 'app-user-roles-company-settings'},{'name': 'UsersComponent', 'selector': 'app-users'},{'name': 'UserWorksComponent', 'selector': 'app-user-works'},{'name': 'WorkComponent', 'selector': 'app-work'},{'name': 'WorkScheduleComponent', 'selector': 'app-work-schedule'},{'name': 'WorksComponent', 'selector': 'app-works'},{'name': 'WorkSheetComponent', 'selector': 'app-work-sheet'},{'name': 'WorkSheetViewComponent', 'selector': 'app-work-sheet-view'},{'name': 'WorksOrderComponent', 'selector': 'app-works-order'}];
+    var DIRECTIVES = [{'name': 'HasPermissionDirective', 'selector': '[appHasPermission]'}];
+    var ACTUAL_COMPONENT = {'name': 'RolPermissionComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> resultados correspondentes "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">Nenhum resultado correspondente "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          
+<div class="compodoc-lang-container">
+  <select id="compodoc-lang-select" aria-label="Seleccionar idioma / Select language / Selecionar idioma">
+    <option value="es" >🇪🇸 Español</option><option value="en" >🇺🇸 English</option><option value="pt" selected>🇧🇷 Português</option>
+  </select>
+</div>
+
+<label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'RolPermissionComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    
+<!-- ATSworks Compodoc Language Switcher Script -->
+<script id="compodoc-lang-select-script">
+(function() {
+  var currentLang = "pt";
+  var additionalMap = {"01.-autenticación-y-control-de-acceso.html":{"es":"01.-autenticación-y-control-de-acceso.html","en":"01.-authentication-and-access-control.html","pt":"01.-autenticação-e-controle-de-acesso.html"},"01.-authentication-and-access-control.html":{"es":"01.-autenticación-y-control-de-acceso.html","en":"01.-authentication-and-access-control.html","pt":"01.-autenticação-e-controle-de-acesso.html"},"01.-autenticação-e-controle-de-acesso.html":{"es":"01.-autenticación-y-control-de-acceso.html","en":"01.-authentication-and-access-control.html","pt":"01.-autenticação-e-controle-de-acesso.html"},"02.-dashboard-y-métricas-en-tiempo-real.html":{"es":"02.-dashboard-y-métricas-en-tiempo-real.html","en":"02.-dashboard-and-real-time-metrics.html","pt":"02.-dashboard-e-métricas-em-tempo-real.html"},"02.-dashboard-and-real-time-metrics.html":{"es":"02.-dashboard-y-métricas-en-tiempo-real.html","en":"02.-dashboard-and-real-time-metrics.html","pt":"02.-dashboard-e-métricas-em-tempo-real.html"},"02.-dashboard-e-métricas-em-tempo-real.html":{"es":"02.-dashboard-y-métricas-en-tiempo-real.html","en":"02.-dashboard-and-real-time-metrics.html","pt":"02.-dashboard-e-métricas-em-tempo-real.html"},"03.-gestión-integral-de-órdenes-de-trabajo.html":{"es":"03.-gestión-integral-de-órdenes-de-trabajo.html","en":"03.-comprehensive-work-orders-management.html","pt":"03.-gestão-integral-de-ordens-de-serviço.html"},"03.-comprehensive-work-orders-management.html":{"es":"03.-gestión-integral-de-órdenes-de-trabajo.html","en":"03.-comprehensive-work-orders-management.html","pt":"03.-gestão-integral-de-ordens-de-serviço.html"},"03.-gestão-integral-de-ordens-de-serviço.html":{"es":"03.-gestión-integral-de-órdenes-de-trabajo.html","en":"03.-comprehensive-work-orders-management.html","pt":"03.-gestão-integral-de-ordens-de-serviço.html"},"04.-hoja-de-trabajo-y-operaciones-de-campo.html":{"es":"04.-hoja-de-trabajo-y-operaciones-de-campo.html","en":"04.-field-worksheet-and-mobile-operations.html","pt":"04.-folha-de-trabalho-e-operações-de-campo.html"},"04.-field-worksheet-and-mobile-operations.html":{"es":"04.-hoja-de-trabajo-y-operaciones-de-campo.html","en":"04.-field-worksheet-and-mobile-operations.html","pt":"04.-folha-de-trabalho-e-operações-de-campo.html"},"04.-folha-de-trabalho-e-operações-de-campo.html":{"es":"04.-hoja-de-trabajo-y-operaciones-de-campo.html","en":"04.-field-worksheet-and-mobile-operations.html","pt":"04.-folha-de-trabalho-e-operações-de-campo.html"},"05.-mapa-interactivo-y-ruteo-geográfico.html":{"es":"05.-mapa-interactivo-y-ruteo-geográfico.html","en":"05.-interactive-map-and-geographic-routing.html","pt":"05.-mapa-interativo-e-roteamento-geográfico.html"},"05.-interactive-map-and-geographic-routing.html":{"es":"05.-mapa-interactivo-y-ruteo-geográfico.html","en":"05.-interactive-map-and-geographic-routing.html","pt":"05.-mapa-interativo-e-roteamento-geográfico.html"},"05.-mapa-interativo-e-roteamento-geográfico.html":{"es":"05.-mapa-interactivo-y-ruteo-geográfico.html","en":"05.-interactive-map-and-geographic-routing.html","pt":"05.-mapa-interativo-e-roteamento-geográfico.html"},"06.-clientes,-direcciones-y-recorridos.html":{"es":"06.-clientes,-direcciones-y-recorridos.html","en":"06.-customers,-addresses-and-routes.html","pt":"06.-clientes,-endereços-e-rotas.html"},"06.-customers,-addresses-and-routes.html":{"es":"06.-clientes,-direcciones-y-recorridos.html","en":"06.-customers,-addresses-and-routes.html","pt":"06.-clientes,-endereços-e-rotas.html"},"06.-clientes,-endereços-e-rotas.html":{"es":"06.-clientes,-direcciones-y-recorridos.html","en":"06.-customers,-addresses-and-routes.html","pt":"06.-clientes,-endereços-e-rotas.html"},"07.-portal-de-autoservicio-para-clientes.html":{"es":"07.-portal-de-autoservicio-para-clientes.html","en":"07.-customer-self-service-portal.html","pt":"07.-portal-de-autoatendimento-do-cliente.html"},"07.-customer-self-service-portal.html":{"es":"07.-portal-de-autoservicio-para-clientes.html","en":"07.-customer-self-service-portal.html","pt":"07.-portal-de-autoatendimento-do-cliente.html"},"07.-portal-de-autoatendimento-do-cliente.html":{"es":"07.-portal-de-autoservicio-para-clientes.html","en":"07.-customer-self-service-portal.html","pt":"07.-portal-de-autoatendimento-do-cliente.html"},"08.-administración-del-sistema-y-seguridad.html":{"es":"08.-administración-del-sistema-y-seguridad.html","en":"08.-system-administration-and-security.html","pt":"08.-administração-do-sistema-e-segurança.html"},"08.-system-administration-and-security.html":{"es":"08.-administración-del-sistema-y-seguridad.html","en":"08.-system-administration-and-security.html","pt":"08.-administração-do-sistema-e-segurança.html"},"08.-administração-do-sistema-e-segurança.html":{"es":"08.-administración-del-sistema-y-seguridad.html","en":"08.-system-administration-and-security.html","pt":"08.-administração-do-sistema-e-segurança.html"}};
+
+  function initLangSwitcher() {
+    var select = document.getElementById('compodoc-lang-select');
+    if (!select) return;
+
+    select.value = currentLang;
+    select.addEventListener('change', function() {
+      var targetLang = this.value;
+      if (targetLang === currentLang) return;
+
+      try {
+        localStorage.setItem('compodoc_preferred_lang', targetLang);
+      } catch(e) {}
+
+      var depth = (typeof COMPODOC_CURRENT_PAGE_DEPTH !== 'undefined') ? COMPODOC_CURRENT_PAGE_DEPTH : 0;
+      var pathToRoot = '';
+      for (var i = 0; i < depth; i++) {
+        pathToRoot += '../';
+      }
+
+      var currentUrl = (typeof COMPODOC_CURRENT_PAGE_URL !== 'undefined') ? COMPODOC_CURRENT_PAGE_URL : 'index.html';
+      var targetUrl = currentUrl;
+
+      if (currentUrl.indexOf('additional-documentation/') === 0) {
+        var currentFilename = currentUrl.replace('additional-documentation/', '');
+        if (additionalMap && additionalMap[currentFilename] && additionalMap[currentFilename][targetLang]) {
+          targetUrl = 'additional-documentation/' + additionalMap[currentFilename][targetLang];
+        }
+      }
+
+      var newLocation = pathToRoot + '../' + targetLang + '/' + targetUrl;
+      window.location.href = newLocation;
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initLangSwitcher);
+  } else {
+    initLangSwitcher();
+  }
+})();
+</script>
+
+</body>
+</html>

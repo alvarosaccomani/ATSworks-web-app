@@ -1,0 +1,3231 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>atsworks-web-app documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    
+<!-- ATSworks Compodoc Language Switcher Styles -->
+<style id="compodoc-lang-select-styles">
+  .compodoc-lang-container {
+    position: fixed;
+    top: 12px;
+    right: 65px;
+    z-index: 10001;
+    display: inline-flex;
+    align-items: center;
+  }
+  #compodoc-lang-select {
+    background: #ffffff;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+    outline: none;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  #compodoc-lang-select:hover {
+    border-color: #94a3b8;
+  }
+  body.dark #compodoc-lang-select {
+    background: #1e293b;
+    color: #f8fafc;
+    border: 1px solid #475569;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+  }
+  body.dark #compodoc-lang-select:hover {
+    border-color: #64748b;
+  }
+  @media (max-width: 768px) {
+    .compodoc-lang-container {
+      top: 9px;
+      right: 48px;
+    }
+    #compodoc-lang-select {
+      font-size: 11px;
+      padding: 2px 6px;
+    }
+  }
+</style>
+
+</head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">atsworks-web-app documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Digite para pesquisar">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Componentes</li>
+  <li class="breadcrumb-item"
+  >
+  WorkSheetComponent</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/admin/user/work-sheet/work-sheet.component.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" class="nav-link"
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+    <p class="comment">
+        <h3>Descrição</h3>
+    </p>
+    <p class="comment">
+        <p>Componente interactivo de Hoja de Trabajo y parte de servicio técnico en campo.
+Implementa un flujo estructurado en pasos secuenciales (<code>MultiStepComponent</code>), captura de evidencia fotográfica
+inicial y final con cámara (<code>CameraComponent</code>), carga de especificaciones técnicas y mediciones,
+y persistencia offline resiliente mediante <code>PouchdbService</code> con sincronización automática.</p>
+
+    </p>
+
+
+
+    <p class="comment">
+        <h3>Exemplo</h3>
+    </p>
+    <div class="io-description">
+    </div>
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-work-sheet</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                        <div>        <code><a href="https://angular.dev/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
+</div>
+                        <div>        <code><a href="../components/HeaderComponent.html" target="_self" >HeaderComponent</a></code>
+</div>
+                        <div>        <code><a href="../components/MultiStepComponent.html" target="_self" >MultiStepComponent</a></code>
+</div>
+                        <div>        <code><a href="../components/CameraComponent.html" target="_self" >CameraComponent</a></code>
+</div>
+                        <div>    <code>NzSelectModule</code>
+</div>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./work-sheet.component.scss</code></td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./work-sheet.component.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./work-sheet.component.scss</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+        <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <p class="comment"><i>Nenhum resultado correspondente.</i></p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="https://angular.dev/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../components/HeaderComponent.html" target="_self" >HeaderComponent</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../components/MultiStepComponent.html" target="_self" >MultiStepComponent</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../components/CameraComponent.html" target="_self" >CameraComponent</a></code>
+                                </li>
+                                <li>
+                                        <code>NzSelectModule</code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+</div>
+
+    <div class="tab-pane fade " id="api">    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Propriedades</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#finishImage" >finishImage</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#fromSource" >fromSource</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#headerConfig" >headerConfig</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#initImage" >initImage</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#isLoading" >isLoading</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#itemsStep" >itemsStep</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#status" >status</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#step" >step</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#work" >work</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#workDetailsDetail" >workDetailsDetail</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#workDetailsObservations" >workDetailsObservations</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#wrkd_worker" >wrkd_worker</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Métodos</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#closeWork" >closeWork</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#continue" >continue</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#fetchWorkFromServer" >fetchWorkFromServer</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#findDetailModelItemArrayValues" >findDetailModelItemArrayValues</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#getWorkById" >getWorkById</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#goBack" >goBack</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#goToStep" >goToStep</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#insertFinalPhoto" >insertFinalPhoto</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#insertInitialPhoto" >insertInitialPhoto</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#onPhotoSaved" >onPhotoSaved</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#onValueChangeInputCheck" >onValueChangeInputCheck</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#onValueChangeInputNumber" >onValueChangeInputNumber</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#onValueChangeInputText" >onValueChangeInputText</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#onValueChangeList" >onValueChangeList</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#parseValidDate" >parseValidDate</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#setWorkData" >setWorkData</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#updateWorkDetail" >updateWorkDetail</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+
+
+
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Acessores</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--accessor" aria-hidden="true">A</span>
+                                <a href="#isFormComplete" >isFormComplete</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Construtor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(_router: <a href="https://angular.dev/api/router/Router" target="_blank">Router</a>, _route: <a href="https://angular.dev/api/router/ActivatedRoute" target="_blank">ActivatedRoute</a>, _sessionService: <a href="../injectables/SessionService.html" target="_self">SessionService</a>, _messageService: <a href="../injectables/MessageService.html" target="_self">MessageService</a>, _worksService: <a href="../injectables/WorksService.html" target="_self">WorksService</a>, _worksDetailsService: <a href="../injectables/WorksDetailsService.html" target="_self">WorksDetailsService</a>, _worksAttachmentsService: <a href="../injectables/WorksAttachmentsService.html" target="_self">WorksAttachmentsService</a>, _pouchdbService: <a href="../injectables/PouchdbService.html" target="_self">PouchdbService</a>, _connectionService: <a href="../injectables/ConnectionService.html" target="_self">ConnectionService</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="55" class="link-to-prism">src/app/admin/user/work-sheet/work-sheet.component.ts:55</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parâmetros :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Nome</td>
+                                                    <td>Tipo</td>
+                                                <td>Opcional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>_router</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.dev/api/router/Router" target="_blank" >Router</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            Não
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>_route</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.dev/api/router/ActivatedRoute" target="_blank" >ActivatedRoute</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            Não
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>_sessionService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/SessionService.html" target="_self" >SessionService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            Não
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>_messageService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/MessageService.html" target="_self" >MessageService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            Não
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>_worksService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/WorksService.html" target="_self" >WorksService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            Não
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>_worksDetailsService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/WorksDetailsService.html" target="_self" >WorksDetailsService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            Não
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>_worksAttachmentsService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/WorksAttachmentsService.html" target="_self" >WorksAttachmentsService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            Não
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>_pouchdbService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/PouchdbService.html" target="_self" >PouchdbService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            Não
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>_connectionService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/ConnectionService.html" target="_self" >ConnectionService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            Não
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Métodos
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="closeWork"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>closeWork</b></span>
+                        <a href="#closeWork"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>closeWork()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="394"
+                                    class="link-to-prism">src/app/admin/user/work-sheet/work-sheet.component.ts:394</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="continue"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>continue</b></span>
+                        <a href="#continue"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>continue()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="237"
+                                    class="link-to-prism">src/app/admin/user/work-sheet/work-sheet.component.ts:237</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="fetchWorkFromServer"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>fetchWorkFromServer</b></span>
+                        <a href="#fetchWorkFromServer"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>fetchWorkFromServer(cmp_uuid: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, wrk_uuid: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="202"
+                                    class="link-to-prism">src/app/admin/user/work-sheet/work-sheet.component.ts:202</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parâmetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nome</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>cmp_uuid</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>wrk_uuid</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="findDetailModelItemArrayValues"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>findDetailModelItemArrayValues</b></span>
+                        <a href="#findDetailModelItemArrayValues"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>findDetailModelItemArrayValues(key: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="339"
+                                    class="link-to-prism">src/app/admin/user/work-sheet/work-sheet.component.ts:339</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parâmetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nome</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>key</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getWorkById"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>getWorkById</b></span>
+                        <a href="#getWorkById"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>getWorkById(cmp_uuid: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, wrk_uuid: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="185"
+                                    class="link-to-prism">src/app/admin/user/work-sheet/work-sheet.component.ts:185</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parâmetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nome</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>cmp_uuid</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>wrk_uuid</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="goBack"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>goBack</b></span>
+                        <a href="#goBack"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>goBack()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="386"
+                                    class="link-to-prism">src/app/admin/user/work-sheet/work-sheet.component.ts:386</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="goToStep"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>goToStep</b></span>
+                        <a href="#goToStep"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>goToStep($event: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="233"
+                                    class="link-to-prism">src/app/admin/user/work-sheet/work-sheet.component.ts:233</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parâmetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nome</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>$event</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="insertFinalPhoto"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>insertFinalPhoto</b></span>
+                        <a href="#insertFinalPhoto"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>insertFinalPhoto(image: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="304"
+                                    class="link-to-prism">src/app/admin/user/work-sheet/work-sheet.component.ts:304</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parâmetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nome</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>image</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="insertInitialPhoto"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>insertInitialPhoto</b></span>
+                        <a href="#insertInitialPhoto"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>insertInitialPhoto(image: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="268"
+                                    class="link-to-prism">src/app/admin/user/work-sheet/work-sheet.component.ts:268</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parâmetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nome</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>image</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="107"
+                                    class="link-to-prism">src/app/admin/user/work-sheet/work-sheet.component.ts:107</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onPhotoSaved"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>onPhotoSaved</b></span>
+                        <a href="#onPhotoSaved"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>onPhotoSaved(image: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="243"
+                                    class="link-to-prism">src/app/admin/user/work-sheet/work-sheet.component.ts:243</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parâmetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nome</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>image</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onValueChangeInputCheck"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>onValueChangeInputCheck</b></span>
+                        <a href="#onValueChangeInputCheck"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>onValueChangeInputCheck(event: <a href="https://angular.dev/api/router/Event" target="_blank">Event</a>, workDetail: <a href="../interfaces/WorkDetailInterface.html" target="_self">WorkDetailInterface</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="354"
+                                    class="link-to-prism">src/app/admin/user/work-sheet/work-sheet.component.ts:354</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parâmetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nome</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                            <code><a href="https://angular.dev/api/router/Event" target="_blank" >Event</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>workDetail</td>
+                                            <td>
+                                                            <code><a href="../interfaces/WorkDetailInterface.html" target="_self" >WorkDetailInterface</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onValueChangeInputNumber"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>onValueChangeInputNumber</b></span>
+                        <a href="#onValueChangeInputNumber"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>onValueChangeInputNumber(event: <a href="https://angular.dev/api/router/Event" target="_blank">Event</a>, workDetail: <a href="../interfaces/WorkDetailInterface.html" target="_self">WorkDetailInterface</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="360"
+                                    class="link-to-prism">src/app/admin/user/work-sheet/work-sheet.component.ts:360</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parâmetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nome</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                            <code><a href="https://angular.dev/api/router/Event" target="_blank" >Event</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>workDetail</td>
+                                            <td>
+                                                            <code><a href="../interfaces/WorkDetailInterface.html" target="_self" >WorkDetailInterface</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onValueChangeInputText"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>onValueChangeInputText</b></span>
+                        <a href="#onValueChangeInputText"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>onValueChangeInputText(event: <a href="https://angular.dev/api/router/Event" target="_blank">Event</a>, workDetail: <a href="../interfaces/WorkDetailInterface.html" target="_self">WorkDetailInterface</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="350"
+                                    class="link-to-prism">src/app/admin/user/work-sheet/work-sheet.component.ts:350</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parâmetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nome</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                            <code><a href="https://angular.dev/api/router/Event" target="_blank" >Event</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>workDetail</td>
+                                            <td>
+                                                            <code><a href="../interfaces/WorkDetailInterface.html" target="_self" >WorkDetailInterface</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onValueChangeList"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>onValueChangeList</b></span>
+                        <a href="#onValueChangeList"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>onValueChangeList(selected: string | null, workDetail: <a href="../interfaces/WorkDetailInterface.html" target="_self">WorkDetailInterface</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="364"
+                                    class="link-to-prism">src/app/admin/user/work-sheet/work-sheet.component.ts:364</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parâmetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nome</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>selected</td>
+                                            <td>
+                                                        <code>string | null</code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>workDetail</td>
+                                            <td>
+                                                            <code><a href="../interfaces/WorkDetailInterface.html" target="_self" >WorkDetailInterface</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="parseValidDate"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>parseValidDate</b></span>
+                        <a href="#parseValidDate"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>parseValidDate(input: string | number | Date)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="263"
+                                    class="link-to-prism">src/app/admin/user/work-sheet/work-sheet.component.ts:263</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parâmetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nome</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>input</td>
+                                            <td>
+                                                        <code>string | number | Date</code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Retorna : </b>    <code>Date | null</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="setWorkData"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>setWorkData</b></span>
+                        <a href="#setWorkData"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>setWorkData(work: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="219"
+                                    class="link-to-prism">src/app/admin/user/work-sheet/work-sheet.component.ts:219</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parâmetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nome</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>work</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="updateWorkDetail"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>updateWorkDetail</b></span>
+                        <a href="#updateWorkDetail"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>updateWorkDetail(workDetail: <a href="../interfaces/WorkDetailInterface.html" target="_self">WorkDetailInterface</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="374"
+                                    class="link-to-prism">src/app/admin/user/work-sheet/work-sheet.component.ts:374</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parâmetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nome</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>workDetail</td>
+                                            <td>
+                                                            <code><a href="../interfaces/WorkDetailInterface.html" target="_self" >WorkDetailInterface</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Propriedades
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="finishImage"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>finishImage</b></span>
+                        <a href="#finishImage"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor padrão : </i><code>&quot;&quot;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="43" class="link-to-prism">src/app/admin/user/work-sheet/work-sheet.component.ts:43</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="fromSource"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>fromSource</b></span>
+                        <a href="#fromSource"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor padrão : </i><code>&quot;works&quot;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="48" class="link-to-prism">src/app/admin/user/work-sheet/work-sheet.component.ts:48</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="headerConfig"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>headerConfig</b></span>
+                        <a href="#headerConfig"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor padrão : </i><code>{
+    title: &quot;HOJA DE TRABAJO&quot;,
+    description: &quot;Ficha de Hoja de Trabajo.&quot;,
+    icon: &quot;fab fa-dashcube fa-fw&quot;
+  }</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="49" class="link-to-prism">src/app/admin/user/work-sheet/work-sheet.component.ts:49</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="initImage"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>initImage</b></span>
+                        <a href="#initImage"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor padrão : </i><code>&quot;&quot;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="42" class="link-to-prism">src/app/admin/user/work-sheet/work-sheet.component.ts:42</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isLoading"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>isLoading</b></span>
+                        <a href="#isLoading"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor padrão : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="45" class="link-to-prism">src/app/admin/user/work-sheet/work-sheet.component.ts:45</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="itemsStep"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>itemsStep</b></span>
+                        <a href="#itemsStep"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="54" class="link-to-prism">src/app/admin/user/work-sheet/work-sheet.component.ts:54</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="status"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>status</b></span>
+                        <a href="#status"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor padrão : </i><code>&quot;&quot;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="44" class="link-to-prism">src/app/admin/user/work-sheet/work-sheet.component.ts:44</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="step"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>step</b></span>
+                        <a href="#step"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="55" class="link-to-prism">src/app/admin/user/work-sheet/work-sheet.component.ts:55</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="work"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>work</b></span>
+                        <a href="#work"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="../interfaces/WorkInterface.html" target="_self" >WorkInterface</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="40" class="link-to-prism">src/app/admin/user/work-sheet/work-sheet.component.ts:40</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="workDetailsDetail"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>workDetailsDetail</b></span>
+                        <a href="#workDetailsDetail"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="46" class="link-to-prism">src/app/admin/user/work-sheet/work-sheet.component.ts:46</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="workDetailsObservations"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>workDetailsObservations</b></span>
+                        <a href="#workDetailsObservations"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="47" class="link-to-prism">src/app/admin/user/work-sheet/work-sheet.component.ts:47</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="wrkd_worker"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>wrkd_worker</b></span>
+                        <a href="#wrkd_worker"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor padrão : </i><code>&quot;&quot;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="41" class="link-to-prism">src/app/admin/user/work-sheet/work-sheet.component.ts:41</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-accessors">
+    <h3 id="accessors">
+        Acessores
+    </h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="isFormComplete"></a>
+                        <span class="name"><b>isFormComplete</b><a href="#isFormComplete"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>isFormComplete()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Definido em <a href="" data-line="164" class="link-to-prism">src/app/admin/user/work-sheet/work-sheet.component.ts:164</a></div>
+                                </td>
+                            </tr>
+
+            </tbody>
+        </table>
+</section>
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component } from &#x27;@angular/core&#x27;;
+import { Router, ActivatedRoute } from &#x27;@angular/router&#x27;;
+import { FormsModule } from &#x27;@angular/forms&#x27;;
+import { HeaderComponent } from &#x27;../../../shared/components/header/header.component&#x27;;
+import { MultiStepComponent } from &#x27;../../../shared/components/multi-step/multi-step.component&#x27;;
+import { CameraComponent } from &#x27;../../../shared/components/camera/camera.component&#x27;;
+import { WorkInterface } from &#x27;../../../core/interfaces/work&#x27;;
+import { WorkDetailInterface } from &#x27;../../../core/interfaces/work-detail&#x27;;
+import { WorkAttachmentInterface } from &#x27;../../../core/interfaces/work-attachment&#x27;;
+import { SessionService } from &#x27;../../../core/services/session.service&#x27;;
+import { MessageService } from &#x27;../../../core/services/message.service&#x27;;
+import { WorksService } from &#x27;../../../core/services/works.service&#x27;;
+import { WorksDetailsService } from &#x27;../../../core/services/works-details.service&#x27;;
+import { WorksAttachmentsService } from &#x27;../../../core/services/works-attachments.service&#x27;;
+import { PouchdbService } from &#x27;../../../core/services/pouchdb.service&#x27;;
+import { ConnectionService } from &#x27;../../../core/services/connection.service&#x27;;
+
+import { NzSelectModule } from &#x27;ng-zorro-antd/select&#x27;;
+
+/**
+ * @description Componente interactivo de Hoja de Trabajo y parte de servicio técnico en campo.
+ * Implementa un flujo estructurado en pasos secuenciales (&#x60;MultiStepComponent&#x60;), captura de evidencia fotográfica
+ * inicial y final con cámara (&#x60;CameraComponent&#x60;), carga de especificaciones técnicas y mediciones,
+ * y persistencia offline resiliente mediante &#x60;PouchdbService&#x60; con sincronización automática.
+ */
+@Component({
+  selector: &#x27;app-work-sheet&#x27;,
+  standalone: true,
+  imports: [
+    FormsModule,
+    HeaderComponent,
+    MultiStepComponent,
+    CameraComponent,
+    NzSelectModule
+  ],
+  templateUrl: &#x27;./work-sheet.component.html&#x27;,
+  styleUrl: &#x27;./work-sheet.component.scss&#x27;
+})
+export class WorkSheetComponent {
+  public work: WorkInterface;
+  public wrkd_worker: string &#x3D; &quot;&quot;;
+  public initImage: string &#x3D; &quot;&quot;;
+  public finishImage: string &#x3D; &quot;&quot;;
+  public status: string &#x3D; &quot;&quot;;
+  public isLoading: boolean &#x3D; false;
+  public workDetailsDetail: any;
+  public workDetailsObservations: any;
+  public fromSource: string &#x3D; &quot;works&quot;;
+  public headerConfig: any &#x3D; {
+    title: &quot;HOJA DE TRABAJO&quot;,
+    description: &quot;Ficha de Hoja de Trabajo.&quot;,
+    icon: &quot;fab fa-dashcube fa-fw&quot;
+  }
+  public itemsStep: any;
+  public step: any;
+
+  constructor(
+    private _router: Router,
+    private _route: ActivatedRoute,
+    private _sessionService: SessionService,
+    private _messageService: MessageService,
+    private _worksService: WorksService,
+    private _worksDetailsService: WorksDetailsService,
+    private _worksAttachmentsService: WorksAttachmentsService,
+    private _pouchdbService: PouchdbService,
+    private _connectionService: ConnectionService
+  )
+  {
+    this.work &#x3D; {
+      cmp_uuid: null,
+      wrk_uuid: &#x27;new&#x27;,
+      adr_uuid: null,
+      adr: null,
+      wrk_description: null,
+      wrk_workdate: new Date(),
+      wrk_workdateinit: null,
+      wrk_workdatefinish: null,
+      wrks_uuid: null,
+      wrks: null,
+      wrk_user_uuid: null,
+      wrk_user: null,
+      wrk_operator_uuid1: null,
+      wrk_operator1: null,
+      wrk_operator_uuid2: null,
+      wrk_operator2: null,
+      wrk_operator_uuid3: null,
+      wrk_operator3: null,
+      wrk_operator_uuid4: null,
+      wrk_operator4: null,
+      wrk_customer: null,
+      wrk_address: null,
+      wrk_lat: null,
+      wrk_lng: null,
+      wrk_phone: null,
+      twrk_uuid: null,
+      wrk_route: null,
+      itm_uuid: null,
+      cmpitm_uuid: null,
+      mitm_uuid: null,
+      mitm: null,
+      wrk_order: null,
+      wrk_createdat: null,
+      wrk_updatedat: null
+    }
+  }
+
+  ngOnInit(): void {
+    this.itemsStep &#x3D; [
+      {
+        id: 1,
+        icon: &quot;&quot;,
+        name: &quot;initial_photo&quot;,
+        caption: &quot;Foto Inicial&quot;,
+        title: &quot;Foto Inicial&quot;,
+        active: true,
+        url: &quot;&quot;
+      },
+      {
+        id: 2,
+        icon: &quot;&quot;,
+        name: &quot;work_detail&quot;,
+        caption: &quot;Detalle Trabajo&quot;,
+        title: &quot;Detalle Trabajo&quot;,
+        active: false,
+        url: &quot;&quot;
+      },
+      {
+        id: 3,
+        icon: &quot;&quot;,
+        name: &quot;final_photo&quot;,
+        caption: &quot;Foto Final&quot;,
+        title: &quot;Foto Final&quot;,
+        active: false,
+        url: &quot;&quot;
+      },
+      {
+        id: 4,
+        icon: &quot;&quot;,
+        name: &quot;work_observations&quot;,
+        caption: &quot;Observaciones&quot;,
+        title: &quot;Observaciones&quot;,
+        active: false,
+        url: &quot;&quot;
+      }      
+    ]
+
+    this.step &#x3D; this.itemsStep[0];
+
+    this.work.cmp_uuid &#x3D; this._sessionService.getCompany().cmp_uuid;
+    this.wrkd_worker &#x3D; &#x60;${this._sessionService.getIdentity().usr_name} ${this._sessionService.getIdentity().usr_surname}&#x60;;
+    this._route.params.subscribe( (params) &#x3D;&gt; {
+      if(params[&#x27;wrk_uuid&#x27;] !&#x3D; &#x27;new&#x27;) {
+        this.work.wrk_uuid &#x3D; params[&#x27;wrk_uuid&#x27;];
+        this.getWorkById(this.work.cmp_uuid!, params[&#x27;wrk_uuid&#x27;]);
+      }
+    });
+    this._route.queryParams.subscribe( (params) &#x3D;&gt; {
+      if (params[&#x27;from&#x27;]) {
+        this.fromSource &#x3D; params[&#x27;from&#x27;];
+      }
+    });
+  }
+
+  get isFormComplete(): boolean {
+    // Verificamos que el arreglo no esté vacío primero
+    if (!this.workDetailsDetail || this.workDetailsDetail.length &#x3D;&#x3D;&#x3D; 0) {
+      return false;
+    }
+
+    // .every() devuelve true solo si TODOS los elementos cumplen la condición
+    return this.workDetailsDetail.every((item: any) &#x3D;&gt; {
+      // Si es booleano, siempre tiene valor (true/false), 
+      // pero si es string, number o date, validamos que no esté vacío.
+      if (item.dtp?.dtp_cod &#x3D;&#x3D;&#x3D; &#x27;boolean&#x27;) {
+        return item.wrkd_value !&#x3D;&#x3D; null &amp;&amp; item.wrkd_value !&#x3D;&#x3D; undefined;
+      }
+      
+      // Para el resto, verificamos que tenga contenido real
+      return item.wrkd_value !&#x3D;&#x3D; null &amp;&amp; 
+            item.wrkd_value !&#x3D;&#x3D; undefined &amp;&amp; 
+            item.wrkd_value.toString().trim() !&#x3D;&#x3D; &#x27;&#x27;;
+    });
+  }
+
+  private getWorkById(cmp_uuid: string, wrk_uuid: string): void {
+    this._pouchdbService.getWork(wrk_uuid).then((localWork) &#x3D;&gt; {
+      if (localWork) {
+        console.log(&#x27;[PouchDB] Cargando trabajo local:&#x27;, localWork);
+        this.setWorkData(localWork);
+        if (this._connectionService.isOnline()) {
+          this.fetchWorkFromServer(cmp_uuid, wrk_uuid);
+        }
+      } else {
+        this.fetchWorkFromServer(cmp_uuid, wrk_uuid);
+      }
+    }).catch((err) &#x3D;&gt; {
+      console.error(&#x27;[PouchDB] Error al buscar localmente, cargando del servidor:&#x27;, err);
+      this.fetchWorkFromServer(cmp_uuid, wrk_uuid);
+    });
+  }
+
+  private fetchWorkFromServer(cmp_uuid: string, wrk_uuid: string): void {
+    this._worksService.getWorkById(cmp_uuid, wrk_uuid).subscribe(
+      (response: any) &#x3D;&gt; {
+        if(response.success) {
+          console.info(response.data);
+          this._pouchdbService.saveWork(response.data).then(() &#x3D;&gt; {
+            this.setWorkData(response.data);
+          });
+        }
+      },
+      (error: any) &#x3D;&gt; {
+        var errorMessage &#x3D; &lt;any&gt;error;
+        console.log(errorMessage);
+      }
+    );
+  }
+
+  private setWorkData(work: any): void {
+    this.work &#x3D; work;
+    if(this.work.workDetails) {
+      this.workDetailsDetail &#x3D; this.work.workDetails.filter(e &#x3D;&gt; e.wrkd_groupkey &#x3D;&#x3D;&#x3D; &#x27;work_detail&#x27;);
+      this.workDetailsObservations &#x3D; this.work.workDetails.filter(e &#x3D;&gt; e.wrkd_groupkey &#x3D;&#x3D;&#x3D; &#x27;work_observations&#x27;);
+    }
+    if(this.work.workAttachments &amp;&amp; this.work.workAttachments.length &gt; 0) {
+      this.initImage &#x3D; (this.work.workAttachments[0].wrka_filepath ? this.work.workAttachments[0].wrka_filepath : &quot;&quot;);
+      if(this.work.workAttachments.length &gt; 1) {
+        this.finishImage &#x3D; (this.work.workAttachments[1].wrka_filepath ? this.work.workAttachments[1].wrka_filepath : &quot;&quot;);
+      }
+    }
+  }
+
+  public goToStep($event: any): void {
+    this.step &#x3D; $event;
+  }
+
+  public continue(): void {
+    this.isLoading &#x3D; true;
+    this.step &#x3D; this.itemsStep[this.step.index + 1];
+    this.isLoading &#x3D; false;
+  }
+
+  public onPhotoSaved(image: string) {
+    switch(this.step.name) {
+        case &#x27;initial_photo&#x27;: {
+          if(image &#x3D;&#x3D;&#x3D; this.initImage) {
+            this.continue();
+            return;
+          }
+          this.insertInitialPhoto(image);
+          break;
+        }
+        case &#x27;final_photo&#x27;:
+          if(image &#x3D;&#x3D;&#x3D; this.finishImage) {
+            this.continue();
+            return;
+          }
+          this.insertFinalPhoto(image);
+          break;
+      }
+  }
+
+  public parseValidDate(input: string | number | Date): Date | null {
+    const date &#x3D; new Date(input);
+    return isNaN(date.getTime()) ? null : date;
+  }
+
+  public insertInitialPhoto(image: string) {
+    this.work.wrk_workdateinit &#x3D; new Date();
+    this.work.wrk_workdatefinish &#x3D; this.parseValidDate(this.work.wrk_workdatefinish!);
+
+    const workAttachment &#x3D; {
+      cmp_uuid: this.work.cmp_uuid,
+      wrk_uuid: this.work.wrk_uuid,
+      wrka_uuid: &#x27;temp_init_&#x27; + Date.now(),
+      wrka_attachmenttype: &#x27;imagen&#x27;,
+      wrka_filepath: image,
+      wrka_createdat: new Date(),
+      wrka_updatedat: new Date()
+    };
+
+    this._pouchdbService.addLocalWorkAttachment(this.work.wrk_uuid!, workAttachment).then(() &#x3D;&gt; {
+      this.setWorkData(this.work);
+      this.continue();
+    });
+
+    this._pouchdbService.enqueue(&#x27;update_work&#x27;, {
+      ...this.work,
+      _id: undefined,
+      _rev: undefined
+    }, &#x60;work_${this.work.wrk_uuid}&#x60;);
+
+    this._pouchdbService.enqueue(&#x27;insert_attachment&#x27;, {
+      cmp_uuid: workAttachment.cmp_uuid,
+      wrk_uuid: workAttachment.wrk_uuid,
+      wrka_uuid: workAttachment.wrka_uuid,
+      wrka_attachmenttype: workAttachment.wrka_attachmenttype,
+      wrka_filepath: workAttachment.wrka_filepath,
+      wrka_createdat: null,
+      wrka_updatedat: null
+    }, &#x60;attachment_init_${this.work.wrk_uuid}&#x60;);
+  }
+
+  public insertFinalPhoto(image: string) {
+    this.work.wrk_workdatefinish &#x3D; new Date();
+
+    const workAttachment &#x3D; {
+      cmp_uuid: this.work.cmp_uuid,
+      wrk_uuid: this.work.wrk_uuid,
+      wrka_uuid: &#x27;temp_final_&#x27; + Date.now(),
+      wrka_attachmenttype: &#x27;imagen&#x27;,
+      wrka_filepath: image,
+      wrka_createdat: new Date(),
+      wrka_updatedat: new Date()
+    };
+
+    this._pouchdbService.addLocalWorkAttachment(this.work.wrk_uuid!, workAttachment).then(() &#x3D;&gt; {
+      this.setWorkData(this.work);
+      this.continue();
+    });
+
+    this._pouchdbService.enqueue(&#x27;update_work&#x27;, {
+      ...this.work,
+      _id: undefined,
+      _rev: undefined
+    }, &#x60;work_${this.work.wrk_uuid}&#x60;);
+
+    this._pouchdbService.enqueue(&#x27;insert_attachment&#x27;, {
+      cmp_uuid: workAttachment.cmp_uuid,
+      wrk_uuid: workAttachment.wrk_uuid,
+      wrka_uuid: workAttachment.wrka_uuid,
+      wrka_attachmenttype: workAttachment.wrka_attachmenttype,
+      wrka_filepath: workAttachment.wrka_filepath,
+      wrka_createdat: null,
+      wrka_updatedat: null
+    }, &#x60;attachment_final_${this.work.wrk_uuid}&#x60;);
+  }
+
+  public findDetailModelItemArrayValues(key: string) {
+    let values &#x3D; this.work.mitm?.detailModelItems?.find((itm &#x3D;&gt; itm.dmitm_key &#x3D;&#x3D;&#x3D; key))?.dmitm_arrayvalues;
+    let arrayValues &#x3D; values?.split(&quot;,&quot;).map((el, index) &#x3D;&gt; {
+      return {
+        id: index,
+        value: el.trim()
+      }
+    });
+    return arrayValues;
+  }
+
+  public onValueChangeInputText(event: Event, workDetail: WorkDetailInterface): void {
+    this.updateWorkDetail(workDetail);
+  }
+
+  public onValueChangeInputCheck(event: Event, workDetail: WorkDetailInterface): void {
+    const isChecked &#x3D; (event.target as HTMLInputElement).checked;
+    workDetail.wrkd_value &#x3D; isChecked ? &#x27;true&#x27; : &#x27;false&#x27;;
+    this.updateWorkDetail(workDetail);
+  }
+
+  public onValueChangeInputNumber(event: Event, workDetail: WorkDetailInterface): void {
+    this.updateWorkDetail(workDetail);
+  }
+
+  public onValueChangeList(selected: string | null, workDetail: WorkDetailInterface): void {
+    const selectedValue &#x3D; this.findDetailModelItemArrayValues(workDetail.wrkd_key!)?.find(
+      (itm: any) &#x3D;&gt; itm.value &#x3D;&#x3D;&#x3D; selected
+    );
+    if (selectedValue) {
+      this.updateWorkDetail(workDetail);
+      console.info(selectedValue);
+    }
+  }
+
+  public updateWorkDetail(workDetail: WorkDetailInterface) {
+    this.isLoading &#x3D; true;
+    workDetail.wrkd_worker &#x3D; this.wrkd_worker;
+
+    this._pouchdbService.updateLocalWorkDetail(this.work.wrk_uuid!, workDetail).then(() &#x3D;&gt; {
+      this.isLoading &#x3D; false;
+      this.status &#x3D; &#x27;success&#x27;;
+    });
+
+    this._pouchdbService.enqueue(&#x27;update_work_detail&#x27;, workDetail, &#x60;detail_${workDetail.wrkd_uuid}&#x60;);
+  }
+
+  public goBack(): void {
+    if (this.fromSource &#x3D;&#x3D;&#x3D; &#x27;user-works&#x27;) {
+      this._router.navigate([&#x27;/admin/user/user-works&#x27;]);
+    } else {
+      this._router.navigate([&#x27;/admin/user/works&#x27;]);
+    }
+  }
+
+  public closeWork(): void {
+    this.work.wrk_workdatefinish &#x3D; new Date();
+    this.work.wrks_uuid &#x3D; &quot;598d9ae5-c82a-4bc6-89b4-d166c99e80c7&quot;;
+
+    this._pouchdbService.saveWork(this.work).then(() &#x3D;&gt; {
+      this._messageService.success(
+        &quot;Informacion&quot;, 
+        &quot;El trabajo fue cerrado de manera correcta (guardado localmente)&quot;,
+        () &#x3D;&gt; {
+          this.goBack();
+        }
+      );
+    });
+
+    this._pouchdbService.enqueue(&#x27;update_work&#x27;, {
+      ...this.work,
+      _id: undefined,
+      _rev: undefined
+    }, &#x60;work_${this.work.wrk_uuid}&#x60;);
+  }
+
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;!-- Page header --&gt;
+&lt;app-header [config]&#x3D;&quot;headerConfig&quot;&gt;&lt;/app-header&gt;
+
+&lt;!-- Content --&gt;
+&lt;div class&#x3D;&quot;container-fluid&quot;&gt;
+    &lt;app-multi-step
+          (stepEmitter)&#x3D;&quot;goToStep($event)&quot;
+          [step]&#x3D;&quot;step&quot;
+          [items]&#x3D;&quot;itemsStep&quot;
+          &gt;
+    &lt;/app-multi-step&gt;
+    @switch(step.name) {
+        @case(&#x27;initial_photo&#x27;) {
+            @if(work) {
+                &lt;app-camera 
+                    [existingImage]&#x3D;&quot;initImage&quot;
+                    (photoSaved)&#x3D;&quot;onPhotoSaved($event)&quot;
+                    &gt;
+                &lt;/app-camera&gt;
+            }
+        }
+        @case(&#x27;work_detail&#x27;) {
+            &lt;div class&#x3D;&quot;table-responsive&quot;&gt;
+                &lt;table class&#x3D;&quot;table table-dark table-sm&quot;&gt;
+                    &lt;thead&gt;
+                        &lt;tr class&#x3D;&quot;text-center roboto-medium&quot;&gt;
+                            &lt;th&gt;#&lt;/th&gt;
+                            &lt;th&gt;ITEM&lt;/th&gt;
+                            &lt;th&gt;VALOR&lt;/th&gt;
+                        &lt;/tr&gt;
+                    &lt;/thead&gt;
+                    &lt;tbody&gt;
+                        @for(workDetailsDetail of workDetailsDetail; track workDetailsDetail.wrkd_uuid) {
+                            &lt;tr class&#x3D;&quot;text-center&quot;&gt;
+                                &lt;td&gt;{{$index + 1}}&lt;/td&gt;
+                                &lt;td&gt;{{workDetailsDetail.wrkd_name}}&lt;/td&gt;
+                                &lt;td&gt;
+                                    @switch (workDetailsDetail.dtp?.dtp_cod) {
+                                        @case (&#x27;string&#x27;) {
+                                            &lt;input 
+                                                type&#x3D;&quot;text&quot; 
+                                                pattern&#x3D;&quot;[a-zA-ZáéíóúÁÉÍÓÚñÑ ]{1,35}&quot; 
+                                                class&#x3D;&quot;form-control&quot; 
+                                                id&#x3D;&quot;wrkd_value&quot; 
+                                                maxlength&#x3D;&quot;35&quot;
+                                                name&#x3D;&quot;wrkd_value&quot;
+                                                [class.is-invalid-field]&#x3D;&quot;!workDetailsDetail.wrkd_value&quot;
+                                                [(ngModel)]&#x3D;&quot;workDetailsDetail.wrkd_value&quot;
+                                                (blur)&#x3D;&quot;onValueChangeInputText($event, workDetailsDetail!)&quot;&gt;
+                                        }
+                                        @case (&#x27;boolean&#x27;) {
+                                            &lt;input 
+                                                type&#x3D;&quot;checkbox&quot; 
+                                                class&#x3D;&quot;form-check-input&quot; 
+                                                id&#x3D;&quot;wrkd_value&quot; 
+                                                name&#x3D;&quot;wrkd_value&quot; 
+                                                [checked]&#x3D;&quot;workDetailsDetail.wrkd_value &#x3D;&#x3D;&#x3D; &#x27;true&#x27;&quot;
+                                                (click)&#x3D;&quot;onValueChangeInputCheck($event, workDetailsDetail!)&quot;&gt;
+                                        }
+                                        @case (&#x27;Integer&#x27;) {
+                                            &lt;input 
+                                                type&#x3D;&quot;number&quot; 
+                                                pattern&#x3D;&quot;[a-zA-ZáéíóúÁÉÍÓÚñÑ ]{1,35}&quot; 
+                                                class&#x3D;&quot;form-control&quot; 
+                                                id&#x3D;&quot;wrkd_value&quot; 
+                                                maxlength&#x3D;&quot;35&quot;
+                                                name&#x3D;&quot;wrkd_value&quot;
+                                                [class.is-invalid-field]&#x3D;&quot;workDetailsDetail.wrkd_value &#x3D;&#x3D;&#x3D; &#x27;&#x27; || workDetailsDetail.wrkd_value &#x3D;&#x3D;&#x3D; null || workDetailsDetail.wrkd_value &#x3D;&#x3D;&#x3D; undefined&quot;
+                                                [(ngModel)]&#x3D;&quot;workDetailsDetail.wrkd_value&quot;
+                                                (blur)&#x3D;&quot;onValueChangeInputNumber($event, workDetailsDetail!)&quot;&gt;
+                                        }
+                                        @case (&#x27;float&#x27;) {
+                                            &lt;input 
+                                                type&#x3D;&quot;number&quot; 
+                                                pattern&#x3D;&quot;[a-zA-ZáéíóúÁÉÍÓÚñÑ ]{1,35}&quot; 
+                                                class&#x3D;&quot;form-control&quot; 
+                                                id&#x3D;&quot;wrkd_value&quot; 
+                                                maxlength&#x3D;&quot;35&quot;
+                                                name&#x3D;&quot;wrkd_value&quot;
+                                                [class.is-invalid-field]&#x3D;&quot;workDetailsDetail.wrkd_value &#x3D;&#x3D;&#x3D; &#x27;&#x27; || workDetailsDetail.wrkd_value &#x3D;&#x3D;&#x3D; null || workDetailsDetail.wrkd_value &#x3D;&#x3D;&#x3D; undefined&quot;
+                                                [(ngModel)]&#x3D;&quot;workDetailsDetail.wrkd_value&quot;
+                                                (blur)&#x3D;&quot;onValueChangeInputNumber($event, workDetailsDetail!)&quot;&gt;
+                                        }
+                                        @case (&#x27;date&#x27;) {
+                                            &lt;input 
+                                                type&#x3D;&quot;date&quot; 
+                                                class&#x3D;&quot;form-control&quot; 
+                                                name&#x3D;&quot;wrkd_value&quot; 
+                                                id&#x3D;&quot;wrkd_value&quot;
+                                                [(ngModel)]&#x3D;&quot;workDetailsDetail.wrkd_value&quot;
+                                                &gt;
+                                        }
+                                        @case (&#x27;datetime&#x27;) {
+                                            &lt;input 
+                                                type&#x3D;&quot;datetime-local&quot; 
+                                                class&#x3D;&quot;form-control&quot; 
+                                                name&#x3D;&quot;wrkd_value&quot; 
+                                                id&#x3D;&quot;wrkd_value&quot;
+                                                [(ngModel)]&#x3D;&quot;workDetailsDetail.wrkd_value&quot;
+                                                &gt;
+                                        }
+                                        @case (&#x27;array&#x27;) {
+                                            &lt;nz-select 
+                                                name&#x3D;&quot;wrkd_value&quot; 
+                                                [(ngModel)]&#x3D;&quot;workDetailsDetail.wrkd_value&quot;
+                                                [ngModelOptions]&#x3D;&quot;{standalone: true}&quot;
+                                                (ngModelChange)&#x3D;&quot;onValueChangeList($event, workDetailsDetail!)&quot;
+                                                nzPlaceHolder&#x3D;&quot;Seleccione una opción&quot;
+                                                style&#x3D;&quot;width: 100%;&quot;&gt;
+                                                @for(arrayValue of findDetailModelItemArrayValues(workDetailsDetail.wrkd_key!); track arrayValue.id) {
+                                                    &lt;nz-option [nzValue]&#x3D;&quot;arrayValue.value&quot; [nzLabel]&#x3D;&quot;arrayValue.value&quot;&gt;&lt;/nz-option&gt;
+                                                }
+                                            &lt;/nz-select&gt;
+                                        }
+                                        @default {
+                                            &lt;div class&#x3D;&quot;text-muted small&quot;&gt;
+                                                No hay tipo de dato.
+                                            &lt;/div&gt;
+                                        }
+                                    }
+                                &lt;/td&gt;
+                            &lt;/tr&gt;
+                        }
+                    &lt;/tbody&gt;
+                &lt;/table&gt;
+            &lt;/div&gt;
+            &lt;p class&#x3D;&quot;text-center&quot; style&#x3D;&quot;margin-top: 40px;&quot;&gt;
+                &lt;button type&#x3D;&quot;button&quot; (click)&#x3D;&quot;goBack()&quot; class&#x3D;&quot;btn btn-raised btn-secondary btn-sm&quot;&gt;&lt;i class&#x3D;&quot;fas fa-paint-roller&quot;&gt;&lt;/i&gt; &amp;nbsp; VOLVER&lt;/button&gt;
+                @if(isFormComplete) {
+                    &amp;nbsp; &amp;nbsp;
+                    &lt;button 
+                        class&#x3D;&quot;btn btn-raised btn-success btn-sm&quot;
+                        (click)&#x3D;&quot;continue()&quot;
+                    &gt;
+                        CONTINUAR
+                    &lt;/button&gt;
+                }
+            &lt;/p&gt;
+            @if (!isFormComplete) {                
+                &lt;div class&#x3D;&quot;text-muted fst-italic text-center&quot;&gt;
+                    &lt;small&gt;* Por favor complete todos los campos para continuar.&lt;/small&gt;
+                &lt;/div&gt;
+            }
+        }
+        @case(&#x27;final_photo&#x27;) {
+            &lt;app-camera 
+                [existingImage]&#x3D;&quot;finishImage&quot;
+                (photoSaved)&#x3D;&quot;onPhotoSaved($event)&quot;
+                &gt;
+            &lt;/app-camera&gt;
+        }
+        @case(&#x27;work_observations&#x27;) {
+            &lt;div class&#x3D;&quot;table-responsive&quot;&gt;
+                &lt;table class&#x3D;&quot;table table-dark table-sm&quot;&gt;
+                    &lt;thead&gt;
+                        &lt;tr class&#x3D;&quot;text-center roboto-medium&quot;&gt;
+                            &lt;th&gt;#&lt;/th&gt;
+                            &lt;th&gt;ITEM&lt;/th&gt;
+                            &lt;th&gt;VALOR&lt;/th&gt;
+                        &lt;/tr&gt;
+                    &lt;/thead&gt;
+                    &lt;tbody&gt;
+                        @for(workDetailObservation of workDetailsObservations; track workDetailObservation.wrkd_uuid) {
+                            &lt;tr class&#x3D;&quot;text-center&quot;&gt;
+                                &lt;td&gt;{{$index + 1}}&lt;/td&gt;
+                                &lt;td&gt;{{workDetailObservation.wrkd_name}}&lt;/td&gt;
+                                &lt;td&gt;
+                                    @switch (workDetailObservation.dtp?.dtp_cod) {
+                                        @case (&#x27;string&#x27;) {
+                                            &lt;input 
+                                                type&#x3D;&quot;text&quot; 
+                                                pattern&#x3D;&quot;[a-zA-ZáéíóúÁÉÍÓÚñÑ ]{1,35}&quot; 
+                                                class&#x3D;&quot;form-control&quot; 
+                                                id&#x3D;&quot;wrkd_value&quot; 
+                                                maxlength&#x3D;&quot;35&quot;
+                                                name&#x3D;&quot;wrkd_value&quot;
+                                                [(ngModel)]&#x3D;&quot;workDetailObservation.wrkd_value&quot;
+                                                (blur)&#x3D;&quot;onValueChangeInputText($event, workDetailObservation!)&quot;&gt;
+                                        }
+                                        @case (&#x27;boolean&#x27;) {
+                                            &lt;input 
+                                                type&#x3D;&quot;checkbox&quot; 
+                                                class&#x3D;&quot;form-check-input&quot; 
+                                                id&#x3D;&quot;wrkd_value&quot; 
+                                                name&#x3D;&quot;wrkd_value&quot; 
+                                                [checked]&#x3D;&quot;workDetailObservation.wrkd_value &#x3D;&#x3D;&#x3D; &#x27;true&#x27;&quot;
+                                                (click)&#x3D;&quot;onValueChangeInputCheck($event, workDetailObservation!)&quot;&gt;
+                                        }
+                                        @case (&#x27;Integer&#x27;) {
+                                            &lt;input 
+                                                type&#x3D;&quot;number&quot; 
+                                                pattern&#x3D;&quot;[a-zA-ZáéíóúÁÉÍÓÚñÑ ]{1,35}&quot; 
+                                                class&#x3D;&quot;form-control&quot; 
+                                                id&#x3D;&quot;wrkd_value&quot; 
+                                                maxlength&#x3D;&quot;35&quot;
+                                                name&#x3D;&quot;wrkd_value&quot;
+                                                [(ngModel)]&#x3D;&quot;workDetailObservation.wrkd_value&quot;
+                                                (blur)&#x3D;&quot;onValueChangeInputNumber($event, workDetailObservation!)&quot;&gt;
+                                        }
+                                        @case (&#x27;float&#x27;) {
+                                            &lt;input 
+                                                type&#x3D;&quot;number&quot; 
+                                                pattern&#x3D;&quot;[a-zA-ZáéíóúÁÉÍÓÚñÑ ]{1,35}&quot; 
+                                                class&#x3D;&quot;form-control&quot; 
+                                                id&#x3D;&quot;wrkd_value&quot; 
+                                                maxlength&#x3D;&quot;35&quot;
+                                                name&#x3D;&quot;wrkd_value&quot;
+                                                [(ngModel)]&#x3D;&quot;workDetailObservation.wrkd_value&quot;
+                                                (blur)&#x3D;&quot;onValueChangeInputNumber($event, workDetailObservation!)&quot;&gt;
+                                        }
+                                        @case (&#x27;date&#x27;) {
+                                            &lt;input 
+                                                type&#x3D;&quot;date&quot; 
+                                                class&#x3D;&quot;form-control&quot; 
+                                                name&#x3D;&quot;wrkd_value&quot; 
+                                                id&#x3D;&quot;wrkd_value&quot;
+                                                [(ngModel)]&#x3D;&quot;workDetailObservation.wrkd_value&quot;
+                                                &gt;
+                                        }
+                                        @case (&#x27;datetime&#x27;) {
+                                            &lt;input 
+                                                type&#x3D;&quot;datetime-local&quot; 
+                                                class&#x3D;&quot;form-control&quot; 
+                                                name&#x3D;&quot;wrkd_value&quot; 
+                                                id&#x3D;&quot;wrkd_value&quot;
+                                                [(ngModel)]&#x3D;&quot;workDetailObservation.wrkd_value&quot;
+                                                &gt;
+                                        }
+                                        @case (&#x27;array&#x27;) {
+                                            &lt;nz-select 
+                                                name&#x3D;&quot;wrkd_value&quot; 
+                                                [(ngModel)]&#x3D;&quot;workDetailObservation.wrkd_value&quot;
+                                                [ngModelOptions]&#x3D;&quot;{standalone: true}&quot;
+                                                (ngModelChange)&#x3D;&quot;onValueChangeList($event, workDetailObservation!)&quot;
+                                                nzPlaceHolder&#x3D;&quot;Seleccione una opción&quot;
+                                                style&#x3D;&quot;width: 100%;&quot;&gt;
+                                                @for(arrayValue of findDetailModelItemArrayValues(workDetailObservation.wrkd_key!); track arrayValue.id) {
+                                                    &lt;nz-option [nzValue]&#x3D;&quot;arrayValue.value&quot; [nzLabel]&#x3D;&quot;arrayValue.value&quot;&gt;&lt;/nz-option&gt;
+                                                }
+                                            &lt;/nz-select&gt;
+                                        }
+                                        @default {
+                                            &lt;div class&#x3D;&quot;text-muted small&quot;&gt;
+                                                No hay tipo de dato.
+                                            &lt;/div&gt;
+                                        }
+                                    }
+                                &lt;/td&gt;
+                            &lt;/tr&gt;
+                        }
+                    &lt;/tbody&gt;
+                &lt;/table&gt;
+            &lt;/div&gt;
+            &lt;p class&#x3D;&quot;text-center&quot; style&#x3D;&quot;margin-top: 40px;&quot;&gt;
+                &lt;button type&#x3D;&quot;button&quot; (click)&#x3D;&quot;goBack()&quot; class&#x3D;&quot;btn btn-raised btn-secondary btn-sm&quot;&gt;&lt;i class&#x3D;&quot;fas fa-paint-roller&quot;&gt;&lt;/i&gt; &amp;nbsp; VOLVER&lt;/button&gt;
+                &amp;nbsp; &amp;nbsp;
+                &lt;button 
+                    type&#x3D;&quot;submit&quot; 
+                    class&#x3D;&quot;btn btn-raised btn-info btn-sm&quot;
+                    [disabled]&#x3D;&quot;isLoading&quot;
+                    (click)&#x3D;&quot;closeWork()&quot;
+                    &gt;
+                    @if(isLoading) {
+                        &lt;span class&#x3D;&quot;spinner spinner-sm me-2&quot;&gt;&lt;/span&gt;
+                        &lt;span&gt;Procesando...&lt;/span&gt;
+                    } @else {
+                        &lt;i class&#x3D;&quot;far fa-save&quot;&gt;&lt;/i&gt; &amp;nbsp; CERRAR TRABAJO
+                    }
+                &lt;/button&gt;
+            &lt;/p&gt;
+        }
+    }
+&lt;/div&gt;</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./work-sheet.component.scss</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">.is-invalid-field {
+    border: 2px solid #dc3545 !important; /* Rojo */
+    background-color: #fff8f8;
+}
+
+.table-responsive {
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+
+    .table {
+        margin-bottom: 0;
+
+        th, td {
+            vertical-align: middle !important;
+        }
+
+        // Estilos específicos para columnas
+        th:nth-child(1), td:nth-child(1) {
+            width: 45px;
+            text-align: center;
+        }
+
+        th:nth-child(2), td:nth-child(2) {
+            text-align: left;
+            padding-left: 12px;
+        }
+
+        th:nth-child(3), td:nth-child(3) {
+            width: 150px;
+            text-align: center;
+
+            .form-control, .form-check-input {
+                margin: 0 auto;
+            }
+        }
+    }
+}
+
+// Estilo premium para inputs y checkbox en la tabla
+.table {
+    .form-control {
+        background-color: #ffffff !important;
+        color: #333333 !important;
+        border: 1px solid var(--border-color, #D8D8D8);
+        border-radius: 4px;
+        height: 34px;
+        padding: 4px 8px;
+        font-size: 0.9rem;
+        transition: border-color 0.2s, box-shadow 0.2s;
+
+        &amp;:focus {
+            border-color: var(--accent-color, #253556);
+            box-shadow: 0 0 0 0.2rem rgba(37, 53, 86, 0.15);
+        }
+    }
+
+    .form-check-input {
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+        display: block;
+    }
+}</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Elemento HTML</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Componente</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Elemento HTML com diretiva</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><!-- Page header --><app-header [config]="headerConfig"></app-header><!-- Content --><div class="container-fluid">    <app-multi-step          (stepEmitter)="goToStep($event)"          [step]="step"          [items]="itemsStep"          >    </app-multi-step>    @switch(step.name) {        @case(\'initial_photo\') {            @if(work) {                <app-camera                     [existingImage]="initImage"                    (photoSaved)="onPhotoSaved($event)"                    >                </app-camera>            }        }        @case(\'work_detail\') {            <div class="table-responsive">                <table class="table table-dark table-sm">                    <thead>                        <tr class="text-center roboto-medium">                            <th>#</th>                            <th>ITEM</th>                            <th>VALOR</th>                        </tr>                    </thead>                    <tbody>                        @for(workDetailsDetail of workDetailsDetail; track workDetailsDetail.wrkd_uuid) {                            <tr class="text-center">                                <td>{{$index + 1}}</td>                                <td>{{workDetailsDetail.wrkd_name}}</td>                                <td>                                    @switch (workDetailsDetail.dtp?.dtp_cod) {                                        @case (\'string\') {                                            <input                                                 type="text"                                                 pattern="[a-zA-ZáéíóúÁÉÍÓÚñÑ ]{1,35}"                                                 class="form-control"                                                 id="wrkd_value"                                                 maxlength="35"                                                name="wrkd_value"                                                [class.is-invalid-field]="!workDetailsDetail.wrkd_value"                                                [(ngModel)]="workDetailsDetail.wrkd_value"                                                (blur)="onValueChangeInputText($event, workDetailsDetail!)">                                        }                                        @case (\'boolean\') {                                            <input                                                 type="checkbox"                                                 class="form-check-input"                                                 id="wrkd_value"                                                 name="wrkd_value"                                                 [checked]="workDetailsDetail.wrkd_value === \'true\'"                                                (click)="onValueChangeInputCheck($event, workDetailsDetail!)">                                        }                                        @case (\'Integer\') {                                            <input                                                 type="number"                                                 pattern="[a-zA-ZáéíóúÁÉÍÓÚñÑ ]{1,35}"                                                 class="form-control"                                                 id="wrkd_value"                                                 maxlength="35"                                                name="wrkd_value"                                                [class.is-invalid-field]="workDetailsDetail.wrkd_value === \'\' || workDetailsDetail.wrkd_value === null || workDetailsDetail.wrkd_value === undefined"                                                [(ngModel)]="workDetailsDetail.wrkd_value"                                                (blur)="onValueChangeInputNumber($event, workDetailsDetail!)">                                        }                                        @case (\'float\') {                                            <input                                                 type="number"                                                 pattern="[a-zA-ZáéíóúÁÉÍÓÚñÑ ]{1,35}"                                                 class="form-control"                                                 id="wrkd_value"                                                 maxlength="35"                                                name="wrkd_value"                                                [class.is-invalid-field]="workDetailsDetail.wrkd_value === \'\' || workDetailsDetail.wrkd_value === null || workDetailsDetail.wrkd_value === undefined"                                                [(ngModel)]="workDetailsDetail.wrkd_value"                                                (blur)="onValueChangeInputNumber($event, workDetailsDetail!)">                                        }                                        @case (\'date\') {                                            <input                                                 type="date"                                                 class="form-control"                                                 name="wrkd_value"                                                 id="wrkd_value"                                                [(ngModel)]="workDetailsDetail.wrkd_value"                                                >                                        }                                        @case (\'datetime\') {                                            <input                                                 type="datetime-local"                                                 class="form-control"                                                 name="wrkd_value"                                                 id="wrkd_value"                                                [(ngModel)]="workDetailsDetail.wrkd_value"                                                >                                        }                                        @case (\'array\') {                                            <nz-select                                                 name="wrkd_value"                                                 [(ngModel)]="workDetailsDetail.wrkd_value"                                                [ngModelOptions]="{standalone: true}"                                                (ngModelChange)="onValueChangeList($event, workDetailsDetail!)"                                                nzPlaceHolder="Seleccione una opción"                                                style="width: 100%;">                                                @for(arrayValue of findDetailModelItemArrayValues(workDetailsDetail.wrkd_key!); track arrayValue.id) {                                                    <nz-option [nzValue]="arrayValue.value" [nzLabel]="arrayValue.value"></nz-option>                                                }                                            </nz-select>                                        }                                        @default {                                            <div class="text-muted small">                                                No hay tipo de dato.                                            </div>                                        }                                    }                                </td>                            </tr>                        }                    </tbody>                </table>            </div>            <p class="text-center" style="margin-top: 40px;">                <button type="button" (click)="goBack()" class="btn btn-raised btn-secondary btn-sm"><i class="fas fa-paint-roller"></i> &nbsp; VOLVER</button>                @if(isFormComplete) {                    &nbsp; &nbsp;                    <button                         class="btn btn-raised btn-success btn-sm"                        (click)="continue()"                    >                        CONTINUAR                    </button>                }            </p>            @if (!isFormComplete) {                                <div class="text-muted fst-italic text-center">                    <small>* Por favor complete todos los campos para continuar.</small>                </div>            }        }        @case(\'final_photo\') {            <app-camera                 [existingImage]="finishImage"                (photoSaved)="onPhotoSaved($event)"                >            </app-camera>        }        @case(\'work_observations\') {            <div class="table-responsive">                <table class="table table-dark table-sm">                    <thead>                        <tr class="text-center roboto-medium">                            <th>#</th>                            <th>ITEM</th>                            <th>VALOR</th>                        </tr>                    </thead>                    <tbody>                        @for(workDetailObservation of workDetailsObservations; track workDetailObservation.wrkd_uuid) {                            <tr class="text-center">                                <td>{{$index + 1}}</td>                                <td>{{workDetailObservation.wrkd_name}}</td>                                <td>                                    @switch (workDetailObservation.dtp?.dtp_cod) {                                        @case (\'string\') {                                            <input                                                 type="text"                                                 pattern="[a-zA-ZáéíóúÁÉÍÓÚñÑ ]{1,35}"                                                 class="form-control"                                                 id="wrkd_value"                                                 maxlength="35"                                                name="wrkd_value"                                                [(ngModel)]="workDetailObservation.wrkd_value"                                                (blur)="onValueChangeInputText($event, workDetailObservation!)">                                        }                                        @case (\'boolean\') {                                            <input                                                 type="checkbox"                                                 class="form-check-input"                                                 id="wrkd_value"                                                 name="wrkd_value"                                                 [checked]="workDetailObservation.wrkd_value === \'true\'"                                                (click)="onValueChangeInputCheck($event, workDetailObservation!)">                                        }                                        @case (\'Integer\') {                                            <input                                                 type="number"                                                 pattern="[a-zA-ZáéíóúÁÉÍÓÚñÑ ]{1,35}"                                                 class="form-control"                                                 id="wrkd_value"                                                 maxlength="35"                                                name="wrkd_value"                                                [(ngModel)]="workDetailObservation.wrkd_value"                                                (blur)="onValueChangeInputNumber($event, workDetailObservation!)">                                        }                                        @case (\'float\') {                                            <input                                                 type="number"                                                 pattern="[a-zA-ZáéíóúÁÉÍÓÚñÑ ]{1,35}"                                                 class="form-control"                                                 id="wrkd_value"                                                 maxlength="35"                                                name="wrkd_value"                                                [(ngModel)]="workDetailObservation.wrkd_value"                                                (blur)="onValueChangeInputNumber($event, workDetailObservation!)">                                        }                                        @case (\'date\') {                                            <input                                                 type="date"                                                 class="form-control"                                                 name="wrkd_value"                                                 id="wrkd_value"                                                [(ngModel)]="workDetailObservation.wrkd_value"                                                >                                        }                                        @case (\'datetime\') {                                            <input                                                 type="datetime-local"                                                 class="form-control"                                                 name="wrkd_value"                                                 id="wrkd_value"                                                [(ngModel)]="workDetailObservation.wrkd_value"                                                >                                        }                                        @case (\'array\') {                                            <nz-select                                                 name="wrkd_value"                                                 [(ngModel)]="workDetailObservation.wrkd_value"                                                [ngModelOptions]="{standalone: true}"                                                (ngModelChange)="onValueChangeList($event, workDetailObservation!)"                                                nzPlaceHolder="Seleccione una opción"                                                style="width: 100%;">                                                @for(arrayValue of findDetailModelItemArrayValues(workDetailObservation.wrkd_key!); track arrayValue.id) {                                                    <nz-option [nzValue]="arrayValue.value" [nzLabel]="arrayValue.value"></nz-option>                                                }                                            </nz-select>                                        }                                        @default {                                            <div class="text-muted small">                                                No hay tipo de dato.                                            </div>                                        }                                    }                                </td>                            </tr>                        }                    </tbody>                </table>            </div>            <p class="text-center" style="margin-top: 40px;">                <button type="button" (click)="goBack()" class="btn btn-raised btn-secondary btn-sm"><i class="fas fa-paint-roller"></i> &nbsp; VOLVER</button>                &nbsp; &nbsp;                <button                     type="submit"                     class="btn btn-raised btn-info btn-sm"                    [disabled]="isLoading"                    (click)="closeWork()"                    >                    @if(isLoading) {                        <span class="spinner spinner-sm me-2"></span>                        <span>Procesando...</span>                    } @else {                        <i class="far fa-save"></i> &nbsp; CERRAR TRABAJO                    }                </button>            </p>        }    }</div></div>'
+    var COMPONENTS = [{'name': 'AddressComponent', 'selector': 'app-address'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'ApplicationLayoutComponent', 'selector': 'app-application-layout'},{'name': 'AuthLayoutComponent', 'selector': 'app-auth-layout'},{'name': 'CameraComponent', 'selector': 'app-camera'},{'name': 'CompanyProfileComponent', 'selector': 'app-company-profile'},{'name': 'CompanySettingsComponent', 'selector': 'app-company-settings'},{'name': 'CustomerComponent', 'selector': 'app-customer'},{'name': 'CustomerLayoutComponent', 'selector': 'app-customer-layout'},{'name': 'CustomersComponent', 'selector': 'app-customers'},{'name': 'CustomersOrderComponent', 'selector': 'app-customers-order'},{'name': 'CustomerWorksComponent', 'selector': 'app-customer-works'},{'name': 'CustomerWorksComponent', 'selector': 'app-customer-works'},{'name': 'DashboardComponent', 'selector': 'app-dashboard'},{'name': 'DynamicTableComponent', 'selector': 'app-dynamic-table'},{'name': 'HeaderComponent', 'selector': 'app-header'},{'name': 'ImageComponent', 'selector': 'app-image'},{'name': 'ItemComponent', 'selector': 'app-item'},{'name': 'ItemsComponent', 'selector': 'app-items'},{'name': 'LoginComponent', 'selector': 'app-login'},{'name': 'MapPickerComponent', 'selector': 'app-map-picker'},{'name': 'MapWorksComponent', 'selector': 'app-map-works'},{'name': 'MassiveWorksComponent', 'selector': 'app-massive-works'},{'name': 'MenuItemComponent', 'selector': 'app-menu-item'},{'name': 'MenuItemsComponent', 'selector': 'app-menu-items'},{'name': 'MetricsTypesComponent', 'selector': 'app-metrics-types'},{'name': 'MetricTypeComponent', 'selector': 'app-metric-type'},{'name': 'ModelItemComponent', 'selector': 'app-model-item'},{'name': 'ModelsItemsComponent', 'selector': 'app-models-items'},{'name': 'MultiStepComponent', 'selector': 'app-multi-step'},{'name': 'NavBarComponent', 'selector': 'app-nav-bar'},{'name': 'NoCompanyComponent', 'selector': 'app-no-company'},{'name': 'PageNavTabsComponent', 'selector': 'app-page-nav-tabs'},{'name': 'PaginationComponent', 'selector': 'app-pagination'},{'name': 'PendingWorksComponent', 'selector': 'app-pending-works'},{'name': 'PermissionComponent', 'selector': 'app-permission'},{'name': 'PermissionsComponent', 'selector': 'app-permissions'},{'name': 'ResourceModuleComponent', 'selector': 'app-resource-module'},{'name': 'ResourcesModulesComponent', 'selector': 'app-resources-modules'},{'name': 'RolPermissionComponent', 'selector': 'app-rol-permission'},{'name': 'RolPermissionsComponent', 'selector': 'app-rol-permissions'},{'name': 'RouteComponent', 'selector': 'app-route'},{'name': 'RoutesComponent', 'selector': 'app-routes'},{'name': 'SideBarComponent', 'selector': 'app-side-bar'},{'name': 'SsoCallbackComponent', 'selector': 'app-sso-callback'},{'name': 'UpdateNotificationComponent', 'selector': 'app-update-notification'},{'name': 'UserComponent', 'selector': 'app-user'},{'name': 'UserComponent', 'selector': 'app-user'},{'name': 'UserLayoutComponent', 'selector': 'app-user-layout'},{'name': 'UserRolesCompanySettingsComponent', 'selector': 'app-user-roles-company-settings'},{'name': 'UsersComponent', 'selector': 'app-users'},{'name': 'UserWorksComponent', 'selector': 'app-user-works'},{'name': 'WorkComponent', 'selector': 'app-work'},{'name': 'WorkScheduleComponent', 'selector': 'app-work-schedule'},{'name': 'WorksComponent', 'selector': 'app-works'},{'name': 'WorkSheetComponent', 'selector': 'app-work-sheet'},{'name': 'WorkSheetViewComponent', 'selector': 'app-work-sheet-view'},{'name': 'WorksOrderComponent', 'selector': 'app-works-order'}];
+    var DIRECTIVES = [{'name': 'HasPermissionDirective', 'selector': '[appHasPermission]'}];
+    var ACTUAL_COMPONENT = {'name': 'WorkSheetComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> resultados correspondentes "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">Nenhum resultado correspondente "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          
+<div class="compodoc-lang-container">
+  <select id="compodoc-lang-select" aria-label="Seleccionar idioma / Select language / Selecionar idioma">
+    <option value="es" >🇪🇸 Español</option><option value="en" >🇺🇸 English</option><option value="pt" selected>🇧🇷 Português</option>
+  </select>
+</div>
+
+<label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'WorkSheetComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    
+<!-- ATSworks Compodoc Language Switcher Script -->
+<script id="compodoc-lang-select-script">
+(function() {
+  var currentLang = "pt";
+  var additionalMap = {"01.-autenticación-y-control-de-acceso.html":{"es":"01.-autenticación-y-control-de-acceso.html","en":"01.-authentication-and-access-control.html","pt":"01.-autenticação-e-controle-de-acesso.html"},"01.-authentication-and-access-control.html":{"es":"01.-autenticación-y-control-de-acceso.html","en":"01.-authentication-and-access-control.html","pt":"01.-autenticação-e-controle-de-acesso.html"},"01.-autenticação-e-controle-de-acesso.html":{"es":"01.-autenticación-y-control-de-acceso.html","en":"01.-authentication-and-access-control.html","pt":"01.-autenticação-e-controle-de-acesso.html"},"02.-dashboard-y-métricas-en-tiempo-real.html":{"es":"02.-dashboard-y-métricas-en-tiempo-real.html","en":"02.-dashboard-and-real-time-metrics.html","pt":"02.-dashboard-e-métricas-em-tempo-real.html"},"02.-dashboard-and-real-time-metrics.html":{"es":"02.-dashboard-y-métricas-en-tiempo-real.html","en":"02.-dashboard-and-real-time-metrics.html","pt":"02.-dashboard-e-métricas-em-tempo-real.html"},"02.-dashboard-e-métricas-em-tempo-real.html":{"es":"02.-dashboard-y-métricas-en-tiempo-real.html","en":"02.-dashboard-and-real-time-metrics.html","pt":"02.-dashboard-e-métricas-em-tempo-real.html"},"03.-gestión-integral-de-órdenes-de-trabajo.html":{"es":"03.-gestión-integral-de-órdenes-de-trabajo.html","en":"03.-comprehensive-work-orders-management.html","pt":"03.-gestão-integral-de-ordens-de-serviço.html"},"03.-comprehensive-work-orders-management.html":{"es":"03.-gestión-integral-de-órdenes-de-trabajo.html","en":"03.-comprehensive-work-orders-management.html","pt":"03.-gestão-integral-de-ordens-de-serviço.html"},"03.-gestão-integral-de-ordens-de-serviço.html":{"es":"03.-gestión-integral-de-órdenes-de-trabajo.html","en":"03.-comprehensive-work-orders-management.html","pt":"03.-gestão-integral-de-ordens-de-serviço.html"},"04.-hoja-de-trabajo-y-operaciones-de-campo.html":{"es":"04.-hoja-de-trabajo-y-operaciones-de-campo.html","en":"04.-field-worksheet-and-mobile-operations.html","pt":"04.-folha-de-trabalho-e-operações-de-campo.html"},"04.-field-worksheet-and-mobile-operations.html":{"es":"04.-hoja-de-trabajo-y-operaciones-de-campo.html","en":"04.-field-worksheet-and-mobile-operations.html","pt":"04.-folha-de-trabalho-e-operações-de-campo.html"},"04.-folha-de-trabalho-e-operações-de-campo.html":{"es":"04.-hoja-de-trabajo-y-operaciones-de-campo.html","en":"04.-field-worksheet-and-mobile-operations.html","pt":"04.-folha-de-trabalho-e-operações-de-campo.html"},"05.-mapa-interactivo-y-ruteo-geográfico.html":{"es":"05.-mapa-interactivo-y-ruteo-geográfico.html","en":"05.-interactive-map-and-geographic-routing.html","pt":"05.-mapa-interativo-e-roteamento-geográfico.html"},"05.-interactive-map-and-geographic-routing.html":{"es":"05.-mapa-interactivo-y-ruteo-geográfico.html","en":"05.-interactive-map-and-geographic-routing.html","pt":"05.-mapa-interativo-e-roteamento-geográfico.html"},"05.-mapa-interativo-e-roteamento-geográfico.html":{"es":"05.-mapa-interactivo-y-ruteo-geográfico.html","en":"05.-interactive-map-and-geographic-routing.html","pt":"05.-mapa-interativo-e-roteamento-geográfico.html"},"06.-clientes,-direcciones-y-recorridos.html":{"es":"06.-clientes,-direcciones-y-recorridos.html","en":"06.-customers,-addresses-and-routes.html","pt":"06.-clientes,-endereços-e-rotas.html"},"06.-customers,-addresses-and-routes.html":{"es":"06.-clientes,-direcciones-y-recorridos.html","en":"06.-customers,-addresses-and-routes.html","pt":"06.-clientes,-endereços-e-rotas.html"},"06.-clientes,-endereços-e-rotas.html":{"es":"06.-clientes,-direcciones-y-recorridos.html","en":"06.-customers,-addresses-and-routes.html","pt":"06.-clientes,-endereços-e-rotas.html"},"07.-portal-de-autoservicio-para-clientes.html":{"es":"07.-portal-de-autoservicio-para-clientes.html","en":"07.-customer-self-service-portal.html","pt":"07.-portal-de-autoatendimento-do-cliente.html"},"07.-customer-self-service-portal.html":{"es":"07.-portal-de-autoservicio-para-clientes.html","en":"07.-customer-self-service-portal.html","pt":"07.-portal-de-autoatendimento-do-cliente.html"},"07.-portal-de-autoatendimento-do-cliente.html":{"es":"07.-portal-de-autoservicio-para-clientes.html","en":"07.-customer-self-service-portal.html","pt":"07.-portal-de-autoatendimento-do-cliente.html"},"08.-administración-del-sistema-y-seguridad.html":{"es":"08.-administración-del-sistema-y-seguridad.html","en":"08.-system-administration-and-security.html","pt":"08.-administração-do-sistema-e-segurança.html"},"08.-system-administration-and-security.html":{"es":"08.-administración-del-sistema-y-seguridad.html","en":"08.-system-administration-and-security.html","pt":"08.-administração-do-sistema-e-segurança.html"},"08.-administração-do-sistema-e-segurança.html":{"es":"08.-administración-del-sistema-y-seguridad.html","en":"08.-system-administration-and-security.html","pt":"08.-administração-do-sistema-e-segurança.html"}};
+
+  function initLangSwitcher() {
+    var select = document.getElementById('compodoc-lang-select');
+    if (!select) return;
+
+    select.value = currentLang;
+    select.addEventListener('change', function() {
+      var targetLang = this.value;
+      if (targetLang === currentLang) return;
+
+      try {
+        localStorage.setItem('compodoc_preferred_lang', targetLang);
+      } catch(e) {}
+
+      var depth = (typeof COMPODOC_CURRENT_PAGE_DEPTH !== 'undefined') ? COMPODOC_CURRENT_PAGE_DEPTH : 0;
+      var pathToRoot = '';
+      for (var i = 0; i < depth; i++) {
+        pathToRoot += '../';
+      }
+
+      var currentUrl = (typeof COMPODOC_CURRENT_PAGE_URL !== 'undefined') ? COMPODOC_CURRENT_PAGE_URL : 'index.html';
+      var targetUrl = currentUrl;
+
+      if (currentUrl.indexOf('additional-documentation/') === 0) {
+        var currentFilename = currentUrl.replace('additional-documentation/', '');
+        if (additionalMap && additionalMap[currentFilename] && additionalMap[currentFilename][targetLang]) {
+          targetUrl = 'additional-documentation/' + additionalMap[currentFilename][targetLang];
+        }
+      }
+
+      var newLocation = pathToRoot + '../' + targetLang + '/' + targetUrl;
+      window.location.href = newLocation;
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initLangSwitcher);
+  } else {
+    initLangSwitcher();
+  }
+})();
+</script>
+
+</body>
+</html>

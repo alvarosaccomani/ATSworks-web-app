@@ -19,6 +19,13 @@ import { SharedDataService } from '../../../core/services/shared-data.service';
 import { PaginationComponent } from '../../../shared/components/pagination/pagination.component';
 import Swal from 'sweetalert2';
 
+/**
+ * @description Componente de vista principal para el listado, búsqueda y gestión de Órdenes de Trabajo (OT).
+ * Proporciona una interfaz adaptativa (tabla interactiva en escritorio y tarjetas en dispositivos móviles),
+ * filtros por rango de fechas, cliente y estado, cambios rápidos de estado con confirmación modal,
+ * navegación a la hoja de trabajo digital, panel lateral deslizante (drawer) con historial de auditoría
+ * y paginación reactiva mediante `PaginationComponent`.
+ */
 @Component({
   selector: 'app-works',
   standalone: true,

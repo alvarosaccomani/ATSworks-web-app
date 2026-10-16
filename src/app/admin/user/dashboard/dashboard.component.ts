@@ -9,6 +9,12 @@ import { SocketService } from '../../../core/services/socket.service';
 import * as echarts from 'echarts';
 import { Subscription } from 'rxjs';
 
+/**
+ * @description Componente del panel analítico principal y métricas operativas.
+ * Renderiza gráficos interactivos de Apache ECharts (tendencias temporales y distribución por estados),
+ * tarjetas de indicadores clave de rendimiento (KPIs), listado de actividades recientes y actualización
+ * en tiempo real a través de WebSockets (`SocketService`) con soporte multiempresa (`SharedDataService`).
+ */
 @Component({
   selector: 'app-dashboard',
   imports: [

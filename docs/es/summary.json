@@ -1,0 +1,34 @@
+[
+  {
+    "title": "01. Autenticación y Control de Acceso",
+    "file": "01-autenticacion-y-acceso.md"
+  },
+  {
+    "title": "02. Dashboard y Métricas en Tiempo Real",
+    "file": "02-dashboard-y-metricas.md"
+  },
+  {
+    "title": "03. Gestión Integral de Órdenes de Trabajo",
+    "file": "03-gestion-de-trabajos.md"
+  },
+  {
+    "title": "04. Hoja de Trabajo y Operaciones de Campo",
+    "file": "04-hoja-de-trabajo-y-operaciones-campo.md"
+  },
+  {
+    "title": "05. Mapa Interactivo y Ruteo Geográfico",
+    "file": "05-mapa-y-recorridos.md"
+  },
+  {
+    "title": "06. Clientes, Direcciones y Recorridos",
+    "file": "06-clientes-y-direcciones.md"
+  },
+  {
+    "title": "07. Portal de Autoservicio para Clientes",
+    "file": "07-portal-del-cliente.md"
+  },
+  {
+    "title": "08. Administración del Sistema y Seguridad",
+    "file": "08-administracion-y-seguridad.md"
+  }
+]

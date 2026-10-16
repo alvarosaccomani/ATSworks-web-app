@@ -1,0 +1,3600 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>atsworks-web-app documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    
+<!-- ATSworks Compodoc Language Switcher Styles -->
+<style id="compodoc-lang-select-styles">
+  .compodoc-lang-container {
+    position: fixed;
+    top: 12px;
+    right: 65px;
+    z-index: 10001;
+    display: inline-flex;
+    align-items: center;
+  }
+  #compodoc-lang-select {
+    background: #ffffff;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+    outline: none;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  #compodoc-lang-select:hover {
+    border-color: #94a3b8;
+  }
+  body.dark #compodoc-lang-select {
+    background: #1e293b;
+    color: #f8fafc;
+    border: 1px solid #475569;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+  }
+  body.dark #compodoc-lang-select:hover {
+    border-color: #64748b;
+  }
+  @media (max-width: 768px) {
+    .compodoc-lang-container {
+      top: 9px;
+      right: 48px;
+    }
+    #compodoc-lang-select {
+      font-size: 11px;
+      padding: 2px 6px;
+    }
+  }
+</style>
+
+</head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">atsworks-web-app documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Digite para pesquisar">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Componentes</li>
+  <li class="breadcrumb-item"
+  >
+  DynamicTableComponent</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/shared/components/dynamic-table/dynamic-table.component.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" class="nav-link"
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+    <p class="comment">
+        <h3>Descrição</h3>
+    </p>
+    <p class="comment">
+        <p>Componente reutilizable de tabla dinámica con edición inline y validaciones reactivas.
+Utilizado ampliamente en las órdenes de trabajo para desplegar y editar los detalles técnicos
+de los ítems y rubros con validación de obligatoriedad y cálculo automático de totales.</p>
+
+    </p>
+
+
+
+    <p class="comment">
+        <h3>Exemplo</h3>
+    </p>
+    <div class="io-description">
+    </div>
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-dynamic-table</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                        <div>        <code><a href="https://angular.dev/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
+</div>
+                        <div>    <code>NzSelectModule</code>
+</div>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./dynamic-table.component.scss</code></td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./dynamic-table.component.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./dynamic-table.component.scss</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+        <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="../components/MassiveWorksComponent.html" target="_self" >MassiveWorksComponent</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../components/ModelItemComponent.html" target="_self" >ModelItemComponent</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../components/WorkComponent.html" target="_self" >WorkComponent</a></code>
+                                </li>
+                        </ul>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="https://angular.dev/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
+                                </li>
+                                <li>
+                                        <code>NzSelectModule</code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+</div>
+
+    <div class="tab-pane fade " id="api">    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Propriedades</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#editingRowIndex" >editingRowIndex</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#errors" >errors</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier"></span>
+                                <a href="#firstInput" >firstInput</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#isAddingRow" >isAddingRow</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#isEditingRow" >isEditingRow</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#newRow" >newRow</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#resolvedOptions" >resolvedOptions</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Métodos</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#addRow" >addRow</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#cancelAdd" >cancelAdd</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#cancelEditingRow" >cancelEditingRow</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#checkGlobalErrors" >checkGlobalErrors</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#convertDates" >convertDates</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#deleteRow" >deleteRow</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#formatDate" >formatDate</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#formatDatesForSave" >formatDatesForSave</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#formatDateTime" >formatDateTime</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#getColumnInputType" >getColumnInputType</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#getFormatter" >getFormatter</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#getNestedValue" >getNestedValue</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#initializeNewRow" >initializeNewRow</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Async</span>
+                                <a href="#loadOptions" >loadOptions</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#onSelectChange" >onSelectChange</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#processTemplate" >processTemplate</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#resetForm" >resetForm</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#resolveData" >resolveData</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#saveRow" >saveRow</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#setFocus" >setFocus</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#startEdit" >startEdit</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#toggleBooleanValue" >toggleBooleanValue</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#validateField" >validateField</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#validateForm" >validateForm</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Inputs</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">I</span><a href="#canAddRow" >canAddRow</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">I</span><a href="#canDeleteRow" >canDeleteRow</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">I</span><a href="#canEditRow" >canEditRow</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">I</span><a href="#columns" >columns</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">I</span><a href="#data" >data</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">I</span><a href="#maxHeight" >maxHeight</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">I</span><a href="#scrollable" >scrollable</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">I</span><a href="#stickyHeader" >stickyHeader</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Outputs</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">O</span><a href="#dataChange" >dataChange</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">O</span><a href="#hasErrors" >hasErrors</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+
+
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Construtor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(sanitizer: <a href="https://angular.dev/api/platform-browser/DomSanitizer" target="_blank">DomSanitizer</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="79" class="link-to-prism">src/app/shared/components/dynamic-table/dynamic-table.component.ts:79</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parâmetros :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Nome</td>
+                                                    <td>Tipo</td>
+                                                <td>Opcional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>sanitizer</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.dev/api/platform-browser/DomSanitizer" target="_blank" >DomSanitizer</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            Não
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+    <section data-compodoc="block-inputs">
+    <h3 id="inputs">Inputs</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="canAddRow"></a>
+                        <b>canAddRow</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor padrão : </i><code>true</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Definido em <a href="" data-line="68" class="link-to-prism">src/app/shared/components/dynamic-table/dynamic-table.component.ts:68</a></div>
+                            </td>
+                        </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="canDeleteRow"></a>
+                        <b>canDeleteRow</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor padrão : </i><code>true</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Definido em <a href="" data-line="70" class="link-to-prism">src/app/shared/components/dynamic-table/dynamic-table.component.ts:70</a></div>
+                            </td>
+                        </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="canEditRow"></a>
+                        <b>canEditRow</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor padrão : </i><code>true</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Definido em <a href="" data-line="69" class="link-to-prism">src/app/shared/components/dynamic-table/dynamic-table.component.ts:69</a></div>
+                            </td>
+                        </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="columns"></a>
+                        <b>columns</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="../interfaces/TableColumn.html" target="_self" >TableColumn[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor padrão : </i><code>[]</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Definido em <a href="" data-line="60" class="link-to-prism">src/app/shared/components/dynamic-table/dynamic-table.component.ts:60</a></div>
+                            </td>
+                        </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="data"></a>
+                        <b>data</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor padrão : </i><code>[]</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Definido em <a href="" data-line="59" class="link-to-prism">src/app/shared/components/dynamic-table/dynamic-table.component.ts:59</a></div>
+                            </td>
+                        </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="maxHeight"></a>
+                        <b>maxHeight</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor padrão : </i><code>&#x27;400px&#x27;</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Definido em <a href="" data-line="62" class="link-to-prism">src/app/shared/components/dynamic-table/dynamic-table.component.ts:62</a></div>
+                            </td>
+                        </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="scrollable"></a>
+                        <b>scrollable</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor padrão : </i><code>false</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Definido em <a href="" data-line="61" class="link-to-prism">src/app/shared/components/dynamic-table/dynamic-table.component.ts:61</a></div>
+                            </td>
+                        </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="stickyHeader"></a>
+                        <b>stickyHeader</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor padrão : </i><code>false</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Definido em <a href="" data-line="63" class="link-to-prism">src/app/shared/components/dynamic-table/dynamic-table.component.ts:63</a></div>
+                            </td>
+                        </tr>
+            </tbody>
+        </table>
+</section>
+
+    <section data-compodoc="block-outputs">
+    <h3 id="outputs">Outputs</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="dataChange"></a>
+                        <b>dataChange</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://angular.dev/api/core/EventEmitter" target="_blank" >EventEmitter</a></code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Definido em <a href="" data-line="64" class="link-to-prism">src/app/shared/components/dynamic-table/dynamic-table.component.ts:64</a></div>
+                            </td>
+                        </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="hasErrors"></a>
+                        <b>hasErrors</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://angular.dev/api/core/EventEmitter" target="_blank" >EventEmitter</a></code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Definido em <a href="" data-line="65" class="link-to-prism">src/app/shared/components/dynamic-table/dynamic-table.component.ts:65</a></div>
+                            </td>
+                        </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Métodos
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="addRow"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>addRow</b></span>
+                        <a href="#addRow"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>addRow()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="182"
+                                    class="link-to-prism">src/app/shared/components/dynamic-table/dynamic-table.component.ts:182</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Agrega una nueva fila.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="cancelAdd"></a>
+                    <span class="name">
+                        <span ><b>cancelAdd</b></span>
+                        <a href="#cancelAdd"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>cancelAdd()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="196"
+                                    class="link-to-prism">src/app/shared/components/dynamic-table/dynamic-table.component.ts:196</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Cancela el modo agregar fila.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="cancelEditingRow"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>cancelEditingRow</b></span>
+                        <a href="#cancelEditingRow"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>cancelEditingRow(index: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="174"
+                                    class="link-to-prism">src/app/shared/components/dynamic-table/dynamic-table.component.ts:174</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Cancelo edicion de fila.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parâmetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nome</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>index</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="checkGlobalErrors"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>checkGlobalErrors</b></span>
+                        <a href="#checkGlobalErrors"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>checkGlobalErrors()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="264"
+                                    class="link-to-prism">src/app/shared/components/dynamic-table/dynamic-table.component.ts:264</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Verifica si hay errores globales en la tabla.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="convertDates"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>convertDates</b></span>
+                        <a href="#convertDates"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>convertDates(row: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="400"
+                                    class="link-to-prism">src/app/shared/components/dynamic-table/dynamic-table.component.ts:400</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Convierte los valores de fecha en un objeto según el tipo de columna.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parâmetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nome</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>row</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="deleteRow"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>deleteRow</b></span>
+                        <a href="#deleteRow"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>deleteRow(index: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="164"
+                                    class="link-to-prism">src/app/shared/components/dynamic-table/dynamic-table.component.ts:164</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Elimina una fila.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parâmetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nome</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>index</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="formatDate"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>formatDate</b></span>
+                        <a href="#formatDate"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>formatDate(date: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date" target="_blank">Date</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="430"
+                                    class="link-to-prism">src/app/shared/components/dynamic-table/dynamic-table.component.ts:430</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Formatea una fecha como YYYY-MM-DD para campos de tipo date.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parâmetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nome</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>date</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date" target="_blank" >Date</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="formatDatesForSave"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>formatDatesForSave</b></span>
+                        <a href="#formatDatesForSave"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>formatDatesForSave(row: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="450"
+                                    class="link-to-prism">src/app/shared/components/dynamic-table/dynamic-table.component.ts:450</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Formatea los valores de fecha en un objeto para guardarlos.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parâmetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nome</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>row</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="formatDateTime"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>formatDateTime</b></span>
+                        <a href="#formatDateTime"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>formatDateTime(date: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date" target="_blank">Date</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="440"
+                                    class="link-to-prism">src/app/shared/components/dynamic-table/dynamic-table.component.ts:440</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Formatea una fecha como YYYY-MM-DDTHH:mm para campos de tipo datetime-local.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parâmetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nome</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>date</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date" target="_blank" >Date</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getColumnInputType"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>getColumnInputType</b></span>
+                        <a href="#getColumnInputType"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>getColumnInputType(column: <a href="../interfaces/TableColumn.html" target="_self">TableColumn</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="285"
+                                    class="link-to-prism">src/app/shared/components/dynamic-table/dynamic-table.component.ts:285</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Devuelve el tipo de input.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parâmetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nome</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>column</td>
+                                            <td>
+                                                            <code><a href="../interfaces/TableColumn.html" target="_self" >TableColumn</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getFormatter"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>getFormatter</b></span>
+                        <a href="#getFormatter"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>getFormatter(type: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="388"
+                                    class="link-to-prism">src/app/shared/components/dynamic-table/dynamic-table.component.ts:388</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Retorna la función de formato adecuada según el tipo de columna.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parâmetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nome</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>type</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getNestedValue"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>getNestedValue</b></span>
+                        <a href="#getNestedValue"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>getNestedValue(obj: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>, key: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="482"
+                                    class="link-to-prism">src/app/shared/components/dynamic-table/dynamic-table.component.ts:482</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Obtiene un valor anidado de un objeto usando una clave como &quot;dtp.dtp_cod&quot;.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parâmetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nome</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>obj</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>key</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="initializeNewRow"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>initializeNewRow</b></span>
+                        <a href="#initializeNewRow"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>initializeNewRow()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="351"
+                                    class="link-to-prism">src/app/shared/components/dynamic-table/dynamic-table.component.ts:351</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Inicializa una nueva fila con valores predeterminados.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadOptions"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Async</span>
+                        <span ><b>loadOptions</b></span>
+                        <a href="#loadOptions"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>loadOptions()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="92"
+                                    class="link-to-prism">src/app/shared/components/dynamic-table/dynamic-table.component.ts:92</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Carga las opciones dinámicas para los campos de tipo select.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Retorna : </b>    <code>Promise&lt;void&gt;</code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="85"
+                                    class="link-to-prism">src/app/shared/components/dynamic-table/dynamic-table.component.ts:85</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onSelectChange"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>onSelectChange</b></span>
+                        <a href="#onSelectChange"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>onSelectChange(selectedValue: string | null, column: <a href="../interfaces/TableColumn.html" target="_self">TableColumn</a>, index: number | null)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="489"
+                                    class="link-to-prism">src/app/shared/components/dynamic-table/dynamic-table.component.ts:489</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Maneja el cambio en un campo de tipo select.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parâmetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nome</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>selectedValue</td>
+                                            <td>
+                                                        <code>string | null</code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>column</td>
+                                            <td>
+                                                            <code><a href="../interfaces/TableColumn.html" target="_self" >TableColumn</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>index</td>
+                                            <td>
+                                                        <code>number | null</code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="processTemplate"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>processTemplate</b></span>
+                        <a href="#processTemplate"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>processTemplate(template: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, rowData: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="466"
+                                    class="link-to-prism">src/app/shared/components/dynamic-table/dynamic-table.component.ts:466</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Procesa un template y reemplaza los marcadores {{ ... }} con los valores correspondientes.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parâmetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nome</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>template</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>rowData</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://angular.dev/api/platform-browser/SafeHtml" target="_blank" >SafeHtml</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="resetForm"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>resetForm</b></span>
+                        <a href="#resetForm"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>resetForm()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="274"
+                                    class="link-to-prism">src/app/shared/components/dynamic-table/dynamic-table.component.ts:274</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Reinicia el formulario y limpia el estado.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="resolveData"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>resolveData</b></span>
+                        <a href="#resolveData"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>resolveData(dataFunction: () => void)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="118"
+                                    class="link-to-prism">src/app/shared/components/dynamic-table/dynamic-table.component.ts:118</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Resuelve los datos de una función que devuelve una Promise o un Observable.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parâmetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nome</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>dataFunction</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/function" target="_blank" >function</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Retorna : </b>    <code>Promise&lt;[] | undefined&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="saveRow"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>saveRow</b></span>
+                        <a href="#saveRow"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>saveRow(index: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="145"
+                                    class="link-to-prism">src/app/shared/components/dynamic-table/dynamic-table.component.ts:145</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Guarda los cambios de una fila.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parâmetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nome</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>index</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="setFocus"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>setFocus</b></span>
+                        <a href="#setFocus"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>setFocus()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="203"
+                                    class="link-to-prism">src/app/shared/components/dynamic-table/dynamic-table.component.ts:203</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Establece el foco en el primer input.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="startEdit"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>startEdit</b></span>
+                        <a href="#startEdit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>startEdit(index: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="131"
+                                    class="link-to-prism">src/app/shared/components/dynamic-table/dynamic-table.component.ts:131</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Inicia la edición de una fila.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parâmetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nome</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>index</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="toggleBooleanValue"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>toggleBooleanValue</b></span>
+                        <a href="#toggleBooleanValue"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>toggleBooleanValue(row: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>, column: <a href="../interfaces/TableColumn.html" target="_self">TableColumn</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="337"
+                                    class="link-to-prism">src/app/shared/components/dynamic-table/dynamic-table.component.ts:337</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Cambia el valor si es boolean.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parâmetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nome</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>row</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>column</td>
+                                            <td>
+                                                            <code><a href="../interfaces/TableColumn.html" target="_self" >TableColumn</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="validateField"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>validateField</b></span>
+                        <a href="#validateField"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>validateField(column: <a href="../interfaces/TableColumn.html" target="_self">TableColumn</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="300"
+                                    class="link-to-prism">src/app/shared/components/dynamic-table/dynamic-table.component.ts:300</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Valida un campo individual.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parâmetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nome</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>column</td>
+                                            <td>
+                                                            <code><a href="../interfaces/TableColumn.html" target="_self" >TableColumn</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="validateForm"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>validateForm</b></span>
+                        <a href="#validateForm"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>validateForm()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="212"
+                                    class="link-to-prism">src/app/shared/components/dynamic-table/dynamic-table.component.ts:212</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Valida el formulario manualmente.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Propriedades
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="editingRowIndex"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>editingRowIndex</b></span>
+                        <a href="#editingRowIndex"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>    <code>number | null</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor padrão : </i><code>null</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="74" class="link-to-prism">src/app/shared/components/dynamic-table/dynamic-table.component.ts:74</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="errors"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>errors</b></span>
+                        <a href="#errors"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>    <code>{  }</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor padrão : </i><code>{}</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="77" class="link-to-prism">src/app/shared/components/dynamic-table/dynamic-table.component.ts:77</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="firstInput"></a>
+                    <span class="name">
+                            <span class="modifier"></span>
+                        <span ><b>firstInput</b></span>
+                        <a href="#firstInput"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://angular.dev/api/core/ElementRef" target="_blank" >ElementRef</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <b>Decoradores : </b>
+                        <br />
+                        <code>
+                            @ViewChild(&#x27;firstInput&#x27;, {static: false})<br />
+                        </code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="79" class="link-to-prism">src/app/shared/components/dynamic-table/dynamic-table.component.ts:79</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isAddingRow"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>isAddingRow</b></span>
+                        <a href="#isAddingRow"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor padrão : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="76" class="link-to-prism">src/app/shared/components/dynamic-table/dynamic-table.component.ts:76</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isEditingRow"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>isEditingRow</b></span>
+                        <a href="#isEditingRow"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor padrão : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="73" class="link-to-prism">src/app/shared/components/dynamic-table/dynamic-table.component.ts:73</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="newRow"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>newRow</b></span>
+                        <a href="#newRow"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor padrão : </i><code>{}</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="75" class="link-to-prism">src/app/shared/components/dynamic-table/dynamic-table.component.ts:75</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="resolvedOptions"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>resolvedOptions</b></span>
+                        <a href="#resolvedOptions"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>    <code>{  }</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor padrão : </i><code>{}</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="72" class="link-to-prism">src/app/shared/components/dynamic-table/dynamic-table.component.ts:72</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, Input, Output, EventEmitter, ViewChild, ElementRef } from &#x27;@angular/core&#x27;;
+import { DomSanitizer, SafeHtml } from &#x27;@angular/platform-browser&#x27;;
+
+import { FormsModule } from &#x27;@angular/forms&#x27;;
+import { Observable } from &#x27;rxjs&#x27;;
+import { NzSelectModule } from &#x27;ng-zorro-antd/select&#x27;;
+
+/**
+ * @description Definición de estructura y comportamiento de columna para la tabla dinámica.
+ * Permite tipado de campos, reglas de validación (&#x60;required&#x60;, regex, etc.), triggers de visibilidad
+ * condicional y renderizado como input directo o select con opciones remotas o locales.
+ */
+export interface TableColumn {
+  key: string; // Nombre de la propiedad en los datos
+  caption: string; // Texto visible en la cabecera
+  visible: boolean; // Indica si la columna es visible
+  width?: string; // Ancho de la columna (opcional)
+  type?: &#x27;text&#x27; | &#x27;number&#x27; | &#x27;date&#x27; | &#x27;datetime&#x27; | &#x27;email&#x27; | &#x27;boolean&#x27;; // Tipo de campo (opcional)
+  validations?: { 
+    type: string; 
+    value?: any; 
+    message: string 
+  }[]; // Validaciones del campo (opcional)
+  defaultValue?: ((formatDate: (date: Date) &#x3D;&gt; string) &#x3D;&gt; string) | string | number | null, // Valor predeterminado (opcional)
+  isSelect?: boolean, // Indica si el campo es un select (opcional)
+  options?:
+    | { value: string; label: string }[] // Opciones estáticas
+    | {
+        data: () &#x3D;&gt; Promise&lt;any[]&gt; | Observable&lt;any[]&gt;; // Función que devuelve los datos
+        value: string; // Nombre del campo que representa el valor
+        label: string; // Nombre del campo que representa la etiqueta
+      }; // Configuración dinámica
+  visibilityTrigger: {
+    targetColumnKey: string, 
+    checkProperty: string,
+    showOnValue: string
+  };
+  template?: string; // Plantilla HTML personalizada (opcional)
+  linkedProperty?: string; // Propiedad adicional que debe actualizarse (opcional)
+}
+
+/**
+ * @description Componente reutilizable de tabla dinámica con edición inline y validaciones reactivas.
+ * Utilizado ampliamente en las órdenes de trabajo para desplegar y editar los detalles técnicos
+ * de los ítems y rubros con validación de obligatoriedad y cálculo automático de totales.
+ */
+@Component({
+  selector: &#x27;app-dynamic-table&#x27;,
+  standalone: true,
+  imports: [
+    FormsModule,
+    NzSelectModule
+],
+  templateUrl: &#x27;./dynamic-table.component.html&#x27;,
+  styleUrl: &#x27;./dynamic-table.component.scss&#x27;
+})
+export class DynamicTableComponent {
+
+  @Input() data: any[] &#x3D; []; // Array de datos de entrada
+  @Input() columns: TableColumn[] &#x3D; []; // Array de columnas con propiedades
+  @Input() scrollable: boolean &#x3D; false; // Controla si la tabla es scrolleable
+  @Input() maxHeight: string &#x3D; &#x27;400px&#x27;; // Altura máxima para el desplazamiento
+  @Input() stickyHeader: boolean &#x3D; false; // Controla si el encabezado es sticky
+  @Output() dataChange &#x3D; new EventEmitter&lt;any[]&gt;(); // Emitir cambios al padre
+  @Output() hasErrors &#x3D; new EventEmitter&lt;boolean&gt;(); // Emite si hay errores
+
+  // Configuración de visibilidad de comandos
+  @Input() canAddRow: boolean &#x3D; true; // Mostrar botón &quot;Agregar fila&quot;
+  @Input() canEditRow: boolean &#x3D; true; // Mostrar botón &quot;Editar&quot;
+  @Input() canDeleteRow: boolean &#x3D; true; // Mostrar botón &quot;Eliminar&quot;
+  
+  public resolvedOptions: { [key: string]: { value: string; label: string; data?: any }[] } &#x3D; {}; // Almacena las opciones resueltas
+  public isEditingRow: boolean &#x3D; false; // Índice de la fila en edición
+  public editingRowIndex: number | null &#x3D; null; // Índice de la fila en edición
+  public newRow: any &#x3D; {}; // Objeto para la nueva fila
+  public isAddingRow: boolean &#x3D; false; // Indica si se está agregando una nueva fila
+  public errors: { [key: string]: string } &#x3D; {}; // Almacena los mensajes de error
+  
+  @ViewChild(&#x27;firstInput&#x27;, { static: false }) firstInput!: ElementRef; // Referencia al primer input
+
+  constructor(
+    private sanitizer: DomSanitizer
+  ) {}
+
+  ngOnInit(): void {
+    this.loadOptions();
+  }
+
+  /**
+   * Carga las opciones dinámicas para los campos de tipo select.
+   */
+  private async loadOptions(): Promise&lt;void&gt; {
+    for (const column of this.columns) {
+      if (column.isSelect &amp;&amp; typeof column.options &#x3D;&#x3D;&#x3D; &#x27;object&#x27; &amp;&amp; !Array.isArray(column.options)) {
+        try {
+          const optionsConfig &#x3D; column.options;
+          const rawData &#x3D; await this.resolveData(optionsConfig.data); // Resuelve los datos
+          if(rawData) {
+            this.resolvedOptions[column.key] &#x3D; rawData.map((item) &#x3D;&gt; ({
+              value: item[optionsConfig.value], // Mapea el campo value
+              label: item[optionsConfig.label], // Mapea el campo label
+              data: item
+            }));
+          }
+        } catch (error) {
+          console.error(&#x60;Error al cargar las opciones para la columna ${column.key}:&#x60;, error);
+          this.resolvedOptions[column.key] &#x3D; []; // Asigna un array vacío en caso de error
+        }
+      } else if (Array.isArray(column.options)) {
+        this.resolvedOptions[column.key] &#x3D; column.options; // Usa las opciones estáticas
+      }
+    }
+  }
+
+  /**
+   * Resuelve los datos de una función que devuelve una Promise o un Observable.
+   */
+  private resolveData(dataFunction: () &#x3D;&gt; Promise&lt;any[]&gt; | Observable&lt;any[]&gt;): Promise&lt;any[] | undefined&gt; {
+    const result &#x3D; dataFunction();
+    if (result instanceof Promise) {
+      return result; // Devuelve directamente la Promise
+    } else if (result instanceof Observable) {
+      return result.toPromise(); // Convierte el Observable a una Promise
+    }
+    return Promise.resolve([]); // Retorna un array vacío si no es ni Promise ni Observable
+  }
+
+  /**
+   * Inicia la edición de una fila.
+   */
+  public startEdit(index: number): void {
+    if (this.canEditRow) {
+      this.editingRowIndex &#x3D; index;
+      this.isEditingRow &#x3D; !this.isEditingRow;
+      this.newRow &#x3D; this.convertDates(this.data[index]); // Convierte las fechas
+      this.errors &#x3D; {}; // Limpiar errores
+      this.checkGlobalErrors(); // Verificar errores globales al iniciar el modo edición
+      setTimeout(() &#x3D;&gt; this.setFocus()); // Establece el foco después de que Angular actualice la vista
+    }
+  }
+
+  /**
+   * Guarda los cambios de una fila.
+   */
+  public saveRow(index: number): void {
+    if (this.validateForm()) {
+      const formattedRow &#x3D; this.formatDatesForSave(this.newRow); // Formatea las fechas para guardar
+      if (this.isAddingRow &amp;&amp; this.canAddRow) {
+        this.data.push(formattedRow);
+      } else {
+        this.data[index] &#x3D; { ...this.newRow };
+      }
+      this.resetForm();
+      this.checkGlobalErrors(); // Verificar errores globales después de guardar
+      this.isEditingRow &#x3D; !this.isEditingRow;
+    } else {
+      console.error(&#x27;Errores de validación:&#x27;, this.errors);
+    }
+  }
+
+  /**
+   * Elimina una fila.
+   */
+  public deleteRow(index: number): void {
+    if (this.canDeleteRow) {
+      this.data.splice(index, 1);
+      this.dataChange.emit(this.data); // Emitir cambios al padre
+    }
+  }
+
+  /**
+   * Cancelo edicion de fila.
+   */
+  public cancelEditingRow(index: number): void {
+    this.resetForm();
+    this.isEditingRow &#x3D; !this.isEditingRow;
+  }
+
+  /**
+   * Agrega una nueva fila.
+   */
+  public addRow(): void {
+    if (this.canAddRow) {
+      this.isAddingRow &#x3D; true; // Activar modo agregar
+      this.editingRowIndex &#x3D; this.data.length; // Establecer el índice de la nueva fila
+      this.newRow &#x3D; this.initializeNewRow(); // Inicializar newRow con valores predeterminados
+      this.errors &#x3D; {}; // Limpiar errores
+      this.checkGlobalErrors(); // Verificar errores globales al iniciar el modo agregar
+      setTimeout(() &#x3D;&gt; this.setFocus()); // Establece el foco después de que Angular actualice la vista
+    }
+  }
+
+  /**
+   * Cancela el modo agregar fila.
+   */
+  cancelAdd(): void {
+    this.resetForm();
+  }
+
+  /**
+   * Establece el foco en el primer input.
+   */
+  private setFocus(): void {
+    if (this.firstInput) {
+      this.firstInput.nativeElement.focus();
+    }
+  }
+
+  /**
+   * Valida el formulario manualmente.
+   */
+  private validateForm(): boolean {
+    this.errors &#x3D; {};
+    let isValid &#x3D; true;
+
+    for (const column of this.columns) {
+      if (!column.validations) continue;
+
+      const value &#x3D; this.newRow[column.key];
+      for (const validation of column.validations) {
+        switch (validation.type) {
+          case &#x27;required&#x27;:
+            if (!value) {
+              this.errors[column.key] &#x3D; validation.message;
+              isValid &#x3D; false;
+            }
+            break;
+          case &#x27;number&#x27;:
+            if (column.type &#x3D;&#x3D;&#x3D; &#x27;number&#x27; &amp;&amp; isNaN(value)) {
+              this.errors[column.key] &#x3D; validation.message;
+              isValid &#x3D; false;
+            }
+            break;
+          case &#x27;minLength&#x27;:
+            if (value &amp;&amp; value.length &lt; validation.value) {
+              this.errors[column.key] &#x3D; validation.message;
+              isValid &#x3D; false;
+            }
+            break;
+          case &#x27;email&#x27;:
+            const emailPattern &#x3D; /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            if (value &amp;&amp; !emailPattern.test(value)) {
+              this.errors[column.key] &#x3D; validation.message;
+              isValid &#x3D; false;
+            }
+            break;
+          case &#x27;date&#x27;:
+            if ((column.type &#x3D;&#x3D;&#x3D; &#x27;date&#x27; || column.type &#x3D;&#x3D;&#x3D; &#x27;datetime&#x27;) &amp;&amp; !(value instanceof Date)) {
+              this.errors[column.key] &#x3D; validation.message;
+              isValid &#x3D; false;
+            }
+            break;
+        }
+      }
+    }
+
+    this.hasErrors.emit(!isValid || Object.keys(this.errors).length &gt; 0); // Emitir estado de errores
+    return isValid;
+  }
+
+  /**
+   * Verifica si hay errores globales en la tabla.
+   */
+  private checkGlobalErrors(): void {
+    const hasUnconfirmedRows &#x3D; this.editingRowIndex !&#x3D;&#x3D; null || this.isAddingRow;
+    const hasValidationErrors &#x3D; Object.keys(this.errors).length &gt; 0;
+
+    this.hasErrors.emit(hasUnconfirmedRows || hasValidationErrors);
+  }
+
+  /**
+   * Reinicia el formulario y limpia el estado.
+   */
+  private resetForm(): void {
+    this.newRow &#x3D; {};
+    this.isAddingRow &#x3D; false;
+    this.editingRowIndex &#x3D; null;
+    this.errors &#x3D; {}; // Limpiar errores
+    this.checkGlobalErrors(); // Verificar errores globales al reiniciar
+  }
+
+  /**
+   * Devuelve el tipo de input.
+   */
+  public getColumnInputType(column: TableColumn): string {
+    if (column.type &#x3D;&#x3D;&#x3D; &#x27;date&#x27;) {
+      return &#x27;date&#x27;;
+    } else if (column.type &#x3D;&#x3D;&#x3D; &#x27;datetime&#x27;) {
+      return &#x27;datetime-local&#x27;;
+    } else if (column.type &#x3D;&#x3D;&#x3D; &#x27;boolean&#x27;) {
+      return &#x27;checkbox&#x27;;
+    } else {
+      return column.type || &#x27;text&#x27;; // Valor predeterminado si no se especifica un tipo
+    }
+  }
+
+  /**
+   * Valida un campo individual.
+   */
+  public validateField(column: TableColumn): void {
+    const value &#x3D; this.newRow[column.key];
+    delete this.errors[column.key]; // Limpiar el error previo
+
+    if (!column.validations) return;
+
+    for (const validation of column.validations) {
+      switch (validation.type) {
+        case &#x27;required&#x27;:
+          if (!value) {
+            this.errors[column.key] &#x3D; validation.message;
+          }
+          break;
+        case &#x27;number&#x27;:
+          if (value &amp;&amp; isNaN(value)) {
+            this.errors[column.key] &#x3D; validation.message;
+          }
+          break;
+        case &#x27;minLength&#x27;:
+          if (value &amp;&amp; value.length &lt; validation.value) {
+            this.errors[column.key] &#x3D; validation.message;
+          }
+          break;
+        case &#x27;email&#x27;:
+          const emailPattern &#x3D; /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+          if (value &amp;&amp; !emailPattern.test(value)) {
+            this.errors[column.key] &#x3D; validation.message;
+          }
+          break;
+      }
+    }
+    this.checkGlobalErrors(); // Verificar errores globales al validar un campo
+  }
+
+  /**
+   * Cambia el valor si es boolean.
+   */
+  public toggleBooleanValue(row: any, column: TableColumn): void {
+    // Verifica que la columna sea realmente de tipo booleano para seguridad
+    if (column.type &#x3D;&#x3D;&#x3D; &#x27;boolean&#x27;) {
+      // Invierte el valor actual (true -&gt; false, false -&gt; true)
+      row[column.key] &#x3D; !row[column.key];
+
+      // Opcional pero recomendado: notifica al componente padre que los datos han cambiado.
+      this.dataChange.emit(this.data);
+    }
+  }
+
+  /**
+   * Inicializa una nueva fila con valores predeterminados.
+   */
+  private initializeNewRow(): any {
+    const newRow: any &#x3D; {};
+    for (const column of this.columns) {
+      if (column.defaultValue !&#x3D;&#x3D; undefined) {
+        // Si defaultValue es una función, ejecútala; de lo contrario, usa el valor directamente
+        newRow[column.key] &#x3D;
+        typeof column.defaultValue &#x3D;&#x3D;&#x3D; &#x27;function&#x27;
+          ? column.defaultValue(this.getFormatter(column.type!)) // Pasa la función adecuadaatDateTime.bind(this)) // Pasa ambas funciones
+          : column.defaultValue;
+      } else if (column.isSelect) {
+        // Asigna el primer valor de las opciones como predeterminado para los selects
+        //newRow[column.key] &#x3D; column.options[0]?.value || null;
+        if (Array.isArray(column.options)) {
+          newRow[column.key] &#x3D; column.options[0]?.value || null;
+        } else {
+          console.warn(&#x60;Las opciones para la columna ${column.key} no son un array.&#x60;);
+          newRow[column.key] &#x3D; null; // Asigna un valor predeterminado en caso de que no sea un array
+        }
+      } else {
+        // Si no hay defaultValue, asigna un valor predeterminado según el tipo
+        if (column.type &#x3D;&#x3D;&#x3D; &#x27;date&#x27;) {
+          newRow[column.key] &#x3D; this.formatDate(new Date());
+        } else if (column.type &#x3D;&#x3D;&#x3D; &#x27;datetime&#x27;) {
+          newRow[column.key] &#x3D; this.formatDateTime(new Date());
+        } else if (column.type &#x3D;&#x3D;&#x3D; &#x27;boolean&#x27;) {
+          newRow[column.key] &#x3D; true;
+        } else {
+          newRow[column.key] &#x3D; &#x27;&#x27;; // Valor predeterminado para otros tipos de campos
+        }
+      }
+    }
+    return newRow;
+  }
+
+  /**
+   * Retorna la función de formato adecuada según el tipo de columna.
+   */
+  private getFormatter(type: string): (date: Date) &#x3D;&gt; string {
+    if (type &#x3D;&#x3D;&#x3D; &#x27;date&#x27;) {
+      return this.formatDate.bind(this);
+    } else if (type &#x3D;&#x3D;&#x3D; &#x27;datetime&#x27;) {
+      return this.formatDateTime.bind(this);
+    }
+    return () &#x3D;&gt; &#x27;&#x27;; // Valor predeterminado si no hay un tipo válido
+  }
+
+  /**
+   * Convierte los valores de fecha en un objeto según el tipo de columna.
+   */
+  private convertDates(row: any): any {
+    const convertedRow &#x3D; { ...row };
+    for (const column of this.columns) {
+      if (column.type &#x3D;&#x3D;&#x3D; &#x27;date&#x27; || column.type &#x3D;&#x3D;&#x3D; &#x27;datetime&#x27;) {
+        const value &#x3D; row[column.key];
+        if (value &amp;&amp; typeof value &#x3D;&#x3D;&#x3D; &#x27;string&#x27;) {
+          try {
+            const date &#x3D; new Date(value); // Convierte el string ISO 8601 a Date
+            if (column.type &#x3D;&#x3D;&#x3D; &#x27;date&#x27;) {
+              // Formato YYYY-MM-DD para campos de tipo date
+              convertedRow[column.key] &#x3D; this.formatDate(date);
+            } else if (column.type &#x3D;&#x3D;&#x3D; &#x27;datetime&#x27;) {
+              // Formato YYYY-MM-DDTHH:mm para campos de tipo datetime-local
+              convertedRow[column.key] &#x3D; this.formatDateTime(date);
+            }
+          } catch (error) {
+            console.error(&#x60;Error al convertir la fecha: ${value}&#x60;);
+            convertedRow[column.key] &#x3D; null; // Asegura que el valor sea null si hay un error
+          }
+        } else if (!value) {
+          convertedRow[column.key] &#x3D; null; // Asegura que el valor sea null si está vacío
+        }
+      }
+    }
+    return convertedRow;
+  }
+
+  /**
+   * Formatea una fecha como YYYY-MM-DD para campos de tipo date.
+   */
+  private formatDate(date: Date): string {
+    const year &#x3D; date.getFullYear();
+    const month &#x3D; String(date.getMonth() + 1).padStart(2, &#x27;0&#x27;); // Meses son base 0
+    const day &#x3D; String(date.getDate()).padStart(2, &#x27;0&#x27;);
+    return &#x60;${year}-${month}-${day}&#x60;;
+  }
+
+  /**
+   * Formatea una fecha como YYYY-MM-DDTHH:mm para campos de tipo datetime-local.
+   */
+  private formatDateTime(date: Date): string {
+    const formattedDate &#x3D; this.formatDate(date);
+    const hours &#x3D; String(date.getHours()).padStart(2, &#x27;0&#x27;);
+    const minutes &#x3D; String(date.getMinutes()).padStart(2, &#x27;0&#x27;);
+    return &#x60;${formattedDate}T${hours}:${minutes}&#x60;;
+  }
+
+  /**
+   * Formatea los valores de fecha en un objeto para guardarlos.
+   */
+  private formatDatesForSave(row: any): any {
+    const formattedRow &#x3D; { ...row };
+    for (const column of this.columns) {
+      if (column.type &#x3D;&#x3D;&#x3D; &#x27;date&#x27; || column.type &#x3D;&#x3D;&#x3D; &#x27;datetime&#x27;) {
+        const value &#x3D; row[column.key];
+        if (value instanceof Date) {
+          formattedRow[column.key] &#x3D; value.toISOString(); // Formato ISO 8601 (e.g., 2025-05-14T14:49:59.176Z)
+        }
+      }
+    }
+    return formattedRow;
+  }
+
+  /**
+   * Procesa un template y reemplaza los marcadores {{ ... }} con los valores correspondientes.
+   */
+  public processTemplate(template: string, rowData: any): SafeHtml {
+    if (!template) return &#x27;&#x27;;
+
+    // Reemplaza los marcadores {{ ... }} con los valores del objeto rowData
+    const processedHtml &#x3D; template.replace(/{{\s*([\w.]+)\s*}}/g, (_, key) &#x3D;&gt; {
+      const value &#x3D; this.getNestedValue(rowData, key);
+      return value !&#x3D;&#x3D; undefined ? value : &#x27;&#x27;;
+    });
+
+    // Sanitiza el HTML antes de devolverlo
+    return this.sanitizer.bypassSecurityTrustHtml(processedHtml);
+  }
+
+  /**
+   * Obtiene un valor anidado de un objeto usando una clave como &quot;dtp.dtp_cod&quot;.
+   */
+  private getNestedValue(obj: any, key: string): any {
+    return key.split(&#x27;.&#x27;).reduce((acc, part) &#x3D;&gt; acc?.[part], obj);
+  }
+
+  /**
+   * Maneja el cambio en un campo de tipo select.
+   */
+  public onSelectChange(selectedValue: string | null, column: TableColumn, index: number | null): void {
+    if (!selectedValue) return;
+    const option &#x3D; this.resolvedOptions[column.key].find(e &#x3D;&gt; e.value &#x3D;&#x3D;&#x3D; selectedValue);
+    if (!option) return;
+    const data &#x3D; option[&quot;data&quot;];
+
+    // Actualiza el valor del campo principal
+    if (this.isAddingRow) {
+      this.newRow[column.key] &#x3D; data;
+    } else {
+      if (index !&#x3D;&#x3D; null) {
+        this.data[index][column.key] &#x3D; data;
+      }
+      this.newRow[column.key] &#x3D; data;
+    }
+
+    // Actualiza la propiedad vinculada si existe
+    if (column.linkedProperty) {
+      if (this.isAddingRow) {
+        this.newRow[column.linkedProperty] &#x3D; selectedValue;
+      } else {
+        if (index !&#x3D;&#x3D; null) {
+          this.data[index][column.linkedProperty] &#x3D; selectedValue;
+        }
+        this.newRow[column.linkedProperty] &#x3D; selectedValue;
+      }
+    }
+    
+    // Logica de visibilidad
+    if (column.visibilityTrigger) {
+      const trigger &#x3D; column.visibilityTrigger;
+
+      const targetColumn &#x3D; this.columns.find(c &#x3D;&gt; c.key &#x3D;&#x3D;&#x3D; trigger.targetColumnKey);
+
+      if (targetColumn) {
+        let valueToCompare: any;
+        
+        if (trigger.checkProperty) {
+          const selectedOption &#x3D; this.resolvedOptions[column.key]?.find(opt &#x3D;&gt; opt.value &#x3D;&#x3D; selectedValue);
+          valueToCompare &#x3D; selectedOption?.data?.[trigger.checkProperty];
+        } else {
+          valueToCompare &#x3D; selectedValue;
+        }
+
+        const shouldBeVisible &#x3D; valueToCompare &#x3D;&#x3D; trigger.showOnValue;
+        targetColumn.visible &#x3D; shouldBeVisible;
+
+        if (!shouldBeVisible &amp;&amp; (this.isAddingRow || this.editingRowIndex !&#x3D;&#x3D; null)) {
+            this.newRow[targetColumn.key] &#x3D; null;
+        }
+      }
+    }
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">@if(canAddRow) {
+    &lt;button (click)&#x3D;&quot;addRow()&quot; class&#x3D;&quot;btn btn-primary&quot;&gt;
+        &lt;i class&#x3D;&quot;fas fa-plus fa-fw&quot;&gt;&lt;/i&gt;
+        Agregar fila
+    &lt;/button&gt;
+}
+&lt;div class&#x3D;&quot;table-responsive&quot;&gt;
+    &lt;table class&#x3D;&quot;table table-dark table-sm&quot;&gt;
+        &lt;thead&gt;
+            &lt;tr class&#x3D;&quot;text-center roboto-medium&quot;&gt;
+                @for(column of columns; track column) {
+                    @if(column.visible) {
+                        &lt;th [style.width]&#x3D;&quot;column.width&quot;&gt;{{ column.caption }}&lt;/th&gt;
+                    }
+                }
+                @if(isEditingRow){
+                    @if(canEditRow || isAddingRow) {
+                        &lt;th&gt;ACTUALIZAR&lt;/th&gt;
+                    }
+                    @if(canDeleteRow || isAddingRow) {
+                        &lt;th&gt;ELIMINAR&lt;/th&gt;
+                    }
+                } @else {
+                    &lt;th&gt;GUARDAR&lt;/th&gt;
+                    &lt;th&gt;CANCELAR&lt;/th&gt;
+                }
+            &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+            @for(row of data; track $index) {
+            &lt;tr class&#x3D;&quot;text-center&quot;&gt;
+            @if(editingRowIndex &#x3D;&#x3D;&#x3D; $index) {
+                &lt;!-- Modo edición --&gt;
+                @for(column of columns; track column; let first &#x3D; $first) {
+                    @if(column.visible) {
+                        &lt;td [style.width]&#x3D;&quot;column.width&quot;&gt;
+                            @if(column.isSelect) {
+                                &lt;!-- Campo de tipo select --&gt;
+                                &lt;nz-select
+                                    #firstInput
+                                    [ngModel]&#x3D;&quot;column.linkedProperty ? newRow[column.linkedProperty] : newRow[column.key]&quot;
+                                    (ngModelChange)&#x3D;&quot;onSelectChange($event, column, editingRowIndex)&quot;
+                                    (blur)&#x3D;&quot;validateField(column)&quot;
+                                    style&#x3D;&quot;width: 100%;&quot;
+                                &gt;
+                                    @for(option of resolvedOptions[column.key]; track option) {
+                                        &lt;nz-option [nzValue]&#x3D;&quot;option.value&quot; [nzLabel]&#x3D;&quot;option.label&quot;&gt;&lt;/nz-option&gt;
+                                    }
+                                &lt;/nz-select&gt;
+                            } @else {
+                                &lt;!-- Campo de tipo input --&gt;
+                                &lt;input
+                                    #firstInput
+                                    [(ngModel)]&#x3D;&quot;newRow[column.key]&quot;
+                                    [type]&#x3D;&quot;getColumnInputType(column)&quot;
+                                    [checked]&#x3D;&quot;column.type &#x3D;&#x3D;&#x3D; &#x27;boolean&#x27; &amp;&amp; newRow[column.key] &#x3D;&#x3D;&#x3D; true&quot;
+                                    class&#x3D;&quot;form-control&quot;
+                                    (click)&#x3D;&quot;toggleBooleanValue(newRow, column)&quot;
+                                    (blur)&#x3D;&quot;validateField(column)&quot;
+                                /&gt;
+                            }                            
+                            @if(errors[column.key]) {
+                                &lt;div class&#x3D;&quot;error-message&quot;&gt;{{ errors[column.key] }}&lt;/div&gt;
+                            }
+                        &lt;/td&gt;
+                    }
+                }
+                &lt;td&gt;
+                    &lt;button (click)&#x3D;&quot;saveRow($index)&quot; class&#x3D;&quot;btn btn-success&quot;&gt;
+                        &lt;i class&#x3D;&quot;fas fa-check&quot;&gt;&lt;/i&gt;
+                    &lt;/button&gt;
+                &lt;/td&gt;
+                &lt;td&gt;
+                    &lt;button (click)&#x3D;&quot;cancelEditingRow($index)&quot; class&#x3D;&quot;btn btn-warning&quot;&gt;
+                        &lt;i class&#x3D;&quot;fas fa-ban&quot;&gt;&lt;/i&gt;
+                    &lt;/button&gt;
+                &lt;/td&gt;
+            } @else {
+                &lt;!-- Modo visualización --&gt;
+                @for(column of columns; track column) {
+                    @if(column.visible &amp;&amp; column.type !&#x3D;&#x3D; &#x27;boolean&#x27;) {
+                        &lt;td 
+                            [style.width]&#x3D;&quot;column.width&quot; 
+                            [innerHTML]&#x3D;&quot;column.template ? processTemplate(column.template, row) : row[column.key]&quot;
+                            &gt;
+                        &lt;/td&gt;
+                    } @else if(column.visible) {
+                        &lt;td 
+                            [style.width]&#x3D;&quot;column.width&quot;
+                            &gt;
+                            @if(row[column.key]) {
+                                &lt;i class&#x3D;&quot;fas fa-check&quot;&gt;&lt;/i&gt;
+                            } @else {
+                                &lt;i class&#x3D;&quot;far fa-square&quot;&gt;&lt;/i&gt;
+                            }
+                        &lt;/td&gt;
+                    }
+                }
+                @if(canEditRow || canDeleteRow || isAddingRow) {
+                    &lt;td&gt;
+                        @if(canEditRow) {
+                            &lt;button (click)&#x3D;&quot;startEdit($index)&quot; class&#x3D;&quot;btn btn-success&quot;&gt;
+                                &lt;i class&#x3D;&quot;fas fa-sync-alt&quot;&gt;&lt;/i&gt;
+                            &lt;/button&gt;
+                        }
+                    &lt;/td&gt;
+                    &lt;td&gt;
+                        @if(canDeleteRow) {
+                            &lt;button (click)&#x3D;&quot;deleteRow($index)&quot; class&#x3D;&quot;btn btn-warning&quot;&gt;
+                                &lt;i class&#x3D;&quot;far fa-trash-alt&quot;&gt;&lt;/i&gt;
+                            &lt;/button&gt;
+                        }
+                    &lt;/td&gt;
+                }
+            }
+            &lt;/tr&gt;
+        }
+        &lt;!-- Fila de nueva entrada --&gt;
+        @if(isAddingRow) {
+            &lt;tr class&#x3D;&quot;text-center&quot;&gt;
+            @for(column of columns; track column; let first &#x3D; $first) {
+                @if(column.visible) {
+                    &lt;td [style.width]&#x3D;&quot;column.width&quot;&gt;
+                        @if(column.isSelect) {
+                            &lt;!-- Campo de tipo select --&gt;
+                            &lt;nz-select
+                                #firstInput
+                                [ngModel]&#x3D;&quot;column.linkedProperty ? newRow[column.linkedProperty] : newRow[column.key]&quot;
+                                (ngModelChange)&#x3D;&quot;onSelectChange($event, column, $index)&quot;
+                                (blur)&#x3D;&quot;validateField(column)&quot;
+                                style&#x3D;&quot;width: 100%;&quot;
+                                &gt;
+                                @for(option of resolvedOptions[column.key]; track option) {
+                                    &lt;nz-option [nzValue]&#x3D;&quot;option.value&quot; [nzLabel]&#x3D;&quot;option.label&quot;&gt;&lt;/nz-option&gt;
+                                }
+                            &lt;/nz-select&gt;
+                        } @else {
+                            &lt;!-- Campo de tipo input --&gt;
+                            &lt;input
+                                #firstInput
+                                [(ngModel)]&#x3D;&quot;newRow[column.key]&quot;
+                                [type]&#x3D;&quot;getColumnInputType(column)&quot;
+                                [checked]&#x3D;&quot;column.type &#x3D;&#x3D;&#x3D; &#x27;boolean&#x27; &amp;&amp; newRow[column.key] &#x3D;&#x3D;&#x3D; true&quot;
+                                class&#x3D;&quot;form-control&quot;
+                                (click)&#x3D;&quot;toggleBooleanValue(newRow, column)&quot;
+                                (blur)&#x3D;&quot;validateField(column)&quot;
+                            /&gt;
+                        }
+                        @if(errors[column.key]) {
+                            &lt;div class&#x3D;&quot;error-message&quot;&gt;{{ errors[column.key] }}&lt;/div&gt;
+                        }
+                    &lt;/td&gt;
+                }
+            }
+            &lt;td&gt;
+                &lt;button (click)&#x3D;&quot;saveRow(data.length)&quot; class&#x3D;&quot;btn btn-success&quot;&gt;
+                    &lt;i class&#x3D;&quot;fas fa-check&quot;&gt;&lt;/i&gt;
+                &lt;/button&gt;
+            &lt;/td&gt;
+            &lt;td&gt;
+                &lt;button (click)&#x3D;&quot;cancelAdd()&quot; class&#x3D;&quot;btn btn-warning&quot;&gt;
+                    &lt;i class&#x3D;&quot;fas fa-ban&quot;&gt;&lt;/i&gt;
+                &lt;/button&gt;
+            &lt;/td&gt;
+            &lt;/tr&gt;
+        }
+        &lt;/tbody&gt;
+    &lt;/table&gt;
+&lt;/div&gt;</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./dynamic-table.component.scss</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss"></code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Elemento HTML</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Componente</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Elemento HTML com diretiva</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div>@if(canAddRow) {    <button (click)="addRow()" class="btn btn-primary">        <i class="fas fa-plus fa-fw"></i>        Agregar fila    </button>}<div class="table-responsive">    <table class="table table-dark table-sm">        <thead>            <tr class="text-center roboto-medium">                @for(column of columns; track column) {                    @if(column.visible) {                        <th [style.width]="column.width">{{ column.caption }}</th>                    }                }                @if(isEditingRow){                    @if(canEditRow || isAddingRow) {                        <th>ACTUALIZAR</th>                    }                    @if(canDeleteRow || isAddingRow) {                        <th>ELIMINAR</th>                    }                } @else {                    <th>GUARDAR</th>                    <th>CANCELAR</th>                }            </tr>        </thead>        <tbody>            @for(row of data; track $index) {            <tr class="text-center">            @if(editingRowIndex === $index) {                <!-- Modo edición -->                @for(column of columns; track column; let first = $first) {                    @if(column.visible) {                        <td [style.width]="column.width">                            @if(column.isSelect) {                                <!-- Campo de tipo select -->                                <nz-select                                    #firstInput                                    [ngModel]="column.linkedProperty ? newRow[column.linkedProperty] : newRow[column.key]"                                    (ngModelChange)="onSelectChange($event, column, editingRowIndex)"                                    (blur)="validateField(column)"                                    style="width: 100%;"                                >                                    @for(option of resolvedOptions[column.key]; track option) {                                        <nz-option [nzValue]="option.value" [nzLabel]="option.label"></nz-option>                                    }                                </nz-select>                            } @else {                                <!-- Campo de tipo input -->                                <input                                    #firstInput                                    [(ngModel)]="newRow[column.key]"                                    [type]="getColumnInputType(column)"                                    [checked]="column.type === \'boolean\' && newRow[column.key] === true"                                    class="form-control"                                    (click)="toggleBooleanValue(newRow, column)"                                    (blur)="validateField(column)"                                />                            }                                                        @if(errors[column.key]) {                                <div class="error-message">{{ errors[column.key] }}</div>                            }                        </td>                    }                }                <td>                    <button (click)="saveRow($index)" class="btn btn-success">                        <i class="fas fa-check"></i>                    </button>                </td>                <td>                    <button (click)="cancelEditingRow($index)" class="btn btn-warning">                        <i class="fas fa-ban"></i>                    </button>                </td>            } @else {                <!-- Modo visualización -->                @for(column of columns; track column) {                    @if(column.visible && column.type !== \'boolean\') {                        <td                             [style.width]="column.width"                             [innerHTML]="column.template ? processTemplate(column.template, row) : row[column.key]"                            >                        </td>                    } @else if(column.visible) {                        <td                             [style.width]="column.width"                            >                            @if(row[column.key]) {                                <i class="fas fa-check"></i>                            } @else {                                <i class="far fa-square"></i>                            }                        </td>                    }                }                @if(canEditRow || canDeleteRow || isAddingRow) {                    <td>                        @if(canEditRow) {                            <button (click)="startEdit($index)" class="btn btn-success">                                <i class="fas fa-sync-alt"></i>                            </button>                        }                    </td>                    <td>                        @if(canDeleteRow) {                            <button (click)="deleteRow($index)" class="btn btn-warning">                                <i class="far fa-trash-alt"></i>                            </button>                        }                    </td>                }            }            </tr>        }        <!-- Fila de nueva entrada -->        @if(isAddingRow) {            <tr class="text-center">            @for(column of columns; track column; let first = $first) {                @if(column.visible) {                    <td [style.width]="column.width">                        @if(column.isSelect) {                            <!-- Campo de tipo select -->                            <nz-select                                #firstInput                                [ngModel]="column.linkedProperty ? newRow[column.linkedProperty] : newRow[column.key]"                                (ngModelChange)="onSelectChange($event, column, $index)"                                (blur)="validateField(column)"                                style="width: 100%;"                                >                                @for(option of resolvedOptions[column.key]; track option) {                                    <nz-option [nzValue]="option.value" [nzLabel]="option.label"></nz-option>                                }                            </nz-select>                        } @else {                            <!-- Campo de tipo input -->                            <input                                #firstInput                                [(ngModel)]="newRow[column.key]"                                [type]="getColumnInputType(column)"                                [checked]="column.type === \'boolean\' && newRow[column.key] === true"                                class="form-control"                                (click)="toggleBooleanValue(newRow, column)"                                (blur)="validateField(column)"                            />                        }                        @if(errors[column.key]) {                            <div class="error-message">{{ errors[column.key] }}</div>                        }                    </td>                }            }            <td>                <button (click)="saveRow(data.length)" class="btn btn-success">                    <i class="fas fa-check"></i>                </button>            </td>            <td>                <button (click)="cancelAdd()" class="btn btn-warning">                    <i class="fas fa-ban"></i>                </button>            </td>            </tr>        }        </tbody>    </table></div></div>'
+    var COMPONENTS = [{'name': 'AddressComponent', 'selector': 'app-address'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'ApplicationLayoutComponent', 'selector': 'app-application-layout'},{'name': 'AuthLayoutComponent', 'selector': 'app-auth-layout'},{'name': 'CameraComponent', 'selector': 'app-camera'},{'name': 'CompanyProfileComponent', 'selector': 'app-company-profile'},{'name': 'CompanySettingsComponent', 'selector': 'app-company-settings'},{'name': 'CustomerComponent', 'selector': 'app-customer'},{'name': 'CustomerLayoutComponent', 'selector': 'app-customer-layout'},{'name': 'CustomersComponent', 'selector': 'app-customers'},{'name': 'CustomersOrderComponent', 'selector': 'app-customers-order'},{'name': 'CustomerWorksComponent', 'selector': 'app-customer-works'},{'name': 'CustomerWorksComponent', 'selector': 'app-customer-works'},{'name': 'DashboardComponent', 'selector': 'app-dashboard'},{'name': 'DynamicTableComponent', 'selector': 'app-dynamic-table'},{'name': 'HeaderComponent', 'selector': 'app-header'},{'name': 'ImageComponent', 'selector': 'app-image'},{'name': 'ItemComponent', 'selector': 'app-item'},{'name': 'ItemsComponent', 'selector': 'app-items'},{'name': 'LoginComponent', 'selector': 'app-login'},{'name': 'MapPickerComponent', 'selector': 'app-map-picker'},{'name': 'MapWorksComponent', 'selector': 'app-map-works'},{'name': 'MassiveWorksComponent', 'selector': 'app-massive-works'},{'name': 'MenuItemComponent', 'selector': 'app-menu-item'},{'name': 'MenuItemsComponent', 'selector': 'app-menu-items'},{'name': 'MetricsTypesComponent', 'selector': 'app-metrics-types'},{'name': 'MetricTypeComponent', 'selector': 'app-metric-type'},{'name': 'ModelItemComponent', 'selector': 'app-model-item'},{'name': 'ModelsItemsComponent', 'selector': 'app-models-items'},{'name': 'MultiStepComponent', 'selector': 'app-multi-step'},{'name': 'NavBarComponent', 'selector': 'app-nav-bar'},{'name': 'NoCompanyComponent', 'selector': 'app-no-company'},{'name': 'PageNavTabsComponent', 'selector': 'app-page-nav-tabs'},{'name': 'PaginationComponent', 'selector': 'app-pagination'},{'name': 'PendingWorksComponent', 'selector': 'app-pending-works'},{'name': 'PermissionComponent', 'selector': 'app-permission'},{'name': 'PermissionsComponent', 'selector': 'app-permissions'},{'name': 'ResourceModuleComponent', 'selector': 'app-resource-module'},{'name': 'ResourcesModulesComponent', 'selector': 'app-resources-modules'},{'name': 'RolPermissionComponent', 'selector': 'app-rol-permission'},{'name': 'RolPermissionsComponent', 'selector': 'app-rol-permissions'},{'name': 'RouteComponent', 'selector': 'app-route'},{'name': 'RoutesComponent', 'selector': 'app-routes'},{'name': 'SideBarComponent', 'selector': 'app-side-bar'},{'name': 'SsoCallbackComponent', 'selector': 'app-sso-callback'},{'name': 'UpdateNotificationComponent', 'selector': 'app-update-notification'},{'name': 'UserComponent', 'selector': 'app-user'},{'name': 'UserComponent', 'selector': 'app-user'},{'name': 'UserLayoutComponent', 'selector': 'app-user-layout'},{'name': 'UserRolesCompanySettingsComponent', 'selector': 'app-user-roles-company-settings'},{'name': 'UsersComponent', 'selector': 'app-users'},{'name': 'UserWorksComponent', 'selector': 'app-user-works'},{'name': 'WorkComponent', 'selector': 'app-work'},{'name': 'WorkScheduleComponent', 'selector': 'app-work-schedule'},{'name': 'WorksComponent', 'selector': 'app-works'},{'name': 'WorkSheetComponent', 'selector': 'app-work-sheet'},{'name': 'WorkSheetViewComponent', 'selector': 'app-work-sheet-view'},{'name': 'WorksOrderComponent', 'selector': 'app-works-order'}];
+    var DIRECTIVES = [{'name': 'HasPermissionDirective', 'selector': '[appHasPermission]'}];
+    var ACTUAL_COMPONENT = {'name': 'DynamicTableComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> resultados correspondentes "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">Nenhum resultado correspondente "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          
+<div class="compodoc-lang-container">
+  <select id="compodoc-lang-select" aria-label="Seleccionar idioma / Select language / Selecionar idioma">
+    <option value="es" >🇪🇸 Español</option><option value="en" >🇺🇸 English</option><option value="pt" selected>🇧🇷 Português</option>
+  </select>
+</div>
+
+<label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'DynamicTableComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    
+<!-- ATSworks Compodoc Language Switcher Script -->
+<script id="compodoc-lang-select-script">
+(function() {
+  var currentLang = "pt";
+  var additionalMap = {"01.-autenticación-y-control-de-acceso.html":{"es":"01.-autenticación-y-control-de-acceso.html","en":"01.-authentication-and-access-control.html","pt":"01.-autenticação-e-controle-de-acesso.html"},"01.-authentication-and-access-control.html":{"es":"01.-autenticación-y-control-de-acceso.html","en":"01.-authentication-and-access-control.html","pt":"01.-autenticação-e-controle-de-acesso.html"},"01.-autenticação-e-controle-de-acesso.html":{"es":"01.-autenticación-y-control-de-acceso.html","en":"01.-authentication-and-access-control.html","pt":"01.-autenticação-e-controle-de-acesso.html"},"02.-dashboard-y-métricas-en-tiempo-real.html":{"es":"02.-dashboard-y-métricas-en-tiempo-real.html","en":"02.-dashboard-and-real-time-metrics.html","pt":"02.-dashboard-e-métricas-em-tempo-real.html"},"02.-dashboard-and-real-time-metrics.html":{"es":"02.-dashboard-y-métricas-en-tiempo-real.html","en":"02.-dashboard-and-real-time-metrics.html","pt":"02.-dashboard-e-métricas-em-tempo-real.html"},"02.-dashboard-e-métricas-em-tempo-real.html":{"es":"02.-dashboard-y-métricas-en-tiempo-real.html","en":"02.-dashboard-and-real-time-metrics.html","pt":"02.-dashboard-e-métricas-em-tempo-real.html"},"03.-gestión-integral-de-órdenes-de-trabajo.html":{"es":"03.-gestión-integral-de-órdenes-de-trabajo.html","en":"03.-comprehensive-work-orders-management.html","pt":"03.-gestão-integral-de-ordens-de-serviço.html"},"03.-comprehensive-work-orders-management.html":{"es":"03.-gestión-integral-de-órdenes-de-trabajo.html","en":"03.-comprehensive-work-orders-management.html","pt":"03.-gestão-integral-de-ordens-de-serviço.html"},"03.-gestão-integral-de-ordens-de-serviço.html":{"es":"03.-gestión-integral-de-órdenes-de-trabajo.html","en":"03.-comprehensive-work-orders-management.html","pt":"03.-gestão-integral-de-ordens-de-serviço.html"},"04.-hoja-de-trabajo-y-operaciones-de-campo.html":{"es":"04.-hoja-de-trabajo-y-operaciones-de-campo.html","en":"04.-field-worksheet-and-mobile-operations.html","pt":"04.-folha-de-trabalho-e-operações-de-campo.html"},"04.-field-worksheet-and-mobile-operations.html":{"es":"04.-hoja-de-trabajo-y-operaciones-de-campo.html","en":"04.-field-worksheet-and-mobile-operations.html","pt":"04.-folha-de-trabalho-e-operações-de-campo.html"},"04.-folha-de-trabalho-e-operações-de-campo.html":{"es":"04.-hoja-de-trabajo-y-operaciones-de-campo.html","en":"04.-field-worksheet-and-mobile-operations.html","pt":"04.-folha-de-trabalho-e-operações-de-campo.html"},"05.-mapa-interactivo-y-ruteo-geográfico.html":{"es":"05.-mapa-interactivo-y-ruteo-geográfico.html","en":"05.-interactive-map-and-geographic-routing.html","pt":"05.-mapa-interativo-e-roteamento-geográfico.html"},"05.-interactive-map-and-geographic-routing.html":{"es":"05.-mapa-interactivo-y-ruteo-geográfico.html","en":"05.-interactive-map-and-geographic-routing.html","pt":"05.-mapa-interativo-e-roteamento-geográfico.html"},"05.-mapa-interativo-e-roteamento-geográfico.html":{"es":"05.-mapa-interactivo-y-ruteo-geográfico.html","en":"05.-interactive-map-and-geographic-routing.html","pt":"05.-mapa-interativo-e-roteamento-geográfico.html"},"06.-clientes,-direcciones-y-recorridos.html":{"es":"06.-clientes,-direcciones-y-recorridos.html","en":"06.-customers,-addresses-and-routes.html","pt":"06.-clientes,-endereços-e-rotas.html"},"06.-customers,-addresses-and-routes.html":{"es":"06.-clientes,-direcciones-y-recorridos.html","en":"06.-customers,-addresses-and-routes.html","pt":"06.-clientes,-endereços-e-rotas.html"},"06.-clientes,-endereços-e-rotas.html":{"es":"06.-clientes,-direcciones-y-recorridos.html","en":"06.-customers,-addresses-and-routes.html","pt":"06.-clientes,-endereços-e-rotas.html"},"07.-portal-de-autoservicio-para-clientes.html":{"es":"07.-portal-de-autoservicio-para-clientes.html","en":"07.-customer-self-service-portal.html","pt":"07.-portal-de-autoatendimento-do-cliente.html"},"07.-customer-self-service-portal.html":{"es":"07.-portal-de-autoservicio-para-clientes.html","en":"07.-customer-self-service-portal.html","pt":"07.-portal-de-autoatendimento-do-cliente.html"},"07.-portal-de-autoatendimento-do-cliente.html":{"es":"07.-portal-de-autoservicio-para-clientes.html","en":"07.-customer-self-service-portal.html","pt":"07.-portal-de-autoatendimento-do-cliente.html"},"08.-administración-del-sistema-y-seguridad.html":{"es":"08.-administración-del-sistema-y-seguridad.html","en":"08.-system-administration-and-security.html","pt":"08.-administração-do-sistema-e-segurança.html"},"08.-system-administration-and-security.html":{"es":"08.-administración-del-sistema-y-seguridad.html","en":"08.-system-administration-and-security.html","pt":"08.-administração-do-sistema-e-segurança.html"},"08.-administração-do-sistema-e-segurança.html":{"es":"08.-administración-del-sistema-y-seguridad.html","en":"08.-system-administration-and-security.html","pt":"08.-administração-do-sistema-e-segurança.html"}};
+
+  function initLangSwitcher() {
+    var select = document.getElementById('compodoc-lang-select');
+    if (!select) return;
+
+    select.value = currentLang;
+    select.addEventListener('change', function() {
+      var targetLang = this.value;
+      if (targetLang === currentLang) return;
+
+      try {
+        localStorage.setItem('compodoc_preferred_lang', targetLang);
+      } catch(e) {}
+
+      var depth = (typeof COMPODOC_CURRENT_PAGE_DEPTH !== 'undefined') ? COMPODOC_CURRENT_PAGE_DEPTH : 0;
+      var pathToRoot = '';
+      for (var i = 0; i < depth; i++) {
+        pathToRoot += '../';
+      }
+
+      var currentUrl = (typeof COMPODOC_CURRENT_PAGE_URL !== 'undefined') ? COMPODOC_CURRENT_PAGE_URL : 'index.html';
+      var targetUrl = currentUrl;
+
+      if (currentUrl.indexOf('additional-documentation/') === 0) {
+        var currentFilename = currentUrl.replace('additional-documentation/', '');
+        if (additionalMap && additionalMap[currentFilename] && additionalMap[currentFilename][targetLang]) {
+          targetUrl = 'additional-documentation/' + additionalMap[currentFilename][targetLang];
+        }
+      }
+
+      var newLocation = pathToRoot + '../' + targetLang + '/' + targetUrl;
+      window.location.href = newLocation;
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initLangSwitcher);
+  } else {
+    initLangSwitcher();
+  }
+})();
+</script>
+
+</body>
+</html>

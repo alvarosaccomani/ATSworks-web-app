@@ -10,6 +10,12 @@ import { firstValueFrom, Subject } from 'rxjs';
 import { WorkInterface } from '../interfaces/work/work.interface';
 import { WorkResults } from '../interfaces/work/work-results.interface';
 
+/**
+ * @description Servicio de persistencia local offline y cola de sincronización basado en PouchDB / IndexedDB.
+ * Permite almacenar y consultar órdenes de trabajo (`atsworks_works`), modelos de rubro (`atsworks_model_items`)
+ * y encolar transacciones diferidas (`atsworks_sync_queue`) cuando el dispositivo no tiene acceso a internet.
+ * Al recuperar la conectividad, ejecuta la sincronización automática de lotes pendientes contra el servidor.
+ */
 @Injectable({
   providedIn: 'root',
 })

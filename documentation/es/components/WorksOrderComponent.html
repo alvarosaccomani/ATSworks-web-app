@@ -1,0 +1,2333 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>atsworks-web-app documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    
+<!-- ATSworks Compodoc Language Switcher Styles -->
+<style id="compodoc-lang-select-styles">
+  .compodoc-lang-container {
+    position: fixed;
+    top: 12px;
+    right: 65px;
+    z-index: 10001;
+    display: inline-flex;
+    align-items: center;
+  }
+  #compodoc-lang-select {
+    background: #ffffff;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+    outline: none;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  #compodoc-lang-select:hover {
+    border-color: #94a3b8;
+  }
+  body.dark #compodoc-lang-select {
+    background: #1e293b;
+    color: #f8fafc;
+    border: 1px solid #475569;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+  }
+  body.dark #compodoc-lang-select:hover {
+    border-color: #64748b;
+  }
+  @media (max-width: 768px) {
+    .compodoc-lang-container {
+      top: 9px;
+      right: 48px;
+    }
+    #compodoc-lang-select {
+      font-size: 11px;
+      padding: 2px 6px;
+    }
+  }
+</style>
+
+</head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">atsworks-web-app documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Escribe para buscar">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Componentes</li>
+  <li class="breadcrumb-item"
+  >
+  WorksOrderComponent</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/admin/user/works-order/works-order.component.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" class="nav-link"
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+
+
+    <p class="comment">
+        <h3>Implementa</h3>
+    </p>
+    <p class="comment">
+                    <code><a href="https://angular.dev/api/core/OnInit" target="_blank" >OnInit</a></code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Meta datos</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-works-order</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                        <div>        <code><a href="https://angular.dev/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/common/DatePipe" target="_blank" >DatePipe</a></code>
+</div>
+                        <div>        <code><a href="../components/HeaderComponent.html" target="_self" >HeaderComponent</a></code>
+</div>
+                        <div>        <code><a href="../components/PageNavTabsComponent.html" target="_self" >PageNavTabsComponent</a></code>
+</div>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./works-order.component.scss</code></td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./works-order.component.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./works-order.component.scss</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+        <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <p class="comment"><i>No hay resultados que coincidan.</i></p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="https://angular.dev/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/common/DatePipe" target="_blank" >DatePipe</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../components/HeaderComponent.html" target="_self" >HeaderComponent</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../components/PageNavTabsComponent.html" target="_self" >PageNavTabsComponent</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/core/OnInit" target="_blank" >OnInit</a></code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+</div>
+
+    <div class="tab-pane fade " id="api">    <section data-compodoc="block-index">
+    <h3 id="index">Índice</h3>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Propiedades</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#cmp_uuid" >cmp_uuid</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#dataTabs" >dataTabs</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#headerConfig" >headerConfig</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#isLoading" >isLoading</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#loadedDate" >loadedDate</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#pendingStateUuid" >pendingStateUuid</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#searchDate" >searchDate</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#works" >works</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Métodos</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#clearSearch" >clearSearch</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#formatDate" >formatDate</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#getDayName" >getDayName</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#getPendingStateUuidAndLoad" >getPendingStateUuidAndLoad</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#getWorks" >getWorks</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#initDate" >initDate</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#moveDown" >moveDown</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#moveUp" >moveUp</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#onSaveOrder" >onSaveOrder</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#reassignOrderValues" >reassignOrderValues</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#sortByTps" >sortByTps</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+
+
+
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Accesorios</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--accessor" aria-hidden="true">A</span>
+                                <a href="#isTpsEnabled" >isTpsEnabled</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(_sessionService: <a href="../injectables/SessionService.html" target="_self">SessionService</a>, _messageService: <a href="../injectables/MessageService.html" target="_self">MessageService</a>, _worksService: <a href="../injectables/WorksService.html" target="_self">WorksService</a>, _workStatesService: <a href="../injectables/WorkStatesService.html" target="_self">WorkStatesService</a>, _sharedDataService: <a href="../injectables/SharedDataService.html" target="_self">SharedDataService</a>, _settingsState: <a href="../injectables/SettingsStateService.html" target="_self">SettingsStateService</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Definido en <a href="" data-line="65" class="link-to-prism">src/app/admin/user/works-order/works-order.component.ts:65</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parámetros :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Nombre</td>
+                                                    <td>Tipo</td>
+                                                <td>Opcional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>_sessionService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/SessionService.html" target="_self" >SessionService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>_messageService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/MessageService.html" target="_self" >MessageService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>_worksService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/WorksService.html" target="_self" >WorksService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>_workStatesService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/WorkStatesService.html" target="_self" >WorkStatesService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>_sharedDataService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/SharedDataService.html" target="_self" >SharedDataService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>_settingsState</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/SettingsStateService.html" target="_self" >SettingsStateService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Métodos
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="clearSearch"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>clearSearch</b></span>
+                        <a href="#clearSearch"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>clearSearch()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido en <a href="" data-line="153"
+                                    class="link-to-prism">src/app/admin/user/works-order/works-order.component.ts:153</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Devuelve : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="formatDate"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>formatDate</b></span>
+                        <a href="#formatDate"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>formatDate(date: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date" target="_blank">Date</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido en <a href="" data-line="97"
+                                    class="link-to-prism">src/app/admin/user/works-order/works-order.component.ts:97</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parámetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nombre</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>date</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date" target="_blank" >Date</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Devuelve : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getDayName"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>getDayName</b></span>
+                        <a href="#getDayName"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>getDayName(dateStr: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido en <a href="" data-line="211"
+                                    class="link-to-prism">src/app/admin/user/works-order/works-order.component.ts:211</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parámetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nombre</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>dateStr</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Devuelve : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getPendingStateUuidAndLoad"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>getPendingStateUuidAndLoad</b></span>
+                        <a href="#getPendingStateUuidAndLoad"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>getPendingStateUuidAndLoad()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido en <a href="" data-line="104"
+                                    class="link-to-prism">src/app/admin/user/works-order/works-order.component.ts:104</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Devuelve : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getWorks"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>getWorks</b></span>
+                        <a href="#getWorks"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>getWorks()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido en <a href="" data-line="124"
+                                    class="link-to-prism">src/app/admin/user/works-order/works-order.component.ts:124</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Devuelve : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="initDate"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>initDate</b></span>
+                        <a href="#initDate"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>initDate()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido en <a href="" data-line="92"
+                                    class="link-to-prism">src/app/admin/user/works-order/works-order.component.ts:92</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Devuelve : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="moveDown"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>moveDown</b></span>
+                        <a href="#moveDown"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>moveDown(index: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido en <a href="" data-line="169"
+                                    class="link-to-prism">src/app/admin/user/works-order/works-order.component.ts:169</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parámetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nombre</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>index</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Devuelve : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="moveUp"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>moveUp</b></span>
+                        <a href="#moveUp"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>moveUp(index: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido en <a href="" data-line="160"
+                                    class="link-to-prism">src/app/admin/user/works-order/works-order.component.ts:160</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parámetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nombre</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>index</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Devuelve : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido en <a href="" data-line="76"
+                                    class="link-to-prism">src/app/admin/user/works-order/works-order.component.ts:76</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Devuelve : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onSaveOrder"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>onSaveOrder</b></span>
+                        <a href="#onSaveOrder"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>onSaveOrder()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido en <a href="" data-line="184"
+                                    class="link-to-prism">src/app/admin/user/works-order/works-order.component.ts:184</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Devuelve : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="reassignOrderValues"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>reassignOrderValues</b></span>
+                        <a href="#reassignOrderValues"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>reassignOrderValues()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido en <a href="" data-line="178"
+                                    class="link-to-prism">src/app/admin/user/works-order/works-order.component.ts:178</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Devuelve : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="sortByTps"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>sortByTps</b></span>
+                        <a href="#sortByTps"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>sortByTps()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido en <a href="" data-line="224"
+                                    class="link-to-prism">src/app/admin/user/works-order/works-order.component.ts:224</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Devuelve : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Propiedades
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="cmp_uuid"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>cmp_uuid</b></span>
+                        <a href="#cmp_uuid"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido en <a href="" data-line="30" class="link-to-prism">src/app/admin/user/works-order/works-order.component.ts:30</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="dataTabs"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>dataTabs</b></span>
+                        <a href="#dataTabs"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor por defecto : </i><code>[
+    {
+      url: [&#x27;/admin/user/work&#x27;,&#x27;new&#x27;],
+      icon: &quot;fas fa-plus fa-fw&quot;,
+      title: &quot;NUEVO TRABAJO&quot;
+    },
+    {
+      url: [&#x27;/admin/user/works&#x27;],
+      icon: &quot;fas fa-clipboard-list fa-fw&quot;,
+      title: &quot;LISTA DE TRABAJOS&quot;
+    },
+    {
+      url: [&#x27;/admin/user/pending-works&#x27;],
+      icon: &quot;fas fa-hand-holding-usd fa-fw&quot;,
+      title: &quot;TRABAJOS A REALIZAR&quot;
+    },
+    {
+      url: [&#x27;/admin/user/work-schedule&#x27;],
+      icon: &quot;fas fa-calendar fa-fw&quot;,
+      title: &quot;CALENDARIO DE TRABAJOS&quot;
+    },
+    {
+      url: [&#x27;/admin/user/works-order&#x27;],
+      icon: &quot;fas fa-sort-amount-down fa-fw&quot;,
+      title: &quot;ORDENAR TRABAJOS&quot;
+    }
+  ]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido en <a href="" data-line="39" class="link-to-prism">src/app/admin/user/works-order/works-order.component.ts:39</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="headerConfig"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>headerConfig</b></span>
+                        <a href="#headerConfig"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor por defecto : </i><code>{
+    title: &quot;ORDENAMIENTO DE TRABAJOS&quot;,
+    description: &quot;Definir el orden de ejecución para los trabajos pendientes de un día.&quot;,
+    icon: &quot;fas fa-sort-amount-down fa-fw&quot;
+  }</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido en <a href="" data-line="33" class="link-to-prism">src/app/admin/user/works-order/works-order.component.ts:33</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isLoading"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>isLoading</b></span>
+                        <a href="#isLoading"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor por defecto : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido en <a href="" data-line="27" class="link-to-prism">src/app/admin/user/works-order/works-order.component.ts:27</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadedDate"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>loadedDate</b></span>
+                        <a href="#loadedDate"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor por defecto : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido en <a href="" data-line="29" class="link-to-prism">src/app/admin/user/works-order/works-order.component.ts:29</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="pendingStateUuid"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>pendingStateUuid</b></span>
+                        <a href="#pendingStateUuid"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor por defecto : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido en <a href="" data-line="31" class="link-to-prism">src/app/admin/user/works-order/works-order.component.ts:31</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="searchDate"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>searchDate</b></span>
+                        <a href="#searchDate"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor por defecto : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido en <a href="" data-line="28" class="link-to-prism">src/app/admin/user/works-order/works-order.component.ts:28</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="works"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>works</b></span>
+                        <a href="#works"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="../interfaces/WorkInterface.html" target="_self" >WorkInterface[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor por defecto : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido en <a href="" data-line="26" class="link-to-prism">src/app/admin/user/works-order/works-order.component.ts:26</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-accessors">
+    <h3 id="accessors">
+        Accesorios
+    </h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="isTpsEnabled"></a>
+                        <span class="name"><b>isTpsEnabled</b><a href="#isTpsEnabled"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>isTpsEnabled()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Definido en <a href="" data-line="220" class="link-to-prism">src/app/admin/user/works-order/works-order.component.ts:220</a></div>
+                                </td>
+                            </tr>
+
+            </tbody>
+        </table>
+</section>
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, OnInit } from &#x27;@angular/core&#x27;;
+import { FormsModule } from &#x27;@angular/forms&#x27;;
+import { DatePipe } from &#x27;@angular/common&#x27;;
+import { HeaderComponent } from &#x27;../../../shared/components/header/header.component&#x27;;
+import { WorksService } from &#x27;../../../core/services/works.service&#x27;;
+import { PageNavTabsComponent } from &#x27;../../../shared/components/page-nav-tabs/page-nav-tabs.component&#x27;;
+import { WorkStatesService } from &#x27;../../../core/services/work-states.service&#x27;;
+import { SessionService } from &#x27;../../../core/services/session.service&#x27;;
+import { MessageService } from &#x27;../../../core/services/message.service&#x27;;
+import { SharedDataService } from &#x27;../../../core/services/shared-data.service&#x27;;
+import { SettingsStateService } from &#x27;../../../core/services/settings-state.service&#x27;;
+import { WorkInterface, WorkResults } from &#x27;../../../core/interfaces/work&#x27;;
+
+@Component({
+  selector: &#x27;app-works-order&#x27;,
+  imports: [
+    FormsModule,
+    DatePipe,
+    HeaderComponent,
+    PageNavTabsComponent
+  ],
+  templateUrl: &#x27;./works-order.component.html&#x27;,
+  styleUrl: &#x27;./works-order.component.scss&#x27;,
+})
+export class WorksOrderComponent implements OnInit {
+  public works: WorkInterface[] &#x3D; [];
+  public isLoading: boolean &#x3D; false;
+  public searchDate: string &#x3D; &#x27;&#x27;;
+  public loadedDate: string &#x3D; &#x27;&#x27;;
+  private cmp_uuid!: string;
+  private pendingStateUuid: string &#x3D; &#x27;&#x27;;
+
+  public headerConfig: any &#x3D; {
+    title: &quot;ORDENAMIENTO DE TRABAJOS&quot;,
+    description: &quot;Definir el orden de ejecución para los trabajos pendientes de un día.&quot;,
+    icon: &quot;fas fa-sort-amount-down fa-fw&quot;
+  };
+
+  public dataTabs: any &#x3D; [
+    {
+      url: [&#x27;/admin/user/work&#x27;,&#x27;new&#x27;],
+      icon: &quot;fas fa-plus fa-fw&quot;,
+      title: &quot;NUEVO TRABAJO&quot;
+    },
+    {
+      url: [&#x27;/admin/user/works&#x27;],
+      icon: &quot;fas fa-clipboard-list fa-fw&quot;,
+      title: &quot;LISTA DE TRABAJOS&quot;
+    },
+    {
+      url: [&#x27;/admin/user/pending-works&#x27;],
+      icon: &quot;fas fa-hand-holding-usd fa-fw&quot;,
+      title: &quot;TRABAJOS A REALIZAR&quot;
+    },
+    {
+      url: [&#x27;/admin/user/work-schedule&#x27;],
+      icon: &quot;fas fa-calendar fa-fw&quot;,
+      title: &quot;CALENDARIO DE TRABAJOS&quot;
+    },
+    {
+      url: [&#x27;/admin/user/works-order&#x27;],
+      icon: &quot;fas fa-sort-amount-down fa-fw&quot;,
+      title: &quot;ORDENAR TRABAJOS&quot;
+    }
+  ];
+
+  constructor(
+    private _sessionService: SessionService,
+    private _messageService: MessageService,
+    private _worksService: WorksService,
+    private _workStatesService: WorkStatesService,
+    private _sharedDataService: SharedDataService,
+    private _settingsState: SettingsStateService
+  ) { }
+
+  ngOnInit(): void {
+    this.cmp_uuid &#x3D; this._sessionService.getCompany().cmp_uuid;
+    this.initDate();
+    this.getPendingStateUuidAndLoad();
+
+    this._sharedDataService.selectedCompany$.subscribe((company) &#x3D;&gt; {
+      if (company) {
+        this.cmp_uuid &#x3D; company.cmp_uuid;
+        this.initDate();
+        this.loadedDate &#x3D; &#x27;&#x27;;
+        this.works &#x3D; [];
+        this.getPendingStateUuidAndLoad();
+      }
+    });
+  }
+
+  private initDate(): void {
+    const hoy &#x3D; new Date();
+    this.searchDate &#x3D; this.formatDate(hoy);
+  }
+
+  private formatDate(date: Date): string {
+    const year &#x3D; date.getFullYear();
+    const month &#x3D; String(date.getMonth() + 1).padStart(2, &#x27;0&#x27;);
+    const day &#x3D; String(date.getDate()).padStart(2, &#x27;0&#x27;);
+    return &#x60;${year}-${month}-${day}&#x60;;
+  }
+
+  private getPendingStateUuidAndLoad(): void {
+    this.isLoading &#x3D; true;
+    this._workStatesService.getWorkStates(this.cmp_uuid).subscribe({
+      next: (response) &#x3D;&gt; {
+        const pendingState &#x3D; response.data?.find(s &#x3D;&gt; s.wrks_name &#x3D;&#x3D;&#x3D; &#x27;Pendiente&#x27;);
+        if (pendingState) {
+          this.pendingStateUuid &#x3D; pendingState.wrks_uuid || &#x27;&#x27;;
+          this.getWorks();
+        } else {
+          this.isLoading &#x3D; false;
+          this._messageService.error(&quot;Error&quot;, &quot;No se encontró el estado &#x27;Pendiente&#x27; en la configuración de la empresa.&quot;);
+        }
+      },
+      error: (err) &#x3D;&gt; {
+        console.error(&quot;Error al obtener los estados de trabajo:&quot;, err);
+        this.isLoading &#x3D; false;
+      }
+    });
+  }
+
+  public getWorks(): void {
+    if (!this.searchDate || !this.pendingStateUuid) {
+      this.isLoading &#x3D; false;
+      return;
+    }
+    this.isLoading &#x3D; true;
+    this._worksService.getWorks(
+      this.cmp_uuid,
+      this.searchDate,
+      this.searchDate,
+      undefined,
+      this.pendingStateUuid,
+      1,
+      100,
+      &#x27;wrk_order&#x27;,
+      &#x27;ASC&#x27;
+    ).subscribe({
+      next: (response: WorkResults) &#x3D;&gt; {
+        this.works &#x3D; response.data || [];
+        this.loadedDate &#x3D; this.searchDate;
+        this.isLoading &#x3D; false;
+      },
+      error: (error) &#x3D;&gt; {
+        console.error(error);
+        this.isLoading &#x3D; false;
+      }
+    });
+  }
+
+  public clearSearch(): void {
+    this.initDate();
+    this.loadedDate &#x3D; &#x27;&#x27;;
+    this.works &#x3D; [];
+    this.getPendingStateUuidAndLoad();
+  }
+
+  public moveUp(index: number): void {
+    if (index &gt; 0) {
+      const temp &#x3D; this.works[index];
+      this.works[index] &#x3D; this.works[index - 1];
+      this.works[index - 1] &#x3D; temp;
+      this.reassignOrderValues();
+    }
+  }
+
+  public moveDown(index: number): void {
+    if (index &lt; this.works.length - 1) {
+      const temp &#x3D; this.works[index];
+      this.works[index] &#x3D; this.works[index + 1];
+      this.works[index + 1] &#x3D; temp;
+      this.reassignOrderValues();
+    }
+  }
+
+  private reassignOrderValues(): void {
+    this.works.forEach((work, index) &#x3D;&gt; {
+      work.wrk_order &#x3D; index + 1;
+    });
+  }
+
+  public onSaveOrder(): void {
+    if (this.works.length &#x3D;&#x3D;&#x3D; 0 || !this.searchDate) {
+      return;
+    }
+    this.isLoading &#x3D; true;
+    const orders &#x3D; this.works.map(w &#x3D;&gt; ({
+      wrk_uuid: w.wrk_uuid!,
+      wrk_order: w.wrk_order!
+    }));
+    this._worksService.updateWorksOrder(this.cmp_uuid, orders).subscribe({
+      next: (response: any) &#x3D;&gt; {
+        if (response.success) {
+          this._messageService.success(&quot;Éxito&quot;, &quot;El orden de los trabajos se ha guardado correctamente.&quot;);
+          this.getWorks();
+        } else {
+          this._messageService.error(&quot;Error&quot;, response.message || &quot;Ocurrió un error al guardar los cambios.&quot;);
+          this.isLoading &#x3D; false;
+        }
+      },
+      error: (err) &#x3D;&gt; {
+        console.error(err);
+        this._messageService.error(&quot;Error&quot;, err.error?.error || &quot;Ocurrió un error al guardar los cambios.&quot;);
+        this.isLoading &#x3D; false;
+      }
+    });
+  }
+
+  public getDayName(dateStr: string): string {
+    if (!dateStr) return &#x27;&#x27;;
+    const parts &#x3D; dateStr.split(&#x27;-&#x27;);
+    if (parts.length !&#x3D;&#x3D; 3) return &#x27;&#x27;;
+    const date &#x3D; new Date(Date.UTC(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2])));
+    const days &#x3D; [&#x27;Domingo&#x27;, &#x27;Lunes&#x27;, &#x27;Martes&#x27;, &#x27;Miércoles&#x27;, &#x27;Jueves&#x27;, &#x27;Viernes&#x27;, &#x27;Sábado&#x27;];
+    return days[date.getUTCDay()];
+  }
+
+  public get isTpsEnabled(): boolean {
+    return this._settingsState.getBooleanSetting(&#x27;ALLOW_TPS_ORDER&#x27;, false);
+  }
+
+  public sortByTps(): void {
+    if (this.works.length &lt; 3) {
+      this._messageService.warning(&quot;Información&quot;, &quot;Se necesitan al menos 3 trabajos con coordenadas para optimizar la ruta.&quot;);
+      return;
+    }
+
+    this.isLoading &#x3D; true;
+
+    // 1. Asociamos coordenadas y filtramos
+    const locatable &#x3D; this.works.filter(w &#x3D;&gt; {
+      const lat &#x3D; w.wrk_lat ?? w.adr?.adr_lat;
+      const lng &#x3D; w.wrk_lng ?? w.adr?.adr_lng;
+      return lat !&#x3D;&#x3D; null &amp;&amp; lat !&#x3D;&#x3D; undefined &amp;&amp; lng !&#x3D;&#x3D; null &amp;&amp; lng !&#x3D;&#x3D; undefined;
+    });
+
+    const nonLocatable &#x3D; this.works.filter(w &#x3D;&gt; {
+      const lat &#x3D; w.wrk_lat ?? w.adr?.adr_lat;
+      const lng &#x3D; w.wrk_lng ?? w.adr?.adr_lng;
+      return lat &#x3D;&#x3D;&#x3D; null || lat &#x3D;&#x3D;&#x3D; undefined || lng &#x3D;&#x3D;&#x3D; null || lng &#x3D;&#x3D;&#x3D; undefined;
+    });
+
+    if (locatable.length &lt; 2) {
+      this.isLoading &#x3D; false;
+      this._messageService.warning(&quot;Optimización cancelada&quot;, &quot;No hay suficientes trabajos con coordenadas válidas para calcular distancias.&quot;);
+      return;
+    }
+
+    // 2. Vecino Más Cercano (Nearest Neighbor Heuristic TSP)
+    const optimized: WorkInterface[] &#x3D; [];
+    let unvisited &#x3D; [...locatable];
+
+    // Empezamos con el primer trabajo
+    let current &#x3D; unvisited.shift()!;
+    optimized.push(current);
+
+    const getDistance &#x3D; (lat1: number, lon1: number, lat2: number, lon2: number) &#x3D;&gt; {
+      const R &#x3D; 6371; // Radio de la Tierra en km
+      const dLat &#x3D; (lat2 - lat1) * Math.PI / 180;
+      const dLon &#x3D; (lon2 - lon1) * Math.PI / 180;
+      const a &#x3D; Math.sin(dLat/2) * Math.sin(dLat/2) +
+                Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                Math.sin(dLon/2) * Math.sin(dLon/2);
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+    };
+
+    while (unvisited.length &gt; 0) {
+      const currLat &#x3D; current.wrk_lat ?? current.adr?.adr_lat!;
+      const currLng &#x3D; current.wrk_lng ?? current.adr?.adr_lng!;
+      
+      let nearestIdx &#x3D; 0;
+      let minDist &#x3D; Infinity;
+
+      for (let i &#x3D; 0; i &lt; unvisited.length; i++) {
+        const targetLat &#x3D; unvisited[i].wrk_lat ?? unvisited[i].adr?.adr_lat!;
+        const targetLng &#x3D; unvisited[i].wrk_lng ?? unvisited[i].adr?.adr_lng!;
+        const dist &#x3D; getDistance(currLat, currLng, targetLat, targetLng);
+        if (dist &lt; minDist) {
+          minDist &#x3D; dist;
+          nearestIdx &#x3D; i;
+        }
+      }
+
+      current &#x3D; unvisited.splice(nearestIdx, 1)[0];
+      optimized.push(current);
+    }
+
+    // Unimos los optimizados con los que no tienen ubicación al final
+    this.works &#x3D; [...optimized, ...nonLocatable];
+    this.reassignOrderValues();
+    this.isLoading &#x3D; false;
+
+    this._messageService.success(&quot;Optimizado&quot;, &#x60;Se optimizó la secuencia de ${locatable.length} trabajos geolocalizados.&#x60;);
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;!-- Page header --&gt;
+&lt;app-header [config]&#x3D;&quot;headerConfig&quot;&gt;&lt;/app-header&gt;
+
+&lt;app-page-nav-tabs [data]&#x3D;&quot;dataTabs&quot;&gt;&lt;/app-page-nav-tabs&gt;
+
+&lt;div class&#x3D;&quot;container-fluid&quot;&gt;
+    &lt;form class&#x3D;&quot;form-neon&quot; autocomplete&#x3D;&quot;off&quot;&gt;
+        &lt;div class&#x3D;&quot;container-fluid&quot;&gt;
+            &lt;div class&#x3D;&quot;col-12 col-md-9&quot;&gt;
+                &lt;div class&#x3D;&quot;row&quot;&gt;
+                    &lt;div class&#x3D;&quot;col-12 col-md-6&quot;&gt;
+                        &lt;div class&#x3D;&quot;form-group d-flex flex-column&quot;&gt;
+                            &lt;label for&#x3D;&quot;inputFilter&quot; class&#x3D;&quot;bmd-label-floating&quot;&gt;Fecha de Trabajos:&lt;/label&gt;
+                            &lt;input type&#x3D;&quot;date&quot; class&#x3D;&quot;form-control&quot; [(ngModel)]&#x3D;&quot;searchDate&quot;
+                                [ngModelOptions]&#x3D;&quot;{standalone: true}&quot;&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div class&#x3D;&quot;col-12&quot;&gt;
+                &lt;p class&#x3D;&quot;text-center&quot; style&#x3D;&quot;margin-top: 15px;&quot;&gt;
+                    &lt;button type&#x3D;&quot;button&quot; (click)&#x3D;&quot;getWorks()&quot; class&#x3D;&quot;btn btn-raised btn-info&quot;
+                        style&#x3D;&quot;margin: 0 5px 0 0;&quot;&gt;
+                        &lt;i class&#x3D;&quot;fas fa-search&quot;&gt;&lt;/i&gt; &amp;nbsp; BUSCAR
+                    &lt;/button&gt;
+                    &lt;button type&#x3D;&quot;button&quot; (click)&#x3D;&quot;clearSearch()&quot; class&#x3D;&quot;btn btn-raised btn-danger&quot;
+                        style&#x3D;&quot;margin: 0 5px 0 0;&quot;&gt;
+                        &lt;i class&#x3D;&quot;far fa-trash-alt&quot;&gt;&lt;/i&gt; &amp;nbsp; LIMPIAR
+                    &lt;/button&gt;
+                    @if (isTpsEnabled &amp;&amp; searchDate &amp;&amp; searchDate &#x3D;&#x3D;&#x3D; loadedDate &amp;&amp; works.length &gt; 0) {
+                        &lt;button type&#x3D;&quot;button&quot; (click)&#x3D;&quot;sortByTps()&quot; class&#x3D;&quot;btn btn-raised btn-primary mr-2&quot;
+                            style&#x3D;&quot;margin: 0 5px 0 0; background-color: var(--accent-color); border-color: var(--accent-color);&quot;&gt;
+                            &lt;i class&#x3D;&quot;fas fa-route&quot;&gt;&lt;/i&gt; &amp;nbsp; OPTIMIZAR RUTA (TPS)
+                        &lt;/button&gt;
+                    }
+                    &lt;button type&#x3D;&quot;button&quot; class&#x3D;&quot;btn btn-raised btn-success&quot; (click)&#x3D;&quot;onSaveOrder()&quot; style&#x3D;&quot;margin: 0&quot;
+                        [disabled]&#x3D;&quot;isLoading || !searchDate || searchDate !&#x3D;&#x3D; loadedDate&quot;&gt;
+                        &lt;i class&#x3D;&quot;fas fa-save&quot;&gt;&lt;/i&gt; &amp;nbsp; GUARDAR CAMBIOS
+                    &lt;/button&gt;
+                &lt;/p&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/form&gt;
+&lt;/div&gt;
+
+&lt;div class&#x3D;&quot;container-fluid mb-3&quot;&gt;
+    @if (searchDate &amp;&amp; loadedDate &#x3D;&#x3D;&#x3D; searchDate) {
+        &lt;div class&#x3D;&quot;alert alert-info text-center&quot; role&#x3D;&quot;alert&quot; style&#x3D;&quot;border-radius: 6px; font-weight: 500; margin-bottom: 0; background-color: rgba(23, 162, 184, 0.1); border: 1px solid rgba(23, 162, 184, 0.2); color: #17a2b8;&quot;&gt;
+            &lt;i class&#x3D;&quot;fas fa-calendar-check&quot;&gt;&lt;/i&gt; &amp;nbsp; Ordenando trabajos pendientes para el día: &lt;strong&gt;{{ getDayName(loadedDate) }} {{ loadedDate | date:&#x27;dd/MM/yyyy&#x27;:&#x27;UTC&#x27; }}&lt;/strong&gt;
+        &lt;/div&gt;
+    } @else if (searchDate) {
+        &lt;div class&#x3D;&quot;alert alert-warning text-center&quot; role&#x3D;&quot;alert&quot; style&#x3D;&quot;border-radius: 6px; font-weight: 500; margin-bottom: 0; background-color: rgba(255, 193, 7, 0.1); border: 1px solid rgba(255, 193, 7, 0.2); color: #ffc107;&quot;&gt;
+            &lt;i class&#x3D;&quot;fas fa-search&quot;&gt;&lt;/i&gt; &amp;nbsp; Haga clic en &lt;strong&gt;Buscar&lt;/strong&gt; para cargar los trabajos del día: &lt;strong&gt;{{ getDayName(searchDate) }} {{ searchDate | date:&#x27;dd/MM/yyyy&#x27;:&#x27;UTC&#x27; }}&lt;/strong&gt;
+        &lt;/div&gt;
+    } @else {
+        &lt;div class&#x3D;&quot;alert alert-warning text-center&quot; role&#x3D;&quot;alert&quot; style&#x3D;&quot;border-radius: 6px; font-weight: 500; margin-bottom: 0; background-color: rgba(255, 193, 7, 0.1); border: 1px solid rgba(255, 193, 7, 0.2); color: #ffc107;&quot;&gt;
+            &lt;i class&#x3D;&quot;fas fa-exclamation-triangle&quot;&gt;&lt;/i&gt; &amp;nbsp; Por favor, seleccione una fecha para poder visualizar y ordenar los trabajos.
+        &lt;/div&gt;
+    }
+&lt;/div&gt;
+
+&lt;div class&#x3D;&quot;container-fluid&quot;&gt;
+    @if (searchDate &amp;&amp; loadedDate &#x3D;&#x3D;&#x3D; searchDate) {
+        &lt;div class&#x3D;&quot;table-responsive desktop-only-view&quot;&gt;
+            &lt;table class&#x3D;&quot;table table-dark table-sm&quot;&gt;
+                &lt;thead&gt;
+                    &lt;tr class&#x3D;&quot;text-center roboto-medium&quot;&gt;
+                        &lt;th&gt;#&lt;/th&gt;
+                        &lt;th&gt;ORDEN&lt;/th&gt;
+                        &lt;th&gt;CLIENTE&lt;/th&gt;
+                        &lt;th&gt;DIRECCIÓN&lt;/th&gt;
+                        &lt;th&gt;DESCRIPCIÓN&lt;/th&gt;
+                        &lt;th&gt;RECORRIDO&lt;/th&gt;
+                        &lt;th&gt;MOVER&lt;/th&gt;
+                    &lt;/tr&gt;
+                &lt;/thead&gt;
+                &lt;tbody&gt;
+                    @for(work of works; track work.wrk_uuid) {
+                    &lt;tr class&#x3D;&quot;text-center&quot;&gt;
+                        &lt;td&gt;{{$index + 1}}&lt;/td&gt;
+                        &lt;td style&#x3D;&quot;width: 100px;&quot;&gt;
+                            &lt;input type&#x3D;&quot;number&quot; class&#x3D;&quot;form-control text-center text-white&quot; [(ngModel)]&#x3D;&quot;work.wrk_order&quot;
+                                style&#x3D;&quot;background: transparent; border: 1px solid #555; color: #000000!important;&quot;&gt;
+                        &lt;/td&gt;
+                        &lt;td&gt;{{work.wrk_customer}}&lt;/td&gt;
+                        &lt;td&gt;{{work.wrk_address}}&lt;/td&gt;
+                        &lt;td&gt;{{work.wrk_description || &#x27;Sin descripción&#x27;}}&lt;/td&gt;
+                        &lt;td&gt;
+                            &lt;span class&#x3D;&quot;badge bg-secondary&quot;&gt;
+                                &lt;i class&#x3D;&quot;fas fa-route&quot;&gt;&lt;/i&gt; {{work.wrk_route || &#x27;Sin Recorrido&#x27;}}
+                            &lt;/span&gt;
+                        &lt;/td&gt;
+                        &lt;td&gt;
+                            &lt;div class&#x3D;&quot;btn-group&quot;&gt;
+                                &lt;button type&#x3D;&quot;button&quot; class&#x3D;&quot;btn btn-sm btn-info&quot; (click)&#x3D;&quot;moveUp($index)&quot;
+                                    [disabled]&#x3D;&quot; $first || isLoading&quot;&gt;
+                                    &lt;i class&#x3D;&quot;fas fa-arrow-up&quot;&gt;&lt;/i&gt;
+                                &lt;/button&gt;
+                                &lt;button type&#x3D;&quot;button&quot; class&#x3D;&quot;btn btn-sm btn-info&quot; (click)&#x3D;&quot;moveDown($index)&quot;
+                                    [disabled]&#x3D;&quot; $last || isLoading&quot;&gt;
+                                    &lt;i class&#x3D;&quot;fas fa-arrow-down&quot;&gt;&lt;/i&gt;
+                                &lt;/button&gt;
+                            &lt;/div&gt;
+                        &lt;/td&gt;
+                    &lt;/tr&gt;
+                    }
+                    @if (works.length &#x3D;&#x3D;&#x3D; 0 &amp;&amp; !isLoading) {
+                    &lt;tr&gt;
+                        &lt;td colspan&#x3D;&quot;7&quot; class&#x3D;&quot;text-center&quot;&gt;No se encontraron trabajos pendientes para esta fecha.&lt;/td&gt;
+                    &lt;/tr&gt;
+                    }
+                &lt;/tbody&gt;
+            &lt;/table&gt;
+        &lt;/div&gt;
+
+        &lt;!-- Vista Móvil (Tarjetas / Cards) --&gt;
+        &lt;div class&#x3D;&quot;mobile-works-list mobile-only-view&quot;&gt;
+            @for (work of works; track work.wrk_uuid) {
+                &lt;div class&#x3D;&quot;mobile-work-card&quot;&gt;
+                    &lt;!-- Cabecera de la Tarjeta (Cliente y Recorrido) --&gt;
+                    &lt;div class&#x3D;&quot;card-header&quot;&gt;
+                        &lt;div class&#x3D;&quot;client-badge-wrapper&quot;&gt;
+                            &lt;span class&#x3D;&quot;works-fixed-client&quot;&gt;
+                                {{ work.wrk_customer }}
+                            &lt;/span&gt;
+                        &lt;/div&gt;
+                        &lt;span class&#x3D;&quot;route-tag&quot;&gt;
+                            &lt;i class&#x3D;&quot;fas fa-route&quot;&gt;&lt;/i&gt; {{ work.wrk_route || &#x27;Sin Recorrido&#x27; }}
+                        &lt;/span&gt;
+                    &lt;/div&gt;
+
+                    &lt;!-- Cuerpo de la Tarjeta (Detalles y Control de Orden) --&gt;
+                    &lt;div class&#x3D;&quot;card-body-details&quot;&gt;
+                        &lt;div class&#x3D;&quot;detail-item&quot;&gt;
+                            &lt;i class&#x3D;&quot;fas fa-map-marker-alt&quot;&gt;&lt;/i&gt;
+                            &lt;span&gt;&lt;strong&gt;Dir:&lt;/strong&gt; {{ work.wrk_address }}&lt;/span&gt;
+                        &lt;/div&gt;
+                        &lt;div class&#x3D;&quot;detail-item&quot;&gt;
+                            &lt;i class&#x3D;&quot;fas fa-info-circle&quot;&gt;&lt;/i&gt;
+                            &lt;span&gt;&lt;strong&gt;Desc:&lt;/strong&gt; {{ work.wrk_description || &#x27;Sin descripción&#x27; }}&lt;/span&gt;
+                        &lt;/div&gt;
+                        &lt;div class&#x3D;&quot;detail-item align-items-center&quot;&gt;
+                            &lt;i class&#x3D;&quot;fas fa-sort-numeric-down&quot;&gt;&lt;/i&gt;
+                            &lt;div class&#x3D;&quot;d-flex align-items-center&quot;&gt;
+                                &lt;strong style&#x3D;&quot;margin-right: 8px;&quot;&gt;Orden:&lt;/strong&gt;
+                                &lt;input 
+                                    type&#x3D;&quot;number&quot; 
+                                    class&#x3D;&quot;form-control text-center text-white&quot; 
+                                    [(ngModel)]&#x3D;&quot;work.wrk_order&quot;
+                                    style&#x3D;&quot;width: 70px; background: transparent; border: 1px solid #555; height: 32px; padding: 2px;&quot;
+                                /&gt;
+                            &lt;/div&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+
+                    &lt;!-- Pie de la Tarjeta (Acciones: Subir + Bajar) --&gt;
+                    &lt;div class&#x3D;&quot;card-footer-actions&quot;&gt;
+                        &lt;!-- Botón Subir --&gt;
+                        &lt;button type&#x3D;&quot;button&quot; class&#x3D;&quot;btn btn-raised btn-info btn-action-main&quot; (click)&#x3D;&quot;moveUp($index)&quot; [disabled]&#x3D;&quot;$first || isLoading&quot;&gt;
+                            &lt;i class&#x3D;&quot;fas fa-arrow-up&quot;&gt;&lt;/i&gt; SUBIR
+                        &lt;/button&gt;
+
+                        &lt;!-- Botón Bajar --&gt;
+                        &lt;button type&#x3D;&quot;button&quot; class&#x3D;&quot;btn btn-raised btn-info btn-action-main&quot; (click)&#x3D;&quot;moveDown($index)&quot; [disabled]&#x3D;&quot;$last || isLoading&quot;&gt;
+                            &lt;i class&#x3D;&quot;fas fa-arrow-down&quot;&gt;&lt;/i&gt; BAJAR
+                        &lt;/button&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            }
+            @if (works.length &#x3D;&#x3D;&#x3D; 0 &amp;&amp; !isLoading) {
+                &lt;div class&#x3D;&quot;text-center text-muted py-4 w-100&quot;&gt;No se encontraron trabajos pendientes para esta fecha.&lt;/div&gt;
+            }
+        &lt;/div&gt;
+    } @else {
+        &lt;div class&#x3D;&quot;text-center py-5 text-muted bg-dark rounded&quot; style&#x3D;&quot;border: 1px solid rgba(255, 255, 255, 0.05);&quot;&gt;
+            &lt;i class&#x3D;&quot;fas fa-calendar fa-3x mb-3&quot; style&#x3D;&quot;color: #6c757d; opacity: 0.5;&quot;&gt;&lt;/i&gt;
+            @if (searchDate) {
+                &lt;h5 class&#x3D;&quot;text-white mb-2&quot;&gt;Búsqueda Pendiente&lt;/h5&gt;
+                &lt;p class&#x3D;&quot;mb-0 text-muted&quot; style&#x3D;&quot;max-width: 400px; margin: 0 auto; font-size: 0.9rem;&quot;&gt;
+                    Haga clic en el botón &lt;strong&gt;Buscar&lt;/strong&gt; para cargar los trabajos asignados al día &lt;strong&gt;{{ searchDate | date:&#x27;dd/MM/yyyy&#x27;:&#x27;UTC&#x27; }}&lt;/strong&gt;.
+                &lt;/p&gt;
+            } @else {
+                &lt;h5 class&#x3D;&quot;text-white mb-2&quot;&gt;Sin Fecha Seleccionada&lt;/h5&gt;
+                &lt;p class&#x3D;&quot;mb-0 text-muted&quot; style&#x3D;&quot;max-width: 400px; margin: 0 auto; font-size: 0.9rem;&quot;&gt;
+                    Por favor, elija una fecha en el panel superior y haga clic en &lt;strong&gt;Buscar&lt;/strong&gt; para visualizar y organizar el orden de los trabajos.
+                &lt;/p&gt;
+            }
+        &lt;/div&gt;
+    }
+
+    @if(isLoading) {
+        &lt;div class&#x3D;&quot;text-center mt-4&quot;&gt;
+            &lt;div class&#x3D;&quot;spinner-border text-info&quot; role&#x3D;&quot;status&quot;&gt;
+                &lt;span class&#x3D;&quot;sr-only&quot;&gt;Cargando...&lt;/span&gt;
+            &lt;/div&gt;
+            &lt;p class&#x3D;&quot;text-muted mt-2&quot;&gt;Procesando ordenamiento...&lt;/p&gt;
+        &lt;/div&gt;
+    }
+&lt;/div&gt;
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./works-order.component.scss</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">/* --- Mobile card view layout --- */
+.mobile-works-list {
+    margin-top: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.mobile-work-card {
+    background-color: #1e293b;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 6px;
+    padding: 15px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+    &amp;:active {
+        transform: scale(0.99);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        padding-bottom: 8px;
+        margin-bottom: 12px;
+
+        .client-badge-wrapper {
+            max-width: 65%;
+            
+            span {
+                display: inline-block;
+                max-width: 100%;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+                font-family: &#x27;roboto_medium_regular&#x27;;
+                font-size: 0.85rem;
+                padding: 4px 8px;
+            }
+        }
+
+        .route-tag {
+            font-size: 0.75rem;
+            padding: 3px 6px;
+            border-radius: 4px;
+            font-weight: 500;
+            white-space: nowrap;
+
+            i {
+                margin-right: 3px;
+                color: #17a2b8;
+            }
+        }
+    }
+
+    .card-body-details {
+        margin-bottom: 12px;
+        font-size: 0.85rem;
+        color: #cbd5e1;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+
+        .detail-item {
+            display: flex;
+            align-items: flex-start;
+
+            i {
+                color: #17a2b8;
+                margin-top: 3px;
+                margin-right: 8px;
+                width: 16px;
+                text-align: center;
+                font-size: 0.95rem;
+            }
+
+            span {
+                line-height: 1.3;
+                
+                strong {
+                    font-family: &#x27;roboto_medium_regular&#x27;;
+                    color: #17a2b8;
+                }
+            }
+        }
+    }
+
+    .card-footer-actions {
+        display: flex;
+        margin-top: 10px;
+        gap: 10px;
+
+        .btn-action-main {
+            flex: 1;
+            margin: 0;
+            padding: 8px 0;
+            font-size: 0.85rem;
+            font-family: &#x27;roboto_medium_regular&#x27;;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.15s ease, transform 0.1s ease;
+
+            &amp;:active {
+                transform: scale(0.98);
+            }
+        }
+    }
+}
+
+.works-fixed-client {
+    background-color: rgba(23, 162, 184, 0.1);
+    color: #17a2b8;
+    padding: 5px;
+    border-radius: 5px;
+}
+
+/* --- Control de visualización responsiva (Desktop vs. Mobile) --- */
+@media (min-width: 768px) {
+    .mobile-only-view {
+        display: none !important;
+    }
+    .desktop-only-view {
+        display: block !important;
+    }
+}
+
+@media (max-width: 767px) {
+    .mobile-only-view {
+        display: flex !important;
+    }
+    .desktop-only-view {
+        display: none !important;
+    }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Leyenda</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Elemento Html</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Componente</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Elemento Html con directiva</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><!-- Page header --><app-header [config]="headerConfig"></app-header><app-page-nav-tabs [data]="dataTabs"></app-page-nav-tabs><div class="container-fluid">    <form class="form-neon" autocomplete="off">        <div class="container-fluid">            <div class="col-12 col-md-9">                <div class="row">                    <div class="col-12 col-md-6">                        <div class="form-group d-flex flex-column">                            <label for="inputFilter" class="bmd-label-floating">Fecha de Trabajos:</label>                            <input type="date" class="form-control" [(ngModel)]="searchDate"                                [ngModelOptions]="{standalone: true}">                        </div>                    </div>                </div>            </div>            <div class="col-12">                <p class="text-center" style="margin-top: 15px;">                    <button type="button" (click)="getWorks()" class="btn btn-raised btn-info"                        style="margin: 0 5px 0 0;">                        <i class="fas fa-search"></i> &nbsp; BUSCAR                    </button>                    <button type="button" (click)="clearSearch()" class="btn btn-raised btn-danger"                        style="margin: 0 5px 0 0;">                        <i class="far fa-trash-alt"></i> &nbsp; LIMPIAR                    </button>                    @if (isTpsEnabled && searchDate && searchDate === loadedDate && works.length > 0) {                        <button type="button" (click)="sortByTps()" class="btn btn-raised btn-primary mr-2"                            style="margin: 0 5px 0 0; background-color: var(--accent-color); border-color: var(--accent-color);">                            <i class="fas fa-route"></i> &nbsp; OPTIMIZAR RUTA (TPS)                        </button>                    }                    <button type="button" class="btn btn-raised btn-success" (click)="onSaveOrder()" style="margin: 0"                        [disabled]="isLoading || !searchDate || searchDate !== loadedDate">                        <i class="fas fa-save"></i> &nbsp; GUARDAR CAMBIOS                    </button>                </p>            </div>        </div>    </form></div><div class="container-fluid mb-3">    @if (searchDate && loadedDate === searchDate) {        <div class="alert alert-info text-center" role="alert" style="border-radius: 6px; font-weight: 500; margin-bottom: 0; background-color: rgba(23, 162, 184, 0.1); border: 1px solid rgba(23, 162, 184, 0.2); color: #17a2b8;">            <i class="fas fa-calendar-check"></i> &nbsp; Ordenando trabajos pendientes para el día: <strong>{{ getDayName(loadedDate) }} {{ loadedDate | date:\'dd/MM/yyyy\':\'UTC\' }}</strong>        </div>    } @else if (searchDate) {        <div class="alert alert-warning text-center" role="alert" style="border-radius: 6px; font-weight: 500; margin-bottom: 0; background-color: rgba(255, 193, 7, 0.1); border: 1px solid rgba(255, 193, 7, 0.2); color: #ffc107;">            <i class="fas fa-search"></i> &nbsp; Haga clic en <strong>Buscar</strong> para cargar los trabajos del día: <strong>{{ getDayName(searchDate) }} {{ searchDate | date:\'dd/MM/yyyy\':\'UTC\' }}</strong>        </div>    } @else {        <div class="alert alert-warning text-center" role="alert" style="border-radius: 6px; font-weight: 500; margin-bottom: 0; background-color: rgba(255, 193, 7, 0.1); border: 1px solid rgba(255, 193, 7, 0.2); color: #ffc107;">            <i class="fas fa-exclamation-triangle"></i> &nbsp; Por favor, seleccione una fecha para poder visualizar y ordenar los trabajos.        </div>    }</div><div class="container-fluid">    @if (searchDate && loadedDate === searchDate) {        <div class="table-responsive desktop-only-view">            <table class="table table-dark table-sm">                <thead>                    <tr class="text-center roboto-medium">                        <th>#</th>                        <th>ORDEN</th>                        <th>CLIENTE</th>                        <th>DIRECCIÓN</th>                        <th>DESCRIPCIÓN</th>                        <th>RECORRIDO</th>                        <th>MOVER</th>                    </tr>                </thead>                <tbody>                    @for(work of works; track work.wrk_uuid) {                    <tr class="text-center">                        <td>{{$index + 1}}</td>                        <td style="width: 100px;">                            <input type="number" class="form-control text-center text-white" [(ngModel)]="work.wrk_order"                                style="background: transparent; border: 1px solid #555; color: #000000!important;">                        </td>                        <td>{{work.wrk_customer}}</td>                        <td>{{work.wrk_address}}</td>                        <td>{{work.wrk_description || \'Sin descripción\'}}</td>                        <td>                            <span class="badge bg-secondary">                                <i class="fas fa-route"></i> {{work.wrk_route || \'Sin Recorrido\'}}                            </span>                        </td>                        <td>                            <div class="btn-group">                                <button type="button" class="btn btn-sm btn-info" (click)="moveUp($index)"                                    [disabled]=" $first || isLoading">                                    <i class="fas fa-arrow-up"></i>                                </button>                                <button type="button" class="btn btn-sm btn-info" (click)="moveDown($index)"                                    [disabled]=" $last || isLoading">                                    <i class="fas fa-arrow-down"></i>                                </button>                            </div>                        </td>                    </tr>                    }                    @if (works.length === 0 && !isLoading) {                    <tr>                        <td colspan="7" class="text-center">No se encontraron trabajos pendientes para esta fecha.</td>                    </tr>                    }                </tbody>            </table>        </div>        <!-- Vista Móvil (Tarjetas / Cards) -->        <div class="mobile-works-list mobile-only-view">            @for (work of works; track work.wrk_uuid) {                <div class="mobile-work-card">                    <!-- Cabecera de la Tarjeta (Cliente y Recorrido) -->                    <div class="card-header">                        <div class="client-badge-wrapper">                            <span class="works-fixed-client">                                {{ work.wrk_customer }}                            </span>                        </div>                        <span class="route-tag">                            <i class="fas fa-route"></i> {{ work.wrk_route || \'Sin Recorrido\' }}                        </span>                    </div>                    <!-- Cuerpo de la Tarjeta (Detalles y Control de Orden) -->                    <div class="card-body-details">                        <div class="detail-item">                            <i class="fas fa-map-marker-alt"></i>                            <span><strong>Dir:</strong> {{ work.wrk_address }}</span>                        </div>                        <div class="detail-item">                            <i class="fas fa-info-circle"></i>                            <span><strong>Desc:</strong> {{ work.wrk_description || \'Sin descripción\' }}</span>                        </div>                        <div class="detail-item align-items-center">                            <i class="fas fa-sort-numeric-down"></i>                            <div class="d-flex align-items-center">                                <strong style="margin-right: 8px;">Orden:</strong>                                <input                                     type="number"                                     class="form-control text-center text-white"                                     [(ngModel)]="work.wrk_order"                                    style="width: 70px; background: transparent; border: 1px solid #555; height: 32px; padding: 2px;"                                />                            </div>                        </div>                    </div>                    <!-- Pie de la Tarjeta (Acciones: Subir + Bajar) -->                    <div class="card-footer-actions">                        <!-- Botón Subir -->                        <button type="button" class="btn btn-raised btn-info btn-action-main" (click)="moveUp($index)" [disabled]="$first || isLoading">                            <i class="fas fa-arrow-up"></i> SUBIR                        </button>                        <!-- Botón Bajar -->                        <button type="button" class="btn btn-raised btn-info btn-action-main" (click)="moveDown($index)" [disabled]="$last || isLoading">                            <i class="fas fa-arrow-down"></i> BAJAR                        </button>                    </div>                </div>            }            @if (works.length === 0 && !isLoading) {                <div class="text-center text-muted py-4 w-100">No se encontraron trabajos pendientes para esta fecha.</div>            }        </div>    } @else {        <div class="text-center py-5 text-muted bg-dark rounded" style="border: 1px solid rgba(255, 255, 255, 0.05);">            <i class="fas fa-calendar fa-3x mb-3" style="color: #6c757d; opacity: 0.5;"></i>            @if (searchDate) {                <h5 class="text-white mb-2">Búsqueda Pendiente</h5>                <p class="mb-0 text-muted" style="max-width: 400px; margin: 0 auto; font-size: 0.9rem;">                    Haga clic en el botón <strong>Buscar</strong> para cargar los trabajos asignados al día <strong>{{ searchDate | date:\'dd/MM/yyyy\':\'UTC\' }}</strong>.                </p>            } @else {                <h5 class="text-white mb-2">Sin Fecha Seleccionada</h5>                <p class="mb-0 text-muted" style="max-width: 400px; margin: 0 auto; font-size: 0.9rem;">                    Por favor, elija una fecha en el panel superior y haga clic en <strong>Buscar</strong> para visualizar y organizar el orden de los trabajos.                </p>            }        </div>    }    @if(isLoading) {        <div class="text-center mt-4">            <div class="spinner-border text-info" role="status">                <span class="sr-only">Cargando...</span>            </div>            <p class="text-muted mt-2">Procesando ordenamiento...</p>        </div>    }</div></div>'
+    var COMPONENTS = [{'name': 'AddressComponent', 'selector': 'app-address'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'ApplicationLayoutComponent', 'selector': 'app-application-layout'},{'name': 'AuthLayoutComponent', 'selector': 'app-auth-layout'},{'name': 'CameraComponent', 'selector': 'app-camera'},{'name': 'CompanyProfileComponent', 'selector': 'app-company-profile'},{'name': 'CompanySettingsComponent', 'selector': 'app-company-settings'},{'name': 'CustomerComponent', 'selector': 'app-customer'},{'name': 'CustomerLayoutComponent', 'selector': 'app-customer-layout'},{'name': 'CustomersComponent', 'selector': 'app-customers'},{'name': 'CustomersOrderComponent', 'selector': 'app-customers-order'},{'name': 'CustomerWorksComponent', 'selector': 'app-customer-works'},{'name': 'CustomerWorksComponent', 'selector': 'app-customer-works'},{'name': 'DashboardComponent', 'selector': 'app-dashboard'},{'name': 'DynamicTableComponent', 'selector': 'app-dynamic-table'},{'name': 'HeaderComponent', 'selector': 'app-header'},{'name': 'ImageComponent', 'selector': 'app-image'},{'name': 'ItemComponent', 'selector': 'app-item'},{'name': 'ItemsComponent', 'selector': 'app-items'},{'name': 'LoginComponent', 'selector': 'app-login'},{'name': 'MapPickerComponent', 'selector': 'app-map-picker'},{'name': 'MapWorksComponent', 'selector': 'app-map-works'},{'name': 'MassiveWorksComponent', 'selector': 'app-massive-works'},{'name': 'MenuItemComponent', 'selector': 'app-menu-item'},{'name': 'MenuItemsComponent', 'selector': 'app-menu-items'},{'name': 'MetricsTypesComponent', 'selector': 'app-metrics-types'},{'name': 'MetricTypeComponent', 'selector': 'app-metric-type'},{'name': 'ModelItemComponent', 'selector': 'app-model-item'},{'name': 'ModelsItemsComponent', 'selector': 'app-models-items'},{'name': 'MultiStepComponent', 'selector': 'app-multi-step'},{'name': 'NavBarComponent', 'selector': 'app-nav-bar'},{'name': 'NoCompanyComponent', 'selector': 'app-no-company'},{'name': 'PageNavTabsComponent', 'selector': 'app-page-nav-tabs'},{'name': 'PaginationComponent', 'selector': 'app-pagination'},{'name': 'PendingWorksComponent', 'selector': 'app-pending-works'},{'name': 'PermissionComponent', 'selector': 'app-permission'},{'name': 'PermissionsComponent', 'selector': 'app-permissions'},{'name': 'ResourceModuleComponent', 'selector': 'app-resource-module'},{'name': 'ResourcesModulesComponent', 'selector': 'app-resources-modules'},{'name': 'RolPermissionComponent', 'selector': 'app-rol-permission'},{'name': 'RolPermissionsComponent', 'selector': 'app-rol-permissions'},{'name': 'RouteComponent', 'selector': 'app-route'},{'name': 'RoutesComponent', 'selector': 'app-routes'},{'name': 'SideBarComponent', 'selector': 'app-side-bar'},{'name': 'SsoCallbackComponent', 'selector': 'app-sso-callback'},{'name': 'UpdateNotificationComponent', 'selector': 'app-update-notification'},{'name': 'UserComponent', 'selector': 'app-user'},{'name': 'UserComponent', 'selector': 'app-user'},{'name': 'UserLayoutComponent', 'selector': 'app-user-layout'},{'name': 'UserRolesCompanySettingsComponent', 'selector': 'app-user-roles-company-settings'},{'name': 'UsersComponent', 'selector': 'app-users'},{'name': 'UserWorksComponent', 'selector': 'app-user-works'},{'name': 'WorkComponent', 'selector': 'app-work'},{'name': 'WorkScheduleComponent', 'selector': 'app-work-schedule'},{'name': 'WorksComponent', 'selector': 'app-works'},{'name': 'WorkSheetComponent', 'selector': 'app-work-sheet'},{'name': 'WorkSheetViewComponent', 'selector': 'app-work-sheet-view'},{'name': 'WorksOrderComponent', 'selector': 'app-works-order'}];
+    var DIRECTIVES = [{'name': 'HasPermissionDirective', 'selector': '[appHasPermission]'}];
+    var ACTUAL_COMPONENT = {'name': 'WorksOrderComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> comparación de resultados "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No hay resultados que coincidan "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          
+<div class="compodoc-lang-container">
+  <select id="compodoc-lang-select" aria-label="Seleccionar idioma / Select language / Selecionar idioma">
+    <option value="es" selected>🇪🇸 Español</option><option value="en" >🇺🇸 English</option><option value="pt" >🇧🇷 Português</option>
+  </select>
+</div>
+
+<label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'WorksOrderComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    
+<!-- ATSworks Compodoc Language Switcher Script -->
+<script id="compodoc-lang-select-script">
+(function() {
+  var currentLang = "es";
+  var additionalMap = {"01.-autenticación-y-control-de-acceso.html":{"es":"01.-autenticación-y-control-de-acceso.html","en":"01.-authentication-and-access-control.html","pt":"01.-autenticação-e-controle-de-acesso.html"},"01.-authentication-and-access-control.html":{"es":"01.-autenticación-y-control-de-acceso.html","en":"01.-authentication-and-access-control.html","pt":"01.-autenticação-e-controle-de-acesso.html"},"01.-autenticação-e-controle-de-acesso.html":{"es":"01.-autenticación-y-control-de-acceso.html","en":"01.-authentication-and-access-control.html","pt":"01.-autenticação-e-controle-de-acesso.html"},"02.-dashboard-y-métricas-en-tiempo-real.html":{"es":"02.-dashboard-y-métricas-en-tiempo-real.html","en":"02.-dashboard-and-real-time-metrics.html","pt":"02.-dashboard-e-métricas-em-tempo-real.html"},"02.-dashboard-and-real-time-metrics.html":{"es":"02.-dashboard-y-métricas-en-tiempo-real.html","en":"02.-dashboard-and-real-time-metrics.html","pt":"02.-dashboard-e-métricas-em-tempo-real.html"},"02.-dashboard-e-métricas-em-tempo-real.html":{"es":"02.-dashboard-y-métricas-en-tiempo-real.html","en":"02.-dashboard-and-real-time-metrics.html","pt":"02.-dashboard-e-métricas-em-tempo-real.html"},"03.-gestión-integral-de-órdenes-de-trabajo.html":{"es":"03.-gestión-integral-de-órdenes-de-trabajo.html","en":"03.-comprehensive-work-orders-management.html","pt":"03.-gestão-integral-de-ordens-de-serviço.html"},"03.-comprehensive-work-orders-management.html":{"es":"03.-gestión-integral-de-órdenes-de-trabajo.html","en":"03.-comprehensive-work-orders-management.html","pt":"03.-gestão-integral-de-ordens-de-serviço.html"},"03.-gestão-integral-de-ordens-de-serviço.html":{"es":"03.-gestión-integral-de-órdenes-de-trabajo.html","en":"03.-comprehensive-work-orders-management.html","pt":"03.-gestão-integral-de-ordens-de-serviço.html"},"04.-hoja-de-trabajo-y-operaciones-de-campo.html":{"es":"04.-hoja-de-trabajo-y-operaciones-de-campo.html","en":"04.-field-worksheet-and-mobile-operations.html","pt":"04.-folha-de-trabalho-e-operações-de-campo.html"},"04.-field-worksheet-and-mobile-operations.html":{"es":"04.-hoja-de-trabajo-y-operaciones-de-campo.html","en":"04.-field-worksheet-and-mobile-operations.html","pt":"04.-folha-de-trabalho-e-operações-de-campo.html"},"04.-folha-de-trabalho-e-operações-de-campo.html":{"es":"04.-hoja-de-trabajo-y-operaciones-de-campo.html","en":"04.-field-worksheet-and-mobile-operations.html","pt":"04.-folha-de-trabalho-e-operações-de-campo.html"},"05.-mapa-interactivo-y-ruteo-geográfico.html":{"es":"05.-mapa-interactivo-y-ruteo-geográfico.html","en":"05.-interactive-map-and-geographic-routing.html","pt":"05.-mapa-interativo-e-roteamento-geográfico.html"},"05.-interactive-map-and-geographic-routing.html":{"es":"05.-mapa-interactivo-y-ruteo-geográfico.html","en":"05.-interactive-map-and-geographic-routing.html","pt":"05.-mapa-interativo-e-roteamento-geográfico.html"},"05.-mapa-interativo-e-roteamento-geográfico.html":{"es":"05.-mapa-interactivo-y-ruteo-geográfico.html","en":"05.-interactive-map-and-geographic-routing.html","pt":"05.-mapa-interativo-e-roteamento-geográfico.html"},"06.-clientes,-direcciones-y-recorridos.html":{"es":"06.-clientes,-direcciones-y-recorridos.html","en":"06.-customers,-addresses-and-routes.html","pt":"06.-clientes,-endereços-e-rotas.html"},"06.-customers,-addresses-and-routes.html":{"es":"06.-clientes,-direcciones-y-recorridos.html","en":"06.-customers,-addresses-and-routes.html","pt":"06.-clientes,-endereços-e-rotas.html"},"06.-clientes,-endereços-e-rotas.html":{"es":"06.-clientes,-direcciones-y-recorridos.html","en":"06.-customers,-addresses-and-routes.html","pt":"06.-clientes,-endereços-e-rotas.html"},"07.-portal-de-autoservicio-para-clientes.html":{"es":"07.-portal-de-autoservicio-para-clientes.html","en":"07.-customer-self-service-portal.html","pt":"07.-portal-de-autoatendimento-do-cliente.html"},"07.-customer-self-service-portal.html":{"es":"07.-portal-de-autoservicio-para-clientes.html","en":"07.-customer-self-service-portal.html","pt":"07.-portal-de-autoatendimento-do-cliente.html"},"07.-portal-de-autoatendimento-do-cliente.html":{"es":"07.-portal-de-autoservicio-para-clientes.html","en":"07.-customer-self-service-portal.html","pt":"07.-portal-de-autoatendimento-do-cliente.html"},"08.-administración-del-sistema-y-seguridad.html":{"es":"08.-administración-del-sistema-y-seguridad.html","en":"08.-system-administration-and-security.html","pt":"08.-administração-do-sistema-e-segurança.html"},"08.-system-administration-and-security.html":{"es":"08.-administración-del-sistema-y-seguridad.html","en":"08.-system-administration-and-security.html","pt":"08.-administração-do-sistema-e-segurança.html"},"08.-administração-do-sistema-e-segurança.html":{"es":"08.-administración-del-sistema-y-seguridad.html","en":"08.-system-administration-and-security.html","pt":"08.-administração-do-sistema-e-segurança.html"}};
+
+  function initLangSwitcher() {
+    var select = document.getElementById('compodoc-lang-select');
+    if (!select) return;
+
+    select.value = currentLang;
+    select.addEventListener('change', function() {
+      var targetLang = this.value;
+      if (targetLang === currentLang) return;
+
+      try {
+        localStorage.setItem('compodoc_preferred_lang', targetLang);
+      } catch(e) {}
+
+      var depth = (typeof COMPODOC_CURRENT_PAGE_DEPTH !== 'undefined') ? COMPODOC_CURRENT_PAGE_DEPTH : 0;
+      var pathToRoot = '';
+      for (var i = 0; i < depth; i++) {
+        pathToRoot += '../';
+      }
+
+      var currentUrl = (typeof COMPODOC_CURRENT_PAGE_URL !== 'undefined') ? COMPODOC_CURRENT_PAGE_URL : 'index.html';
+      var targetUrl = currentUrl;
+
+      if (currentUrl.indexOf('additional-documentation/') === 0) {
+        var currentFilename = currentUrl.replace('additional-documentation/', '');
+        if (additionalMap && additionalMap[currentFilename] && additionalMap[currentFilename][targetLang]) {
+          targetUrl = 'additional-documentation/' + additionalMap[currentFilename][targetLang];
+        }
+      }
+
+      var newLocation = pathToRoot + '../' + targetLang + '/' + targetUrl;
+      window.location.href = newLocation;
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initLangSwitcher);
+  } else {
+    initLangSwitcher();
+  }
+})();
+</script>
+
+</body>
+</html>

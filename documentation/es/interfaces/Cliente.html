@@ -1,0 +1,1611 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>atsworks-web-app documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    
+<!-- ATSworks Compodoc Language Switcher Styles -->
+<style id="compodoc-lang-select-styles">
+  .compodoc-lang-container {
+    position: fixed;
+    top: 12px;
+    right: 65px;
+    z-index: 10001;
+    display: inline-flex;
+    align-items: center;
+  }
+  #compodoc-lang-select {
+    background: #ffffff;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+    outline: none;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  #compodoc-lang-select:hover {
+    border-color: #94a3b8;
+  }
+  body.dark #compodoc-lang-select {
+    background: #1e293b;
+    color: #f8fafc;
+    border: 1px solid #475569;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+  }
+  body.dark #compodoc-lang-select:hover {
+    border-color: #64748b;
+  }
+  @media (max-width: 768px) {
+    .compodoc-lang-container {
+      top: 9px;
+      right: 48px;
+    }
+    #compodoc-lang-select {
+      font-size: 11px;
+      padding: 2px 6px;
+    }
+  }
+</style>
+
+</head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">atsworks-web-app documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Escribe para buscar">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content interface">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Interfaces</li>
+  <li class="breadcrumb-item"
+  >
+  Cliente</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/admin/user/map-works/map-works.component.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" 
+                class="nav-link"
+                
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+
+
+
+            </div>
+
+    <div class="tab-pane fade " id="api"><section data-compodoc="block-index">
+    <h3 id="index">Índice</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+            <tr>
+                <td class="col-md-3">
+                    <h6><b>Propiedades</b></h6>
+                </td>
+                <td class="col-md-9">
+                    <ul class="index-list">
+                        <li>
+                                <a href="#id" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">id</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#lat" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">lat</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#lng" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">lng</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#nombre" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">nombre</span>
+                                </a>
+                        </li>
+                        <li>
+                                    <span class="modifier">Opcional</span>
+                                <a href="#orden" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">orden</span>
+                                </a>
+                        </li>
+                        <li>
+                                    <span class="modifier">Opcional</span>
+                                <a href="#pendingWorksCount" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">pendingWorksCount</span>
+                                </a>
+                        </li>
+                    </ul>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+
+
+    <section data-compodoc="block-properties">
+        <h3 id="inputs">Propiedades</h3>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="id"></a>
+                                <span class="name "><b>id</b>
+                                    <a href="#id">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>id:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Tipo : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Definido en <a href="" data-line="10" class="link-to-prism">src/app/admin/user/map-works/map-works.component.ts:10</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="lat"></a>
+                                <span class="name "><b>lat</b>
+                                    <a href="#lat">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>lat:     <code>number | null</code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Tipo : </i>    <code>number | null</code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Definido en <a href="" data-line="12" class="link-to-prism">src/app/admin/user/map-works/map-works.component.ts:12</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="lng"></a>
+                                <span class="name "><b>lng</b>
+                                    <a href="#lng">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>lng:     <code>number | null</code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Tipo : </i>    <code>number | null</code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Definido en <a href="" data-line="13" class="link-to-prism">src/app/admin/user/map-works/map-works.component.ts:13</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="nombre"></a>
+                                <span class="name "><b>nombre</b>
+                                    <a href="#nombre">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>nombre:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Tipo : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Definido en <a href="" data-line="11" class="link-to-prism">src/app/admin/user/map-works/map-works.component.ts:11</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="orden"></a>
+                                <span class="name "><b>orden</b>
+                                    <a href="#orden">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>orden:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Tipo : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                                </td>
+                            </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Opcional</i>
+                                </td>
+                            </tr>
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Definido en <a href="" data-line="15" class="link-to-prism">src/app/admin/user/map-works/map-works.component.ts:15</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="pendingWorksCount"></a>
+                                <span class="name "><b>pendingWorksCount</b>
+                                    <a href="#pendingWorksCount">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>pendingWorksCount:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Tipo : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                                </td>
+                            </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Opcional</i>
+                                </td>
+                            </tr>
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Definido en <a href="" data-line="14" class="link-to-prism">src/app/admin/user/map-works/map-works.component.ts:14</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+    </section>
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, OnInit, OnDestroy, ViewChild, ElementRef } from &#x27;@angular/core&#x27;;
+import { FormsModule } from &#x27;@angular/forms&#x27;;
+import { NzSelectModule } from &#x27;ng-zorro-antd/select&#x27;;
+import maplibregl, { Map as MapLibreMap } from &#x27;maplibre-gl&#x27;;
+import { SessionService } from &#x27;../../../core/services/session.service&#x27;;
+import { FullAddress, GeocoderService, GeocodingResult } from &#x27;../../../core/services/geocoder.service&#x27;;
+import { WorksService } from &#x27;../../../core/services/works.service&#x27;;
+
+export interface Cliente {
+  id: string;
+  nombre: string;
+  lat: number | null;
+  lng: number | null;
+  pendingWorksCount?: number;
+  orden?: number;
+}
+
+interface Recorrido {
+  id: string;
+  nombre: string;
+  clientes: Cliente[];
+  color?: string;
+  visible?: boolean;
+  expanded?: boolean;
+}
+
+export interface MapStyleOption {
+  name: string;
+  value: string;
+  imageUrl: string;
+}
+
+/**
+ * @description Componente de mapa cartográfico interactivo basado en MapLibre GL.
+ * Permite visualizar geográficamente órdenes de trabajo y clientes agrupados por recorridos logísticos,
+ * trazar polilíneas de ruta con distancias de tramos, conmutar entre diferentes estilos cartográficos
+ * (Voyager, Positron, Dark Matter) y geocodificar nuevas direcciones en tiempo real con &#x60;GeocoderService&#x60;.
+ */
+@Component({
+  selector: &#x27;app-map-works&#x27;,
+  standalone: true,
+  imports: [
+    FormsModule,
+    NzSelectModule
+  ],
+  templateUrl: &#x27;./map-works.component.html&#x27;,
+  styleUrl: &#x27;./map-works.component.scss&#x27;
+})
+export class MapWorksComponent implements OnInit, OnDestroy {
+  @ViewChild(&#x27;map&#x27;, { static: true }) mapContainer!: ElementRef;
+
+  public busquedaDireccion &#x3D; false;
+
+  protected mapStyles: MapStyleOption[] &#x3D; [
+    { name: &quot;No Base&quot;, value: &quot;https://demotiles.maplibre.org/style.json&quot;, imageUrl: &quot;assets/imgs/tipos_mapas/no_base.png&quot; },
+    { name: &quot;Voyager&quot;, value: &quot;https://basemaps.cartocdn.com/gl/voyager-gl-style/style.json&quot;, imageUrl: &quot;assets/imgs/tipos_mapas/voyager.png&quot; },
+    { name: &quot;Voyager no labels&quot;, value: &quot;https://basemaps.cartocdn.com/gl/voyager-nolabels-gl-style/style.json&quot;, imageUrl: &quot;assets/imgs/tipos_mapas/voyager_nolabels.png&quot; },
+    { name: &quot;Positron&quot;, value: &quot;https://basemaps.cartocdn.com/gl/positron-gl-style/style.json&quot;, imageUrl: &quot;assets/imgs/tipos_mapas/positron.png&quot; },
+    { name: &quot;Positron no labels&quot;, value: &quot;https://basemaps.cartocdn.com/gl/positron-nolabels-gl-style/style.json&quot;, imageUrl: &quot;assets/imgs/tipos_mapas/positron_nolabels.png&quot; },
+    { name: &quot;Dark Matter&quot;, value: &quot;https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json&quot;, imageUrl: &quot;assets/imgs/tipos_mapas/dark_matter.png&quot; },
+    { name: &quot;Dark Matter no labels&quot;, value: &quot;https://basemaps.cartocdn.com/gl/dark-matter-nolabels-gl-style/style.json&quot;, imageUrl: &quot;assets/imgs/tipos_mapas/dark_matter_nolabels.png&quot; }
+  ];
+
+  public map!: MapLibreMap;
+
+  // Estilo actual (usa el primero por defecto)
+  protected selectedStyleUrl &#x3D; this.mapStyles[0].value;
+
+  // Datos estructurados por recorrido
+  public recorridos: Recorrido[] &#x3D; [
+    {
+      id: &#x27;r1&#x27;,
+      nombre: &#x27;Recorrido Centro&#x27;,
+      clientes: [
+        { id: &#x27;1&#x27;, nombre: &#x27;Cliente A&#x27;, lat: -34.6037, lng: -58.3816 },
+        { id: &#x27;2&#x27;, nombre: &#x27;Cliente B&#x27;, lat: -34.6175, lng: -58.3633 }
+      ]
+    }
+  ];
+
+  private cmp_uuid!: string;
+
+  //Pagination
+  public page: number &#x3D; 1; //Page number we are on. Will be 1 the first time the component is loaded (&lt;li&gt; hidden)
+  public perPage: number &#x3D; 10; //Number of items displayed per page
+  public numElements!: number; //Total existing items
+  public selectedRecorridoId: string &#x3D; &quot;r1&quot;;
+  public showPolylines: boolean &#x3D; true;
+  public showSegmentDistances: boolean &#x3D; false;
+  public showLegend: boolean &#x3D; true;
+  public isEditionMode: boolean &#x3D; false;
+  public isConfigExpanded: boolean &#x3D; false;
+
+  // Variables para filtros
+  public searchWorkState: string &#x3D; &quot;bcaa7b3b-cdbf-4b02-8a91-78a67b5aa823&quot;;
+  public searchRoute: string &#x3D; &quot;&quot;;
+  public fieldSortValue: string &#x3D; &quot;wrk_workdate&quot;;
+  public sortValue: string &#x3D; &quot;ASC&quot;;
+
+  // Estado UI
+  public busqueda &#x3D; &#x27;&#x27;;
+  public resultados: GeocodingResult[] &#x3D; [];
+  public clienteTemporal: Cliente | null &#x3D; null;
+  public clienteSeleccionado: Cliente | null &#x3D; null;
+  private marcadorTemporal: maplibregl.Marker | null &#x3D; null;
+  private activePopup: maplibregl.Popup | null &#x3D; null;
+  private lockedSelection: boolean &#x3D; false;
+  private hoveredRouteId: string | null &#x3D; null;
+  private onPopupClose &#x3D; () &#x3D;&gt; {
+    this.lockedSelection &#x3D; false;
+    this.clienteSeleccionado &#x3D; null;
+    this.refreshHighlightStyle();
+  };
+  private routeColors: string[] &#x3D; [
+    &#x27;#3b82f6&#x27;, // Azul
+    &#x27;#10b981&#x27;, // Verde
+    &#x27;#f59e0b&#x27;, // Naranja
+    &#x27;#ef4444&#x27;, // Rojo
+    &#x27;#8b5cf6&#x27;, // Violeta
+    &#x27;#ec4899&#x27;, // Rosa
+    &#x27;#14b8a6&#x27;, // Turquesa
+    &#x27;#6b7280&#x27;  // Gris
+  ];
+
+  constructor(
+    private _sessionService: SessionService,
+    private _geocoderService: GeocoderService,
+    private _worksService: WorksService
+  ) { }
+
+  ngOnInit(): void {
+    this.cmp_uuid &#x3D; this._sessionService.getCompany().cmp_uuid;
+
+    this.initializeMap();
+    this._worksService.getPendingWorks(this.cmp_uuid, this.searchWorkState, this.searchRoute, this.page, this.perPage, this.fieldSortValue, this.sortValue)
+      .subscribe(
+        response &#x3D;&gt; {
+          console.info(response);
+          if(response.data) {
+            this.recorridos &#x3D; this.convertirAPendientes(response.data);
+            if (this.recorridos.length &gt; 0) {
+              this.selectedRecorridoId &#x3D; this.recorridos[0].id;
+            }
+            if (this.map &amp;&amp; this.map.loaded()) {
+              this.renderClusteredMarkers();
+              this.ajustarCamaraAMarcadores();
+            }
+          }
+        },
+        error &#x3D;&gt; {
+          console.log(&lt;any&gt;error);
+        }
+      );
+  }
+
+  ngOnDestroy(): void {
+    if (this.map) this.map.remove();
+  }
+
+  /**
+   * Convierte el array de trabajos pendientes del backend a un array de recorridos.
+   * Agrupa los trabajos por wrks_uuid y rou_name para formar recorridos,
+   * y dentro de cada recorrido agrega los clientes únicos con su ubicación.
+   */
+  private convertirAPendientes(data: any[]): Recorrido[] {
+    const recorridosMap: Map&lt;string, Recorrido&gt; &#x3D; new Map();
+
+    for (const trabajo of data) {
+      const rouUuid &#x3D; trabajo.adr?.cus?.rou?.rou_uuid;
+      const rouName &#x3D; trabajo.adr?.cus?.rou?.rou_name || &#x27;Sin nombre&#x27;;
+      const clienteId &#x3D; trabajo.adr?.cus?.cus_uuid;
+      const clienteNombre &#x3D; trabajo.adr?.cus?.cus_fullname || &#x27;Cliente sin nombre&#x27;;
+      const lat &#x3D; trabajo.adr?.adr_lat ?? null;
+      const lng &#x3D; trabajo.adr?.adr_lng ?? null;
+
+      // Si no hay cliente identificado, lo omitimos
+      if (!clienteId) continue;
+
+      // Crear o recuperar el recorrido
+      const key &#x3D; rouUuid || &#x27;sin-recorrido&#x27;;
+      if (!recorridosMap.has(key)) {
+        const colorIndex &#x3D; recorridosMap.size % this.routeColors.length;
+        recorridosMap.set(key, {
+          id: key,
+          nombre: rouName,
+          clientes: [],
+          color: this.routeColors[colorIndex],
+          visible: true,
+          expanded: true
+        });
+      }
+
+      const recorrido &#x3D; recorridosMap.get(key)!;
+
+      // Crear o recuperar el cliente en el recorrido
+      let cliente &#x3D; recorrido.clientes.find((c: any) &#x3D;&gt; c.id &#x3D;&#x3D;&#x3D; clienteId);
+      if (!cliente) {
+        cliente &#x3D; {
+          id: clienteId,
+          nombre: clienteNombre,
+          lat,
+          lng,
+          pendingWorksCount: 0
+        };
+        recorrido.clientes.push(cliente);
+      }
+      cliente.pendingWorksCount!++;
+    }
+
+    const recorridos &#x3D; Array.from(recorridosMap.values());
+    for (const rec of recorridos) {
+      rec.clientes.forEach((cli, idx) &#x3D;&gt; {
+        cli.orden &#x3D; idx + 1;
+      });
+    }
+
+    return recorridos;
+  }
+
+  public initializeMap(): void {
+    this.map &#x3D; new maplibregl.Map({
+      container: this.mapContainer.nativeElement,
+      style: this.selectedStyleUrl,
+      center: [-58.3816, -34.6037],
+      zoom: 11
+    });
+
+    this.map.addControl(new maplibregl.NavigationControl(), &#x27;top-right&#x27;);
+    this.map.addControl(new maplibregl.FullscreenControl(), &#x27;top-right&#x27;);
+
+    this.map.on(&#x27;load&#x27;, () &#x3D;&gt; {
+      this.renderClusteredMarkers();
+      this.ajustarCamaraAMarcadores();
+    });
+
+    this.map.on(&#x27;click&#x27;, (e) &#x3D;&gt; {
+      if (!this.isEditionMode) return;
+
+      // Ignorar clics en marcadores o clusters existentes
+      const features &#x3D; this.map.queryRenderedFeatures(e.point, { layers: [&#x27;unclustered-point&#x27;, &#x27;clusters&#x27;] });
+      if (features &amp;&amp; features.length &gt; 0) return;
+
+      const { lng, lat } &#x3D; e.lngLat;
+
+      // Opcional: mostrar marcador temporal
+      this.mostrarMarcadorTemporal([lng, lat]);
+
+      // Convertir coordenadas a dirección (geocodificación inversa)
+      this.obtenerDireccionDesdeCoordenadas(lat, lng).then(direccionCompleta &#x3D;&gt; {
+        const nuevoCliente: Cliente &#x3D; {
+          id: crypto.randomUUID(),
+          nombre: direccionCompleta.address|| &#x60;Cliente en ${lat.toFixed(4)}, ${lng.toFixed(4)}&#x60;,
+          lat: direccionCompleta.lat,
+          lng: direccionCompleta.lng
+        };
+        this.clienteTemporal &#x3D; nuevoCliente;
+      });
+    });
+  }
+
+  // Método para cambiar el estilo
+  public changeMapStyle(styleUrl: string): void {
+    this.selectedStyleUrl &#x3D; styleUrl;
+  
+    // Guarda una copia de los datos antes de cambiar
+    const allClientes &#x3D; this.recorridos.flatMap(r &#x3D;&gt; r.clientes);
+
+    // Cambia el estilo
+    this.map.setStyle(styleUrl);
+
+    // Cuando el nuevo estilo esté listo, vuelve a agregar los datos
+    this.map.once(&#x27;styledata&#x27;, () &#x3D;&gt; {
+      this.renderClusteredMarkers();
+    });
+  }
+
+  public getStyleByValue(value: string): MapStyleOption | undefined {
+    return this.mapStyles.find(style &#x3D;&gt; style.value &#x3D;&#x3D;&#x3D; value);
+  }
+
+  private mostrarMarcadorTemporal(lngLat: [number, number]): void {
+    if (this.marcadorTemporal) {
+      this.marcadorTemporal.remove();
+    }
+
+    const el &#x3D; document.createElement(&#x27;div&#x27;);
+    el.style.width &#x3D; &#x27;20px&#x27;;
+    el.style.height &#x3D; &#x27;20px&#x27;;
+    el.style.background &#x3D; &#x27;red&#x27;;
+    el.style.borderRadius &#x3D; &#x27;50%&#x27;;
+    el.style.border &#x3D; &#x27;2px solid white&#x27;;
+
+    this.marcadorTemporal &#x3D; new maplibregl.Marker({ element: el })
+      .setLngLat(lngLat)
+      .addTo(this.map);
+  }
+
+  // &#x3D;&#x3D;&#x3D; BÚSQUEDA Y GUARDADO &#x3D;&#x3D;&#x3D;
+  public buscarDireccion(): void {
+    if (!this.busqueda.trim()) return;
+    this._geocoderService.search(this.busqueda).subscribe({
+      next: (res) &#x3D;&gt; (this.resultados &#x3D; res),
+      error: (err) &#x3D;&gt; console.error(&#x27;Error en geocodificación&#x27;, err)
+    });
+  }
+
+  public seleccionarDireccion(resultado: GeocodingResult): void {
+    const nuevoCliente: Cliente &#x3D; {
+      id: crypto.randomUUID(),
+      nombre: resultado.display_name,
+      lat: parseFloat(resultado.lat),
+      lng: parseFloat(resultado.lon)
+    };
+
+    this.clienteTemporal &#x3D; nuevoCliente;
+    this.resultados &#x3D; [];
+    this.busqueda &#x3D; &#x27;&#x27;;
+
+    if (nuevoCliente.lat &#x3D;&#x3D; null || nuevoCliente.lng &#x3D;&#x3D; null) return;
+
+    this.map.flyTo({ center: [nuevoCliente.lng, nuevoCliente.lat], zoom: 15 });
+  }
+
+  public guardarCliente(cliente: Cliente, recorridoId: string): void {
+    const recorrido &#x3D; this.recorridos.find(r &#x3D;&gt; r.id &#x3D;&#x3D;&#x3D; recorridoId);
+    if (recorrido) {
+      recorrido.clientes.push(cliente);
+      this.renderClusteredMarkers(); // Actualiza clusters
+    }
+    this.clienteTemporal &#x3D; null;
+    if (this.marcadorTemporal) {
+      this.marcadorTemporal.remove();
+      this.marcadorTemporal &#x3D; null;
+    }
+  }
+
+  private async obtenerDireccionDesdeCoordenadas(lat: number, lng: number): Promise&lt;FullAddress&gt; {
+    return new Promise((resolve) &#x3D;&gt; {
+      this._geocoderService.reverseGeocode(lat, lng).subscribe({
+        next: (direccionCompleta) &#x3D;&gt; resolve(direccionCompleta),
+        error: () &#x3D;&gt; {
+          // En caso de error, devolvemos un FullAddress mínimo
+          resolve({
+            lat,
+            lng,
+            address: &#x60;Lat: ${lat.toFixed(4)}, Lng: ${lng.toFixed(4)}&#x60;,
+            provincia: undefined,
+            ciudad: undefined,
+            codigoPostal: undefined
+          });
+        }
+      });
+    });
+  }
+
+  // &#x3D;&#x3D;&#x3D; CLUSTERING &#x3D;&#x3D;&#x3D;
+  private renderClusteredMarkers(): void {
+    // Limpiar capas anteriores
+    [&#x27;clusters&#x27;, &#x27;cluster-count&#x27;, &#x27;unclustered-point&#x27;, &#x27;unclustered-point-label&#x27;, &#x27;recorrido-lines-layer&#x27;, &#x27;segment-midpoint-labels&#x27;].forEach(id &#x3D;&gt; {
+      if (this.map.getLayer(id)) this.map.removeLayer(id);
+    });
+    if (this.map.getSource(&#x27;clientes&#x27;)) this.map.removeSource(&#x27;clientes&#x27;);
+    if (this.map.getSource(&#x27;recorrido-lines&#x27;)) this.map.removeSource(&#x27;recorrido-lines&#x27;);
+    if (this.map.getSource(&#x27;segment-midpoints&#x27;)) this.map.removeSource(&#x27;segment-midpoints&#x27;);
+
+    // Filtrar recorridos visibles y mapear sus clientes adjuntando el color e ID de su recorrido
+    const activeRecorridos &#x3D; this.recorridos.filter(r &#x3D;&gt; r.visible !&#x3D;&#x3D; false);
+
+    const allClientes &#x3D; activeRecorridos
+      .flatMap(r &#x3D;&gt; r.clientes.map(c &#x3D;&gt; ({
+        ...c,
+        routeId: r.id,
+        routeColor: r.color || &#x27;#0074d9&#x27;
+      })))
+      .filter(cliente &#x3D;&gt; cliente.lat !&#x3D; null &amp;&amp; cliente.lng !&#x3D; null);
+
+    const geojson &#x3D; {
+      type: &#x27;FeatureCollection&#x27; as const,
+      features: allClientes.map(cliente &#x3D;&gt; {
+        return {
+          type: &#x27;Feature&#x27; as const,
+          properties: {
+            ...cliente,
+            lat: cliente.lat!,
+            lng: cliente.lng!,
+            orden: String(cliente.orden || &#x27;&#x27;)
+          },
+          geometry: {
+            type: &#x27;Point&#x27; as const,
+            coordinates: [cliente.lng!, cliente.lat!]
+          }
+        };
+      })
+    };
+
+    // 1. Trazado de líneas de recorrido
+    const linesGeojson &#x3D; {
+      type: &#x27;FeatureCollection&#x27; as const,
+      features: activeRecorridos.map(recorrido &#x3D;&gt; {
+        const coords &#x3D; recorrido.clientes
+          .filter(c &#x3D;&gt; c.lng !&#x3D; null &amp;&amp; c.lat !&#x3D; null)
+          .map(c &#x3D;&gt; [c.lng!, c.lat!]);
+        
+        return {
+          type: &#x27;Feature&#x27; as const,
+          properties: {
+            recorridoId: recorrido.id,
+            routeColor: recorrido.color || &#x27;#3b82f6&#x27;
+          },
+          geometry: {
+            type: &#x27;LineString&#x27; as const,
+            coordinates: coords
+          }
+        };
+      })
+    };
+
+    this.map.addSource(&#x27;recorrido-lines&#x27;, {
+      type: &#x27;geojson&#x27;,
+      data: linesGeojson
+    });
+
+    this.map.addLayer({
+      id: &#x27;recorrido-lines-layer&#x27;,
+      type: &#x27;line&#x27;,
+      source: &#x27;recorrido-lines&#x27;,
+      layout: {
+        &#x27;visibility&#x27;: this.showPolylines ? &#x27;visible&#x27; : &#x27;none&#x27;
+      },
+      paint: {
+        &#x27;line-color&#x27;: [&#x27;coalesce&#x27;, [&#x27;get&#x27;, &#x27;routeColor&#x27;], &#x27;#3b82f6&#x27;],
+        &#x27;line-width&#x27;: [
+          &#x27;case&#x27;,
+          [&#x27;&#x3D;&#x3D;&#x27;, [&#x27;get&#x27;, &#x27;recorridoId&#x27;], this.hoveredRouteId || &#x27;&#x27;],
+          6,
+          3
+        ],
+        &#x27;line-opacity&#x27;: [
+          &#x27;case&#x27;,
+          [&#x27;&#x3D;&#x3D;&#x27;, [&#x27;get&#x27;, &#x27;recorridoId&#x27;], this.hoveredRouteId || &#x27;&#x27;],
+          1.0,
+          0.6
+        ]
+      }
+    });
+
+    // 2. Fuente de clientes
+    this.map.addSource(&#x27;clientes&#x27;, {
+      type: &#x27;geojson&#x27;,
+      data: geojson,
+      cluster: true,
+      clusterMaxZoom: 14,
+      clusterRadius: 50
+    });
+
+    // Clusters
+    this.map.addLayer({
+      id: &#x27;clusters&#x27;,
+      type: &#x27;circle&#x27;,
+      source: &#x27;clientes&#x27;,
+      filter: [&#x27;has&#x27;, &#x27;point_count&#x27;],
+      paint: {
+        &#x27;circle-color&#x27;: &#x27;#51bbd6&#x27;,
+        &#x27;circle-radius&#x27;: 20
+      }
+    });
+
+    // Número en cluster
+    this.map.addLayer({
+      id: &#x27;cluster-count&#x27;,
+      type: &#x27;symbol&#x27;,
+      source: &#x27;clientes&#x27;,
+      filter: [&#x27;has&#x27;, &#x27;point_count&#x27;],
+      layout: {
+        &#x27;text-field&#x27;: &#x27;{point_count_abbreviated}&#x27;,
+        &#x27;text-size&#x27;: 12
+      }
+    });
+
+    const selectedId &#x3D; this.clienteSeleccionado?.id || &#x27;&#x27;;
+
+    // Puntos individuales
+    this.map.addLayer({
+      id: &#x27;unclustered-point&#x27;,
+      type: &#x27;circle&#x27;,
+      source: &#x27;clientes&#x27;,
+      filter: [&#x27;!&#x27;, [&#x27;has&#x27;, &#x27;point_count&#x27;]],
+      paint: {
+        &#x27;circle-color&#x27;: [&#x27;coalesce&#x27;, [&#x27;get&#x27;, &#x27;routeColor&#x27;], &#x27;#0074d9&#x27;],
+        &#x27;circle-radius&#x27;: [
+          &#x27;case&#x27;,
+          [&#x27;&#x3D;&#x3D;&#x27;, [&#x27;get&#x27;, &#x27;id&#x27;], selectedId],
+          12,
+          8
+        ],
+        &#x27;circle-stroke-width&#x27;: [
+          &#x27;case&#x27;,
+          [&#x27;&#x3D;&#x3D;&#x27;, [&#x27;get&#x27;, &#x27;id&#x27;], selectedId],
+          4,
+          2
+        ],
+        &#x27;circle-stroke-color&#x27;: [
+          &#x27;case&#x27;,
+          [&#x27;&#x3D;&#x3D;&#x27;, [&#x27;get&#x27;, &#x27;id&#x27;], selectedId],
+          &#x27;#ffeb3b&#x27;,
+          &#x27;#fff&#x27;
+        ]
+      }
+    });
+
+    // Etiquetas de número de orden centrado en el punto
+    this.map.addLayer({
+      id: &#x27;unclustered-point-label&#x27;,
+      type: &#x27;symbol&#x27;,
+      source: &#x27;clientes&#x27;,
+      filter: [&#x27;!&#x27;, [&#x27;has&#x27;, &#x27;point_count&#x27;]],
+      layout: {
+        &#x27;text-field&#x27;: [&#x27;get&#x27;, &#x27;orden&#x27;],
+        &#x27;text-size&#x27;: 9,
+        &#x27;text-allow-overlap&#x27;: true,
+        &#x27;text-ignore-placement&#x27;: true
+      },
+      paint: {
+        &#x27;text-color&#x27;: &#x27;#ffffff&#x27;
+      }
+    });
+
+    // 3. Mostrar distancias entre puntos (midpoints) si showSegmentDistances es true
+    if (this.showSegmentDistances) {
+      const midpointsFeatures &#x3D; [];
+      for (const recorrido of activeRecorridos) {
+        const clientesValidos &#x3D; recorrido.clientes.filter(c &#x3D;&gt; c.lat !&#x3D; null &amp;&amp; c.lng !&#x3D; null);
+        for (let i &#x3D; 0; i &lt; clientesValidos.length - 1; i++) {
+          const c1 &#x3D; clientesValidos[i];
+          const c2 &#x3D; clientesValidos[i + 1];
+          const dist &#x3D; this.calcularDistanciaHaversine(c1.lat!, c1.lng!, c2.lat!, c2.lng!);
+          const midLat &#x3D; (c1.lat! + c2.lat!) / 2;
+          const midLng &#x3D; (c1.lng! + c2.lng!) / 2;
+
+          midpointsFeatures.push({
+            type: &#x27;Feature&#x27; as const,
+            properties: {
+              distanceText: &#x60;${dist.toFixed(1)} km&#x60;,
+              routeColor: recorrido.color || &#x27;#3b82f6&#x27;
+            },
+            geometry: {
+              type: &#x27;Point&#x27; as const,
+              coordinates: [midLng, midLat]
+            }
+          });
+        }
+      }
+
+      this.map.addSource(&#x27;segment-midpoints&#x27;, {
+        type: &#x27;geojson&#x27;,
+        data: {
+          type: &#x27;FeatureCollection&#x27;,
+          features: midpointsFeatures
+        }
+      });
+
+      this.map.addLayer({
+        id: &#x27;segment-midpoint-labels&#x27;,
+        type: &#x27;symbol&#x27;,
+        source: &#x27;segment-midpoints&#x27;,
+        layout: {
+          &#x27;text-field&#x27;: [&#x27;get&#x27;, &#x27;distanceText&#x27;],
+          &#x27;text-size&#x27;: 9,
+          &#x27;text-allow-overlap&#x27;: false,
+          &#x27;text-ignore-placement&#x27;: false
+        },
+        paint: {
+          &#x27;text-color&#x27;: &#x27;#475569&#x27;,
+          &#x27;text-halo-color&#x27;: &#x27;#ffffff&#x27;,
+          &#x27;text-halo-width&#x27;: 2
+        }
+      });
+    }
+
+    // Interacción
+    this.map.on(&#x27;click&#x27;, &#x27;unclustered-point&#x27;, (e) &#x3D;&gt; {
+      const props &#x3D; e.features?.[0].properties as any;
+      this.lockedSelection &#x3D; true;
+      this.centrarEnCliente(props, false); // Evitamos re-disparar el popup desde centrarEnCliente
+      this.abrirPopupCliente(props);
+      this.refreshHighlightStyle();
+    });
+
+    this.map.on(&#x27;mouseenter&#x27;, &#x27;unclustered-point&#x27;, (e) &#x3D;&gt; {
+      this.map.getCanvas().style.cursor &#x3D; &#x27;pointer&#x27;;
+      
+      if (this.lockedSelection) return;
+
+      const props &#x3D; e.features?.[0].properties as any;
+      this.clienteSeleccionado &#x3D; props;
+      this.abrirPopupCliente(props);
+      this.refreshHighlightStyle();
+    });
+
+    this.map.on(&#x27;mouseleave&#x27;, &#x27;unclustered-point&#x27;, () &#x3D;&gt; {
+      this.map.getCanvas().style.cursor &#x3D; &#x27;&#x27;;
+      
+      if (this.lockedSelection) return;
+
+      if (this.activePopup) {
+        this.activePopup.off(&#x27;close&#x27;, this.onPopupClose);
+        this.activePopup.remove();
+        this.activePopup &#x3D; null;
+      }
+      this.clienteSeleccionado &#x3D; null;
+      this.refreshHighlightStyle();
+    });
+
+    this.map.on(&#x27;click&#x27;, &#x27;clusters&#x27;, async (e) &#x3D;&gt; {
+      const features &#x3D; this.map.queryRenderedFeatures(e.point, { layers: [&#x27;clusters&#x27;] });
+      if (!features.length) return;
+
+      const feature &#x3D; features[0];
+      const clusterId &#x3D; feature.properties?.[&#x27;cluster_id&#x27;];
+      if (clusterId &#x3D;&#x3D; null) return;
+
+      const source &#x3D; this.map.getSource(&#x27;clientes&#x27;);
+      if (!source || !(source instanceof maplibregl.GeoJSONSource)) return;
+
+      try {
+        const zoom &#x3D; await source.getClusterExpansionZoom(clusterId);
+
+        // Verificar geometría
+        if (feature.geometry.type !&#x3D;&#x3D; &#x27;Point&#x27;) return;
+        const coordinates &#x3D; feature.geometry.coordinates;
+
+        this.map.easeTo({
+          center: coordinates as [number, number],
+          zoom
+        });
+      } catch (err) {
+        console.error(&#x27;Error al expandir cluster:&#x27;, err);
+      }
+    });
+
+    // Interacción en aerolíneas / polilíneas (mostrar distancia al hacer hover y resaltar la línea)
+    this.map.on(&#x27;mouseenter&#x27;, &#x27;recorrido-lines-layer&#x27;, (e: any) &#x3D;&gt; {
+      this.map.getCanvas().style.cursor &#x3D; &#x27;pointer&#x27;;
+      const features &#x3D; e.features || this.map.queryRenderedFeatures(e.point, { layers: [&#x27;recorrido-lines-layer&#x27;] });
+      const recorridoId &#x3D; features?.[0]?.properties?.[&#x27;recorridoId&#x27;];
+      console.info(&#x27;Polyline mouseenter:&#x27;, recorridoId);
+      if (recorridoId) {
+        this.hoveredRouteId &#x3D; recorridoId;
+        this.refreshLinesStyle();
+      }
+    });
+
+    this.map.on(&#x27;mousemove&#x27;, &#x27;recorrido-lines-layer&#x27;, (e: any) &#x3D;&gt; {
+      const features &#x3D; e.features || this.map.queryRenderedFeatures(e.point, { layers: [&#x27;recorrido-lines-layer&#x27;] });
+      if (!features || !features.length) return;
+
+      const recorridoId &#x3D; features[0].properties?.[&#x27;recorridoId&#x27;];
+      console.info(&#x27;Polyline mousemove:&#x27;, recorridoId);
+      if (recorridoId &amp;&amp; recorridoId !&#x3D;&#x3D; this.hoveredRouteId) {
+        this.hoveredRouteId &#x3D; recorridoId;
+        this.refreshLinesStyle();
+      }
+
+      if (this.lockedSelection) return;
+
+      const recorrido &#x3D; this.recorridos.find(r &#x3D;&gt; r.id &#x3D;&#x3D;&#x3D; recorridoId);
+      if (!recorrido || recorrido.clientes.length &lt; 2) return;
+
+      const clientesValidos &#x3D; recorrido.clientes.filter(c &#x3D;&gt; c.lat !&#x3D; null &amp;&amp; c.lng !&#x3D; null);
+      if (clientesValidos.length &lt; 2) return;
+
+      const px &#x3D; e.lngLat.lng;
+      const py &#x3D; e.lngLat.lat;
+
+      let minDistance &#x3D; Infinity;
+      let closestSegmentIdx &#x3D; -1;
+
+      for (let i &#x3D; 0; i &lt; clientesValidos.length - 1; i++) {
+        const c1 &#x3D; clientesValidos[i];
+        const c2 &#x3D; clientesValidos[i + 1];
+        const dist &#x3D; this.obtenerDistanciaPuntoASegmento(px, py, c1.lng!, c1.lat!, c2.lng!, c2.lat!);
+        if (dist &lt; minDistance) {
+          minDistance &#x3D; dist;
+          closestSegmentIdx &#x3D; i;
+        }
+      }
+
+      if (closestSegmentIdx !&#x3D;&#x3D; -1) {
+        const c1 &#x3D; clientesValidos[closestSegmentIdx];
+        const c2 &#x3D; clientesValidos[closestSegmentIdx + 1];
+        const distanciaReal &#x3D; this.calcularDistanciaHaversine(c1.lat!, c1.lng!, c2.lat!, c2.lng!);
+
+        const popupHtml &#x3D; &#x60;
+          &lt;div style&#x3D;&quot;font-family: &#x27;Outfit&#x27;, sans-serif; padding: 5px; color: #1e293b; min-width: 180px;&quot;&gt;
+            &lt;div style&#x3D;&quot;font-size: 11px; font-weight: 600; color: #64748b; margin-bottom: 4px; display: flex; align-items: center; gap: 4px;&quot;&gt;
+              &lt;span style&#x3D;&quot;display: inline-block; width: 8px; height: 8px; border-radius: 50%; background-color: ${recorrido.color || &#x27;#3b82f6&#x27;};&quot;&gt;&lt;/span&gt;
+              Ruta: ${recorrido.nombre}
+            &lt;/div&gt;
+            &lt;div style&#x3D;&quot;font-size: 11px; margin-bottom: 2px;&quot;&gt;
+              &lt;strong&gt;Desde (${c1.orden}):&lt;/strong&gt; ${c1.nombre}
+            &lt;/div&gt;
+            &lt;div style&#x3D;&quot;font-size: 11px; margin-bottom: 6px;&quot;&gt;
+              &lt;strong&gt;Hacia (${c2.orden}):&lt;/strong&gt; ${c2.nombre}
+            &lt;/div&gt;
+            &lt;div style&#x3D;&quot;border-top: 1px solid #e2e8f0; padding-top: 4px; font-size: 12px; color: #0f172a; display: flex; align-items: center; gap: 6px;&quot;&gt;
+              &lt;i class&#x3D;&quot;fas fa-route&quot; style&#x3D;&quot;color: #10b981;&quot;&gt;&lt;/i&gt;
+              &lt;strong&gt;Distancia:&lt;/strong&gt; ${distanciaReal.toFixed(2)} km
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &#x60;;
+
+        if (this.activePopup) {
+          this.activePopup.off(&#x27;close&#x27;, this.onPopupClose);
+          this.activePopup.remove();
+        }
+
+        this.activePopup &#x3D; new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 10 })
+          .setLngLat(e.lngLat)
+          .setHTML(popupHtml)
+          .addTo(this.map);
+      }
+    });
+
+    this.map.on(&#x27;mouseleave&#x27;, &#x27;recorrido-lines-layer&#x27;, () &#x3D;&gt; {
+      this.map.getCanvas().style.cursor &#x3D; &#x27;&#x27;;
+      this.hoveredRouteId &#x3D; null;
+      this.refreshLinesStyle();
+
+      if (this.lockedSelection) return;
+
+      if (this.activePopup) {
+        this.activePopup.off(&#x27;close&#x27;, this.onPopupClose);
+        this.activePopup.remove();
+        this.activePopup &#x3D; null;
+      }
+    });
+  }
+
+  // &#x3D;&#x3D;&#x3D; INTERACCIÓN &#x3D;&#x3D;&#x3D;
+  public toggleRecorrido(recorrido: Recorrido): void {
+    console.info(&#x27;toggleRecorrido clicked for recorrido:&#x27;, recorrido.nombre, &#x27;New state:&#x27;, !recorrido.expanded);
+    recorrido.expanded &#x3D; !recorrido.expanded;
+  }
+
+  public toggleRouteVisibility(recorrido: Recorrido, event: Event): void {
+    event.stopPropagation();
+    console.info(&#x27;toggleRouteVisibility clicked for recorrido:&#x27;, recorrido.nombre, &#x27;ID:&#x27;, recorrido.id, &#x27;Current visible state:&#x27;, recorrido.visible !&#x3D;&#x3D; false);
+    recorrido.visible &#x3D; recorrido.visible !&#x3D;&#x3D; false ? false : true;
+    console.info(&#x27;New visible state:&#x27;, recorrido.visible);
+    
+    // Si ocultamos el recorrido, cerramos el popup si correspondía a un cliente de este recorrido
+    if (this.activePopup &amp;&amp; !recorrido.visible) {
+      const isClientInRoute &#x3D; recorrido.clientes.some(c &#x3D;&gt; c.id &#x3D;&#x3D;&#x3D; this.clienteSeleccionado?.id);
+      if (isClientInRoute) {
+        this.activePopup.remove();
+        this.activePopup &#x3D; null;
+        this.clienteSeleccionado &#x3D; null;
+      }
+    }
+
+    this.renderClusteredMarkers();
+    this.ajustarCamaraAMarcadores();
+  }
+
+  public togglePolylinesVisibility(): void {
+    if (this.map &amp;&amp; this.map.getLayer(&#x27;recorrido-lines-layer&#x27;)) {
+      const visibility &#x3D; this.showPolylines ? &#x27;visible&#x27; : &#x27;none&#x27;;
+      this.map.setLayoutProperty(&#x27;recorrido-lines-layer&#x27;, &#x27;visibility&#x27;, visibility);
+    }
+  }
+
+  public toggleSegmentDistancesVisibility(): void {
+    this.renderClusteredMarkers();
+  }
+
+  public ajustarCamaraAMarcadores(): void {
+    if (!this.map) return;
+
+    const activeRecorridos &#x3D; this.recorridos.filter(r &#x3D;&gt; r.visible !&#x3D;&#x3D; false);
+    const allClientes &#x3D; activeRecorridos
+      .flatMap(r &#x3D;&gt; r.clientes)
+      .filter(cliente &#x3D;&gt; cliente.lat !&#x3D; null &amp;&amp; cliente.lng !&#x3D; null);
+
+    if (allClientes.length &#x3D;&#x3D;&#x3D; 0) return;
+
+    const bounds &#x3D; new maplibregl.LngLatBounds();
+    allClientes.forEach(c &#x3D;&gt; bounds.extend([c.lng!, c.lat!]));
+
+    this.map.fitBounds(bounds, {
+      padding: 50,
+      maxZoom: 15,
+      essential: true
+    });
+  }
+
+  private abrirPopupCliente(cliente: Cliente): void {
+    if (this.activePopup) {
+      this.activePopup.off(&#x27;close&#x27;, this.onPopupClose);
+      this.activePopup.remove();
+    }
+
+    const routeId &#x3D; (cliente as any).routeId || &#x27;&#x27;;
+    const recorrido &#x3D; this.recorridos.find(r &#x3D;&gt; r.id &#x3D;&#x3D;&#x3D; routeId) || this.recorridos.find(r &#x3D;&gt; r.clientes.some(c &#x3D;&gt; c.id &#x3D;&#x3D;&#x3D; cliente.id));
+    const recorridoName &#x3D; recorrido?.nombre || &#x27;Sin Recorrido&#x27;;
+
+    const popupHtml &#x3D; &#x60;
+      &lt;div style&#x3D;&quot;font-family: &#x27;Outfit&#x27;, sans-serif; padding: 5px; color: #1e293b; min-width: 150px;&quot;&gt;
+        &lt;h5 style&#x3D;&quot;margin: 0 0 5px 0; font-size: 13px; font-weight: 600; color: #0f172a;&quot;&gt;${cliente.nombre}&lt;/h5&gt;
+        &lt;p style&#x3D;&quot;margin: 0; font-size: 11px; color: #64748b; display: flex; align-items: center; gap: 4px;&quot;&gt;
+          &lt;span style&#x3D;&quot;display: inline-block; width: 8px; height: 8px; border-radius: 50%; background-color: ${recorrido?.color || &#x27;#3b82f6&#x27;};&quot;&gt;&lt;/span&gt;
+          &lt;strong&gt;Recorrido:&lt;/strong&gt; ${recorridoName}
+        &lt;/p&gt;
+        ${cliente.pendingWorksCount ? &#x60;
+          &lt;p style&#x3D;&quot;margin: 4px 0 0 0; font-size: 11px; color: #64748b; display: flex; align-items: center; gap: 4px;&quot;&gt;
+            &lt;i class&#x3D;&quot;fas fa-tasks&quot; style&#x3D;&quot;color: #3b82f6; width: 12px; text-align: center;&quot;&gt;&lt;/i&gt;
+            &lt;strong&gt;Pendientes:&lt;/strong&gt; ${cliente.pendingWorksCount}
+          &lt;/p&gt;
+        &#x60; : &#x27;&#x27;}
+      &lt;/div&gt;
+    &#x60;;
+
+    this.activePopup &#x3D; new maplibregl.Popup({ closeButton: true, closeOnClick: true, offset: 10 })
+      .setLngLat([cliente.lng!, cliente.lat!])
+      .setHTML(popupHtml)
+      .addTo(this.map);
+
+    this.activePopup.on(&#x27;close&#x27;, this.onPopupClose);
+  }
+
+  private refreshHighlightStyle(): void {
+    if (!this.map || !this.map.getLayer(&#x27;unclustered-point&#x27;)) return;
+    
+    const selectedId &#x3D; this.clienteSeleccionado?.id || &#x27;&#x27;;
+    
+    this.map.setPaintProperty(&#x27;unclustered-point&#x27;, &#x27;circle-radius&#x27;, [
+      &#x27;case&#x27;,
+      [&#x27;&#x3D;&#x3D;&#x27;, [&#x27;get&#x27;, &#x27;id&#x27;], selectedId],
+      12,
+      8
+    ]);
+    
+    this.map.setPaintProperty(&#x27;unclustered-point&#x27;, &#x27;circle-stroke-width&#x27;, [
+      &#x27;case&#x27;,
+      [&#x27;&#x3D;&#x3D;&#x27;, [&#x27;get&#x27;, &#x27;id&#x27;], selectedId],
+      4,
+      2
+    ]);
+    
+    this.map.setPaintProperty(&#x27;unclustered-point&#x27;, &#x27;circle-stroke-color&#x27;, [
+      &#x27;case&#x27;,
+      [&#x27;&#x3D;&#x3D;&#x27;, [&#x27;get&#x27;, &#x27;id&#x27;], selectedId],
+      &#x27;#ffeb3b&#x27;,
+      &#x27;#ffffff&#x27;
+    ]);
+  }
+
+  private refreshLinesStyle(): void {
+    if (!this.map || !this.map.getLayer(&#x27;recorrido-lines-layer&#x27;)) return;
+    
+    const hoveredId &#x3D; this.hoveredRouteId || &#x27;&#x27;;
+    
+    this.map.setPaintProperty(&#x27;recorrido-lines-layer&#x27;, &#x27;line-width&#x27;, [
+      &#x27;case&#x27;,
+      [&#x27;&#x3D;&#x3D;&#x27;, [&#x27;get&#x27;, &#x27;recorridoId&#x27;], hoveredId],
+      6,
+      3
+    ]);
+
+    this.map.setPaintProperty(&#x27;recorrido-lines-layer&#x27;, &#x27;line-opacity&#x27;, [
+      &#x27;case&#x27;,
+      [&#x27;&#x3D;&#x3D;&#x27;, [&#x27;get&#x27;, &#x27;recorridoId&#x27;], hoveredId],
+      1.0,
+      0.6
+    ]);
+  }
+
+  public centrarEnCliente(cliente: Cliente, dispararPopup: boolean &#x3D; true): void {
+    if (cliente.lat &#x3D;&#x3D; null || cliente.lng &#x3D;&#x3D; null) return;
+
+    this.lockedSelection &#x3D; true;
+    this.clienteSeleccionado &#x3D; cliente;
+    this.map.flyTo({
+      center: [cliente.lng, cliente.lat],
+      zoom: 14,
+      essential: true
+    });
+
+    this.refreshHighlightStyle();
+
+    if (dispararPopup) {
+      this.abrirPopupCliente(cliente);
+    }
+  }
+
+  private calcularDistanciaHaversine(lat1: number, lon1: number, lat2: number, lon2: number): number {
+    const R &#x3D; 6371; // Radio de la Tierra en km
+    const dLat &#x3D; (lat2 - lat1) * Math.PI / 180;
+    const dLon &#x3D; (lon2 - lon1) * Math.PI / 180;
+    const a &#x3D; 
+      Math.sin(dLat/2) * Math.sin(dLat/2) +
+      Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * 
+      Math.sin(dLon/2) * Math.sin(dLon/2);
+    const c &#x3D; 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    return R * c; // en km
+  }
+
+  private obtenerDistanciaPuntoASegmento(px: number, py: number, ax: number, ay: number, bx: number, by: number): number {
+    const dx &#x3D; bx - ax;
+    const dy &#x3D; by - ay;
+    if (dx &#x3D;&#x3D;&#x3D; 0 &amp;&amp; dy &#x3D;&#x3D;&#x3D; 0) {
+      return Math.sqrt((px - ax) ** 2 + (py - ay) ** 2);
+    }
+    
+    // Proyección de P sobre el segmento AB
+    const t &#x3D; ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy);
+    const clampedT &#x3D; Math.max(0, Math.min(1, t));
+    
+    const closestX &#x3D; ax + clampedT * dx;
+    const closestY &#x3D; ay + clampedT * dy;
+    
+    return Math.sqrt((px - closestX) ** 2 + (py - closestY) ** 2);
+  }
+
+  public get activeRecorridosConColor(): { id: string; nombre: string; color: string; clientesCount: number }[] {
+    return this.recorridos
+      .filter(r &#x3D;&gt; r.visible !&#x3D;&#x3D; false)
+      .map(r &#x3D;&gt; ({
+        id: r.id,
+        nombre: r.nombre,
+        color: r.color || &#x27;#3b82f6&#x27;,
+        clientesCount: r.clientes.length
+      }));
+  }
+
+  public onEditionModeChange(): void {
+    if (!this.isEditionMode) {
+      this.clienteTemporal &#x3D; null;
+      if (this.marcadorTemporal) {
+        this.marcadorTemporal.remove();
+        this.marcadorTemporal &#x3D; null;
+      }
+    }
+  }
+}
+</code></pre>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> comparación de resultados "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No hay resultados que coincidan "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          
+<div class="compodoc-lang-container">
+  <select id="compodoc-lang-select" aria-label="Seleccionar idioma / Select language / Selecionar idioma">
+    <option value="es" selected>🇪🇸 Español</option><option value="en" >🇺🇸 English</option><option value="pt" >🇧🇷 Português</option>
+  </select>
+</div>
+
+<label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'interface';
+            var COMPODOC_CURRENT_PAGE_URL = 'Cliente.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    
+<!-- ATSworks Compodoc Language Switcher Script -->
+<script id="compodoc-lang-select-script">
+(function() {
+  var currentLang = "es";
+  var additionalMap = {"01.-autenticación-y-control-de-acceso.html":{"es":"01.-autenticación-y-control-de-acceso.html","en":"01.-authentication-and-access-control.html","pt":"01.-autenticação-e-controle-de-acesso.html"},"01.-authentication-and-access-control.html":{"es":"01.-autenticación-y-control-de-acceso.html","en":"01.-authentication-and-access-control.html","pt":"01.-autenticação-e-controle-de-acesso.html"},"01.-autenticação-e-controle-de-acesso.html":{"es":"01.-autenticación-y-control-de-acceso.html","en":"01.-authentication-and-access-control.html","pt":"01.-autenticação-e-controle-de-acesso.html"},"02.-dashboard-y-métricas-en-tiempo-real.html":{"es":"02.-dashboard-y-métricas-en-tiempo-real.html","en":"02.-dashboard-and-real-time-metrics.html","pt":"02.-dashboard-e-métricas-em-tempo-real.html"},"02.-dashboard-and-real-time-metrics.html":{"es":"02.-dashboard-y-métricas-en-tiempo-real.html","en":"02.-dashboard-and-real-time-metrics.html","pt":"02.-dashboard-e-métricas-em-tempo-real.html"},"02.-dashboard-e-métricas-em-tempo-real.html":{"es":"02.-dashboard-y-métricas-en-tiempo-real.html","en":"02.-dashboard-and-real-time-metrics.html","pt":"02.-dashboard-e-métricas-em-tempo-real.html"},"03.-gestión-integral-de-órdenes-de-trabajo.html":{"es":"03.-gestión-integral-de-órdenes-de-trabajo.html","en":"03.-comprehensive-work-orders-management.html","pt":"03.-gestão-integral-de-ordens-de-serviço.html"},"03.-comprehensive-work-orders-management.html":{"es":"03.-gestión-integral-de-órdenes-de-trabajo.html","en":"03.-comprehensive-work-orders-management.html","pt":"03.-gestão-integral-de-ordens-de-serviço.html"},"03.-gestão-integral-de-ordens-de-serviço.html":{"es":"03.-gestión-integral-de-órdenes-de-trabajo.html","en":"03.-comprehensive-work-orders-management.html","pt":"03.-gestão-integral-de-ordens-de-serviço.html"},"04.-hoja-de-trabajo-y-operaciones-de-campo.html":{"es":"04.-hoja-de-trabajo-y-operaciones-de-campo.html","en":"04.-field-worksheet-and-mobile-operations.html","pt":"04.-folha-de-trabalho-e-operações-de-campo.html"},"04.-field-worksheet-and-mobile-operations.html":{"es":"04.-hoja-de-trabajo-y-operaciones-de-campo.html","en":"04.-field-worksheet-and-mobile-operations.html","pt":"04.-folha-de-trabalho-e-operações-de-campo.html"},"04.-folha-de-trabalho-e-operações-de-campo.html":{"es":"04.-hoja-de-trabajo-y-operaciones-de-campo.html","en":"04.-field-worksheet-and-mobile-operations.html","pt":"04.-folha-de-trabalho-e-operações-de-campo.html"},"05.-mapa-interactivo-y-ruteo-geográfico.html":{"es":"05.-mapa-interactivo-y-ruteo-geográfico.html","en":"05.-interactive-map-and-geographic-routing.html","pt":"05.-mapa-interativo-e-roteamento-geográfico.html"},"05.-interactive-map-and-geographic-routing.html":{"es":"05.-mapa-interactivo-y-ruteo-geográfico.html","en":"05.-interactive-map-and-geographic-routing.html","pt":"05.-mapa-interativo-e-roteamento-geográfico.html"},"05.-mapa-interativo-e-roteamento-geográfico.html":{"es":"05.-mapa-interactivo-y-ruteo-geográfico.html","en":"05.-interactive-map-and-geographic-routing.html","pt":"05.-mapa-interativo-e-roteamento-geográfico.html"},"06.-clientes,-direcciones-y-recorridos.html":{"es":"06.-clientes,-direcciones-y-recorridos.html","en":"06.-customers,-addresses-and-routes.html","pt":"06.-clientes,-endereços-e-rotas.html"},"06.-customers,-addresses-and-routes.html":{"es":"06.-clientes,-direcciones-y-recorridos.html","en":"06.-customers,-addresses-and-routes.html","pt":"06.-clientes,-endereços-e-rotas.html"},"06.-clientes,-endereços-e-rotas.html":{"es":"06.-clientes,-direcciones-y-recorridos.html","en":"06.-customers,-addresses-and-routes.html","pt":"06.-clientes,-endereços-e-rotas.html"},"07.-portal-de-autoservicio-para-clientes.html":{"es":"07.-portal-de-autoservicio-para-clientes.html","en":"07.-customer-self-service-portal.html","pt":"07.-portal-de-autoatendimento-do-cliente.html"},"07.-customer-self-service-portal.html":{"es":"07.-portal-de-autoservicio-para-clientes.html","en":"07.-customer-self-service-portal.html","pt":"07.-portal-de-autoatendimento-do-cliente.html"},"07.-portal-de-autoatendimento-do-cliente.html":{"es":"07.-portal-de-autoservicio-para-clientes.html","en":"07.-customer-self-service-portal.html","pt":"07.-portal-de-autoatendimento-do-cliente.html"},"08.-administración-del-sistema-y-seguridad.html":{"es":"08.-administración-del-sistema-y-seguridad.html","en":"08.-system-administration-and-security.html","pt":"08.-administração-do-sistema-e-segurança.html"},"08.-system-administration-and-security.html":{"es":"08.-administración-del-sistema-y-seguridad.html","en":"08.-system-administration-and-security.html","pt":"08.-administração-do-sistema-e-segurança.html"},"08.-administração-do-sistema-e-segurança.html":{"es":"08.-administración-del-sistema-y-seguridad.html","en":"08.-system-administration-and-security.html","pt":"08.-administração-do-sistema-e-segurança.html"}};
+
+  function initLangSwitcher() {
+    var select = document.getElementById('compodoc-lang-select');
+    if (!select) return;
+
+    select.value = currentLang;
+    select.addEventListener('change', function() {
+      var targetLang = this.value;
+      if (targetLang === currentLang) return;
+
+      try {
+        localStorage.setItem('compodoc_preferred_lang', targetLang);
+      } catch(e) {}
+
+      var depth = (typeof COMPODOC_CURRENT_PAGE_DEPTH !== 'undefined') ? COMPODOC_CURRENT_PAGE_DEPTH : 0;
+      var pathToRoot = '';
+      for (var i = 0; i < depth; i++) {
+        pathToRoot += '../';
+      }
+
+      var currentUrl = (typeof COMPODOC_CURRENT_PAGE_URL !== 'undefined') ? COMPODOC_CURRENT_PAGE_URL : 'index.html';
+      var targetUrl = currentUrl;
+
+      if (currentUrl.indexOf('additional-documentation/') === 0) {
+        var currentFilename = currentUrl.replace('additional-documentation/', '');
+        if (additionalMap && additionalMap[currentFilename] && additionalMap[currentFilename][targetLang]) {
+          targetUrl = 'additional-documentation/' + additionalMap[currentFilename][targetLang];
+        }
+      }
+
+      var newLocation = pathToRoot + '../' + targetLang + '/' + targetUrl;
+      window.location.href = newLocation;
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initLangSwitcher);
+  } else {
+    initLangSwitcher();
+  }
+})();
+</script>
+
+</body>
+</html>

@@ -3,8 +3,13 @@ import { inject } from '@angular/core';
 import { SessionService } from '../services/session.service';
 
 /**
- * Interceptor funcional que adjunta el token JWT de la sesión activa
- * en el encabezado Authorization para todas las peticiones salientes.
+ * @description Interceptor HTTP funcional que intercepta todas las peticiones salientes generadas por `HttpClient`.
+ * Recupera el token JWT Bearer de la sesión activa (a través de `SessionService` o secundariamente desde `localStorage`),
+ * clonando la solicitud para incorporar la cabecera `Authorization: Bearer <token>` cuando el token existe.
+ * 
+ * @param req Solicitud HTTP saliente (`HttpRequest<unknown>`) a ser interceptada e inspeccionada.
+ * @param next Manejador de la cadena de interceptores (`HttpHandlerFn`) que procesa la solicitud transformada.
+ * @returns {Observable<HttpEvent<unknown>>} Flujo observable con los eventos de la respuesta HTTP.
  */
 export const jwtInterceptor: HttpInterceptorFn = (req, next) => {
   const sessionService = inject(SessionService);

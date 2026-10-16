@@ -1,0 +1,2292 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>atsworks-web-app documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    
+<!-- ATSworks Compodoc Language Switcher Styles -->
+<style id="compodoc-lang-select-styles">
+  .compodoc-lang-container {
+    position: fixed;
+    top: 12px;
+    right: 65px;
+    z-index: 10001;
+    display: inline-flex;
+    align-items: center;
+  }
+  #compodoc-lang-select {
+    background: #ffffff;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+    outline: none;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  #compodoc-lang-select:hover {
+    border-color: #94a3b8;
+  }
+  body.dark #compodoc-lang-select {
+    background: #1e293b;
+    color: #f8fafc;
+    border: 1px solid #475569;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+  }
+  body.dark #compodoc-lang-select:hover {
+    border-color: #64748b;
+  }
+  @media (max-width: 768px) {
+    .compodoc-lang-container {
+      top: 9px;
+      right: 48px;
+    }
+    #compodoc-lang-select {
+      font-size: 11px;
+      padding: 2px 6px;
+    }
+  }
+</style>
+
+</head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">atsworks-web-app documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Digite para pesquisar">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Componentes</li>
+  <li class="breadcrumb-item"
+  >
+  SideBarComponent</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/shared/components/side-bar/side-bar.component.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" class="nav-link"
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+
+
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-side-bar</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                        <div>        <code><a href="https://angular.dev/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+</div>
+                        <div>        <code><a href="../directives/HasPermissionDirective.html" target="_self" >HasPermissionDirective</a></code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/router/RouterLink" target="_blank" >RouterLink</a></code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
+</div>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./side-bar.component.scss</code></td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./side-bar.component.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./side-bar.component.scss</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+        <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="../components/ApplicationLayoutComponent.html" target="_self" >ApplicationLayoutComponent</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../components/UserLayoutComponent.html" target="_self" >UserLayoutComponent</a></code>
+                                </li>
+                        </ul>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="https://angular.dev/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../directives/HasPermissionDirective.html" target="_self" >HasPermissionDirective</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/router/RouterLink" target="_blank" >RouterLink</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+</div>
+
+    <div class="tab-pane fade " id="api">    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Propriedades</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#appVersion" >appVersion</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#filteredNavigation" >filteredNavigation</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#isMiniMode" >isMiniMode</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#isSidebarVisible" >isSidebarVisible</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#menuItems" >menuItems</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#originalNavigation" >originalNavigation</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#searchText" >searchText</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#selectedCompany" >selectedCompany</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#syncStatus" >syncStatus</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Métodos</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#applyRoleFilter" >applyRoleFilter</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#applySearchFilter" >applySearchFilter</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#closeNavBar" >closeNavBar</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#filterBySearch" >filterBySearch</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#filterNavigationByRolesAndPermissions" >filterNavigationByRolesAndPermissions</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#onSearchChange" >onSearchChange</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#setCompany" >setCompany</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#toggleMiniMode" >toggleMiniMode</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#toggleSubMenu" >toggleSubMenu</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Inputs</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">I</span><a href="#identity" >identity</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+
+
+
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Construtor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(_sessionService: <a href="../injectables/SessionService.html" target="_self">SessionService</a>, _menuService: <a href="../injectables/MenuService.html" target="_self">MenuService</a>, _sharedDataService: <a href="../injectables/SharedDataService.html" target="_self">SharedDataService</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="26" class="link-to-prism">src/app/shared/components/side-bar/side-bar.component.ts:26</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parâmetros :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Nome</td>
+                                                    <td>Tipo</td>
+                                                <td>Opcional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>_sessionService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/SessionService.html" target="_self" >SessionService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            Não
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>_menuService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/MenuService.html" target="_self" >MenuService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            Não
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>_sharedDataService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/SharedDataService.html" target="_self" >SharedDataService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            Não
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+    <section data-compodoc="block-inputs">
+    <h3 id="inputs">Inputs</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="identity"></a>
+                        <b>identity</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="../interfaces/UserInterface.html" target="_self" >UserInterface</a></code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Definido em <a href="" data-line="26" class="link-to-prism">src/app/shared/components/side-bar/side-bar.component.ts:26</a></div>
+                            </td>
+                        </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Métodos
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="applyRoleFilter"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>applyRoleFilter</b></span>
+                        <a href="#applyRoleFilter"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>applyRoleFilter()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="93"
+                                    class="link-to-prism">src/app/shared/components/side-bar/side-bar.component.ts:93</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="applySearchFilter"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>applySearchFilter</b></span>
+                        <a href="#applySearchFilter"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>applySearchFilter()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="124"
+                                    class="link-to-prism">src/app/shared/components/side-bar/side-bar.component.ts:124</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="closeNavBar"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>closeNavBar</b></span>
+                        <a href="#closeNavBar"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>closeNavBar()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="161"
+                                    class="link-to-prism">src/app/shared/components/side-bar/side-bar.component.ts:161</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="filterBySearch"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>filterBySearch</b></span>
+                        <a href="#filterBySearch"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>filterBySearch(items: any[], term: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="134"
+                                    class="link-to-prism">src/app/shared/components/side-bar/side-bar.component.ts:134</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parâmetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nome</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>items</td>
+                                            <td>
+                                                        <code>any[]</code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>term</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Retorna : </b>    <code>any[]</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="filterNavigationByRolesAndPermissions"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>filterNavigationByRolesAndPermissions</b></span>
+                        <a href="#filterNavigationByRolesAndPermissions"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>filterNavigationByRolesAndPermissions(navigation: any[], allowedRoles: string[], userPermissions: string[])</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="169"
+                                    class="link-to-prism">src/app/shared/components/side-bar/side-bar.component.ts:169</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parâmetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nome</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>navigation</td>
+                                            <td>
+                                                        <code>any[]</code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>allowedRoles</td>
+                                            <td>
+                                                        <code>string[]</code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>userPermissions</td>
+                                            <td>
+                                                        <code>string[]</code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Retorna : </b>    <code>any[]</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="43"
+                                    class="link-to-prism">src/app/shared/components/side-bar/side-bar.component.ts:43</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onSearchChange"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>onSearchChange</b></span>
+                        <a href="#onSearchChange"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>onSearchChange()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="120"
+                                    class="link-to-prism">src/app/shared/components/side-bar/side-bar.component.ts:120</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="setCompany"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>setCompany</b></span>
+                        <a href="#setCompany"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>setCompany(company: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="79"
+                                    class="link-to-prism">src/app/shared/components/side-bar/side-bar.component.ts:79</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parâmetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nome</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>company</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="toggleMiniMode"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>toggleMiniMode</b></span>
+                        <a href="#toggleMiniMode"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>toggleMiniMode()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="157"
+                                    class="link-to-prism">src/app/shared/components/side-bar/side-bar.component.ts:157</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="toggleSubMenu"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>toggleSubMenu</b></span>
+                        <a href="#toggleSubMenu"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>toggleSubMenu(item: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="165"
+                                    class="link-to-prism">src/app/shared/components/side-bar/side-bar.component.ts:165</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parâmetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nome</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>item</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Propriedades
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="appVersion"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>appVersion</b></span>
+                        <a href="#appVersion"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor padrão : </i><code>&#x27;1.2.4-stable&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="40" class="link-to-prism">src/app/shared/components/side-bar/side-bar.component.ts:40</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="filteredNavigation"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>filteredNavigation</b></span>
+                        <a href="#filteredNavigation"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor padrão : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="36" class="link-to-prism">src/app/shared/components/side-bar/side-bar.component.ts:36</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isMiniMode"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>isMiniMode</b></span>
+                        <a href="#isMiniMode"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor padrão : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="39" class="link-to-prism">src/app/shared/components/side-bar/side-bar.component.ts:39</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isSidebarVisible"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>isSidebarVisible</b></span>
+                        <a href="#isSidebarVisible"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor padrão : </i><code>true</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="77" class="link-to-prism">src/app/shared/components/side-bar/side-bar.component.ts:77</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="menuItems"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>menuItems</b></span>
+                        <a href="#menuItems"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="34" class="link-to-prism">src/app/shared/components/side-bar/side-bar.component.ts:34</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="originalNavigation"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>originalNavigation</b></span>
+                        <a href="#originalNavigation"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor padrão : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="37" class="link-to-prism">src/app/shared/components/side-bar/side-bar.component.ts:37</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="searchText"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>searchText</b></span>
+                        <a href="#searchText"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor padrão : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="38" class="link-to-prism">src/app/shared/components/side-bar/side-bar.component.ts:38</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selectedCompany"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>selectedCompany</b></span>
+                        <a href="#selectedCompany"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="35" class="link-to-prism">src/app/shared/components/side-bar/side-bar.component.ts:35</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="syncStatus"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>syncStatus</b></span>
+                        <a href="#syncStatus"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor padrão : </i><code>&#x27;Sincronizado&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="41" class="link-to-prism">src/app/shared/components/side-bar/side-bar.component.ts:41</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, Input } from &#x27;@angular/core&#x27;;
+import { CommonModule } from &#x27;@angular/common&#x27;;
+import { RouterLink } from &#x27;@angular/router&#x27;;
+import { FormsModule } from &#x27;@angular/forms&#x27;;
+import { HasPermissionDirective } from &#x27;../../directives/has-permission.directive&#x27;;
+import { UserInterface } from &#x27;../../../core/interfaces/user&#x27;;
+import { SessionService } from &#x27;../../../core/services/session.service&#x27;;
+import { MenuService } from &#x27;../../../core/services/menu.service&#x27;;
+import { SharedDataService } from &#x27;../../../core/services/shared-data.service&#x27;;
+
+declare var $: any;
+
+@Component({
+  selector: &#x27;app-side-bar&#x27;,
+  imports: [
+    CommonModule,
+    HasPermissionDirective,
+    RouterLink,
+    FormsModule
+  ],
+  templateUrl: &#x27;./side-bar.component.html&#x27;,
+  styleUrl: &#x27;./side-bar.component.scss&#x27;
+})
+export class SideBarComponent {
+
+  @Input() identity!: UserInterface;
+
+  constructor(
+    private _sessionService: SessionService,
+    private _menuService: MenuService,
+    private _sharedDataService: SharedDataService
+  ) { }
+
+  public menuItems: any;
+  public selectedCompany: any;
+  public filteredNavigation: any[] &#x3D; [];
+  public originalNavigation: any[] &#x3D; []; // Full navigation after role filtering
+  public searchText: string &#x3D; &#x27;&#x27;;
+  public isMiniMode: boolean &#x3D; false;
+  public appVersion: string &#x3D; &#x27;1.2.4-stable&#x27;;
+  public syncStatus: string &#x3D; &#x27;Sincronizado&#x27;;
+
+  ngOnInit(): void {
+    let cmp_uuid;
+
+    // Cargar compañía desde localStorage si existe
+    if (this._sessionService.getCompany()) {
+      let company &#x3D; this._sessionService.getCompany();
+      cmp_uuid &#x3D; company.cmp_uuid;
+      this.setCompany(company);
+    }
+
+    // Obtener items del menú
+    this._menuService.getSidebarItems().subscribe((items: any) &#x3D;&gt; {
+      this.menuItems &#x3D; items;
+      // Aplicar filtro de roles si ya hay una compañía seleccionada
+      if (this.selectedCompany) {
+        this.applyRoleFilter();
+      }
+    });
+
+    // Suscribirse a cambios en la compañía seleccionada
+    this._sharedDataService.selectedCompany$.subscribe((company) &#x3D;&gt; {
+      this.setCompany(company);
+    });
+
+    // Suscribirse al estado del sidebar
+    this._sharedDataService.sidebarVisible$.subscribe(visible &#x3D;&gt; {
+      this.isSidebarVisible &#x3D; visible;
+    });
+
+    this._sharedDataService.sidebarMini$.subscribe(mini &#x3D;&gt; {
+      this.isMiniMode &#x3D; mini;
+    });
+  }
+
+  public isSidebarVisible: boolean &#x3D; true;
+
+  private setCompany(company: any): void {
+    if (company) {
+      this.selectedCompany &#x3D; company;
+
+      // Guardar en localStorage
+      this._sessionService.setCompany(JSON.stringify(company));
+
+      // Aplicar filtro de roles si los items del menú ya están cargados
+      if (this.menuItems) {
+        this.applyRoleFilter();
+      }
+    }
+  }
+
+  private applyRoleFilter(): void {
+    if (this.selectedCompany &amp;&amp; this.selectedCompany.roles) {
+      // 1. Extraer los nombres de los roles (ej: [&#x27;admin&#x27;, &#x27;sysadmin&#x27;])
+      const userRoles &#x3D; this.selectedCompany.roles.map((role: any) &#x3D;&gt; role.rol_name);
+
+      // 2. Extraer los permisos (slugs) de TODOS los roles que tiene el usuario en esta empresa
+      // Usamos flatMap para aplanar los arrays de rolpers de cada rol
+      const userPermissions &#x3D; this.selectedCompany.roles.flatMap((role: any) &#x3D;&gt;
+        role.rolpers ? role.rolpers.map((rp: any) &#x3D;&gt; rp.per?.per_slug || rp) : []
+      );
+
+      // 3. Filtrar la navegación usando ambos criterios
+      const filtered &#x3D; this.filterNavigationByRolesAndPermissions(
+        this.menuItems,
+        userRoles,
+        userPermissions
+      );
+      this.originalNavigation &#x3D; filtered;
+      this.applySearchFilter();
+
+    } else {
+      // Si no hay empresa o roles, por seguridad podrías preferir un menú vacío
+      this.originalNavigation &#x3D; [];
+      this.filteredNavigation &#x3D; [];
+    }
+  }
+
+  public onSearchChange(): void {
+    this.applySearchFilter();
+  }
+
+  private applySearchFilter(): void {
+    if (!this.searchText.trim()) {
+      this.filteredNavigation &#x3D; this.originalNavigation;
+      return;
+    }
+
+    const search &#x3D; this.searchText.toLowerCase().trim();
+    this.filteredNavigation &#x3D; this.filterBySearch(this.originalNavigation, search);
+  }
+
+  private filterBySearch(items: any[], term: string): any[] {
+    return items
+      .map(item &#x3D;&gt; {
+        const matchesName &#x3D; item.name.toLowerCase().includes(term);
+        let matchingSubmenu &#x3D; [];
+
+        if (item.submenu) {
+          matchingSubmenu &#x3D; this.filterBySearch(item.submenu, term);
+        }
+
+        if (matchesName || matchingSubmenu.length &gt; 0) {
+          // Si hay coincidencias en hijos o en el nombre, clonamos e incluimos
+          return {
+            ...item,
+            isOpen: matchesName ? item.isOpen : true, // Auto-expandir si coinciden hijos
+            submenu: item.submenu ? matchingSubmenu : undefined
+          };
+        }
+        return null;
+      })
+      .filter(item &#x3D;&gt; item !&#x3D;&#x3D; null);
+  }
+
+  public toggleMiniMode(): void {
+    this._sharedDataService.toggleSidebarMini();
+  }
+
+  public closeNavBar(): void {
+    this._sharedDataService.toggleSidebarVisibility();
+  }
+
+  public toggleSubMenu(item: any) {
+    item.isOpen &#x3D; !item.isOpen;
+  }
+
+  public filterNavigationByRolesAndPermissions(
+    navigation: any[],
+    allowedRoles: string[],
+    userPermissions: string[] // Aquí pasas los slugs: [&#x27;menu.dashboard&#x27;, &#x27;menu.configuracion&#x27;, ...]
+  ): any[] {
+    return navigation
+      .map((item) &#x3D;&gt; {
+        const newItem &#x3D; { ...item };
+
+        // 1. Validar por Roles (Si el ítem tiene la restricción)
+        let roleAllowed &#x3D; true;
+        if (newItem.allowedRoles) {
+          roleAllowed &#x3D; newItem.allowedRoles.some((role: string) &#x3D;&gt;
+            allowedRoles.includes(role)
+          );
+        }
+
+        // 2. Validar por Permisos Específicos (Si el ítem tiene appPermission)
+        let permissionAllowed &#x3D; true;
+        if (newItem.appPermission) {
+          permissionAllowed &#x3D; userPermissions.includes(newItem.appPermission);
+        }
+
+        // El ítem solo se muestra si cumple AMBAS o si no tiene restricciones
+        if (!roleAllowed || !permissionAllowed) {
+          return null;
+        }
+
+        // 3. Filtrar submenús recursivamente
+        if (newItem.submenu) {
+          newItem.submenu &#x3D; this.filterNavigationByRolesAndPermissions(
+            newItem.submenu,
+            allowedRoles,
+            userPermissions
+          );
+
+          // Si el submenú quedó vacío tras el filtro, eliminamos la propiedad
+          if (newItem.submenu.length &#x3D;&#x3D;&#x3D; 0) {
+            delete newItem.submenu;
+            // Opcional: Si el ítem padre NO tiene URL y su submenú quedó vacío, eliminar al padre
+            if (!newItem.url) return null;
+          }
+        }
+
+        return newItem;
+      })
+      .filter((item) &#x3D;&gt; item !&#x3D;&#x3D; null);
+  }
+}</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;!-- Nav lateral background (Overlay) --&gt;
+&lt;div class&#x3D;&quot;full-box nav-lateral-bg&quot; 
+     *ngIf&#x3D;&quot;isSidebarVisible&quot; 
+     (click)&#x3D;&quot;closeNavBar()&quot;&gt;&lt;/div&gt;
+
+&lt;!-- Nav lateral --&gt;
+&lt;section class&#x3D;&quot;full-box nav-lateral&quot; [class.mini-mode]&#x3D;&quot;isMiniMode&quot; [class.active]&#x3D;&quot;!isSidebarVisible&quot;&gt;
+    &lt;div class&#x3D;&quot;full-box nav-lateral-content&quot; (click)&#x3D;&quot;$event.stopPropagation()&quot;&gt;
+        &lt;div class&#x3D;&quot;nav-lateral-header&quot; *ngIf&#x3D;&quot;!isMiniMode&quot;&gt;
+            &lt;button class&#x3D;&quot;close-sidebar-btn show-nav-lateral&quot; (click)&#x3D;&quot;closeNavBar()&quot; title&#x3D;&quot;Cerrar&quot;&gt;
+                &lt;i class&#x3D;&quot;fas fa-times&quot;&gt;&lt;/i&gt;
+            &lt;/button&gt;
+        &lt;/div&gt;
+
+        &lt;figure class&#x3D;&quot;full-box nav-lateral-avatar&quot;&gt;
+            @if(identity) {
+                &lt;div class&#x3D;&quot;avatar-container&quot;&gt;
+                    &lt;img [src]&#x3D;&quot;identity.usr_image&quot; class&#x3D;&quot;img-fluid&quot; alt&#x3D;&quot;Avatar&quot;&gt;
+                    &lt;span class&#x3D;&quot;status-indicator&quot;&gt;&lt;/span&gt;
+                &lt;/div&gt;
+                &lt;figcaption class&#x3D;&quot;roboto-medium text-center&quot;&gt;
+                    {{identity.usr_nick}} 
+                    &lt;br&gt;
+                    &lt;small class&#x3D;&quot;roboto-condensed-light&quot;&gt;{{identity.usr_name}} {{identity.usr_surname}}&lt;/small&gt;
+                &lt;/figcaption&gt;
+            }
+        &lt;/figure&gt;
+
+        &lt;div class&#x3D;&quot;nav-lateral-search&quot; *ngIf&#x3D;&quot;!isMiniMode&quot;&gt;
+            &lt;div class&#x3D;&quot;search-input-wrapper&quot;&gt;
+                &lt;i class&#x3D;&quot;fas fa-search&quot;&gt;&lt;/i&gt;
+                &lt;input type&#x3D;&quot;text&quot; 
+                       [(ngModel)]&#x3D;&quot;searchText&quot; 
+                       (input)&#x3D;&quot;onSearchChange()&quot; 
+                       placeholder&#x3D;&quot;Buscar en el menú...&quot;&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;full-box nav-lateral-bar&quot;&gt;&lt;/div&gt;
+
+        @if(selectedCompany) {
+            &lt;nav class&#x3D;&quot;full-box nav-lateral-menu&quot;&gt;
+                &lt;ul&gt;
+                    &lt;ng-container *ngTemplateOutlet&#x3D;&quot;menuTemplate; context:{ $implicit: filteredNavigation }&quot;&gt;&lt;/ng-container&gt;
+                &lt;/ul&gt;
+            &lt;/nav&gt;
+        }
+
+        &lt;div class&#x3D;&quot;nav-lateral-footer&quot;&gt;
+            &lt;div class&#x3D;&quot;footer-info&quot; *ngIf&#x3D;&quot;!isMiniMode&quot;&gt;
+                &lt;span class&#x3D;&quot;version&quot;&gt;v{{appVersion}}&lt;/span&gt;
+                &lt;span class&#x3D;&quot;status&quot;&gt;
+                    &lt;i class&#x3D;&quot;fas fa-check-circle&quot;&gt;&lt;/i&gt; {{syncStatus}}
+                &lt;/span&gt;
+            &lt;/div&gt;
+            &lt;button class&#x3D;&quot;toggle-mini&quot; (click)&#x3D;&quot;toggleMiniMode()&quot; [title]&#x3D;&quot;isMiniMode ? &#x27;Expandir&#x27; : &#x27;Colapsar&#x27;&quot;&gt;
+                &lt;i class&#x3D;&quot;fas&quot; [ngClass]&#x3D;&quot;isMiniMode ? &#x27;fa-chevron-right&#x27; : &#x27;fa-chevron-left&#x27;&quot;&gt;&lt;/i&gt;
+            &lt;/button&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;ng-template #menuTemplate let-items&gt;
+    @for(item of items; track item.name) {
+        &lt;li *appHasPermission&#x3D;&quot;item.appPermission&quot;&gt;
+            &lt;a [routerLink]&#x3D;&quot;item.hasSubmenu ? null : item.url&quot;
+               class&#x3D;&quot;nav-btn-submenu&quot;
+               (click)&#x3D;&quot;item.hasSubmenu ? (toggleSubMenu(item)) : null&quot;
+               [class.active]&#x3D;&quot;item.hasSubmenu &amp;&amp; item.isOpen&quot;
+               style&#x3D;&quot;cursor: pointer;&quot;&gt;
+
+                &lt;i class&#x3D;&quot;{{ item.icon }}&quot;&gt;&lt;/i&gt;
+                &lt;span class&#x3D;&quot;menu-label&quot;&gt;{{ item.name }}&lt;/span&gt;
+
+                @if(item.badge &amp;&amp; !isMiniMode) {
+                    &lt;span class&#x3D;&quot;menu-badge&quot; [ngClass]&#x3D;&quot;&#x27;badge-&#x27; + (item.badgeType || &#x27;primary&#x27;)&quot;&gt;
+                        {{ item.badge }}
+                    &lt;/span&gt;
+                }
+
+                @if(item.hasSubmenu &amp;&amp; !isMiniMode) {
+                    &lt;i class&#x3D;&quot;fas fa-chevron-down&quot;
+                       [class.fa-rotate-180]&#x3D;&quot;item.isOpen&quot;&gt;
+                    &lt;/i&gt;
+                }
+            &lt;/a&gt;
+
+            @if(item.hasSubmenu) {
+                &lt;ul [class.show-nav-lateral-submenu]&#x3D;&quot;item.isOpen&quot;&gt;
+                    &lt;ng-container *ngTemplateOutlet&#x3D;&quot;menuTemplate; context:{ $implicit: item.submenu }&quot;&gt;&lt;/ng-container&gt;
+                &lt;/ul&gt;
+            }
+        &lt;/li&gt;
+    }
+&lt;/ng-template&gt;</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./side-bar.component.scss</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">.nav-lateral {
+    width: 300px;
+    height: 100vh;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1001;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    background: linear-gradient(180deg, #1f2937 0%, #111827 100%);
+    box-shadow: 10px 0 30px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+
+    &amp;.active {
+        transform: translateX(-100%);
+    }
+
+    &amp;.mini-mode {
+        width: 80px;
+
+        .nav-lateral-avatar {
+            padding: 30px 0;
+            img { width: 45px; height: 45px; }
+            figcaption, .status-indicator { display: none; }
+        }
+
+        .nav-lateral-menu ul li a {
+            padding: 0;
+            justify-content: center;
+            i { margin-right: 0; font-size: 20px; }
+            .menu-label, .menu-badge, .fa-chevron-down { display: none; }
+        }
+
+        .nav-lateral-bar { margin: 0 15px; }
+    }
+
+    &amp;::before {
+        content: &#x27;&#x27;;
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(circle at 20% 30%, rgba(236, 82, 82, 0.05) 0%, transparent 50%);
+        pointer-events: none;
+    }
+}
+
+.nav-lateral-bg {
+    display: none;
+}
+
+.nav-lateral-content {
+    max-width: 100%;
+    height: 100%;
+    background-color: rgba(17, 24, 39, 0.7);
+    backdrop-filter: blur(12px);
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- Header &amp; Close --- */
+.nav-lateral-header {
+    display: none; /* Hide by default on desktop */
+    justify-content: flex-end;
+    padding: 10px 15px 0;
+    
+    .close-sidebar-btn {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: rgba(255, 255, 255, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 14px;
+
+        &amp;:hover {
+            background: rgba(236, 82, 82, 0.1);
+            color: var(--color-three);
+            border-color: var(--color-three);
+            transform: rotate(90deg);
+        }
+    }
+}
+
+/* --- Search Bar --- */
+.nav-lateral-search {
+    padding: 10px 20px;
+    margin-bottom: 5px;
+
+    .search-input-wrapper {
+        position: relative;
+        display: flex;
+        align-items: center;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 8px;
+        padding: 0 12px;
+        transition: all 0.3s ease;
+
+        i {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 13px;
+        }
+
+        input {
+            width: 100%;
+            height: 36px;
+            background: transparent;
+            border: none;
+            color: #FFF;
+            padding-left: 10px;
+            font-size: 13px;
+            outline: none;
+
+            &amp;::placeholder {
+                color: rgba(255, 255, 255, 0.3);
+            }
+        }
+
+        &amp;:focus-within {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--color-three);
+            box-shadow: 0 0 0 3px rgba(236, 82, 82, 0.1);
+            
+            i { color: var(--color-three); }
+        }
+    }
+}
+
+.nav-lateral-bar {
+    height: 1px; /* Thinner */
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+    margin: 10px 20px;
+}
+
+.nav-lateral-avatar {
+    padding: 40px 0 20px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    transition: all 0.3s ease;
+
+    .avatar-container {
+        position: relative;
+        display: inline-block;
+    }
+
+    .status-indicator {
+        position: absolute;
+        bottom: 5px;
+        right: 5px;
+        width: 14px;
+        height: 14px;
+        background-color: #4ade80;
+        border: 2px solid #1f2937;
+        border-radius: 50%;
+        box-shadow: 0 0 10px rgba(74, 222, 128, 0.5);
+    }
+
+    img {
+        width: 90px;
+        height: 90px;
+        margin: 0 auto;
+        display: block;
+        border: 2px solid rgba(255, 255, 255, 0.1);
+        border-radius: 100%;
+        padding: 4px;
+        background: linear-gradient(45deg, var(--color-three), transparent);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+        transition: all 0.3s ease;
+    }
+
+    figcaption {
+        margin-top: 15px;
+        color: #FFF;
+        font-family: &#x27;roboto_medium_regular&#x27;;
+        font-size: 1rem;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+
+        small {
+            display: block;
+            margin-top: 2px;
+            opacity: 0.6;
+            font-size: 0.8rem;
+        }
+    }
+}
+
+.nav-lateral-menu {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px 0;
+
+    &amp;::-webkit-scrollbar { width: 4px; }
+    &amp;::-webkit-scrollbar-track { background: transparent; }
+    &amp;::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.05); border-radius: 10px; }
+
+    ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        li {
+            width: 100%;
+            margin-bottom: 2px;
+
+            a {
+                display: flex;
+                align-items: center;
+                width: 100%;
+                height: 48px;
+                text-decoration: none;
+                color: rgba(255, 255, 255, 0.6);
+                font-size: 14px;
+                padding: 0 25px;
+                transition: all 0.2s ease;
+                position: relative;
+                border-left: 3px solid transparent;
+
+                i:not(.fa-chevron-down) {
+                    width: 24px;
+                    margin-right: 12px;
+                    font-size: 16px;
+                    text-align: center;
+                    transition: all 0.2s ease;
+                }
+
+                .menu-label { flex: 1; }
+
+                .menu-badge {
+                    font-size: 10px;
+                    font-weight: bold;
+                    padding: 2px 8px;
+                    border-radius: 10px;
+                    margin-right: 10px;
+                    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+
+                    &amp;.badge-primary { background: var(--color-three); color: #FFF; }
+                    &amp;.badge-danger { background: #ff4d4f; color: #FFF; }
+                    &amp;.badge-warning { background: #faad14; color: #FFF; }
+                    &amp;.badge-success { background: #52c41a; color: #FFF; }
+                    &amp;.badge-info { background: #1890ff; color: #FFF; }
+                }
+
+                &amp;:hover {
+                    color: #FFF;
+                    background: rgba(255, 255, 255, 0.04);
+                    i:not(.fa-chevron-down) { color: var(--color-three); transform: scale(1.1); }
+                }
+
+                &amp;.active {
+                    color: #FFF;
+                    background: rgba(236, 82, 82, 0.08);
+                    border-left-color: var(--color-three);
+                    font-family: &#x27;roboto_medium_regular&#x27;;
+                    i:not(.fa-chevron-down) { color: var(--color-three); }
+                }
+            }
+
+            ul {
+                background: rgba(0, 0, 0, 0.15);
+                overflow: hidden;
+                max-height: 0;
+                transition: max-height 0.3s ease-out;
+
+                &amp;.show-nav-lateral-submenu {
+                    max-height: 500px; /* Large enough */
+                    padding: 4px 0;
+                }
+
+                li a {
+                    height: 38px;
+                    padding-left: 55px; /* Base 25 + spacing */
+                    font-size: 13px;
+                }
+            }
+        }
+    }
+}
+
+.fa-chevron-down {
+    font-size: 10px;
+    opacity: 0.4;
+    transition: transform 0.3s ease;
+    &amp;.fa-rotate-180 { transform: rotate(180deg); color: var(--color-three); opacity: 0.8; }
+}
+
+/* --- Footer Section --- */
+.nav-lateral-footer {
+    padding: 15px 20px;
+    background: rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 60px;
+
+    .footer-info {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+
+        .version {
+            font-size: 10px;
+            color: rgba(255,255,255,0.3);
+            font-family: monospace;
+        }
+
+        .status {
+            font-size: 11px;
+            color: #4ade80;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            i { font-size: 10px; }
+        }
+    }
+
+    .toggle-mini {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        background: rgba(255,255,255,0.05);
+        border: 1px solid rgba(255,255,255,0.1);
+        color: rgba(255,255,255,0.5);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s ease;
+
+        &amp;:hover {
+            background: rgba(255,255,255,0.1);
+            color: var(--color-three);
+            border-color: var(--color-three);
+        }
+    }
+}
+
+/* Responsiveness */
+@media (max-width: 767px) {
+    .nav-lateral {
+        width: 280px;
+        transform: translateX(0);
+        z-index: 10001; /* Above overlay */
+        background: none; /* Let content handle background to avoid stacking */
+
+        &amp;.active { transform: translateX(-100%); }
+        &amp;.mini-mode { width: 280px; }
+    }
+
+    .nav-lateral-bg {
+        width: 100vw;
+        height: 100vh;
+        background-color: rgba(0, 0, 0, 0.7); /* Slightly darker for better focus */
+        backdrop-filter: blur(4px);
+        position: fixed;
+        top: 0;
+        left: 0;
+        display: block;
+        z-index: 10000; /* Below sidebar */
+        pointer-events: auto;
+    }
+
+    .nav-lateral-content {
+        background-color: #111827; /* Solid background on mobile for legibility */
+        backdrop-filter: none;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+    /* El auto-collapse se maneja a través del estado del componente */
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Elemento HTML</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Componente</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Elemento HTML com diretiva</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><!-- Nav lateral background (Overlay) --><div class="full-box nav-lateral-bg"      *ngIf="isSidebarVisible"      (click)="closeNavBar()"></div><!-- Nav lateral --><section class="full-box nav-lateral" [class.mini-mode]="isMiniMode" [class.active]="!isSidebarVisible">    <div class="full-box nav-lateral-content" (click)="$event.stopPropagation()">        <div class="nav-lateral-header" *ngIf="!isMiniMode">            <button class="close-sidebar-btn show-nav-lateral" (click)="closeNavBar()" title="Cerrar">                <i class="fas fa-times"></i>            </button>        </div>        <figure class="full-box nav-lateral-avatar">            @if(identity) {                <div class="avatar-container">                    <img [src]="identity.usr_image" class="img-fluid" alt="Avatar">                    <span class="status-indicator"></span>                </div>                <figcaption class="roboto-medium text-center">                    {{identity.usr_nick}}                     <br>                    <small class="roboto-condensed-light">{{identity.usr_name}} {{identity.usr_surname}}</small>                </figcaption>            }        </figure>        <div class="nav-lateral-search" *ngIf="!isMiniMode">            <div class="search-input-wrapper">                <i class="fas fa-search"></i>                <input type="text"                        [(ngModel)]="searchText"                        (input)="onSearchChange()"                        placeholder="Buscar en el menú...">            </div>        </div>        <div class="full-box nav-lateral-bar"></div>        @if(selectedCompany) {            <nav class="full-box nav-lateral-menu">                <ul>                    <ng-container *ngTemplateOutlet="menuTemplate; context:{ $implicit: filteredNavigation }"></ng-container>                </ul>            </nav>        }        <div class="nav-lateral-footer">            <div class="footer-info" *ngIf="!isMiniMode">                <span class="version">v{{appVersion}}</span>                <span class="status">                    <i class="fas fa-check-circle"></i> {{syncStatus}}                </span>            </div>            <button class="toggle-mini" (click)="toggleMiniMode()" [title]="isMiniMode ? \'Expandir\' : \'Colapsar\'">                <i class="fas" [ngClass]="isMiniMode ? \'fa-chevron-right\' : \'fa-chevron-left\'"></i>            </button>        </div>    </div></section><ng-template #menuTemplate let-items>    @for(item of items; track item.name) {        <li *appHasPermission="item.appPermission">            <a [routerLink]="item.hasSubmenu ? null : item.url"               class="nav-btn-submenu"               (click)="item.hasSubmenu ? (toggleSubMenu(item)) : null"               [class.active]="item.hasSubmenu && item.isOpen"               style="cursor: pointer;">                <i class="{{ item.icon }}"></i>                <span class="menu-label">{{ item.name }}</span>                @if(item.badge && !isMiniMode) {                    <span class="menu-badge" [ngClass]="\'badge-\' + (item.badgeType || \'primary\')">                        {{ item.badge }}                    </span>                }                @if(item.hasSubmenu && !isMiniMode) {                    <i class="fas fa-chevron-down"                       [class.fa-rotate-180]="item.isOpen">                    </i>                }            </a>            @if(item.hasSubmenu) {                <ul [class.show-nav-lateral-submenu]="item.isOpen">                    <ng-container *ngTemplateOutlet="menuTemplate; context:{ $implicit: item.submenu }"></ng-container>                </ul>            }        </li>    }</ng-template></div>'
+    var COMPONENTS = [{'name': 'AddressComponent', 'selector': 'app-address'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'ApplicationLayoutComponent', 'selector': 'app-application-layout'},{'name': 'AuthLayoutComponent', 'selector': 'app-auth-layout'},{'name': 'CameraComponent', 'selector': 'app-camera'},{'name': 'CompanyProfileComponent', 'selector': 'app-company-profile'},{'name': 'CompanySettingsComponent', 'selector': 'app-company-settings'},{'name': 'CustomerComponent', 'selector': 'app-customer'},{'name': 'CustomerLayoutComponent', 'selector': 'app-customer-layout'},{'name': 'CustomersComponent', 'selector': 'app-customers'},{'name': 'CustomersOrderComponent', 'selector': 'app-customers-order'},{'name': 'CustomerWorksComponent', 'selector': 'app-customer-works'},{'name': 'CustomerWorksComponent', 'selector': 'app-customer-works'},{'name': 'DashboardComponent', 'selector': 'app-dashboard'},{'name': 'DynamicTableComponent', 'selector': 'app-dynamic-table'},{'name': 'HeaderComponent', 'selector': 'app-header'},{'name': 'ImageComponent', 'selector': 'app-image'},{'name': 'ItemComponent', 'selector': 'app-item'},{'name': 'ItemsComponent', 'selector': 'app-items'},{'name': 'LoginComponent', 'selector': 'app-login'},{'name': 'MapPickerComponent', 'selector': 'app-map-picker'},{'name': 'MapWorksComponent', 'selector': 'app-map-works'},{'name': 'MassiveWorksComponent', 'selector': 'app-massive-works'},{'name': 'MenuItemComponent', 'selector': 'app-menu-item'},{'name': 'MenuItemsComponent', 'selector': 'app-menu-items'},{'name': 'MetricsTypesComponent', 'selector': 'app-metrics-types'},{'name': 'MetricTypeComponent', 'selector': 'app-metric-type'},{'name': 'ModelItemComponent', 'selector': 'app-model-item'},{'name': 'ModelsItemsComponent', 'selector': 'app-models-items'},{'name': 'MultiStepComponent', 'selector': 'app-multi-step'},{'name': 'NavBarComponent', 'selector': 'app-nav-bar'},{'name': 'NoCompanyComponent', 'selector': 'app-no-company'},{'name': 'PageNavTabsComponent', 'selector': 'app-page-nav-tabs'},{'name': 'PaginationComponent', 'selector': 'app-pagination'},{'name': 'PendingWorksComponent', 'selector': 'app-pending-works'},{'name': 'PermissionComponent', 'selector': 'app-permission'},{'name': 'PermissionsComponent', 'selector': 'app-permissions'},{'name': 'ResourceModuleComponent', 'selector': 'app-resource-module'},{'name': 'ResourcesModulesComponent', 'selector': 'app-resources-modules'},{'name': 'RolPermissionComponent', 'selector': 'app-rol-permission'},{'name': 'RolPermissionsComponent', 'selector': 'app-rol-permissions'},{'name': 'RouteComponent', 'selector': 'app-route'},{'name': 'RoutesComponent', 'selector': 'app-routes'},{'name': 'SideBarComponent', 'selector': 'app-side-bar'},{'name': 'SsoCallbackComponent', 'selector': 'app-sso-callback'},{'name': 'UpdateNotificationComponent', 'selector': 'app-update-notification'},{'name': 'UserComponent', 'selector': 'app-user'},{'name': 'UserComponent', 'selector': 'app-user'},{'name': 'UserLayoutComponent', 'selector': 'app-user-layout'},{'name': 'UserRolesCompanySettingsComponent', 'selector': 'app-user-roles-company-settings'},{'name': 'UsersComponent', 'selector': 'app-users'},{'name': 'UserWorksComponent', 'selector': 'app-user-works'},{'name': 'WorkComponent', 'selector': 'app-work'},{'name': 'WorkScheduleComponent', 'selector': 'app-work-schedule'},{'name': 'WorksComponent', 'selector': 'app-works'},{'name': 'WorkSheetComponent', 'selector': 'app-work-sheet'},{'name': 'WorkSheetViewComponent', 'selector': 'app-work-sheet-view'},{'name': 'WorksOrderComponent', 'selector': 'app-works-order'}];
+    var DIRECTIVES = [{'name': 'HasPermissionDirective', 'selector': '[appHasPermission]'}];
+    var ACTUAL_COMPONENT = {'name': 'SideBarComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> resultados correspondentes "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">Nenhum resultado correspondente "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          
+<div class="compodoc-lang-container">
+  <select id="compodoc-lang-select" aria-label="Seleccionar idioma / Select language / Selecionar idioma">
+    <option value="es" >🇪🇸 Español</option><option value="en" >🇺🇸 English</option><option value="pt" selected>🇧🇷 Português</option>
+  </select>
+</div>
+
+<label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'SideBarComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    
+<!-- ATSworks Compodoc Language Switcher Script -->
+<script id="compodoc-lang-select-script">
+(function() {
+  var currentLang = "pt";
+  var additionalMap = {"01.-autenticación-y-control-de-acceso.html":{"es":"01.-autenticación-y-control-de-acceso.html","en":"01.-authentication-and-access-control.html","pt":"01.-autenticação-e-controle-de-acesso.html"},"01.-authentication-and-access-control.html":{"es":"01.-autenticación-y-control-de-acceso.html","en":"01.-authentication-and-access-control.html","pt":"01.-autenticação-e-controle-de-acesso.html"},"01.-autenticação-e-controle-de-acesso.html":{"es":"01.-autenticación-y-control-de-acceso.html","en":"01.-authentication-and-access-control.html","pt":"01.-autenticação-e-controle-de-acesso.html"},"02.-dashboard-y-métricas-en-tiempo-real.html":{"es":"02.-dashboard-y-métricas-en-tiempo-real.html","en":"02.-dashboard-and-real-time-metrics.html","pt":"02.-dashboard-e-métricas-em-tempo-real.html"},"02.-dashboard-and-real-time-metrics.html":{"es":"02.-dashboard-y-métricas-en-tiempo-real.html","en":"02.-dashboard-and-real-time-metrics.html","pt":"02.-dashboard-e-métricas-em-tempo-real.html"},"02.-dashboard-e-métricas-em-tempo-real.html":{"es":"02.-dashboard-y-métricas-en-tiempo-real.html","en":"02.-dashboard-and-real-time-metrics.html","pt":"02.-dashboard-e-métricas-em-tempo-real.html"},"03.-gestión-integral-de-órdenes-de-trabajo.html":{"es":"03.-gestión-integral-de-órdenes-de-trabajo.html","en":"03.-comprehensive-work-orders-management.html","pt":"03.-gestão-integral-de-ordens-de-serviço.html"},"03.-comprehensive-work-orders-management.html":{"es":"03.-gestión-integral-de-órdenes-de-trabajo.html","en":"03.-comprehensive-work-orders-management.html","pt":"03.-gestão-integral-de-ordens-de-serviço.html"},"03.-gestão-integral-de-ordens-de-serviço.html":{"es":"03.-gestión-integral-de-órdenes-de-trabajo.html","en":"03.-comprehensive-work-orders-management.html","pt":"03.-gestão-integral-de-ordens-de-serviço.html"},"04.-hoja-de-trabajo-y-operaciones-de-campo.html":{"es":"04.-hoja-de-trabajo-y-operaciones-de-campo.html","en":"04.-field-worksheet-and-mobile-operations.html","pt":"04.-folha-de-trabalho-e-operações-de-campo.html"},"04.-field-worksheet-and-mobile-operations.html":{"es":"04.-hoja-de-trabajo-y-operaciones-de-campo.html","en":"04.-field-worksheet-and-mobile-operations.html","pt":"04.-folha-de-trabalho-e-operações-de-campo.html"},"04.-folha-de-trabalho-e-operações-de-campo.html":{"es":"04.-hoja-de-trabajo-y-operaciones-de-campo.html","en":"04.-field-worksheet-and-mobile-operations.html","pt":"04.-folha-de-trabalho-e-operações-de-campo.html"},"05.-mapa-interactivo-y-ruteo-geográfico.html":{"es":"05.-mapa-interactivo-y-ruteo-geográfico.html","en":"05.-interactive-map-and-geographic-routing.html","pt":"05.-mapa-interativo-e-roteamento-geográfico.html"},"05.-interactive-map-and-geographic-routing.html":{"es":"05.-mapa-interactivo-y-ruteo-geográfico.html","en":"05.-interactive-map-and-geographic-routing.html","pt":"05.-mapa-interativo-e-roteamento-geográfico.html"},"05.-mapa-interativo-e-roteamento-geográfico.html":{"es":"05.-mapa-interactivo-y-ruteo-geográfico.html","en":"05.-interactive-map-and-geographic-routing.html","pt":"05.-mapa-interativo-e-roteamento-geográfico.html"},"06.-clientes,-direcciones-y-recorridos.html":{"es":"06.-clientes,-direcciones-y-recorridos.html","en":"06.-customers,-addresses-and-routes.html","pt":"06.-clientes,-endereços-e-rotas.html"},"06.-customers,-addresses-and-routes.html":{"es":"06.-clientes,-direcciones-y-recorridos.html","en":"06.-customers,-addresses-and-routes.html","pt":"06.-clientes,-endereços-e-rotas.html"},"06.-clientes,-endereços-e-rotas.html":{"es":"06.-clientes,-direcciones-y-recorridos.html","en":"06.-customers,-addresses-and-routes.html","pt":"06.-clientes,-endereços-e-rotas.html"},"07.-portal-de-autoservicio-para-clientes.html":{"es":"07.-portal-de-autoservicio-para-clientes.html","en":"07.-customer-self-service-portal.html","pt":"07.-portal-de-autoatendimento-do-cliente.html"},"07.-customer-self-service-portal.html":{"es":"07.-portal-de-autoservicio-para-clientes.html","en":"07.-customer-self-service-portal.html","pt":"07.-portal-de-autoatendimento-do-cliente.html"},"07.-portal-de-autoatendimento-do-cliente.html":{"es":"07.-portal-de-autoservicio-para-clientes.html","en":"07.-customer-self-service-portal.html","pt":"07.-portal-de-autoatendimento-do-cliente.html"},"08.-administración-del-sistema-y-seguridad.html":{"es":"08.-administración-del-sistema-y-seguridad.html","en":"08.-system-administration-and-security.html","pt":"08.-administração-do-sistema-e-segurança.html"},"08.-system-administration-and-security.html":{"es":"08.-administración-del-sistema-y-seguridad.html","en":"08.-system-administration-and-security.html","pt":"08.-administração-do-sistema-e-segurança.html"},"08.-administração-do-sistema-e-segurança.html":{"es":"08.-administración-del-sistema-y-seguridad.html","en":"08.-system-administration-and-security.html","pt":"08.-administração-do-sistema-e-segurança.html"}};
+
+  function initLangSwitcher() {
+    var select = document.getElementById('compodoc-lang-select');
+    if (!select) return;
+
+    select.value = currentLang;
+    select.addEventListener('change', function() {
+      var targetLang = this.value;
+      if (targetLang === currentLang) return;
+
+      try {
+        localStorage.setItem('compodoc_preferred_lang', targetLang);
+      } catch(e) {}
+
+      var depth = (typeof COMPODOC_CURRENT_PAGE_DEPTH !== 'undefined') ? COMPODOC_CURRENT_PAGE_DEPTH : 0;
+      var pathToRoot = '';
+      for (var i = 0; i < depth; i++) {
+        pathToRoot += '../';
+      }
+
+      var currentUrl = (typeof COMPODOC_CURRENT_PAGE_URL !== 'undefined') ? COMPODOC_CURRENT_PAGE_URL : 'index.html';
+      var targetUrl = currentUrl;
+
+      if (currentUrl.indexOf('additional-documentation/') === 0) {
+        var currentFilename = currentUrl.replace('additional-documentation/', '');
+        if (additionalMap && additionalMap[currentFilename] && additionalMap[currentFilename][targetLang]) {
+          targetUrl = 'additional-documentation/' + additionalMap[currentFilename][targetLang];
+        }
+      }
+
+      var newLocation = pathToRoot + '../' + targetLang + '/' + targetUrl;
+      window.location.href = newLocation;
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initLangSwitcher);
+  } else {
+    initLangSwitcher();
+  }
+})();
+</script>
+
+</body>
+</html>

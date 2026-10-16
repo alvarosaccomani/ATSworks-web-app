@@ -1,0 +1,2196 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>atsworks-web-app documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    
+<!-- ATSworks Compodoc Language Switcher Styles -->
+<style id="compodoc-lang-select-styles">
+  .compodoc-lang-container {
+    position: fixed;
+    top: 12px;
+    right: 65px;
+    z-index: 10001;
+    display: inline-flex;
+    align-items: center;
+  }
+  #compodoc-lang-select {
+    background: #ffffff;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+    outline: none;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  #compodoc-lang-select:hover {
+    border-color: #94a3b8;
+  }
+  body.dark #compodoc-lang-select {
+    background: #1e293b;
+    color: #f8fafc;
+    border: 1px solid #475569;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+  }
+  body.dark #compodoc-lang-select:hover {
+    border-color: #64748b;
+  }
+  @media (max-width: 768px) {
+    .compodoc-lang-container {
+      top: 9px;
+      right: 48px;
+    }
+    #compodoc-lang-select {
+      font-size: 11px;
+      padding: 2px 6px;
+    }
+  }
+</style>
+
+</head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">atsworks-web-app documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Escribe para buscar">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Componentes</li>
+  <li class="breadcrumb-item"
+  >
+  ModelItemComponent</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/admin/user/model-item/model-item.component.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" class="nav-link"
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+
+
+
+
+<section data-compodoc="block-metadata">
+    <h3>Meta datos</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-model-item</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                        <div>        <code><a href="https://angular.dev/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
+</div>
+                        <div>        <code><a href="../components/HeaderComponent.html" target="_self" >HeaderComponent</a></code>
+</div>
+                        <div>        <code><a href="../components/DynamicTableComponent.html" target="_self" >DynamicTableComponent</a></code>
+</div>
+                        <div>        <code><a href="../components/PageNavTabsComponent.html" target="_self" >PageNavTabsComponent</a></code>
+</div>
+                        <div>    <code>NzSelectModule</code>
+</div>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./model-item.component.scss</code></td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./model-item.component.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./model-item.component.scss</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+        <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <p class="comment"><i>No hay resultados que coincidan.</i></p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="https://angular.dev/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../components/HeaderComponent.html" target="_self" >HeaderComponent</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../components/DynamicTableComponent.html" target="_self" >DynamicTableComponent</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../components/PageNavTabsComponent.html" target="_self" >PageNavTabsComponent</a></code>
+                                </li>
+                                <li>
+                                        <code>NzSelectModule</code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+</div>
+
+    <div class="tab-pane fade " id="api">    <section data-compodoc="block-index">
+    <h3 id="index">Índice</h3>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Propiedades</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#companyItems" >companyItems</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#dataTabs" >dataTabs</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#headerConfig" >headerConfig</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#isLoading" >isLoading</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#modelItem" >modelItem</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#tableColumns" >tableColumns</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Métodos</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#getModelItemById" >getModelItemById</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Async</span>
+                                <a href="#insertModelIem" >insertModelIem</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#modelItemInit" >modelItemInit</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#onCompanyItemChange" >onCompanyItemChange</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#onSaveDetailModelItems" >onSaveDetailModelItems</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#onSaveModelItem" >onSaveModelItem</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Async</span>
+                                <a href="#updateModelItem" >updateModelItem</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#validate" >validate</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+
+
+
+
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(_route: <a href="https://angular.dev/api/router/ActivatedRoute" target="_blank">ActivatedRoute</a>, _router: <a href="https://angular.dev/api/router/Router" target="_blank">Router</a>, _sessionService: <a href="../injectables/SessionService.html" target="_self">SessionService</a>, _messageService: <a href="../injectables/MessageService.html" target="_self">MessageService</a>, _modelsItemsService: <a href="../injectables/ModelItemsService.html" target="_self">ModelItemsService</a>, _detailModelItemsService: <a href="../injectables/DetailModelItemsService.html" target="_self">DetailModelItemsService</a>, _dataTypesService: <a href="../injectables/DataTypesService.html" target="_self">DataTypesService</a>, _metricsTypesService: <a href="../injectables/MetricsTypesService.html" target="_self">MetricsTypesService</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Definido en <a href="" data-line="109" class="link-to-prism">src/app/admin/user/model-item/model-item.component.ts:109</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parámetros :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Nombre</td>
+                                                    <td>Tipo</td>
+                                                <td>Opcional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>_route</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.dev/api/router/ActivatedRoute" target="_blank" >ActivatedRoute</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>_router</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.dev/api/router/Router" target="_blank" >Router</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>_sessionService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/SessionService.html" target="_self" >SessionService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>_messageService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/MessageService.html" target="_self" >MessageService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>_modelsItemsService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/ModelItemsService.html" target="_self" >ModelItemsService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>_detailModelItemsService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/DetailModelItemsService.html" target="_self" >DetailModelItemsService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>_dataTypesService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/DataTypesService.html" target="_self" >DataTypesService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>_metricsTypesService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/MetricsTypesService.html" target="_self" >MetricsTypesService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Métodos
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getModelItemById"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>getModelItemById</b></span>
+                        <a href="#getModelItemById"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>getModelItemById(cmp_uuid: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, itm_uuid: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, cmpitm_uuid: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, mitm_uuid: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido en <a href="" data-line="165"
+                                    class="link-to-prism">src/app/admin/user/model-item/model-item.component.ts:165</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parámetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nombre</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>cmp_uuid</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>itm_uuid</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>cmpitm_uuid</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>mitm_uuid</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Devuelve : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="insertModelIem"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Async</span>
+                        <span ><b>insertModelIem</b></span>
+                        <a href="#insertModelIem"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>insertModelIem(formModelItem: <a href="https://angular.dev/api/forms/NgForm" target="_blank">NgForm</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido en <a href="" data-line="248"
+                                    class="link-to-prism">src/app/admin/user/model-item/model-item.component.ts:248</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parámetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nombre</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>formModelItem</td>
+                                            <td>
+                                                            <code><a href="https://angular.dev/api/forms/NgForm" target="_blank" >NgForm</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Devuelve : </b>    <code>Promise&lt;void&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="modelItemInit"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>modelItemInit</b></span>
+                        <a href="#modelItemInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>modelItemInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido en <a href="" data-line="150"
+                                    class="link-to-prism">src/app/admin/user/model-item/model-item.component.ts:150</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Devuelve : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido en <a href="" data-line="125"
+                                    class="link-to-prism">src/app/admin/user/model-item/model-item.component.ts:125</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Devuelve : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onCompanyItemChange"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>onCompanyItemChange</b></span>
+                        <a href="#onCompanyItemChange"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>onCompanyItemChange(selectedValue: string | null)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido en <a href="" data-line="186"
+                                    class="link-to-prism">src/app/admin/user/model-item/model-item.component.ts:186</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parámetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nombre</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>selectedValue</td>
+                                            <td>
+                                                        <code>string | null</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Devuelve : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onSaveDetailModelItems"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>onSaveDetailModelItems</b></span>
+                        <a href="#onSaveDetailModelItems"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>onSaveDetailModelItems(cmp_uuid: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, itm_uuid: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, cmpitm_uuid: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, mitm_uuid: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido en <a href="" data-line="296"
+                                    class="link-to-prism">src/app/admin/user/model-item/model-item.component.ts:296</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parámetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nombre</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>cmp_uuid</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>itm_uuid</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>cmpitm_uuid</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>mitm_uuid</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Devuelve : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onSaveModelItem"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>onSaveModelItem</b></span>
+                        <a href="#onSaveModelItem"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>onSaveModelItem(formModelItem: <a href="https://angular.dev/api/forms/NgForm" target="_blank">NgForm</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido en <a href="" data-line="286"
+                                    class="link-to-prism">src/app/admin/user/model-item/model-item.component.ts:286</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parámetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nombre</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>formModelItem</td>
+                                            <td>
+                                                            <code><a href="https://angular.dev/api/forms/NgForm" target="_blank" >NgForm</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Devuelve : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="updateModelItem"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Async</span>
+                        <span ><b>updateModelItem</b></span>
+                        <a href="#updateModelItem"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>updateModelItem(formModelItem: <a href="https://angular.dev/api/forms/NgForm" target="_blank">NgForm</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido en <a href="" data-line="216"
+                                    class="link-to-prism">src/app/admin/user/model-item/model-item.component.ts:216</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parámetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nombre</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>formModelItem</td>
+                                            <td>
+                                                            <code><a href="https://angular.dev/api/forms/NgForm" target="_blank" >NgForm</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Devuelve : </b>    <code>Promise&lt;void&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="validate"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>validate</b></span>
+                        <a href="#validate"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>validate()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido en <a href="" data-line="196"
+                                    class="link-to-prism">src/app/admin/user/model-item/model-item.component.ts:196</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Devuelve : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Propiedades
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="companyItems"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>companyItems</b></span>
+                        <a href="#companyItems"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido en <a href="" data-line="36" class="link-to-prism">src/app/admin/user/model-item/model-item.component.ts:36</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="dataTabs"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>dataTabs</b></span>
+                        <a href="#dataTabs"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor por defecto : </i><code>[
+    {
+      url: [&#x27;/admin/user/model-item/new&#x27;, &#x27;&#x27;, &#x27;&#x27;],
+      icon: &quot;fas fa-plus fa-fw&quot;,
+      title: &quot;NUEVO MODELO ITEM&quot;
+    },
+    {
+       url: [&#x27;/admin/user/models-items&#x27;],
+       icon: &quot;fas fa-clipboard-list fa-fw&quot;,
+       title: &quot;LISTA DE MODELOS ITEMS&quot;
+    }
+  ]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido en <a href="" data-line="39" class="link-to-prism">src/app/admin/user/model-item/model-item.component.ts:39</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="headerConfig"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>headerConfig</b></span>
+                        <a href="#headerConfig"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor por defecto : </i><code>{}</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido en <a href="" data-line="38" class="link-to-prism">src/app/admin/user/model-item/model-item.component.ts:38</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isLoading"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>isLoading</b></span>
+                        <a href="#isLoading"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor por defecto : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido en <a href="" data-line="37" class="link-to-prism">src/app/admin/user/model-item/model-item.component.ts:37</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="modelItem"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>modelItem</b></span>
+                        <a href="#modelItem"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="../interfaces/ModelItemInterface.html" target="_self" >ModelItemInterface</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido en <a href="" data-line="35" class="link-to-prism">src/app/admin/user/model-item/model-item.component.ts:35</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="tableColumns"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>tableColumns</b></span>
+                        <a href="#tableColumns"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor por defecto : </i><code>[
+    { key: &#x27;cmp_uuid&#x27;, caption: &#x27;cmp_uuid&#x27;, visible: false, width: &#x27;10%&#x27; },
+    { key: &#x27;itm_uuid&#x27;, caption: &#x27;itm_uuid&#x27;, visible: false, width: &#x27;40%&#x27; },
+    { key: &#x27;cmpitm_uuid&#x27;, caption: &#x27;cmpitm_uuid&#x27;, visible: false, width: &#x27;40%&#x27; },
+    { key: &#x27;mitm_uuid&#x27;, caption: &#x27;mitm_uuid&#x27;, visible: false, width: &#x27;40%&#x27; },
+    { key: &#x27;dmitm_uuid&#x27;, caption: &#x27;dmitm_uuid&#x27;, visible: false, width: &#x27;40%&#x27; },
+    { key: &#x27;dmitm_key&#x27;, caption: &#x27;Clave&#x27;, visible: true, width: &#x27;20%&#x27;, validations: [
+      { type: &#x27;required&#x27;, message: &#x27;La clave es requerida.&#x27; }
+    ] },
+    { key: &#x27;dmitm_name&#x27;, caption: &#x27;Nombre&#x27;, visible: true, width: &#x27;30%&#x27; },
+    { key: &#x27;dtp_uuid&#x27;, caption: &#x27;dtp_uuid&#x27;, visible: false, width: &#x27;30%&#x27; },
+    { key: &#x27;dtp&#x27;, caption: &#x27;Data Type&#x27;, visible: true, width: &#x27;30%&#x27;, 
+      template: &#x60;
+        &lt;div&gt;&lt;strong&gt;Código:&lt;/strong&gt; {{ dtp.dtp_cod }}&lt;/div&gt;
+        &lt;div&gt;&lt;strong&gt;Nombre:&lt;/strong&gt; {{ dtp.dtp_name }}&lt;/div&gt;
+      &#x60;,
+      isSelect: true, 
+      linkedProperty: &#x27;dtp_uuid&#x27;,
+      options: {
+        data: () &#x3D;&gt; this._dataTypesService.getDataTypes(null!, null!, null!).pipe(
+            pluck(&#x27;data&#x27;)
+          ), // Usa una Promise
+          value: &#x27;dtp_uuid&#x27;,
+          label: &#x27;dtp_name&#x27;
+      },
+      // Le decimos que esta columna controla la visibilidad de otra
+      visibilityTrigger: {
+        targetColumnKey: &#x27;dmitm_arrayvalues&#x27;, // La columna que será afectada
+        checkProperty: &#x27;dtp_name&#x27;, // Le decimos que compare usando el nombre
+        showOnValue: &#x27;Lista&#x27; // Ahora el valor es el nombre visible, no el UUID
+      }
+    },
+    { key: &#x27;dmitm_arrayvalues&#x27;, caption: &#x27;Valores&#x27;, visible: true, width: &#x27;30%&#x27; },
+    { key: &#x27;mety_uuid&#x27;, caption: &#x27;mety_uuid&#x27;, visible: false, width: &#x27;30%&#x27; },
+    { key: &#x27;mety&#x27;, caption: &#x27;Métrica&#x27;, visible: true, width: &#x27;30%&#x27;, 
+      template: &#x60;
+        &lt;div&gt;&lt;strong&gt;Código:&lt;/strong&gt; {{ mety.mety_cod }}&lt;/div&gt;
+        &lt;div&gt;&lt;strong&gt;Nombre:&lt;/strong&gt; {{ mety.mety_name }}&lt;/div&gt;
+      &#x60;,
+      isSelect: true, 
+      linkedProperty: &#x27;mety_uuid&#x27;,
+      options: {
+        data: () &#x3D;&gt; this._metricsTypesService.getMetricTypes(&#x27;null&#x27;, null!, null!).pipe(
+            pluck(&#x27;data&#x27;)
+          ),
+          value: &#x27;mety_uuid&#x27;,
+          label: &#x27;mety_name&#x27;
+      }
+    },
+    { key: &#x27;dmitm_isdashboard&#x27;, caption: &#x27;Dashboard&#x27;, visible: true, width: &#x27;30%&#x27;, type: &#x27;boolean&#x27; },
+    { key: &#x27;dmitm_description&#x27;, caption: &#x27;Descripcion&#x27;, visible: true, width: &#x27;30%&#x27; },
+    { key: &#x27;dmitm_defaultvalue&#x27;, caption: &#x27;Valor por defecto&#x27;, visible: true, width: &#x27;30%&#x27; },
+    { key: &#x27;dmitm_order&#x27;, caption: &#x27;Orden&#x27;, visible: true, width: &#x27;30%&#x27; },
+    { key: &#x27;dmitm_active&#x27;, caption: &#x27;Activo&#x27;, visible: true, width: &#x27;30%&#x27;, type: &#x27;boolean&#x27;},
+    { key: &#x27;dmitm_createdat&#x27;, caption: &#x27;Fecha Alta&#x27;, visible: true, width: &#x27;30%&#x27;, type: &#x27;date&#x27;, defaultValue: (formatDate: (date: Date) &#x3D;&gt; string) &#x3D;&gt; formatDate(new Date()) /* Usa la función externa*/ },
+    { key: &#x27;dmitm_updatedat&#x27;, caption: &#x27;Fecha Modificacion&#x27;, visible: true, width: &#x27;30%&#x27;, type: &#x27;date&#x27;, defaultValue: (formatDate: (date: Date) &#x3D;&gt; string) &#x3D;&gt; formatDate(new Date()) /* Usa la función externa*/ }
+  ]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido en <a href="" data-line="53" class="link-to-prism">src/app/admin/user/model-item/model-item.component.ts:53</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component } from &#x27;@angular/core&#x27;;
+import { ActivatedRoute, Router } from &#x27;@angular/router&#x27;;
+import { FormsModule, NgForm } from &#x27;@angular/forms&#x27;;
+import { from, of } from &#x27;rxjs&#x27;;
+import { mergeMap, toArray, catchError, pluck } from &#x27;rxjs/operators&#x27;;
+import { HeaderComponent } from &#x27;../../../shared/components/header/header.component&#x27;;
+import { PageNavTabsComponent } from &#x27;../../../shared/components/page-nav-tabs/page-nav-tabs.component&#x27;;
+import { DynamicTableComponent } from &#x27;../../../shared/components/dynamic-table/dynamic-table.component&#x27;;
+import { ModelItemInterface } from &#x27;../../../core/interfaces/model-item&#x27;;
+import { DetailModelItemInterface } from &#x27;../../../core/interfaces/detail-model-item&#x27;;
+import { SessionService } from &#x27;../../../core/services/session.service&#x27;;
+import { MessageService } from &#x27;../../../core/services/message.service&#x27;;
+import { ModelItemsService } from &#x27;../../../core/services/model-items.service&#x27;;
+import { DetailModelItemsService } from &#x27;../../../core/services/detail-model-items.service&#x27;;
+import { DataTypesService } from &#x27;../../../core/services/data-types.service&#x27;;
+import { MetricsTypesService } from &#x27;../../../core/services/metrics-types.service&#x27;;
+
+import { NzSelectModule } from &#x27;ng-zorro-antd/select&#x27;;
+
+@Component({
+  selector: &#x27;app-model-item&#x27;,
+  standalone: true,
+  imports: [
+    FormsModule,
+    HeaderComponent,
+    DynamicTableComponent,
+    PageNavTabsComponent,
+    NzSelectModule
+  ],
+  templateUrl: &#x27;./model-item.component.html&#x27;,
+  styleUrl: &#x27;./model-item.component.scss&#x27;
+})
+export class ModelItemComponent {
+
+  public modelItem!: ModelItemInterface;
+  public companyItems: any;
+  public isLoading: boolean &#x3D; false;
+  public headerConfig: any &#x3D; {};
+  public dataTabs: any &#x3D; [
+    {
+      url: [&#x27;/admin/user/model-item/new&#x27;, &#x27;&#x27;, &#x27;&#x27;],
+      icon: &quot;fas fa-plus fa-fw&quot;,
+      title: &quot;NUEVO MODELO ITEM&quot;
+    },
+    {
+       url: [&#x27;/admin/user/models-items&#x27;],
+       icon: &quot;fas fa-clipboard-list fa-fw&quot;,
+       title: &quot;LISTA DE MODELOS ITEMS&quot;
+    }
+  ]
+
+  // Opciones externas pasadas a la tabla
+  public tableColumns: any &#x3D; [
+    { key: &#x27;cmp_uuid&#x27;, caption: &#x27;cmp_uuid&#x27;, visible: false, width: &#x27;10%&#x27; },
+    { key: &#x27;itm_uuid&#x27;, caption: &#x27;itm_uuid&#x27;, visible: false, width: &#x27;40%&#x27; },
+    { key: &#x27;cmpitm_uuid&#x27;, caption: &#x27;cmpitm_uuid&#x27;, visible: false, width: &#x27;40%&#x27; },
+    { key: &#x27;mitm_uuid&#x27;, caption: &#x27;mitm_uuid&#x27;, visible: false, width: &#x27;40%&#x27; },
+    { key: &#x27;dmitm_uuid&#x27;, caption: &#x27;dmitm_uuid&#x27;, visible: false, width: &#x27;40%&#x27; },
+    { key: &#x27;dmitm_key&#x27;, caption: &#x27;Clave&#x27;, visible: true, width: &#x27;20%&#x27;, validations: [
+      { type: &#x27;required&#x27;, message: &#x27;La clave es requerida.&#x27; }
+    ] },
+    { key: &#x27;dmitm_name&#x27;, caption: &#x27;Nombre&#x27;, visible: true, width: &#x27;30%&#x27; },
+    { key: &#x27;dtp_uuid&#x27;, caption: &#x27;dtp_uuid&#x27;, visible: false, width: &#x27;30%&#x27; },
+    { key: &#x27;dtp&#x27;, caption: &#x27;Data Type&#x27;, visible: true, width: &#x27;30%&#x27;, 
+      template: &#x60;
+        &lt;div&gt;&lt;strong&gt;Código:&lt;/strong&gt; {{ dtp.dtp_cod }}&lt;/div&gt;
+        &lt;div&gt;&lt;strong&gt;Nombre:&lt;/strong&gt; {{ dtp.dtp_name }}&lt;/div&gt;
+      &#x60;,
+      isSelect: true, 
+      linkedProperty: &#x27;dtp_uuid&#x27;,
+      options: {
+        data: () &#x3D;&gt; this._dataTypesService.getDataTypes(null!, null!, null!).pipe(
+            pluck(&#x27;data&#x27;)
+          ), // Usa una Promise
+          value: &#x27;dtp_uuid&#x27;,
+          label: &#x27;dtp_name&#x27;
+      },
+      // Le decimos que esta columna controla la visibilidad de otra
+      visibilityTrigger: {
+        targetColumnKey: &#x27;dmitm_arrayvalues&#x27;, // La columna que será afectada
+        checkProperty: &#x27;dtp_name&#x27;, // Le decimos que compare usando el nombre
+        showOnValue: &#x27;Lista&#x27; // Ahora el valor es el nombre visible, no el UUID
+      }
+    },
+    { key: &#x27;dmitm_arrayvalues&#x27;, caption: &#x27;Valores&#x27;, visible: true, width: &#x27;30%&#x27; },
+    { key: &#x27;mety_uuid&#x27;, caption: &#x27;mety_uuid&#x27;, visible: false, width: &#x27;30%&#x27; },
+    { key: &#x27;mety&#x27;, caption: &#x27;Métrica&#x27;, visible: true, width: &#x27;30%&#x27;, 
+      template: &#x60;
+        &lt;div&gt;&lt;strong&gt;Código:&lt;/strong&gt; {{ mety.mety_cod }}&lt;/div&gt;
+        &lt;div&gt;&lt;strong&gt;Nombre:&lt;/strong&gt; {{ mety.mety_name }}&lt;/div&gt;
+      &#x60;,
+      isSelect: true, 
+      linkedProperty: &#x27;mety_uuid&#x27;,
+      options: {
+        data: () &#x3D;&gt; this._metricsTypesService.getMetricTypes(&#x27;null&#x27;, null!, null!).pipe(
+            pluck(&#x27;data&#x27;)
+          ),
+          value: &#x27;mety_uuid&#x27;,
+          label: &#x27;mety_name&#x27;
+      }
+    },
+    { key: &#x27;dmitm_isdashboard&#x27;, caption: &#x27;Dashboard&#x27;, visible: true, width: &#x27;30%&#x27;, type: &#x27;boolean&#x27; },
+    { key: &#x27;dmitm_description&#x27;, caption: &#x27;Descripcion&#x27;, visible: true, width: &#x27;30%&#x27; },
+    { key: &#x27;dmitm_defaultvalue&#x27;, caption: &#x27;Valor por defecto&#x27;, visible: true, width: &#x27;30%&#x27; },
+    { key: &#x27;dmitm_order&#x27;, caption: &#x27;Orden&#x27;, visible: true, width: &#x27;30%&#x27; },
+    { key: &#x27;dmitm_active&#x27;, caption: &#x27;Activo&#x27;, visible: true, width: &#x27;30%&#x27;, type: &#x27;boolean&#x27;},
+    { key: &#x27;dmitm_createdat&#x27;, caption: &#x27;Fecha Alta&#x27;, visible: true, width: &#x27;30%&#x27;, type: &#x27;date&#x27;, defaultValue: (formatDate: (date: Date) &#x3D;&gt; string) &#x3D;&gt; formatDate(new Date()) /* Usa la función externa*/ },
+    { key: &#x27;dmitm_updatedat&#x27;, caption: &#x27;Fecha Modificacion&#x27;, visible: true, width: &#x27;30%&#x27;, type: &#x27;date&#x27;, defaultValue: (formatDate: (date: Date) &#x3D;&gt; string) &#x3D;&gt; formatDate(new Date()) /* Usa la función externa*/ }
+  ];
+    
+  constructor(
+    private _route: ActivatedRoute,
+    private _router: Router,
+    private _sessionService: SessionService,
+    private _messageService: MessageService,
+    private _modelsItemsService: ModelItemsService,
+    private _detailModelItemsService: DetailModelItemsService,
+    private _dataTypesService: DataTypesService,
+    private _metricsTypesService: MetricsTypesService
+  ) {
+    this.isLoading &#x3D; false;
+    this.modelItemInit();
+  }
+
+  ngOnInit(): void {
+    this.modelItem.cmp_uuid &#x3D; this._sessionService.getCompany().cmp_uuid;
+    this.companyItems &#x3D; this._sessionService.getCompanyItems();
+
+    this._route.params.subscribe( (params) &#x3D;&gt; {
+      if(params[&#x27;itm_uuid&#x27;] &amp;&amp; params[&#x27;cmpitm_uuid&#x27;] &amp;&amp; params[&#x27;mitm_uuid&#x27;] &amp;&amp; params[&#x27;mitm_uuid&#x27;] !&#x3D; &#x27;new&#x27;) {
+        this.headerConfig &#x3D; {
+          title: &quot;ACTUALIZAR MODELO ITEM&quot;,
+          description: &quot;Ficha para actualizar un Modelo de Rubro.&quot;,
+          icon: &quot;fas fa-sync-alt fa-fw&quot;
+        }
+        this.modelItem.itm_uuid &#x3D; params[&#x27;itm_uuid&#x27;];
+        this.modelItem.cmpitm_uuid &#x3D; params[&#x27;cmpitm_uuid&#x27;];
+        this.modelItem.mitm_uuid &#x3D; params[&#x27;mitm_uuid&#x27;];
+        this.getModelItemById(this.modelItem.cmp_uuid!, this.modelItem.itm_uuid!, this.modelItem.cmpitm_uuid!, params[&#x27;mitm_uuid&#x27;]);
+      } else {
+        this.headerConfig &#x3D; {
+          title: &quot;NUEVO MODELO ITEM&quot;,
+          description: &quot;Ficha para agregar un Modelo de Rubro.&quot;,
+          icon: &quot;fas fa-plus fa-fw&quot;
+        }
+      }
+    });
+  }
+
+  public modelItemInit(): void {
+    this.modelItem &#x3D; {
+      cmp_uuid: null,
+      itm_uuid: null,
+      cmpitm_uuid: null,
+      mitm_uuid: &#x27;new&#x27;,
+      mitm_name: null,
+      mitm_description: null,
+      mitm_active: null,
+      mitm_createdat: null,
+      mitm_updatedat: null,
+      detailModelItems: []
+    }
+  }
+
+  private getModelItemById(cmp_uuid: string, itm_uuid: string, cmpitm_uuid: string, mitm_uuid: string): void {
+    this._modelsItemsService.getModelItemById(cmp_uuid, itm_uuid, cmpitm_uuid, mitm_uuid).subscribe(
+      (response: any) &#x3D;&gt; {
+        if(response.success) {
+          console.info(response.data);
+          this.modelItem &#x3D; response.data;
+        } else {
+          //this.status &#x3D; &#x27;error&#x27;
+        }
+      },
+      (error: any) &#x3D;&gt; {
+        let errorMessage &#x3D; &lt;any&gt;error;
+        console.log(errorMessage);
+
+        if(errorMessage !&#x3D; null) {
+          //this.status &#x3D; &#x27;error&#x27;
+        }
+      }
+    )
+  }
+
+  public onCompanyItemChange(selectedValue: string | null): void {
+    const selectedItemCompany &#x3D; this.companyItems.find(
+      (companyItem: any) &#x3D;&gt; companyItem.itm.itm_uuid &#x3D;&#x3D;&#x3D; selectedValue
+    );
+    if (selectedItemCompany) {
+      this.modelItem.itm_uuid &#x3D; selectedItemCompany.itm_uuid;
+      this.modelItem.cmpitm_uuid &#x3D; selectedItemCompany.cmpitm_uuid;
+    }
+  }
+
+  private validate(): boolean {
+    if(!this.modelItem.mitm_name) {
+      this._messageService.error(
+        &quot;Error&quot;, 
+        &quot;El nombre de modelo de item no puede estar vacio.&quot;
+      );
+      return false;
+    }
+
+    if(this.modelItem.mitm_name.length &gt; 50) {
+      this._messageService.error(
+        &quot;Error&quot;, 
+        &quot;El nombre no puede superar los 50 caracteres.&quot;
+      );
+      return false;
+    }
+
+    return true;
+  }
+
+  private async updateModelItem(formModelItem: NgForm): Promise&lt;void&gt; {
+    this.isLoading &#x3D; true;
+    if (this.modelItem.detailModelItems?.length) {
+      this.modelItem.detailModelItems.forEach((e) &#x3D;&gt; {
+        e.cmp_uuid &#x3D; this.modelItem.cmp_uuid;
+        e.itm_uuid &#x3D; this.modelItem.itm_uuid,
+        e.cmpitm_uuid &#x3D; this.modelItem.cmpitm_uuid,
+        e.mitm_uuid &#x3D; this.modelItem.mitm_uuid
+      });
+    };
+    this._modelsItemsService.updateModelItem(this.modelItem).subscribe(
+      response &#x3D;&gt; {
+        if(response.success) {
+          this.isLoading &#x3D; false;
+          const modelItem &#x3D; response.data;
+          this.onSaveDetailModelItems(modelItem.cmp_uuid, modelItem.itm_uuid, modelItem.cmpitm_uuid, modelItem.mitm_uuid);
+        } else {
+          this.isLoading &#x3D; false;
+          //this.status &#x3D; &#x27;error&#x27;
+        }
+      },
+      error &#x3D;&gt; {
+        this.isLoading &#x3D; false;
+        let errorMessage &#x3D; &lt;any&gt;error;
+        console.log(errorMessage);
+        if(errorMessage !&#x3D; null) {
+          //this.status &#x3D; &#x27;error&#x27;
+        }
+      }
+    )
+  }
+
+  private async insertModelIem(formModelItem: NgForm): Promise&lt;void&gt; {
+    this.isLoading &#x3D; true;
+    if (this.modelItem.detailModelItems?.length) {
+      this.modelItem.detailModelItems.forEach((e) &#x3D;&gt; {
+        e.cmp_uuid &#x3D; this.modelItem.cmp_uuid;
+        e.itm_uuid &#x3D; this.modelItem.itm_uuid,
+        e.cmpitm_uuid &#x3D; this.modelItem.cmpitm_uuid,
+        e.mitm_uuid &#x3D; this.modelItem.mitm_uuid
+      });
+    };
+
+    this._modelsItemsService.saveModelItem(this.modelItem).subscribe(
+      response &#x3D;&gt; {
+        this.isLoading &#x3D; false;
+        const modelItem &#x3D; response.data;
+        this.isLoading &#x3D; false;
+        this._messageService.success(
+          &quot;Informacion&quot;, 
+          &quot;El Modelo de rubro fue agregado correctamente.&quot;,
+          () &#x3D;&gt; {
+            this._router.navigate([&#x27;/admin/user/models-items&#x27;]);
+          }
+        );
+      },
+      error &#x3D;&gt;{
+          this.isLoading &#x3D; false;
+          let errorMessage &#x3D; &lt;any&gt;error;
+          console.log(errorMessage);
+          if(errorMessage !&#x3D; null) {
+            this._messageService.error(
+              &quot;Error&quot;, 
+              errorMessage.error.error
+            );
+          }
+      }
+    )
+  }
+
+  public onSaveModelItem(formModelItem: NgForm): void {
+    if(this.validate()) {
+      if(this.modelItem.mitm_uuid &amp;&amp; this.modelItem.mitm_uuid !&#x3D; &#x27;new&#x27;) {
+        this.updateModelItem(formModelItem);
+      } else {
+        this.insertModelIem(formModelItem);
+      }
+    }
+  }
+
+  public onSaveDetailModelItems(cmp_uuid: string, itm_uuid: string, cmpitm_uuid: string, mitm_uuid: string): void {
+  // Verificar si hay elementos en detailModelItems
+  if (this.modelItem.detailModelItems?.length) {
+    this.modelItem.detailModelItems.forEach((e) &#x3D;&gt; {
+      e.cmp_uuid &#x3D; cmp_uuid;
+      e.itm_uuid &#x3D; itm_uuid,
+      e.cmpitm_uuid &#x3D; cmpitm_uuid,
+      e.mitm_uuid &#x3D; mitm_uuid
+    });
+    // Convertir el array en un observable
+    from(this.modelItem.detailModelItems)
+      .pipe(
+        // Procesar cada elemento del array
+        mergeMap((detailModelItem: DetailModelItemInterface) &#x3D;&gt; {
+          // Si es un nuevo registro, asignar la fecha de creación
+          if (detailModelItem.dmitm_createdat &#x3D;&#x3D;&#x3D; null) {
+            detailModelItem.dmitm_createdat &#x3D; new Date();
+          }
+
+          // Determinar si es una inserción o una actualización
+          if (!detailModelItem.dmitm_uuid) {
+            // Inserción
+            return this._detailModelItemsService.insertDetailModelItem(detailModelItem).pipe(
+              catchError((error) &#x3D;&gt; {
+                console.error(&#x27;Error al insertar:&#x27;, error);
+                return of(null); // Devolver un Observable vacío en caso de error
+              })
+            );
+          } else {
+            // Actualización 
+            return this._detailModelItemsService.updateDetailModelItem(detailModelItem).pipe(
+              catchError((error) &#x3D;&gt; {
+                console.error(&#x27;Error al actualizar:&#x27;, error);
+                return of(null); // Devolver un Observable vacío en caso de error
+              })
+            );
+            return of(null); // Devolver un Observable vacío si no hay actualización
+          }
+        }),
+        // Agrupar todas las respuestas en un solo array
+        toArray()
+      )
+      .subscribe({
+        next: (responses) &#x3D;&gt; {
+          console.log(&#x27;Respuestas de las llamadas:&#x27;, responses);
+        },
+        error: (error) &#x3D;&gt; {
+          this.isLoading &#x3D; false;
+          console.error(&#x27;Error al procesar las llamadas:&#x27;, error);
+        },
+        complete: () &#x3D;&gt; {
+          this.isLoading &#x3D; false;
+          console.log(&#x27;Proceso completado.&#x27;);
+          this._messageService.success(
+            &quot;Informacion&quot;, 
+            &quot;El Modelo de rubro fue agregado/modificado correctamente.&quot;,
+            () &#x3D;&gt; {
+              this._router.navigate([&#x27;/admin/user/models-items&#x27;]);
+            }
+          );
+        }
+      });
+  } else {
+    console.warn(&#x27;No hay elementos en detailModelItems para procesar.&#x27;);
+    this.isLoading &#x3D; false;
+  }
+}
+
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;!-- Page header --&gt;
+&lt;app-header [config]&#x3D;&quot;headerConfig&quot;&gt;&lt;/app-header&gt;
+
+&lt;app-page-nav-tabs [data]&#x3D;&quot;dataTabs&quot;&gt;&lt;/app-page-nav-tabs&gt;
+
+&lt;!-- Content --&gt;
+&lt;div class&#x3D;&quot;container-fluid&quot;&gt;
+    &lt;form 
+        name&#x3D;&quot;formModelItem&quot;
+        #formModelItem&#x3D;&quot;ngForm&quot; 
+        class&#x3D;&quot;form-neon&quot; 
+        autocomplete&#x3D;&quot;off&quot;&gt;
+        &lt;fieldset&gt;
+            &lt;legend&gt;&lt;i class&#x3D;&quot;far fa-address-card&quot;&gt;&lt;/i&gt; &amp;nbsp; Información modelo item&lt;/legend&gt;
+            &lt;div class&#x3D;&quot;container-fluid&quot;&gt;
+                &lt;div [hidden]&#x3D;&quot;true&quot; class&#x3D;&quot;row&quot;&gt;
+                    &lt;div class&#x3D;&quot;col-12 col-md-3&quot;&gt;
+                        &lt;div class&#x3D;&quot;form-group&quot;&gt;
+                            &lt;label 
+                                for&#x3D;&quot;cmp_uuid&quot; 
+                                class&#x3D;&quot;bmd-label-floating&quot;&gt;
+                                cmp_uuid
+                            &lt;/label&gt;
+                            &lt;input 
+                                type&#x3D;&quot;text&quot; 
+                                class&#x3D;&quot;form-control&quot; 
+                                name&#x3D;&quot;cmp_uuid&quot; 
+                                id&#x3D;&quot;cmp_uuid&quot; 
+                                name&#x3D;&quot;cmp_uuid&quot; 
+                                [(ngModel)]&#x3D;&quot;modelItem.cmp_uuid&quot;&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                    &lt;div class&#x3D;&quot;col-12 col-md-3&quot;&gt;
+                        &lt;div class&#x3D;&quot;form-group&quot;&gt;
+                            &lt;label 
+                                for&#x3D;&quot;cmpitm_uuid&quot; 
+                                class&#x3D;&quot;bmd-label-floating&quot;&gt;
+                                cmpitm_uuid
+                            &lt;/label&gt;
+                            &lt;input 
+                                type&#x3D;&quot;text&quot; 
+                                class&#x3D;&quot;form-control&quot; 
+                                id&#x3D;&quot;cmpitm_uuid&quot; 
+                                name&#x3D;&quot;cmpitm_uuid&quot;
+                                [(ngModel)]&#x3D;&quot;modelItem.cmpitm_uuid&quot;&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                    &lt;div class&#x3D;&quot;col-12 col-md-3&quot;&gt;
+                        &lt;div class&#x3D;&quot;form-group&quot;&gt;
+                            &lt;label 
+                                for&#x3D;&quot;mitm_uuid&quot; 
+                                class&#x3D;&quot;bmd-label-floating&quot;&gt;
+                                mitm_uuid
+                            &lt;/label&gt;
+                            &lt;input 
+                                type&#x3D;&quot;text&quot; 
+                                class&#x3D;&quot;form-control&quot; 
+                                id&#x3D;&quot;mitm_uuid&quot; 
+                                name&#x3D;&quot;mitm_uuid&quot;
+                                [(ngModel)]&#x3D;&quot;modelItem.mitm_uuid&quot;&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div class&#x3D;&quot;row&quot;&gt;
+                    &lt;div class&#x3D;&quot;col-12 col-md-6&quot;&gt;
+                        &lt;div class&#x3D;&quot;form-group&quot;&gt;
+                            &lt;label 
+                                for&#x3D;&quot;itm_uuid&quot; 
+                                class&#x3D;&quot;bmd-label-floating&quot;&gt;
+                                Item
+                            &lt;/label&gt;
+                            &lt;nz-select 
+                                name&#x3D;&quot;itm_uuid&quot;
+                                [(ngModel)]&#x3D;&quot;modelItem.itm_uuid&quot;
+                                [ngModelOptions]&#x3D;&quot;{standalone: true}&quot;
+                                (ngModelChange)&#x3D;&quot;onCompanyItemChange($event)&quot;
+                                nzPlaceHolder&#x3D;&quot;Seleccione una opción&quot;
+                                nzAllowClear
+                                nzShowSearch
+                                style&#x3D;&quot;width: 100%;&quot;&gt;
+                                @for(companyItem of companyItems; track companyItem.cmpitm_uuid) {
+                                    @if(companyItem){
+                                        &lt;nz-option [nzValue]&#x3D;&quot;companyItem.itm.itm_uuid&quot; [nzLabel]&#x3D;&quot;companyItem.itm.itm_name&quot;&gt;&lt;/nz-option&gt;
+                                    }
+                                }
+                            &lt;/nz-select&gt;
+                        &lt;/div&gt;                        
+                    &lt;/div&gt;
+                    &lt;div class&#x3D;&quot;col-12 col-md-6&quot;&gt;
+                        &lt;div class&#x3D;&quot;form-group&quot;&gt;
+                            &lt;label 
+                                for&#x3D;&quot;mitm_name&quot; 
+                                class&#x3D;&quot;bmd-label-floating&quot;&gt;
+                                Nombre
+                            &lt;/label&gt;
+                            &lt;input 
+                                type&#x3D;&quot;text&quot; 
+                                class&#x3D;&quot;form-control&quot; 
+                                id&#x3D;&quot;mitm_name&quot; 
+                                name&#x3D;&quot;mitm_name&quot;
+                                [(ngModel)]&#x3D;&quot;modelItem.mitm_name&quot;&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div class&#x3D;&quot;row&quot;&gt;
+                    &lt;div class&#x3D;&quot;col-12 col-md-6&quot;&gt;
+                        &lt;div class&#x3D;&quot;form-group&quot;&gt;
+                            &lt;label 
+                                for&#x3D;&quot;mitm_description&quot; 
+                                class&#x3D;&quot;bmd-label-floating&quot;&gt;
+                                Descripcion
+                            &lt;/label&gt;
+                            &lt;input 
+                                type&#x3D;&quot;text&quot; 
+                                class&#x3D;&quot;form-control&quot; 
+                                id&#x3D;&quot;mitm_description&quot; 
+                                name&#x3D;&quot;mitm_description&quot; 
+                                [(ngModel)]&#x3D;&quot;modelItem.mitm_description&quot;&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                    &lt;div class&#x3D;&quot;col-12 col-md-6&quot;&gt;
+                        &lt;div class&#x3D;&quot;form-group&quot;&gt;
+                            &lt;label 
+                                for&#x3D;&quot;mitm_active&quot; 
+                                class&#x3D;&quot;bmd-label-floating&quot;&gt;
+                                Activo
+                            &lt;/label&gt;
+                            &lt;input 
+                                type&#x3D;&quot;checkbox&quot; 
+                                class&#x3D;&quot;form-control&quot; 
+                                id&#x3D;&quot;mitm_active&quot; 
+                                name&#x3D;&quot;mitm_active&quot; 
+                                [(ngModel)]&#x3D;&quot;modelItem.mitm_active&quot;&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/fieldset&gt;
+        &lt;fieldset&gt;
+            &lt;legend&gt;&lt;i class&#x3D;&quot;far fa-address-card&quot;&gt;&lt;/i&gt; &amp;nbsp; Detalle modelo item&lt;/legend&gt;
+            @if(modelItem.detailModelItems) {
+                &lt;div class&#x3D;&quot;container-fluid&quot;&gt;
+                    &lt;app-dynamic-table 
+                        [data]&#x3D;&quot;modelItem.detailModelItems&quot; 
+                        [columns]&#x3D;&quot;tableColumns&quot;
+                        [canAddRow]&#x3D;&quot;true&quot;
+                        [canEditRow]&#x3D;&quot;true&quot;
+                        [canDeleteRow]&#x3D;&quot;true&quot;
+                        [scrollable]&#x3D;&quot;true&quot;
+                        [stickyHeader]&#x3D;&quot;true&quot;
+                        &gt;
+                        &lt;!-- (dataChange)&#x3D;&quot;onDataChange($event)&quot;
+                        (hasErrors)&#x3D;&quot;onHasErrors($event)&quot; --&gt;
+                    &lt;/app-dynamic-table&gt;
+                &lt;/div&gt;
+            }
+        &lt;/fieldset&gt;
+        &lt;br&gt;&lt;br&gt;&lt;br&gt;
+        &lt;p class&#x3D;&quot;text-center&quot; style&#x3D;&quot;margin-top: 40px;&quot;&gt;
+            @if(modelItem.mitm_uuid &#x3D;&#x3D;&#x3D; &quot;new&quot;) {
+                &lt;button 
+                    type&#x3D;&quot;reset&quot; 
+                    class&#x3D;&quot;btn btn-raised btn-secondary btn-sm&quot;
+                    (click)&#x3D;&quot;modelItemInit()&quot;
+                    &gt;
+                    &lt;i class&#x3D;&quot;fas fa-paint-roller&quot;&gt;&lt;/i&gt; &amp;nbsp; LIMPIAR
+                &lt;/button&gt;
+                &amp;nbsp; &amp;nbsp;
+                &lt;button 
+                    type&#x3D;&quot;submit&quot; 
+                    class&#x3D;&quot;btn btn-raised btn-info btn-sm&quot;
+                    (click)&#x3D;&quot;onSaveModelItem(formModelItem)&quot;
+                    [disabled]&#x3D;&quot;isLoading&quot;
+                    &gt;
+                    @if(isLoading) {
+                        &lt;span class&#x3D;&quot;spinner spinner-sm me-2&quot;&gt;&lt;/span&gt;
+                        &lt;span&gt;Procesando...&lt;/span&gt;
+                    } @else {
+                        &lt;i class&#x3D;&quot;far fa-save&quot;&gt;&lt;/i&gt; &amp;nbsp; GUARDAR
+                    }
+                &lt;/button&gt;
+            } @else {
+                &lt;button 
+                    type&#x3D;&quot;submit&quot; 
+                    class&#x3D;&quot;btn btn-raised btn-success btn-sm&quot;
+                    (click)&#x3D;&quot;onSaveModelItem(formModelItem)&quot;
+                    [disabled]&#x3D;&quot;isLoading&quot;
+                    &gt;
+                    @if(isLoading) {
+                        &lt;span class&#x3D;&quot;spinner spinner-sm me-2&quot;&gt;&lt;/span&gt;
+                        &lt;span&gt;Procesando...&lt;/span&gt;
+                    } @else {
+                        &lt;i class&#x3D;&quot;fas fa-sync-alt&quot;&gt;&lt;/i&gt; &amp;nbsp; ACTUALIZAR
+                    }
+                &lt;/button&gt;
+            }
+        &lt;/p&gt;
+    &lt;/form&gt;
+&lt;/div&gt;</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./model-item.component.scss</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss"></code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Leyenda</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Elemento Html</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Componente</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Elemento Html con directiva</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><!-- Page header --><app-header [config]="headerConfig"></app-header><app-page-nav-tabs [data]="dataTabs"></app-page-nav-tabs><!-- Content --><div class="container-fluid">    <form         name="formModelItem"        #formModelItem="ngForm"         class="form-neon"         autocomplete="off">        <fieldset>            <legend><i class="far fa-address-card"></i> &nbsp; Información modelo item</legend>            <div class="container-fluid">                <div [hidden]="true" class="row">                    <div class="col-12 col-md-3">                        <div class="form-group">                            <label                                 for="cmp_uuid"                                 class="bmd-label-floating">                                cmp_uuid                            </label>                            <input                                 type="text"                                 class="form-control"                                 name="cmp_uuid"                                 id="cmp_uuid"                                 name="cmp_uuid"                                 [(ngModel)]="modelItem.cmp_uuid">                        </div>                    </div>                    <div class="col-12 col-md-3">                        <div class="form-group">                            <label                                 for="cmpitm_uuid"                                 class="bmd-label-floating">                                cmpitm_uuid                            </label>                            <input                                 type="text"                                 class="form-control"                                 id="cmpitm_uuid"                                 name="cmpitm_uuid"                                [(ngModel)]="modelItem.cmpitm_uuid">                        </div>                    </div>                    <div class="col-12 col-md-3">                        <div class="form-group">                            <label                                 for="mitm_uuid"                                 class="bmd-label-floating">                                mitm_uuid                            </label>                            <input                                 type="text"                                 class="form-control"                                 id="mitm_uuid"                                 name="mitm_uuid"                                [(ngModel)]="modelItem.mitm_uuid">                        </div>                    </div>                </div>                <div class="row">                    <div class="col-12 col-md-6">                        <div class="form-group">                            <label                                 for="itm_uuid"                                 class="bmd-label-floating">                                Item                            </label>                            <nz-select                                 name="itm_uuid"                                [(ngModel)]="modelItem.itm_uuid"                                [ngModelOptions]="{standalone: true}"                                (ngModelChange)="onCompanyItemChange($event)"                                nzPlaceHolder="Seleccione una opción"                                nzAllowClear                                nzShowSearch                                style="width: 100%;">                                @for(companyItem of companyItems; track companyItem.cmpitm_uuid) {                                    @if(companyItem){                                        <nz-option [nzValue]="companyItem.itm.itm_uuid" [nzLabel]="companyItem.itm.itm_name"></nz-option>                                    }                                }                            </nz-select>                        </div>                                            </div>                    <div class="col-12 col-md-6">                        <div class="form-group">                            <label                                 for="mitm_name"                                 class="bmd-label-floating">                                Nombre                            </label>                            <input                                 type="text"                                 class="form-control"                                 id="mitm_name"                                 name="mitm_name"                                [(ngModel)]="modelItem.mitm_name">                        </div>                    </div>                </div>                <div class="row">                    <div class="col-12 col-md-6">                        <div class="form-group">                            <label                                 for="mitm_description"                                 class="bmd-label-floating">                                Descripcion                            </label>                            <input                                 type="text"                                 class="form-control"                                 id="mitm_description"                                 name="mitm_description"                                 [(ngModel)]="modelItem.mitm_description">                        </div>                    </div>                    <div class="col-12 col-md-6">                        <div class="form-group">                            <label                                 for="mitm_active"                                 class="bmd-label-floating">                                Activo                            </label>                            <input                                 type="checkbox"                                 class="form-control"                                 id="mitm_active"                                 name="mitm_active"                                 [(ngModel)]="modelItem.mitm_active">                        </div>                    </div>                </div>            </div>        </fieldset>        <fieldset>            <legend><i class="far fa-address-card"></i> &nbsp; Detalle modelo item</legend>            @if(modelItem.detailModelItems) {                <div class="container-fluid">                    <app-dynamic-table                         [data]="modelItem.detailModelItems"                         [columns]="tableColumns"                        [canAddRow]="true"                        [canEditRow]="true"                        [canDeleteRow]="true"                        [scrollable]="true"                        [stickyHeader]="true"                        >                        <!-- (dataChange)="onDataChange($event)"                        (hasErrors)="onHasErrors($event)" -->                    </app-dynamic-table>                </div>            }        </fieldset>        <br><br><br>        <p class="text-center" style="margin-top: 40px;">            @if(modelItem.mitm_uuid === "new") {                <button                     type="reset"                     class="btn btn-raised btn-secondary btn-sm"                    (click)="modelItemInit()"                    >                    <i class="fas fa-paint-roller"></i> &nbsp; LIMPIAR                </button>                &nbsp; &nbsp;                <button                     type="submit"                     class="btn btn-raised btn-info btn-sm"                    (click)="onSaveModelItem(formModelItem)"                    [disabled]="isLoading"                    >                    @if(isLoading) {                        <span class="spinner spinner-sm me-2"></span>                        <span>Procesando...</span>                    } @else {                        <i class="far fa-save"></i> &nbsp; GUARDAR                    }                </button>            } @else {                <button                     type="submit"                     class="btn btn-raised btn-success btn-sm"                    (click)="onSaveModelItem(formModelItem)"                    [disabled]="isLoading"                    >                    @if(isLoading) {                        <span class="spinner spinner-sm me-2"></span>                        <span>Procesando...</span>                    } @else {                        <i class="fas fa-sync-alt"></i> &nbsp; ACTUALIZAR                    }                </button>            }        </p>    </form></div></div>'
+    var COMPONENTS = [{'name': 'AddressComponent', 'selector': 'app-address'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'ApplicationLayoutComponent', 'selector': 'app-application-layout'},{'name': 'AuthLayoutComponent', 'selector': 'app-auth-layout'},{'name': 'CameraComponent', 'selector': 'app-camera'},{'name': 'CompanyProfileComponent', 'selector': 'app-company-profile'},{'name': 'CompanySettingsComponent', 'selector': 'app-company-settings'},{'name': 'CustomerComponent', 'selector': 'app-customer'},{'name': 'CustomerLayoutComponent', 'selector': 'app-customer-layout'},{'name': 'CustomersComponent', 'selector': 'app-customers'},{'name': 'CustomersOrderComponent', 'selector': 'app-customers-order'},{'name': 'CustomerWorksComponent', 'selector': 'app-customer-works'},{'name': 'CustomerWorksComponent', 'selector': 'app-customer-works'},{'name': 'DashboardComponent', 'selector': 'app-dashboard'},{'name': 'DynamicTableComponent', 'selector': 'app-dynamic-table'},{'name': 'HeaderComponent', 'selector': 'app-header'},{'name': 'ImageComponent', 'selector': 'app-image'},{'name': 'ItemComponent', 'selector': 'app-item'},{'name': 'ItemsComponent', 'selector': 'app-items'},{'name': 'LoginComponent', 'selector': 'app-login'},{'name': 'MapPickerComponent', 'selector': 'app-map-picker'},{'name': 'MapWorksComponent', 'selector': 'app-map-works'},{'name': 'MassiveWorksComponent', 'selector': 'app-massive-works'},{'name': 'MenuItemComponent', 'selector': 'app-menu-item'},{'name': 'MenuItemsComponent', 'selector': 'app-menu-items'},{'name': 'MetricsTypesComponent', 'selector': 'app-metrics-types'},{'name': 'MetricTypeComponent', 'selector': 'app-metric-type'},{'name': 'ModelItemComponent', 'selector': 'app-model-item'},{'name': 'ModelsItemsComponent', 'selector': 'app-models-items'},{'name': 'MultiStepComponent', 'selector': 'app-multi-step'},{'name': 'NavBarComponent', 'selector': 'app-nav-bar'},{'name': 'NoCompanyComponent', 'selector': 'app-no-company'},{'name': 'PageNavTabsComponent', 'selector': 'app-page-nav-tabs'},{'name': 'PaginationComponent', 'selector': 'app-pagination'},{'name': 'PendingWorksComponent', 'selector': 'app-pending-works'},{'name': 'PermissionComponent', 'selector': 'app-permission'},{'name': 'PermissionsComponent', 'selector': 'app-permissions'},{'name': 'ResourceModuleComponent', 'selector': 'app-resource-module'},{'name': 'ResourcesModulesComponent', 'selector': 'app-resources-modules'},{'name': 'RolPermissionComponent', 'selector': 'app-rol-permission'},{'name': 'RolPermissionsComponent', 'selector': 'app-rol-permissions'},{'name': 'RouteComponent', 'selector': 'app-route'},{'name': 'RoutesComponent', 'selector': 'app-routes'},{'name': 'SideBarComponent', 'selector': 'app-side-bar'},{'name': 'SsoCallbackComponent', 'selector': 'app-sso-callback'},{'name': 'UpdateNotificationComponent', 'selector': 'app-update-notification'},{'name': 'UserComponent', 'selector': 'app-user'},{'name': 'UserComponent', 'selector': 'app-user'},{'name': 'UserLayoutComponent', 'selector': 'app-user-layout'},{'name': 'UserRolesCompanySettingsComponent', 'selector': 'app-user-roles-company-settings'},{'name': 'UsersComponent', 'selector': 'app-users'},{'name': 'UserWorksComponent', 'selector': 'app-user-works'},{'name': 'WorkComponent', 'selector': 'app-work'},{'name': 'WorkScheduleComponent', 'selector': 'app-work-schedule'},{'name': 'WorksComponent', 'selector': 'app-works'},{'name': 'WorkSheetComponent', 'selector': 'app-work-sheet'},{'name': 'WorkSheetViewComponent', 'selector': 'app-work-sheet-view'},{'name': 'WorksOrderComponent', 'selector': 'app-works-order'}];
+    var DIRECTIVES = [{'name': 'HasPermissionDirective', 'selector': '[appHasPermission]'}];
+    var ACTUAL_COMPONENT = {'name': 'ModelItemComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> comparación de resultados "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No hay resultados que coincidan "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          
+<div class="compodoc-lang-container">
+  <select id="compodoc-lang-select" aria-label="Seleccionar idioma / Select language / Selecionar idioma">
+    <option value="es" selected>🇪🇸 Español</option><option value="en" >🇺🇸 English</option><option value="pt" >🇧🇷 Português</option>
+  </select>
+</div>
+
+<label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'ModelItemComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    
+<!-- ATSworks Compodoc Language Switcher Script -->
+<script id="compodoc-lang-select-script">
+(function() {
+  var currentLang = "es";
+  var additionalMap = {"01.-autenticación-y-control-de-acceso.html":{"es":"01.-autenticación-y-control-de-acceso.html","en":"01.-authentication-and-access-control.html","pt":"01.-autenticação-e-controle-de-acesso.html"},"01.-authentication-and-access-control.html":{"es":"01.-autenticación-y-control-de-acceso.html","en":"01.-authentication-and-access-control.html","pt":"01.-autenticação-e-controle-de-acesso.html"},"01.-autenticação-e-controle-de-acesso.html":{"es":"01.-autenticación-y-control-de-acceso.html","en":"01.-authentication-and-access-control.html","pt":"01.-autenticação-e-controle-de-acesso.html"},"02.-dashboard-y-métricas-en-tiempo-real.html":{"es":"02.-dashboard-y-métricas-en-tiempo-real.html","en":"02.-dashboard-and-real-time-metrics.html","pt":"02.-dashboard-e-métricas-em-tempo-real.html"},"02.-dashboard-and-real-time-metrics.html":{"es":"02.-dashboard-y-métricas-en-tiempo-real.html","en":"02.-dashboard-and-real-time-metrics.html","pt":"02.-dashboard-e-métricas-em-tempo-real.html"},"02.-dashboard-e-métricas-em-tempo-real.html":{"es":"02.-dashboard-y-métricas-en-tiempo-real.html","en":"02.-dashboard-and-real-time-metrics.html","pt":"02.-dashboard-e-métricas-em-tempo-real.html"},"03.-gestión-integral-de-órdenes-de-trabajo.html":{"es":"03.-gestión-integral-de-órdenes-de-trabajo.html","en":"03.-comprehensive-work-orders-management.html","pt":"03.-gestão-integral-de-ordens-de-serviço.html"},"03.-comprehensive-work-orders-management.html":{"es":"03.-gestión-integral-de-órdenes-de-trabajo.html","en":"03.-comprehensive-work-orders-management.html","pt":"03.-gestão-integral-de-ordens-de-serviço.html"},"03.-gestão-integral-de-ordens-de-serviço.html":{"es":"03.-gestión-integral-de-órdenes-de-trabajo.html","en":"03.-comprehensive-work-orders-management.html","pt":"03.-gestão-integral-de-ordens-de-serviço.html"},"04.-hoja-de-trabajo-y-operaciones-de-campo.html":{"es":"04.-hoja-de-trabajo-y-operaciones-de-campo.html","en":"04.-field-worksheet-and-mobile-operations.html","pt":"04.-folha-de-trabalho-e-operações-de-campo.html"},"04.-field-worksheet-and-mobile-operations.html":{"es":"04.-hoja-de-trabajo-y-operaciones-de-campo.html","en":"04.-field-worksheet-and-mobile-operations.html","pt":"04.-folha-de-trabalho-e-operações-de-campo.html"},"04.-folha-de-trabalho-e-operações-de-campo.html":{"es":"04.-hoja-de-trabajo-y-operaciones-de-campo.html","en":"04.-field-worksheet-and-mobile-operations.html","pt":"04.-folha-de-trabalho-e-operações-de-campo.html"},"05.-mapa-interactivo-y-ruteo-geográfico.html":{"es":"05.-mapa-interactivo-y-ruteo-geográfico.html","en":"05.-interactive-map-and-geographic-routing.html","pt":"05.-mapa-interativo-e-roteamento-geográfico.html"},"05.-interactive-map-and-geographic-routing.html":{"es":"05.-mapa-interactivo-y-ruteo-geográfico.html","en":"05.-interactive-map-and-geographic-routing.html","pt":"05.-mapa-interativo-e-roteamento-geográfico.html"},"05.-mapa-interativo-e-roteamento-geográfico.html":{"es":"05.-mapa-interactivo-y-ruteo-geográfico.html","en":"05.-interactive-map-and-geographic-routing.html","pt":"05.-mapa-interativo-e-roteamento-geográfico.html"},"06.-clientes,-direcciones-y-recorridos.html":{"es":"06.-clientes,-direcciones-y-recorridos.html","en":"06.-customers,-addresses-and-routes.html","pt":"06.-clientes,-endereços-e-rotas.html"},"06.-customers,-addresses-and-routes.html":{"es":"06.-clientes,-direcciones-y-recorridos.html","en":"06.-customers,-addresses-and-routes.html","pt":"06.-clientes,-endereços-e-rotas.html"},"06.-clientes,-endereços-e-rotas.html":{"es":"06.-clientes,-direcciones-y-recorridos.html","en":"06.-customers,-addresses-and-routes.html","pt":"06.-clientes,-endereços-e-rotas.html"},"07.-portal-de-autoservicio-para-clientes.html":{"es":"07.-portal-de-autoservicio-para-clientes.html","en":"07.-customer-self-service-portal.html","pt":"07.-portal-de-autoatendimento-do-cliente.html"},"07.-customer-self-service-portal.html":{"es":"07.-portal-de-autoservicio-para-clientes.html","en":"07.-customer-self-service-portal.html","pt":"07.-portal-de-autoatendimento-do-cliente.html"},"07.-portal-de-autoatendimento-do-cliente.html":{"es":"07.-portal-de-autoservicio-para-clientes.html","en":"07.-customer-self-service-portal.html","pt":"07.-portal-de-autoatendimento-do-cliente.html"},"08.-administración-del-sistema-y-seguridad.html":{"es":"08.-administración-del-sistema-y-seguridad.html","en":"08.-system-administration-and-security.html","pt":"08.-administração-do-sistema-e-segurança.html"},"08.-system-administration-and-security.html":{"es":"08.-administración-del-sistema-y-seguridad.html","en":"08.-system-administration-and-security.html","pt":"08.-administração-do-sistema-e-segurança.html"},"08.-administração-do-sistema-e-segurança.html":{"es":"08.-administración-del-sistema-y-seguridad.html","en":"08.-system-administration-and-security.html","pt":"08.-administração-do-sistema-e-segurança.html"}};
+
+  function initLangSwitcher() {
+    var select = document.getElementById('compodoc-lang-select');
+    if (!select) return;
+
+    select.value = currentLang;
+    select.addEventListener('change', function() {
+      var targetLang = this.value;
+      if (targetLang === currentLang) return;
+
+      try {
+        localStorage.setItem('compodoc_preferred_lang', targetLang);
+      } catch(e) {}
+
+      var depth = (typeof COMPODOC_CURRENT_PAGE_DEPTH !== 'undefined') ? COMPODOC_CURRENT_PAGE_DEPTH : 0;
+      var pathToRoot = '';
+      for (var i = 0; i < depth; i++) {
+        pathToRoot += '../';
+      }
+
+      var currentUrl = (typeof COMPODOC_CURRENT_PAGE_URL !== 'undefined') ? COMPODOC_CURRENT_PAGE_URL : 'index.html';
+      var targetUrl = currentUrl;
+
+      if (currentUrl.indexOf('additional-documentation/') === 0) {
+        var currentFilename = currentUrl.replace('additional-documentation/', '');
+        if (additionalMap && additionalMap[currentFilename] && additionalMap[currentFilename][targetLang]) {
+          targetUrl = 'additional-documentation/' + additionalMap[currentFilename][targetLang];
+        }
+      }
+
+      var newLocation = pathToRoot + '../' + targetLang + '/' + targetUrl;
+      window.location.href = newLocation;
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initLangSwitcher);
+  } else {
+    initLangSwitcher();
+  }
+})();
+</script>
+
+</body>
+</html>

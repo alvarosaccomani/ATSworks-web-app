@@ -21,6 +21,11 @@ import { CompaniesSettingsService } from '../../../core/services/companies-setti
 import { MessageService } from '../../../core/services/message.service';
 import { CompanySettingInterface } from '../../../core/interfaces/company-setting';
 
+/**
+ * @description Componente de administración de configuraciones y parámetros globales de empresa.
+ * Permite a los superadministradores personalizar la identidad visual, parámetros operativos,
+ * límites de planes y preferencias funcionales del tenant activo.
+ */
 @Component({
   selector: 'app-company-settings',
   imports: [

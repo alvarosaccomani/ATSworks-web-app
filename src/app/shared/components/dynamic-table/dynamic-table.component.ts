@@ -5,7 +5,12 @@ import { FormsModule } from '@angular/forms';
 import { Observable } from 'rxjs';
 import { NzSelectModule } from 'ng-zorro-antd/select';
 
-interface TableColumn {
+/**
+ * @description Definición de estructura y comportamiento de columna para la tabla dinámica.
+ * Permite tipado de campos, reglas de validación (`required`, regex, etc.), triggers de visibilidad
+ * condicional y renderizado como input directo o select con opciones remotas o locales.
+ */
+export interface TableColumn {
   key: string; // Nombre de la propiedad en los datos
   caption: string; // Texto visible en la cabecera
   visible: boolean; // Indica si la columna es visible
@@ -34,6 +39,11 @@ interface TableColumn {
   linkedProperty?: string; // Propiedad adicional que debe actualizarse (opcional)
 }
 
+/**
+ * @description Componente reutilizable de tabla dinámica con edición inline y validaciones reactivas.
+ * Utilizado ampliamente en las órdenes de trabajo para desplegar y editar los detalles técnicos
+ * de los ítems y rubros con validación de obligatoriedad y cálculo automático de totales.
+ */
 @Component({
   selector: 'app-dynamic-table',
   standalone: true,

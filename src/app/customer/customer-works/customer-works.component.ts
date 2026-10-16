@@ -19,6 +19,11 @@ import { CustomersService } from '../../core/services/customers.service';
 import { AddressesService } from '../../core/services/addresses.service';
 import { WorksService } from '../../core/services/works.service';
 
+/**
+ * @description Componente del portal de autoservicio para clientes.
+ * Permite a los clientes autenticados consultar el listado y estado de sus órdenes de trabajo,
+ * filtrar por sucursal/dirección registrada, ordenar cronológicamente y acceder a las hojas de servicio finalizadas.
+ */
 @Component({
   selector: 'app-customer-works',
   standalone: true,

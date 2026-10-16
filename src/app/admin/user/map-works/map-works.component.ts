@@ -30,6 +30,12 @@ export interface MapStyleOption {
   imageUrl: string;
 }
 
+/**
+ * @description Componente de mapa cartográfico interactivo basado en MapLibre GL.
+ * Permite visualizar geográficamente órdenes de trabajo y clientes agrupados por recorridos logísticos,
+ * trazar polilíneas de ruta con distancias de tramos, conmutar entre diferentes estilos cartográficos
+ * (Voyager, Positron, Dark Matter) y geocodificar nuevas direcciones en tiempo real con `GeocoderService`.
+ */
 @Component({
   selector: 'app-map-works',
   standalone: true,

@@ -5,7 +5,13 @@ import { ModelItemInterface } from "../model-item";
 import { WorkDetailInterface } from "../work-detail";
 import { WorkAttachmentInterface } from "../work-attachment";
 
+/**
+ * @description Representa la entidad principal de una Orden de Trabajo (OT) en la plataforma ATSworks.
+ * Modela los datos de asignación geográfica, cliente fijo o eventual, cuadrilla de operarios asignados,
+ * estado del servicio, timestamps de inicio/fin y colecciones hijas de detalles y adjuntos multimedia.
+ */
 export interface WorkInterface {
+    /** Identificador único UUID de la empresa u organización a la que pertenece el trabajo. */
     cmp_uuid: string | null,
     wrk_uuid: string | null,
     adr_uuid: string | null,
