@@ -32,6 +32,7 @@
     "@angular/build": "^20.3.22",
     "@angular/cli": "^20.3.22",
     "@angular/compiler-cli": "^20.3.18",
+    "@compodoc/compodoc": "^2.0.0",
     "@types/jasmine": "~5.1.0",
     "@types/maplibre-gl": "^1.13.2",
     "@types/pouchdb": "^6.4.2",
