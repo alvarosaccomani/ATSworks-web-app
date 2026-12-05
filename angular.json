@@ -45,7 +45,7 @@
               "src/assets/css/bootstrap-material-design.min.css",
               "src/assets/css/all.css",
               "src/assets/css/jquery.mCustomScrollbar.css",
-              "https://unpkg.com/maplibre-gl@latest/dist/maplibre-gl.css",
+              "node_modules/maplibre-gl/dist/maplibre-gl.css",
               "src/styles.scss"
             ],
             "scripts": [
@@ -71,7 +71,7 @@
                   "maximumError": "4mb"
                 }
               ],
-              "outputHashing": "media",
+              "outputHashing": "all",
               "fileReplacements": [
                 {
                   "replace": "src/environments/environment.ts",
