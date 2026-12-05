@@ -1,51 +1,133 @@
-import { HttpInterceptorFn } from '@angular/common/http';
+import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
+import { Router } from '@angular/router';
+import { catchError, throwError } from 'rxjs';
+import { environment } from '../../../environments/environment';
 import { SessionService } from '../services/session.service';
+import { SharedDataService } from '../services/shared-data.service';
+
+const PUBLIC_AUTH_PATHS = [
+  '/login',
+  '/register',
+  '/confirm-account',
+  '/forgot-password',
+  '/reset-password',
+  '/auth/sso/verify',
+  '/auth/sso/config',
+  '/auth/sso/log-auth'
+];
+
+function getBaseOrigin(): string {
+  return typeof window !== 'undefined' && window.location?.origin
+    ? window.location.origin
+    : 'http://localhost';
+}
+
+function normalizePathname(pathname: string): string {
+  const collapsed = pathname.replace(/\/{2,}/g, '/');
+  if (collapsed.length > 1 && collapsed.endsWith('/')) {
+    return collapsed.slice(0, -1);
+  }
+  return collapsed;
+}
+
+function getApiRelativePath(requestUrl: string): string | null {
+  try {
+    const baseOrigin = getBaseOrigin();
+    const apiUrl = new URL(environment.apiUrl, baseOrigin);
+    const reqUrl = new URL(requestUrl, baseOrigin);
+
+    if (reqUrl.origin !== apiUrl.origin) {
+      return null;
+    }
+
+    const apiPath = normalizePathname(apiUrl.pathname);
+    const reqPath = normalizePathname(reqUrl.pathname);
+
+    if (apiPath === '/') {
+      return reqPath;
+    }
+
+    if (reqPath === apiPath) {
+      return '/';
+    }
+
+    if (reqPath.startsWith(`${apiPath}/`)) {
+      return reqPath.slice(apiPath.length) || '/';
+    }
+
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+function isPublicAuthEndpoint(apiRelativePath: string): boolean {
+  const normalized = normalizePathname(apiRelativePath).toLowerCase();
+  return PUBLIC_AUTH_PATHS.some(
+    (publicPath) => normalized === publicPath || normalized.startsWith(`${publicPath}/`)
+  );
+}
 
 /**
- * @description Interceptor HTTP funcional que intercepta todas las peticiones salientes generadas por `HttpClient`.
- * Recupera el token JWT Bearer de la sesión activa (a través de `SessionService` o secundariamente desde `localStorage`),
- * clonando la solicitud para incorporar la cabecera `Authorization: Bearer <token>` cuando el token existe.
- * 
- * @param req Solicitud HTTP saliente (`HttpRequest<unknown>`) a ser interceptada e inspeccionada.
- * @param next Manejador de la cadena de interceptores (`HttpHandlerFn`) que procesa la solicitud transformada.
- * @returns {Observable<HttpEvent<unknown>>} Flujo observable con los eventos de la respuesta HTTP.
+ * @description Functional HTTP interceptor for outgoing `HttpClient` requests.
+ * Attaches the `Authorization: Bearer <token>` header exclusively to protected requests targeting
+ * `environment.apiUrl` (excluding public auth endpoints) and handles centralized 401 session expiration.
+ *
+ * @param req Outgoing HTTP request (`HttpRequest<unknown>`).
+ * @param next Next handler in the interceptor chain (`HttpHandlerFn`).
+ * @returns {Observable<HttpEvent<unknown>>} Observable stream of HTTP events.
  */
 export const jwtInterceptor: HttpInterceptorFn = (req, next) => {
   const sessionService = inject(SessionService);
-  const session = sessionService.getCurrentSession();
-  let token = session?.token;
-  let source = 'sessionService';
+  const sharedDataService = inject(SharedDataService);
+  const router = inject(Router);
 
-  const rawLocalStorage = typeof localStorage !== 'undefined' ? localStorage.getItem('session') : null;
-  if (!token) {
-    try {
-      if (rawLocalStorage) {
-        token = JSON.parse(rawLocalStorage)?.token;
-        source = 'localStorage';
+  const apiRelativePath = getApiRelativePath(req.url);
+  const isApiRequest = apiRelativePath !== null;
+  const isProtectedApiRequest = isApiRequest && !isPublicAuthEndpoint(apiRelativePath);
+
+  let outgoingReq = req;
+
+  if (isProtectedApiRequest) {
+    let token = sessionService.getToken();
+
+    if (!token && typeof localStorage !== 'undefined') {
+      try {
+        const rawLocalStorage = localStorage.getItem('session');
+        if (rawLocalStorage) {
+          token = JSON.parse(rawLocalStorage)?.token ?? null;
+        }
+      } catch {
+        token = null;
       }
-    } catch (e) {
-      console.error('Error reading localStorage in jwtInterceptor', e);
+    }
+
+    if (token) {
+      outgoingReq = req.clone({
+        setHeaders: {
+          Authorization: `Bearer ${token}`
+        }
+      });
     }
   }
 
-  console.log('[jwtInterceptor] URL:', req.url);
-  console.log('[jwtInterceptor] rawLocalStorage:', rawLocalStorage);
-  console.log('[jwtInterceptor] Token found:', !!token, 'from:', source);
-  if (token) {
-    console.log('[jwtInterceptor] Token value preview:', token.substring(0, 15) + '...');
-  }
+  return next(outgoingReq).pipe(
+    catchError((error: unknown) => {
+      if (
+        error instanceof HttpErrorResponse &&
+        error.status === 401 &&
+        isProtectedApiRequest
+      ) {
+        sessionService.clearSession();
+        sharedDataService.setSelectedCompany(null);
 
-  if (token) {
-    req = req.clone({
-      setHeaders: {
-        Authorization: `Bearer ${token}`
+        if (!router.url.startsWith('/auth')) {
+          void router.navigate(['/auth/login']);
+        }
       }
-    });
-  }
 
-  console.log('[jwtInterceptor] Final headers in request:', req.headers.keys());
-  console.log('[jwtInterceptor] Authorization header value:', req.headers.get('Authorization'));
-
-  return next(req);
+      return throwError(() => error);
+    })
+  );
 };
