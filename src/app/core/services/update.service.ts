@@ -20,8 +20,13 @@ export class UpdateService {
   }
 
   private initServiceWorker(): void {
-    // 1. Controllerchange listener: reload exactly once when the new worker takes control
+    // 1. Controllerchange listener: reload only when replacing an existing controller (skip first-visit claim)
+    let hadController = Boolean(navigator.serviceWorker.controller);
     navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!hadController) {
+        hadController = true;
+        return;
+      }
       if (this.isRefreshing) return;
       this.isRefreshing = true;
       window.location.reload();
