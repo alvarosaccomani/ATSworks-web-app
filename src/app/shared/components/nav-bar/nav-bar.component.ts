@@ -69,6 +69,8 @@ export class NavBarComponent implements OnInit {
         },
         (result: any) => {
           if (result.value) {
+            this._sessionService.clearSession();
+            this._sharedDataService.setSelectedCompany(null);
             localStorage.clear();
             this._router.navigate(['/auth/login']);
           }
