@@ -95,13 +95,12 @@ export class DashboardComponent implements OnInit, OnDestroy {
     ];
 
     eventsToListen.forEach(eventName => {
-      const sub = this._socketService.onEvent(eventName).subscribe({
+      const sub = this._socketService.listen(eventName).subscribe({
         next: (payload) => {
           // If payload contains cmp_uuid and it doesn't match our current company, ignore it
           if (payload && payload.cmp_uuid && payload.cmp_uuid !== this.cmp_uuid) {
             return;
           }
-          console.log(`Real-time update received: ${eventName}. Reloading dashboard...`);
           this.loadDashboard();
         },
         error: (err) => {
@@ -131,8 +130,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
           }
         },
         error => {
-          var errorMessage = <any>error;
-          console.log(errorMessage);
+          console.error('Error loading dashboard:', error);
         }
       )
     }
