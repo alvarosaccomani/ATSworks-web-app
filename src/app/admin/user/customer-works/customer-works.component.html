@@ -160,7 +160,7 @@
                     <!-- Cabecera de la Tarjeta (Estado y Recorrido) -->
                     <div class="card-header">
                         <div class="client-badge-wrapper">
-                            @if (work.wrks?.wrks_name === "Completado" || work.wrks_uuid === '598d9ae5-c82a-4bc6-89b4-d166c99e80c7') {
+                            @if (isWorkCompleted(work)) {
                                 <span class="works-fixed-client">
                                     {{ work.wrks?.wrks_name || 'Completado' }}
                                 </span>
@@ -195,7 +195,7 @@
 
                     <!-- Pie de la Tarjeta (Acción de Visualización) -->
                     <div class="card-footer-actions">
-                        @if (work.wrks?.wrks_name === "Completado" || work.wrks_uuid === '598d9ae5-c82a-4bc6-89b4-d166c99e80c7') {
+                        @if (isWorkCompleted(work)) {
                             <a [routerLink]="['/admin/user/work-sheet', work.wrk_uuid]" class="btn btn-raised btn-info btn-action-full">
                                 <i class="fas fa-file-pdf"></i> VER DETALLE
                             </a>

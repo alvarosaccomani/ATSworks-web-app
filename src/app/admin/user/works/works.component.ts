@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, DestroyRef, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { AsyncPipe, DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
@@ -11,12 +12,15 @@ import { PageNavTabsComponent } from '../../../shared/components/page-nav-tabs/p
 import { WorksService } from '../../../core/services/works.service';
 import { WorksHistoryService } from '../../../core/services/works-history.service';
 import { WorkStatesService } from '../../../core/services/work-states.service';
+import { TypeWorksService } from '../../../core/services/type-works.service';
 import { WorkInterface, WorkResults } from '../../../core/interfaces/work';
 import { WorkStateInterface } from '../../../core/interfaces/work-state';
+import { TypeWorkInterface } from '../../../core/interfaces/type-work/type-work.interface';
 import { SessionService } from '../../../core/services/session.service';
 import { MessageService } from '../../../core/services/message.service';
 import { SharedDataService } from '../../../core/services/shared-data.service';
 import { PaginationComponent } from '../../../shared/components/pagination/pagination.component';
+import { isEventualWork } from '../../../core/utils/catalog-resolver';
 import Swal from 'sweetalert2';
 
 /**
@@ -46,6 +50,8 @@ import Swal from 'sweetalert2';
 })
 export class WorksComponent {
 
+  private readonly destroyRef = inject(DestroyRef);
+
   //Pagination
   public page: number = 1; //Page number we are on. Will be 1 the first time the component is loaded (<li> hidden)
   public perPage: number = 10; //Number of items displayed per page
@@ -64,8 +70,9 @@ export class WorksComponent {
   public workHistoryList: any[] = [];
   public isLoadingHistory: boolean = false;
 
-  // Variables para Estados de Trabajo
+  // Variables para Estados de Trabajo y Tipos de Trabajo
   public workStates: WorkStateInterface[] = [];
+  public typeWorks: TypeWorkInterface[] = [];
   public drawerStatusUuid: string = "";
   public drawerComment: string = "";
   public isSavingState: boolean = false;
@@ -112,6 +119,7 @@ export class WorksComponent {
       private _worksService: WorksService,
       private _worksHistoryService: WorksHistoryService,
       private _workStatesService: WorkStatesService,
+      private _typeWorksService: TypeWorksService,
       private _sharedDataService: SharedDataService
     ) { }
 
@@ -119,13 +127,16 @@ export class WorksComponent {
     this.cmp_uuid = this._sessionService.getCompany().cmp_uuid;
     this.initDate();
     this.getWorkStates(this.cmp_uuid);
+    this.getTypeWorks(this.cmp_uuid);
     this.loadWorks();
 
-    this._sharedDataService.selectedCompany$.subscribe((company) => {
+    this._sharedDataService.selectedCompany$.pipe(
+      takeUntilDestroyed(this.destroyRef)
+    ).subscribe((company) => {
       if (company) {
-        console.info(company);
         this.cmp_uuid = company.cmp_uuid;
         this.getWorkStates(this.cmp_uuid);
+        this.getTypeWorks(this.cmp_uuid);
         this.loadWorks();
       }
     });
@@ -244,6 +255,21 @@ export class WorksComponent {
         console.error("Error al obtener los estados de trabajo:", err);
       }
     });
+  }
+
+  private getTypeWorks(cmp_uuid: string): void {
+    this._typeWorksService.getTypeWorks(cmp_uuid).subscribe({
+      next: (response) => {
+        this.typeWorks = response.data || [];
+      },
+      error: (err) => {
+        console.error("Error al obtener los tipos de trabajo:", err);
+      }
+    });
+  }
+
+  public isEventualWork(work: WorkInterface): boolean {
+    return isEventualWork(work, this.typeWorks);
   }
 
   public getSelectedStateColor(statusUuid: string | null | undefined, fallback: string | null = '#374151'): string {

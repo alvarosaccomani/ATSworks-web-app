@@ -1,5 +1,6 @@
-import { Component, OnInit } from '@angular/core';
-import { forkJoin } from 'rxjs';
+import { Component, DestroyRef, OnInit, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { catchError, forkJoin, of } from 'rxjs';
 import { CommonModule, Location } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
@@ -18,8 +19,11 @@ import { NzListModule } from 'ng-zorro-antd/list';
 import { NzTagModule } from 'ng-zorro-antd/tag';
 
 import { CompaniesSettingsService } from '../../../core/services/companies-settings.service';
+import { DataTypesService } from '../../../core/services/data-types.service';
 import { MessageService } from '../../../core/services/message.service';
 import { CompanySettingInterface } from '../../../core/interfaces/company-setting';
+import { DataTypeInterface } from '../../../core/interfaces/data-type';
+import { resolveDataTypeUuidForUiSetting, resolveUiSettingType } from '../../../core/utils/catalog-resolver';
 
 /**
  * @description Componente de administración de configuraciones y parámetros globales de empresa.
@@ -49,20 +53,24 @@ import { CompanySettingInterface } from '../../../core/interfaces/company-settin
 })
 export class CompanySettingsComponent implements OnInit {
 
+  private readonly destroyRef = inject(DestroyRef);
+
   public settings: CompanySettingInterface[] = [];
   public groupedSettings: { groupName: string, items: CompanySettingInterface[] }[] = [];
   public isLoading: boolean = true;
+  private dataTypes: DataTypeInterface[] = [];
   private cmp_uuid: string = '';
 
   constructor(
     private _route: ActivatedRoute,
     private _settingsService: CompaniesSettingsService,
+    private _dataTypesService: DataTypesService,
     private _messageService: MessageService,
     private _location: Location
   ) { }
 
   ngOnInit(): void {
-    this._route.params.subscribe(params => {
+    this._route.params.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(params => {
       this.cmp_uuid = params['cmp_uuid'];
       if (this.cmp_uuid) {
         this.loadSettings();
@@ -72,48 +80,37 @@ export class CompanySettingsComponent implements OnInit {
 
   private loadSettings(): void {
     this.isLoading = true;
-    this._settingsService.getCompaniesSettings(this.cmp_uuid).subscribe({
-      next: (response) => {
-        const dbSettings: CompanySettingInterface[] = response?.data || [];
+    forkJoin({
+      dataTypesResponse: this._dataTypesService.getDataTypes(null!, null!, null!).pipe(
+        catchError((err) => {
+          console.error('Error al cargar tipos de datos', err);
+          return of({ data: [] as DataTypeInterface[] });
+        })
+      ),
+      settingsResponse: this._settingsService.getCompaniesSettings(this.cmp_uuid).pipe(
+        catchError((err) => {
+          console.error('Error al cargar settings', err);
+          return of({ data: [] as CompanySettingInterface[] });
+        })
+      )
+    }).subscribe({
+      next: ({ dataTypesResponse, settingsResponse }) => {
+        this.dataTypes = dataTypesResponse?.data || [];
+        const dbSettings: CompanySettingInterface[] = settingsResponse?.data || [];
         this.mergeSettings(dbSettings);
-        this.isLoading = false;
-      },
-      error: (err) => {
-        console.error('Error al cargar settings', err);
-        this.mergeSettings([]);
         this.isLoading = false;
       }
     });
   }
 
   private mergeSettings(dbSettings: CompanySettingInterface[]): void {
-    const DTP_UUIDS = {
-      BOOLEAN: 'c41b4853-bb62-4889-8866-d77c99689f1f',
-      STRING: '680fd25d-d138-408a-8929-693893c0e722',
-      INTEGER: 'a7e15110-814e-4a3c-a97e-a2a24248757b',
-      FLOAT: '23e5b636-03a9-4601-99ef-393b0ce838b6',
-      ARRAY: '2d17ccdf-4890-4c02-8f50-d6ce20f072bf'
-    };
-
     const schema = this.getSettingsSchema();
     this.settings = schema.map(schemaItem => {
       // Buscar si el ajuste ya existe guardado en la Base de Datos para esta empresa
       const existing = dbSettings.find(db => db.cmps_key === schemaItem.cmps_key);
 
       if (existing) {
-        // Limpiar el dtp_uuid por si tiene caracteres de escape \r\n de la base de datos
-        const dbDtpUuid = existing.dtp_uuid ? existing.dtp_uuid.trim() : '';
-        let frontendDataType = 'string';
-
-        if (dbDtpUuid === DTP_UUIDS.BOOLEAN) {
-          frontendDataType = 'boolean';
-        } else if (dbDtpUuid === DTP_UUIDS.ARRAY) {
-          frontendDataType = 'select';
-        } else if (dbDtpUuid === DTP_UUIDS.INTEGER || dbDtpUuid === DTP_UUIDS.FLOAT) {
-          frontendDataType = 'number';
-        } else if (dbDtpUuid === DTP_UUIDS.STRING) {
-          frontendDataType = existing.cmps_key.toUpperCase().includes('COLOR') ? 'color' : 'string';
-        }
+        const frontendDataType = resolveUiSettingType(existing.dtp_uuid, existing.cmps_key, this.dataTypes);
 
         // Si existe, combinamos su valor real en DB pero actualizamos textos descriptivos por si cambiaron en el frontend
         return {
@@ -186,16 +183,7 @@ export class CompanySettingsComponent implements OnInit {
   }
 
   public onSave(): void {
-    console.log('Guardando configuración:', this.settings);
     this.isLoading = true;
-
-    const DTP_UUIDS = {
-      BOOLEAN: 'c41b4853-bb62-4889-8866-d77c99689f1f',
-      STRING: '680fd25d-d138-408a-8929-693893c0e722',
-      INTEGER: 'a7e15110-814e-4a3c-a97e-a2a24248757b',
-      FLOAT: '23e5b636-03a9-4601-99ef-393b0ce838b6',
-      ARRAY: '2d17ccdf-4890-4c02-8f50-d6ce20f072bf'
-    };
 
     // Preparamos las peticiones para guardar cada configuración
     const saveRequests = this.settings.map(setting => {
@@ -203,17 +191,11 @@ export class CompanySettingsComponent implements OnInit {
       payload.cmp_uuid = this.cmp_uuid;
 
       // Traducir el tipo amigable de la UI al UUID real de la base de datos
-      const uiType = payload.dtp_uuid;
-      if (uiType === 'boolean') {
-        payload.dtp_uuid = DTP_UUIDS.BOOLEAN;
-      } else if (uiType === 'select') {
-        payload.dtp_uuid = DTP_UUIDS.ARRAY;
-      } else if (uiType === 'number') {
-        // Usamos INTEGER por defecto o FLOAT si el valor tiene punto decimal
-        payload.dtp_uuid = payload.cmps_value.includes('.') ? DTP_UUIDS.FLOAT : DTP_UUIDS.INTEGER;
-      } else if (uiType === 'color' || uiType === 'string') {
-        payload.dtp_uuid = DTP_UUIDS.STRING;
-      }
+      payload.dtp_uuid = resolveDataTypeUuidForUiSetting(
+        payload.dtp_uuid,
+        payload.cmps_value,
+        this.dataTypes
+      );
 
       // Si el cmps_uuid es solo un número (placeholder del esquema inicial),
       // generamos un UUID real para que la inserción sea exitosa.

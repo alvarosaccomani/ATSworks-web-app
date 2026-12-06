@@ -20,6 +20,7 @@ import { MessageService } from '../../../core/services/message.service';
 import { CustomersService } from '../../../core/services/customers.service';
 import { AddressesService } from '../../../core/services/addresses.service';
 import { WorksService } from '../../../core/services/works.service';
+import { isClosedWorkState } from '../../../core/utils/catalog-resolver';
 
 @Component({
   selector: 'app-customer-works',
@@ -104,20 +105,12 @@ export class CustomerWorksComponent {
     this._customersService.getCustomers(cmp_uuid).subscribe(
       (response: any) => {
         if(response.success) {
-          console.info(response.data);
           this.isLoadingCustomers = false;
           this.customers = response.data;
-        } else {
-          //this.status = 'error'
         }
       },
       (error: any) => {
-        let errorMessage = <any>error;
-        console.log(errorMessage);
-
-        if(errorMessage != null) {
-          //this.status = 'error'
-        }
+        console.error('[CustomerWorksComponent] Error al obtener clientes:', error);
       }
     )
   }
@@ -126,19 +119,12 @@ export class CustomerWorksComponent {
     this._addressesService.getAddresses(cmp_uuid, cus_uuid).subscribe(
       (response: any) => {
         if(response.success) {
-          console.info(response.data);
           this.isLoadingAddresses = false;
           this.addresses = response.data;
-        } else {
-          //this.status = 'error'
         }
       },
       (error: any) => {
-        let errorMessage = <any>error;
-        console.log(errorMessage);
-        if(errorMessage != null) {
-          //this.status = 'error'
-        }
+        console.error('[CustomerWorksComponent] Error al obtener direcciones:', error);
       }
     )
   }
@@ -200,5 +186,9 @@ export class CustomerWorksComponent {
   public goToPage(page: number): void {
     this.page = page;
     this.works$ = this._worksService.getWorksByAddress(this.cmp_uuid, this.selectedCustomerUuid, this.selectedAddressUuid, this.page, this.perPage, this.fieldSortValue, this.sortValue);
+  }
+
+  public isWorkCompleted(work: any): boolean {
+    return isClosedWorkState(work?.wrks?.wrks_name, work?.wrks_uuid);
   }
 }

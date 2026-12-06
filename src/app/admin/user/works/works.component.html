@@ -131,7 +131,7 @@
                     @for(work of works.data; track work.wrk_uuid) {
                         <tr class="text-center" >
                             <td>{{$index + 1}}</td>
-                            @if(work.twrk_uuid === "96c9c123-721d-4cd8-8d2a-f66c111dc3c2") {
+                            @if(isEventualWork(work)) {
                                 <td>
                                     <span class="works-eventual-client">
                                         {{work.wrk_customer}}
@@ -223,7 +223,7 @@
                     <!-- Cabecera de la Tarjeta (Cliente y Recorrido) -->
                     <div class="card-header">
                         <div class="client-badge-wrapper">
-                            @if (work.twrk_uuid === "96c9c123-721d-4cd8-8d2a-f66c111dc3c2") {
+                            @if (isEventualWork(work)) {
                                 <span class="works-eventual-client">
                                     {{ work.wrk_customer }}
                                 </span>
@@ -330,7 +330,7 @@
     <div class="drawer-body">
         @if(selectedWorkForHistory) {
             <div class="work-summary-info">
-                <h4>{{selectedWorkForHistory.twrk_uuid === "96c9c123-721d-4cd8-8d2a-f66c111dc3c2" ? selectedWorkForHistory.wrk_customer : selectedWorkForHistory.adr?.cus?.cus_fullname}}</h4>
+                <h4>{{isEventualWork(selectedWorkForHistory) ? selectedWorkForHistory.wrk_customer : selectedWorkForHistory.adr?.cus?.cus_fullname}}</h4>
                 <p>
                     <i class="fas fa-route"></i> {{selectedWorkForHistory.wrk_route || selectedWorkForHistory.adr?.cus?.rou?.rou_name || 'Sin Ruta'}}
                     @if (selectedWorkForHistory.wrk_route && selectedWorkForHistory.adr?.cus?.rou?.rou_name && selectedWorkForHistory.wrk_route !== selectedWorkForHistory.adr?.cus?.rou?.rou_name) {

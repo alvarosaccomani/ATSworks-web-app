@@ -1,5 +1,6 @@
-import { Component, OnInit } from '@angular/core';
-import { forkJoin } from 'rxjs';
+import { Component, DestroyRef, OnInit, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { catchError, forkJoin, of } from 'rxjs';
 import { CommonModule, Location } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
@@ -19,8 +20,11 @@ import { NzTagModule } from 'ng-zorro-antd/tag';
 
 import { UserRolesCompanySettingsService } from '../../../core/services/user-roles-company-settings.service';
 import { RolesService } from '../../../core/services/roles.service';
+import { DataTypesService } from '../../../core/services/data-types.service';
 import { MessageService } from '../../../core/services/message.service';
 import { UserRolCompanySettingInterface } from '../../../core/interfaces/user-rol-company-setting';
+import { DataTypeInterface } from '../../../core/interfaces/data-type';
+import { resolveDataTypeUuidForUiSetting, resolveUiSettingType } from '../../../core/utils/catalog-resolver';
 
 @Component({
   selector: 'app-user-roles-company-settings',
@@ -46,10 +50,13 @@ import { UserRolCompanySettingInterface } from '../../../core/interfaces/user-ro
 })
 export class UserRolesCompanySettingsComponent implements OnInit {
 
+  private readonly destroyRef = inject(DestroyRef);
+
   public settings: UserRolCompanySettingInterface[] = [];
   public groupedSettings: { groupName: string, items: UserRolCompanySettingInterface[] }[] = [];
   public isLoading: boolean = true;
   public roleName: string = '';
+  private dataTypes: DataTypeInterface[] = [];
   private cmp_uuid: string = '';
   private usr_uuid: string = '';
   private rol_uuid: string = '';
@@ -58,12 +65,13 @@ export class UserRolesCompanySettingsComponent implements OnInit {
     private _route: ActivatedRoute,
     private _settingsService: UserRolesCompanySettingsService,
     private _rolesService: RolesService,
+    private _dataTypesService: DataTypesService,
     private _messageService: MessageService,
     private _location: Location
   ) { }
 
   ngOnInit(): void {
-    this._route.params.subscribe(params => {
+    this._route.params.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(params => {
       this.cmp_uuid = params['cmp_uuid'];
       this.usr_uuid = params['usr_uuid'];
       this.rol_uuid = params['rol_uuid'];
@@ -75,61 +83,44 @@ export class UserRolesCompanySettingsComponent implements OnInit {
 
   private loadSettings(): void {
     this.isLoading = true;
-    
-    this._rolesService.getRolById(this.rol_uuid).subscribe({
-      next: (roleResponse) => {
-        this.roleName = roleResponse?.success && roleResponse.data ? roleResponse.data.rol_name : '';
-        this.fetchDbSettings();
-      },
-      error: (err) => {
-        console.error('Error al obtener rol:', err);
-        this.roleName = '';
-        this.fetchDbSettings();
-      }
-    });
-  }
 
-  private fetchDbSettings(): void {
-    this._settingsService.getUserRolesCompanySettings(this.cmp_uuid, this.usr_uuid, this.rol_uuid).subscribe({
-      next: (response) => {
-        const dbSettings: UserRolCompanySettingInterface[] = response?.data || [];
+    forkJoin({
+      roleResponse: this._rolesService.getRolById(this.rol_uuid).pipe(
+        catchError((err) => {
+          console.error('Error al obtener rol:', err);
+          return of(null);
+        })
+      ),
+      dataTypesResponse: this._dataTypesService.getDataTypes(null!, null!, null!).pipe(
+        catchError((err) => {
+          console.error('Error al cargar tipos de datos:', err);
+          return of({ data: [] as DataTypeInterface[] });
+        })
+      ),
+      settingsResponse: this._settingsService.getUserRolesCompanySettings(this.cmp_uuid, this.usr_uuid, this.rol_uuid).pipe(
+        catchError((err) => {
+          console.error('Error al cargar settings de rol/usuario:', err);
+          return of({ data: [] as UserRolCompanySettingInterface[] });
+        })
+      )
+    }).subscribe({
+      next: ({ roleResponse, dataTypesResponse, settingsResponse }) => {
+        this.roleName = roleResponse?.success && roleResponse.data ? roleResponse.data.rol_name : '';
+        this.dataTypes = dataTypesResponse?.data || [];
+        const dbSettings: UserRolCompanySettingInterface[] = settingsResponse?.data || [];
         this.mergeSettings(dbSettings);
-        this.isLoading = false;
-      },
-      error: (err) => {
-        console.error('Error al cargar settings de rol/usuario:', err);
-        this.mergeSettings([]);
         this.isLoading = false;
       }
     });
   }
 
   private mergeSettings(dbSettings: UserRolCompanySettingInterface[]): void {
-    const DTP_UUIDS = {
-      BOOLEAN: 'c41b4853-bb62-4889-8866-d77c99689f1f',
-      STRING: '680fd25d-d138-408a-8929-693893c0e722',
-      INTEGER: 'a7e15110-814e-4a3c-a97e-a2a24248757b',
-      FLOAT: '23e5b636-03a9-4601-99ef-393b0ce838b6',
-      ARRAY: '2d17ccdf-4890-4c02-8f50-d6ce20f072bf'
-    };
-
     const schema = this.getSettingsSchema(this.roleName);
     this.settings = schema.map(schemaItem => {
       const existing = dbSettings.find(db => db.usrrolcmpset_key === schemaItem.usrrolcmpset_key);
 
       if (existing) {
-        const dbDtpUuid = existing.dtp_uuid ? existing.dtp_uuid.trim() : '';
-        let frontendDataType = 'string';
-
-        if (dbDtpUuid === DTP_UUIDS.BOOLEAN) {
-          frontendDataType = 'boolean';
-        } else if (dbDtpUuid === DTP_UUIDS.ARRAY) {
-          frontendDataType = 'select';
-        } else if (dbDtpUuid === DTP_UUIDS.INTEGER || dbDtpUuid === DTP_UUIDS.FLOAT) {
-          frontendDataType = 'number';
-        } else if (dbDtpUuid === DTP_UUIDS.STRING) {
-          frontendDataType = existing.usrrolcmpset_key.toUpperCase().includes('COLOR') ? 'color' : 'string';
-        }
+        const frontendDataType = resolveUiSettingType(existing.dtp_uuid, existing.usrrolcmpset_key, this.dataTypes);
 
         return {
           ...existing,
@@ -385,17 +376,7 @@ export class UserRolesCompanySettingsComponent implements OnInit {
   }
 
   public onSave(): void {
-    console.log('Guardando configuración de rol/usuario:', this.settings);
     this.isLoading = true;
-
-    // UUIDs de tipos de datos en la base de datos (con \r\n para coincidir con la PK de la tabla dtp_datatypes)
-    const DTP_UUIDS_DB = {
-      BOOLEAN: 'c41b4853-bb62-4889-8866-d77c99689f1f',
-      STRING: '680fd25d-d138-408a-8929-693893c0e722',
-      INTEGER: 'a7e15110-814e-4a3c-a97e-a2a24248757b\r\n',
-      FLOAT: '23e5b636-03a9-4601-99ef-393b0ce838b6\r\n',
-      ARRAY: '2d17ccdf-4890-4c02-8f50-d6ce20f072bf'
-    };
 
     const saveRequests = this.settings.map(setting => {
       const payload = { ...setting };
@@ -403,16 +384,11 @@ export class UserRolesCompanySettingsComponent implements OnInit {
       payload.usr_uuid = this.usr_uuid;
       payload.rol_uuid = this.rol_uuid;
 
-      const uiType = payload.dtp_uuid;
-      if (uiType === 'boolean') {
-        payload.dtp_uuid = DTP_UUIDS_DB.BOOLEAN;
-      } else if (uiType === 'select') {
-        payload.dtp_uuid = DTP_UUIDS_DB.ARRAY;
-      } else if (uiType === 'number') {
-        payload.dtp_uuid = String(payload.usrrolcmpset_value).includes('.') ? DTP_UUIDS_DB.FLOAT : DTP_UUIDS_DB.INTEGER;
-      } else if (uiType === 'color' || uiType === 'string') {
-        payload.dtp_uuid = DTP_UUIDS_DB.STRING;
-      }
+      payload.dtp_uuid = resolveDataTypeUuidForUiSetting(
+        payload.dtp_uuid,
+        payload.usrrolcmpset_value,
+        this.dataTypes
+      );
 
       const isNew = !payload.usrrolcmpset_uuid || payload.usrrolcmpset_uuid.length < 5;
 

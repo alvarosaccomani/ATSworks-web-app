@@ -1,6 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, DestroyRef, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
-import { Observable } from 'rxjs';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { NzSelectModule } from 'ng-zorro-antd/select';
 import { NzBadgeModule } from 'ng-zorro-antd/badge';
@@ -13,6 +13,7 @@ import { WorksService } from '../../../core/services/works.service';
 import { WorkResults } from '../../../core/interfaces/work';
 import { SessionService } from '../../../core/services/session.service';
 import { SharedDataService } from '../../../core/services/shared-data.service';
+import { resolveWorkStateUuid } from '../../../core/utils/catalog-resolver';
 
 @Component({
   selector: 'app-work-schedule',
@@ -30,10 +31,12 @@ import { SharedDataService } from '../../../core/services/shared-data.service';
 })
 export class WorkScheduleComponent {
 
+  private readonly destroyRef = inject(DestroyRef);
+
   // Variables para filtros
   public searchDateFrom: string = "";
   public searchDateTo: string = "";
-  public searchWorkState: string = "bcaa7b3b-cdbf-4b02-8a91-78a67b5aa823";
+  public searchWorkState: string = resolveWorkStateUuid([], 'pending');
   public searchRoute: string = "";
   public fieldSortValue: string = "wrk_workdate";
   public sortValue: string = "ASC";
@@ -86,34 +89,34 @@ export class WorkScheduleComponent {
 
   ngOnInit(): void {
     this.cmp_uuid = this._sessionService.getCompany().cmp_uuid;
-    this.getWorkStates(this.cmp_uuid!);
+    this.getWorkStates(this.cmp_uuid!, true);
 
-    this.getWorkScheduler(this.cmp_uuid, this.searchDateFrom, this.searchDateTo, this.searchWorkState, this.searchRoute, this.fieldSortValue, this.sortValue);
-    this._sharedDataService.selectedCompany$.subscribe((company) => {
+    this._sharedDataService.selectedCompany$.pipe(
+      takeUntilDestroyed(this.destroyRef)
+    ).subscribe((company) => {
       if (company) {
-        console.info(company);
-        this.getWorkScheduler(company.cmp_uuid, this.searchDateFrom, this.searchDateTo, this.searchWorkState, this.searchRoute, this.fieldSortValue, this.sortValue);
+        this.cmp_uuid = company.cmp_uuid;
+        this.getWorkStates(company.cmp_uuid, true);
       }
     });
   }
 
-  private getWorkStates(cmp_uuid: string) {
+  private getWorkStates(cmp_uuid: string, loadAfterResolve: boolean = false) {
     this._workStatesService.getWorkStates(cmp_uuid).subscribe(
       (response: any) => {
         if (response.success) {
-          console.info(response.data);
           this.isLoadingWorkStates = false;
-          this.workStates = response.data;
-        } else {
-          //this.status = 'error'
+          this.workStates = response.data || [];
+          this.searchWorkState = resolveWorkStateUuid(this.workStates, 'pending');
+        }
+        if (loadAfterResolve) {
+          this.getWorkScheduler(cmp_uuid, this.searchDateFrom, this.searchDateTo, this.searchWorkState, this.searchRoute, this.fieldSortValue, this.sortValue);
         }
       },
       (error: any) => {
-        let errorMessage = <any>error;
-        console.log(errorMessage);
-
-        if (errorMessage != null) {
-          //this.status = 'error'
+        console.error('[WorkScheduleComponent] Error al obtener estados de trabajo:', error);
+        if (loadAfterResolve) {
+          this.getWorkScheduler(cmp_uuid, this.searchDateFrom, this.searchDateTo, this.searchWorkState, this.searchRoute, this.fieldSortValue, this.sortValue);
         }
       }
     )
@@ -124,29 +127,21 @@ export class WorkScheduleComponent {
   }
 
   public clearSearch(): void {
-    this.searchWorkState = "bcaa7b3b-cdbf-4b02-8a91-78a67b5aa823",
-      this.searchRoute = "Lunes";
+    this.searchWorkState = resolveWorkStateUuid(this.workStates, 'pending');
+    this.searchRoute = "Lunes";
   }
 
   private getWorkScheduler(cmp_uuid: string, wrk_dateFrom: string, wrk_dateTo: string, wrks_uuid: string, wrk_route: string, field_order: string, wrk_orderby: string) {
     this._worksService.getWorkScheduler(cmp_uuid, wrk_dateFrom, wrk_dateTo, wrks_uuid, wrk_route, field_order, wrk_orderby).subscribe(
       (response: any) => {
         if (response.success) {
-          console.info(response.data);
           this.worksScheduler = response.data;
           this.buildEventsByDate(response.data);
           this.buildMonthCounts(response.data);
-        } else {
-          //this.status = 'error'
         }
       },
       (error: any) => {
-        let errorMessage = <any>error;
-        console.log(errorMessage);
-
-        if (errorMessage != null) {
-          //this.status = 'error'
-        }
+        console.error('[WorkScheduleComponent] Error al obtener calendario:', error);
       }
     )
   }

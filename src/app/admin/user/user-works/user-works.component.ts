@@ -1,14 +1,18 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, DestroyRef, OnInit, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { DatePipe } from '@angular/common';
-import { firstValueFrom, Subscription } from 'rxjs';
+import { firstValueFrom } from 'rxjs';
 import { SessionService } from '../../../core/services/session.service';
 import { WorksService } from '../../../core/services/works.service';
+import { WorkStatesService } from '../../../core/services/work-states.service';
+import { WorkStateInterface } from '../../../core/interfaces/work-state';
 import { PouchdbService } from '../../../core/services/pouchdb.service';
 import { ConnectionService } from '../../../core/services/connection.service';
 import { MessageService } from '../../../core/services/message.service';
 import { HeaderComponent } from '../../../shared/components/header/header.component';
+import { isClosedWorkState, resolveWorkStateUuid } from '../../../core/utils/catalog-resolver';
 
 @Component({
   selector: 'app-user-works',
@@ -21,14 +25,17 @@ import { HeaderComponent } from '../../../shared/components/header/header.compon
   templateUrl: './user-works.component.html',
   styleUrl: './user-works.component.scss',
 })
-export class UserWorksComponent implements OnInit, OnDestroy {
+export class UserWorksComponent implements OnInit {
+  private readonly destroyRef = inject(DestroyRef);
+
   public works: any[] = [];
   public filteredWorks: any[] = [];
+  public workStates: WorkStateInterface[] = [];
   public searchTerm: string = '';
   public isLoading: boolean = false;
   private cmp_uuid!: string;
   private usr_uuid!: string;
-  private syncSubscription!: Subscription;
+  private pendingStateUuid: string = resolveWorkStateUuid([], 'pending');
 
   public headerConfig: any = {
     title: "MIS TRABAJOS",
@@ -40,6 +47,7 @@ export class UserWorksComponent implements OnInit, OnDestroy {
     private _router: Router,
     private _sessionService: SessionService,
     private _worksService: WorksService,
+    private _workStatesService: WorkStatesService,
     private _pouchdbService: PouchdbService,
     private _connectionService: ConnectionService,
     private _messageService: MessageService
@@ -54,7 +62,9 @@ export class UserWorksComponent implements OnInit, OnDestroy {
       this.loadWorks();
 
       // Suscribirse a cambios en la cola de sincronización para actualizar la vista de forma reactiva
-      this.syncSubscription = this._pouchdbService.syncQueueChanged$.subscribe(() => {
+      this._pouchdbService.syncQueueChanged$.pipe(
+        takeUntilDestroyed(this.destroyRef)
+      ).subscribe(() => {
         this.loadLocalWorks();
       });
     } else {
@@ -62,21 +72,23 @@ export class UserWorksComponent implements OnInit, OnDestroy {
     }
   }
 
-  ngOnDestroy(): void {
-    if (this.syncSubscription) {
-      this.syncSubscription.unsubscribe();
-    }
-  }
-
   public async loadWorks(): Promise<void> {
     this.isLoading = true;
     try {
       if (this._connectionService.isOnline()) {
+        try {
+          const statesRes = await firstValueFrom(this._workStatesService.getWorkStates(this.cmp_uuid));
+          if (statesRes?.data) {
+            this.workStates = statesRes.data;
+            this.pendingStateUuid = resolveWorkStateUuid(this.workStates, 'pending');
+          }
+        } catch (statesError) {
+          console.warn('No se pudieron cargar los estados de trabajo, usando valor por defecto:', statesError);
+        }
+
         // Traer todos los trabajos pendientes de este operario en lote desde la API
-        // Parámetros: cmp_uuid, usr_uuid, wrks_uuid (pendiente), route (null), page (1), perPage (9999)
-        // Nota: en works.service.ts, el método automáticamente guarda en lote (saveWorksBatch) en PouchDB en su pipe `tap`.
         await firstValueFrom(
-          this._worksService.getPendingWorksByUser(this.cmp_uuid, this.usr_uuid, 'bcaa7b3b-cdbf-4b02-8a91-78a67b5aa823', '', 1, 9999)
+          this._worksService.getPendingWorksByUser(this.cmp_uuid, this.usr_uuid, this.pendingStateUuid, '', 1, 9999)
         );
       }
     } catch (error) {
@@ -92,7 +104,7 @@ export class UserWorksComponent implements OnInit, OnDestroy {
     try {
       // Recuperar todos los trabajos pendientes de la PouchDB local
       const localResult = await this._pouchdbService.getPendingWorksLocal(
-        'bcaa7b3b-cdbf-4b02-8a91-78a67b5aa823', // wrks_uuid por defecto (pendiente)
+        this.pendingStateUuid,
         '', // sin filtro de ruta por defecto
         1,
         9999, // todos los registros locales
@@ -149,5 +161,13 @@ export class UserWorksComponent implements OnInit, OnDestroy {
 
   public isOnline(): boolean {
     return this._connectionService.isOnline();
+  }
+
+  public isWorkClosed(work: any): boolean {
+    return isClosedWorkState(work?.wrks?.wrks_name, work?.wrks_uuid, this.workStates);
+  }
+
+  public getWorkStateLabel(work: any): string {
+    return work?.wrks?.wrks_name || (this.isWorkClosed(work) ? 'Cerrado' : 'Pendiente');
   }
 }

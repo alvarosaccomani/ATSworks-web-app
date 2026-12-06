@@ -98,7 +98,7 @@
                             <td>{{ work.wrk_address }}</td>
                             <td>{{ work.wrk_route || 'Sin Ruta' }}</td>
                             <td>{{ work.wrk_workdate | date: 'dd/MM/yyyy' }}</td>
-                            <td>{{ work.wrks?.wrks_name || (work.wrks_uuid === '598d9ae5-c82a-4bc6-89b4-d166c99e80c7' ? 'Cerrado' : 'Pendiente') }}</td>
+                            <td>{{ getWorkStateLabel(work) }}</td>
                             <td>
                                 @if (work.syncStatus === 'local') {
                                     <span class="badge bg-warning text-dark" style="padding: 5px; border-radius: 5px; font-weight: 500;">
@@ -111,7 +111,7 @@
                                 }
                             </td>
                             <td>
-                                @if (work.wrks_uuid === '598d9ae5-c82a-4bc6-89b4-d166c99e80c7' || work.wrks?.wrks_name === 'Cerrado') {
+                                @if (isWorkClosed(work)) {
                                     <a [routerLink]="['/admin/user/work-sheet-view', work.wrk_uuid]" [queryParams]="{ from: 'user-works' }" class="btn btn-info">
                                         <i class="fas fa-file-pdf"></i>
                                     </a>
@@ -158,7 +158,7 @@
                         </div>
                         <div class="detail-item">
                             <i class="fas fa-info-circle"></i>
-                            <span><strong>Estado:</strong> {{ work.wrks?.wrks_name || (work.wrks_uuid === '598d9ae5-c82a-4bc6-89b4-d166c99e80c7' ? 'Cerrado' : 'Pendiente') }}</span>
+                            <span><strong>Estado:</strong> {{ getWorkStateLabel(work) }}</span>
                         </div>
                         <div class="detail-item">
                             <i class="fas fa-sync"></i>
@@ -177,7 +177,7 @@
                         </div>
                     </div>
                     <div class="card-footer-actions">
-                        @if (work.wrks_uuid === '598d9ae5-c82a-4bc6-89b4-d166c99e80c7' || work.wrks?.wrks_name === 'Cerrado') {
+                        @if (isWorkClosed(work)) {
                             <a [routerLink]="['/admin/user/work-sheet-view', work.wrk_uuid]" [queryParams]="{ from: 'user-works' }" class="btn btn-raised btn-info btn-action-full">
                                 <i class="fas fa-file-pdf"></i> VER RESUMEN
                             </a>

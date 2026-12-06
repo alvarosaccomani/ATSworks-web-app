@@ -1,10 +1,15 @@
-import { Component, OnInit, OnDestroy, ViewChild, ElementRef } from '@angular/core';
+import { Component, DestroyRef, OnInit, OnDestroy, ViewChild, ElementRef, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { NzSelectModule } from 'ng-zorro-antd/select';
 import maplibregl, { Map as MapLibreMap } from 'maplibre-gl';
 import { SessionService } from '../../../core/services/session.service';
+import { SharedDataService } from '../../../core/services/shared-data.service';
 import { FullAddress, GeocoderService, GeocodingResult } from '../../../core/services/geocoder.service';
 import { WorksService } from '../../../core/services/works.service';
+import { WorkStatesService } from '../../../core/services/work-states.service';
+import { WorkStateInterface } from '../../../core/interfaces/work-state';
+import { resolveWorkStateUuid } from '../../../core/utils/catalog-resolver';
 
 export interface Cliente {
   id: string;
@@ -91,11 +96,15 @@ export class MapWorksComponent implements OnInit, OnDestroy {
   public isEditionMode: boolean = false;
   public isConfigExpanded: boolean = false;
 
+  private readonly destroyRef = inject(DestroyRef);
+
   // Variables para filtros
-  public searchWorkState: string = "bcaa7b3b-cdbf-4b02-8a91-78a67b5aa823";
+  public searchWorkState: string = resolveWorkStateUuid([], 'pending');
   public searchRoute: string = "";
   public fieldSortValue: string = "wrk_workdate";
   public sortValue: string = "ASC";
+  public workStates: WorkStateInterface[] = [];
+  private mapInteractionsBound = false;
 
   // Estado UI
   public busqueda = '';
@@ -124,19 +133,50 @@ export class MapWorksComponent implements OnInit, OnDestroy {
 
   constructor(
     private _sessionService: SessionService,
+    private _sharedDataService: SharedDataService,
     private _geocoderService: GeocoderService,
-    private _worksService: WorksService
+    private _worksService: WorksService,
+    private _workStatesService: WorkStatesService
   ) { }
 
   ngOnInit(): void {
     this.cmp_uuid = this._sessionService.getCompany().cmp_uuid;
 
     this.initializeMap();
-    this._worksService.getPendingWorks(this.cmp_uuid, this.searchWorkState, this.searchRoute, this.page, this.perPage, this.fieldSortValue, this.sortValue)
-      .subscribe(
-        response => {
-          console.info(response);
-          if(response.data) {
+    this.loadWorkStatesAndPendingWorks(this.cmp_uuid);
+
+    this._sharedDataService.selectedCompany$.pipe(
+      takeUntilDestroyed(this.destroyRef)
+    ).subscribe((company) => {
+      if (company && company.cmp_uuid !== this.cmp_uuid) {
+        this.cmp_uuid = company.cmp_uuid;
+        this.loadWorkStatesAndPendingWorks(this.cmp_uuid);
+      }
+    });
+  }
+
+  private loadWorkStatesAndPendingWorks(cmp_uuid: string): void {
+    this._workStatesService.getWorkStates(cmp_uuid).pipe(
+      takeUntilDestroyed(this.destroyRef)
+    ).subscribe({
+      next: (response) => {
+        this.workStates = response?.data || [];
+        this.searchWorkState = resolveWorkStateUuid(this.workStates, 'pending');
+        this.loadPendingWorks(cmp_uuid);
+      },
+      error: (err) => {
+        console.error('[MapWorksComponent] Error al obtener estados de trabajo:', err);
+        this.loadPendingWorks(cmp_uuid);
+      }
+    });
+  }
+
+  private loadPendingWorks(cmp_uuid: string): void {
+    this._worksService.getPendingWorks(cmp_uuid, this.searchWorkState, this.searchRoute, this.page, this.perPage, this.fieldSortValue, this.sortValue)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (response) => {
+          if (response.data) {
             this.recorridos = this.convertirAPendientes(response.data);
             if (this.recorridos.length > 0) {
               this.selectedRecorridoId = this.recorridos[0].id;
@@ -147,14 +187,25 @@ export class MapWorksComponent implements OnInit, OnDestroy {
             }
           }
         },
-        error => {
-          console.log(<any>error);
+        error: (error) => {
+          console.error('[MapWorksComponent] Error al obtener trabajos pendientes:', error);
         }
-      );
+      });
   }
 
   ngOnDestroy(): void {
-    if (this.map) this.map.remove();
+    if (this.activePopup) {
+      this.activePopup.off('close', this.onPopupClose);
+      this.activePopup.remove();
+      this.activePopup = null;
+    }
+    if (this.marcadorTemporal) {
+      this.marcadorTemporal.remove();
+      this.marcadorTemporal = null;
+    }
+    if (this.map) {
+      this.map.remove();
+    }
   }
 
   /**
@@ -577,7 +628,14 @@ export class MapWorksComponent implements OnInit, OnDestroy {
       });
     }
 
-    // Interacción
+    // Interacción (registrar una sola vez para evitar acumulación de listeners en re-renders)
+    if (!this.mapInteractionsBound) {
+      this.mapInteractionsBound = true;
+      this.bindMapLayerInteractions();
+    }
+  }
+
+  private bindMapLayerInteractions(): void {
     this.map.on('click', 'unclustered-point', (e) => {
       const props = e.features?.[0].properties as any;
       this.lockedSelection = true;

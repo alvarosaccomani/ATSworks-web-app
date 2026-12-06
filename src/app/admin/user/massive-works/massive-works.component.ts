@@ -14,6 +14,8 @@ import { HeaderComponent } from '../../../shared/components/header/header.compon
 import { PageNavTabsComponent } from '../../../shared/components/page-nav-tabs/page-nav-tabs.component';
 import { DynamicTableComponent } from '../../../shared/components/dynamic-table/dynamic-table.component';
 import { WorkInterface } from '../../../core/interfaces/work';
+import { WorkStateInterface } from '../../../core/interfaces/work-state';
+import { TypeWorkInterface } from '../../../core/interfaces/type-work/type-work.interface';
 import { ModelItemInterface } from '../../../core/interfaces/model-item';
 import { DetailModelItemInterface } from '../../../core/interfaces/detail-model-item';
 import { RouteInterface } from '../../../core/interfaces/route';
@@ -26,6 +28,9 @@ import { RoutesService } from '../../../core/services/routes.service';
 import { AddressesService } from '../../../core/services/addresses.service';
 import { UserRolesCompanyService } from '../../../core/services/user-roles-company.service';
 import { WorksService } from '../../../core/services/works.service';
+import { WorkStatesService } from '../../../core/services/work-states.service';
+import { TypeWorksService } from '../../../core/services/type-works.service';
+import { resolveTypeWorkUuid, resolveWorkStateUuid } from '../../../core/utils/catalog-resolver';
 
 @Component({
   selector: 'app-massive-works',
@@ -53,6 +58,8 @@ export class MassiveWorksComponent {
   public routes: RouteInterface[] = [];
   public routeName: string | null = '';
   public addresses: AddressInterface[] = [];
+  public workStates: WorkStateInterface[] = [];
+  public typeWorks: TypeWorkInterface[] = [];
   public usersOperatorWork: UserRolCompanyInterface[] = [];
   //TODO: Ver
   public isLoadingRoutes: boolean = false;
@@ -119,6 +126,8 @@ export class MassiveWorksComponent {
     private _routesService: RoutesService,
     private _addressesService: AddressesService,
     private _worksService: WorksService,
+    private _workStatesService: WorkStatesService,
+    private _typeWorksService: TypeWorksService,
     private _userRolesCompanyService: UserRolesCompanyService
   )
   {
@@ -128,6 +137,8 @@ export class MassiveWorksComponent {
   ngOnInit(): void {
     this.work.cmp_uuid = this._sessionService.getCompany().cmp_uuid;
     this.work.wrk_user_uuid = this._sessionService.getIdentity().usr_uuid;
+    this.getWorkStates(this.work.cmp_uuid!);
+    this.getTypeWorks(this.work.cmp_uuid!);
     this.getModelItems(this.work.cmp_uuid!);
     this.getRoutes(this.work.cmp_uuid!);
     this.getAddressesWithClient(this.work.cmp_uuid!, null);
@@ -184,7 +195,7 @@ export class MassiveWorksComponent {
       wrk_workdate: new Date(),
       wrk_workdateinit: null,
       wrk_workdatefinish: null,
-      wrks_uuid: 'bcaa7b3b-cdbf-4b02-8a91-78a67b5aa823',
+      wrks_uuid: resolveWorkStateUuid(this.workStates, 'pending'),
       wrks: null,
       wrk_user_uuid: null,
       wrk_user: null,
@@ -201,7 +212,7 @@ export class MassiveWorksComponent {
       wrk_lat: null,
       wrk_lng: null,
       wrk_phone: null,
-      twrk_uuid: '96c9c123-721d-4cd8-8d2a-f66c111dc3c1',
+      twrk_uuid: resolveTypeWorkUuid(this.typeWorks, 'fixed'),
       wrk_route: null,
       itm_uuid: null,
       cmpitm_uuid: null,
@@ -213,28 +224,48 @@ export class MassiveWorksComponent {
     }
   }
 
+  private getWorkStates(cmp_uuid: string): void {
+    this._workStatesService.getWorkStates(cmp_uuid).subscribe({
+      next: (response) => {
+        if (response?.data) {
+          this.workStates = response.data;
+          this.work.wrks_uuid = resolveWorkStateUuid(this.workStates, 'pending');
+        }
+      },
+      error: (err) => {
+        console.error('[MassiveWorksComponent] Error al obtener estados de trabajo:', err);
+      }
+    });
+  }
+
+  private getTypeWorks(cmp_uuid: string): void {
+    this._typeWorksService.getTypeWorks(cmp_uuid).subscribe({
+      next: (response) => {
+        if (response?.data) {
+          this.typeWorks = response.data;
+          this.work.twrk_uuid = resolveTypeWorkUuid(this.typeWorks, 'fixed');
+        }
+      },
+      error: (err) => {
+        console.error('[MassiveWorksComponent] Error al obtener tipos de trabajo:', err);
+      }
+    });
+  }
+
   private getModelItems(cmp_uuid: string) {
     this._modelsItemsService.getModelItems(cmp_uuid).subscribe(
       (response: any) => {
         if(response.success) {
-          console.info(response.data);
           this.modelItems = response.data;
           if(this.modelItems.length === 1 && this.work.wrk_uuid === "new") {
             let modelItem = this.modelItems[0];
             this.work.mitm_uuid = modelItem.mitm_uuid;
             this.setModelItem(modelItem);
           }
-        } else {
-          //this.status = 'error'
         }
       },
       (error: any) => {
-        let errorMessage = <any>error;
-        console.log(errorMessage);
-
-        if(errorMessage != null) {
-          //this.status = 'error'
-        }
+        console.error('[MassiveWorksComponent] Error al obtener rubros:', error);
       }
     )
   }
@@ -243,7 +274,6 @@ export class MassiveWorksComponent {
     this._modelsItemsService.getModelItemById(cmp_uuid, itm_uuid, cmpitm_uuid, mitm_uuid).subscribe(
       (response: any) => {
         if(response.success) {
-          console.info(response.data);
           this.modelItem = response.data;
           this.work.workDetails = this.modelItem.detailModelItems?.map((e: DetailModelItemInterface) => {
             return {
@@ -264,17 +294,10 @@ export class MassiveWorksComponent {
               wrkd_updatedat: null
             }
           })
-        } else {
-          //this.status = 'error'
         }
       },
       (error: any) => {
-        let errorMessage = <any>error;
-        console.log(errorMessage);
-
-        if(errorMessage != null) {
-          //this.status = 'error'
-        }
+        console.error('[MassiveWorksComponent] Error al obtener detalle de rubro:', error);
       }
     )
   }
@@ -283,20 +306,12 @@ export class MassiveWorksComponent {
     this._routesService.getRoutes(cmp_uuid).subscribe(
       (response: any) => {
         if(response.success) {
-          console.info(response.data);
           this.isLoadingRoutes = false;
           this.routes = response.data;
-        } else {
-          //this.status = 'error'
         }
       },
       (error: any) => {
-        let errorMessage = <any>error;
-        console.log(errorMessage);
-
-        if(errorMessage != null) {
-          //this.status = 'error'
-        }
+        console.error('[MassiveWorksComponent] Error al obtener recorridos:', error);
       }
     )
   }
@@ -309,7 +324,6 @@ export class MassiveWorksComponent {
     this._addressesService.getAddressesWithClient(cmp_uuid, rou_uuid).subscribe(
       (response: any) => {
         if(response.success) {
-          console.info(response.data);
           const newAddresses = response.data || [];
           const mergedAddresses = [...newAddresses];
 
@@ -321,17 +335,10 @@ export class MassiveWorksComponent {
 
           this.addresses = mergedAddresses;
           this.refreshAddressesList();
-        } else {
-          //this.status = 'error'
         }
       },
       (error: any) => {
-        let errorMessage = <any>error;
-        console.log(errorMessage);
-
-        if(errorMessage != null) {
-          //this.status = 'error'
-        }
+        console.error('[MassiveWorksComponent] Error al obtener direcciones:', error);
       }
     )
   }
@@ -437,12 +444,7 @@ export class MassiveWorksComponent {
         }
       },
       (error: any) => {
-        let errorMessage = <any>error;
-        console.log(errorMessage);
-
-        if(errorMessage != null) {
-          //this.status = 'error'
-        }
+        console.error('[MassiveWorksComponent] Error al obtener operarios:', error);
       }
     )
   }
@@ -514,14 +516,11 @@ export class MassiveWorksComponent {
     );
   };
 
-  public select(ret: TransferSelectChange): void {
-    console.log('nzSelectChange', ret);
+  public select(_ret: TransferSelectChange): void {
   }
 
   public onTransferChange(result: TransferChange): void {
     this.selectedCustomers = result.list;
-    const selectedUuids = this.selectedCustomers.map(item => item.key);
-    console.log('UUIDs seleccionados:', selectedUuids);
   }
 
   private validate(): boolean {

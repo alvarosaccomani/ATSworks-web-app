@@ -1,8 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, DestroyRef, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { FormsModule, NgForm } from '@angular/forms';
-import { from, of } from 'rxjs';
-import { mergeMap, toArray, catchError, pluck } from 'rxjs/operators';
+import { from } from 'rxjs';
 import { NzRadioModule } from 'ng-zorro-antd/radio';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { NzSelectModule } from 'ng-zorro-antd/select';
@@ -10,7 +10,8 @@ import { HeaderComponent } from '../../../shared/components/header/header.compon
 import { PageNavTabsComponent } from '../../../shared/components/page-nav-tabs/page-nav-tabs.component';
 import { DynamicTableComponent } from '../../../shared/components/dynamic-table/dynamic-table.component';
 import { WorkInterface } from '../../../core/interfaces/work';
-import { WorkDetailInterface } from '../../../core/interfaces/work-detail'
+import { WorkStateInterface } from '../../../core/interfaces/work-state';
+import { TypeWorkInterface } from '../../../core/interfaces/type-work/type-work.interface';
 import { ModelItemInterface } from '../../../core/interfaces/model-item';
 import { DetailModelItemInterface } from '../../../core/interfaces/detail-model-item';
 import { RouteInterface } from '../../../core/interfaces/route';
@@ -20,14 +21,21 @@ import { UserRolCompanyInterface } from '../../../core/interfaces/user-rol-compa
 import { SessionService } from '../../../core/services/session.service';
 import { MessageService } from '../../../core/services/message.service';
 import { ModelItemsService } from '../../../core/services/model-items.service';
-import { CustomersService } from '../../../core/services/customers.service';
 import { RoutesService } from '../../../core/services/routes.service';
+import { CustomersService } from '../../../core/services/customers.service';
 import { AddressesService } from '../../../core/services/addresses.service';
 import { UserRolesCompanyService } from '../../../core/services/user-roles-company.service';
 import { WorksService } from '../../../core/services/works.service';
 import { WorksDetailsService } from '../../../core/services/works-details.service';
+import { WorkStatesService } from '../../../core/services/work-states.service';
+import { TypeWorksService } from '../../../core/services/type-works.service';
 import { ConnectionService } from '../../../core/services/connection.service';
 import { PouchdbService } from '../../../core/services/pouchdb.service';
+import {
+  isEventualWork,
+  resolveTypeWorkUuid,
+  resolveWorkStateUuid
+} from '../../../core/utils/catalog-resolver';
 
 /**
  * @description Componente de formulario ABM (Alta, Baja y Modificación) para la creación y edición de Órdenes de Trabajo.
@@ -52,6 +60,8 @@ import { PouchdbService } from '../../../core/services/pouchdb.service';
 })
 export class WorkComponent {
 
+  private readonly destroyRef = inject(DestroyRef);
+
   public work!: WorkInterface;
   public modelItems: ModelItemInterface[] = [];
   public modelItem!: ModelItemInterface;
@@ -61,7 +71,8 @@ export class WorkComponent {
   public customer!: CustomerInterface | null;
   public selectedCustomerUuid: string | null = null;
   public addresses: AddressInterface[] = [];
-  private address_uuid: string = '444431b9-2108-4671-93b8-e1e062a211d0';
+  public workStates: WorkStateInterface[] = [];
+  public typeWorks: TypeWorkInterface[] = [];
   public typeWork: string = 'fixed_client';
   public usersOperatorWork: UserRolCompanyInterface[] = [];
   public isLoadingRoutes: boolean = false;
@@ -120,6 +131,8 @@ export class WorkComponent {
     private _userRolesCompanyService: UserRolesCompanyService,
     private _worksService: WorksService,
     private _worksDetailsService: WorksDetailsService,
+    private _workStatesService: WorkStatesService,
+    private _typeWorksService: TypeWorksService,
     private _connectionService: ConnectionService,
     private _pouchdbService: PouchdbService
   )
@@ -130,12 +143,14 @@ export class WorkComponent {
   ngOnInit(): void {
     this.work.cmp_uuid = this._sessionService.getCompany().cmp_uuid;
     this.work.wrk_user_uuid = this._sessionService.getIdentity().usr_uuid;
+    this.getWorkStates(this.work.cmp_uuid!);
+    this.getTypeWorks(this.work.cmp_uuid!);
     this.getModelItems(this.work.cmp_uuid!);
     this.getRoutes(this.work.cmp_uuid!);
     this.getCustomers(this.work.cmp_uuid!);
     this.getUsersOperatorWork(this.work.cmp_uuid!);
 
-    this._route.params.subscribe( (params) => {
+    this._route.params.pipe(takeUntilDestroyed(this.destroyRef)).subscribe( (params) => {
       if(params['wrk_uuid'] != 'new') {
         this.headerConfig = {
           title: "ACTUALIZAR TRABAJO",
@@ -192,7 +207,7 @@ export class WorkComponent {
       wrk_workdate: new Date(),
       wrk_workdateinit: null,
       wrk_workdatefinish: null,
-      wrks_uuid: 'bcaa7b3b-cdbf-4b02-8a91-78a67b5aa823',
+      wrks_uuid: resolveWorkStateUuid(this.workStates, 'pending'),
       wrks: null,
       wrk_user_uuid: null,
       wrk_user: null,
@@ -209,7 +224,7 @@ export class WorkComponent {
       wrk_lat: null,
       wrk_lng: null,
       wrk_phone: null,
-      twrk_uuid: '96c9c123-721d-4cd8-8d2a-f66c111dc3c1',
+      twrk_uuid: resolveTypeWorkUuid(this.typeWorks, 'fixed'),
       wrk_route: null,
       itm_uuid: null,
       cmpitm_uuid: null,
@@ -221,11 +236,47 @@ export class WorkComponent {
     }
   }
 
+  private getWorkStates(cmp_uuid: string): void {
+    this._workStatesService.getWorkStates(cmp_uuid).subscribe({
+      next: (response) => {
+        if (response?.data) {
+          this.workStates = response.data;
+          if (this.work.wrk_uuid === 'new') {
+            this.work.wrks_uuid = resolveWorkStateUuid(this.workStates, 'pending');
+          }
+        }
+      },
+      error: (err) => {
+        console.error('[WorkComponent] Error al obtener estados de trabajo:', err);
+      }
+    });
+  }
+
+  private getTypeWorks(cmp_uuid: string): void {
+    this._typeWorksService.getTypeWorks(cmp_uuid).subscribe({
+      next: (response) => {
+        if (response?.data) {
+          this.typeWorks = response.data;
+          if (this.work.wrk_uuid === 'new') {
+            this.work.twrk_uuid = resolveTypeWorkUuid(
+              this.typeWorks,
+              this.typeWork === 'eventual_client' ? 'eventual' : 'fixed'
+            );
+          } else if (isEventualWork(this.work, this.typeWorks)) {
+            this.typeWork = 'eventual_client';
+          }
+        }
+      },
+      error: (err) => {
+        console.error('[WorkComponent] Error al obtener tipos de trabajo:', err);
+      }
+    });
+  }
+
   private getWorkById(cmp_uuid: string, wrk_uuid: string): void {
     this._worksService.getWorkById(cmp_uuid, wrk_uuid).subscribe(
       (response: any) => {
         if(response.success) {
-          console.info(response.data);
           this.work = response.data;
           const cus = this.work.adr?.cus;
           this.selectedCustomerUuid = cus?.cus_uuid || null;
@@ -234,20 +285,13 @@ export class WorkComponent {
             this.getAdresses(cus.cmp_uuid!, cus.cus_uuid!);
           }
 
-          if (this.work.adr_uuid === this.address_uuid) {
+          if (isEventualWork(this.work, this.typeWorks)) {
             this.typeWork = 'eventual_client';
           }
-        } else {
-          //this.status = 'error'
         }
       },
       (error: any) => {
-        let errorMessage = <any>error;
-        console.log(errorMessage);
-
-        if(errorMessage != null) {
-          //this.status = 'error'
-        }
+        console.error('[WorkComponent] Error al obtener trabajo:', error);
       }
     )
   }
@@ -411,20 +455,12 @@ export class WorkComponent {
     this._routesService.getRoutes(cmp_uuid).subscribe(
       (response: any) => {
         if(response.success) {
-          console.info(response.data);
           this.isLoadingRoutes = false;
           this.routes = response.data;
-        } else {
-          //this.status = 'error'
         }
       },
       (error: any) => {
-        let errorMessage = <any>error;
-        console.log(errorMessage);
-
-        if(errorMessage != null) {
-          //this.status = 'error'
-        }
+        console.error('[WorkComponent] Error al obtener recorridos:', error);
       }
     )
   }
@@ -433,20 +469,12 @@ export class WorkComponent {
     this._customersService.getCustomers(cmp_uuid).subscribe(
       (response: any) => {
         if(response.success) {
-          console.info(response.data);
           this.isLoadingCustomers = false;
           this.customers = response.data;
-        } else {
-          //this.status = 'error'
         }
       },
       (error: any) => {
-        let errorMessage = <any>error;
-        console.log(errorMessage);
-
-        if(errorMessage != null) {
-          //this.status = 'error'
-        }
+        console.error('[WorkComponent] Error al obtener clientes:', error);
       }
     )
   }
@@ -455,7 +483,6 @@ export class WorkComponent {
     this._userRolesCompanyService.getUserRolesCompany(cmp_uuid).subscribe(
       (response: any) => {
         if(response.success) {
-          console.info(response.data);
           const uniqueUsers: UserRolCompanyInterface[] = [];
           const seenUuids = new Set<string>();
           for (const item of response.data) {
@@ -466,17 +493,10 @@ export class WorkComponent {
             }
           }
           this.usersOperatorWork = uniqueUsers;
-        } else {
-          //this.status = 'error'
         }
       },
       (error: any) => {
-        let errorMessage = <any>error;
-        console.log(errorMessage);
-
-        if(errorMessage != null) {
-          //this.status = 'error'
-        }
+        console.error('[WorkComponent] Error al obtener operarios:', error);
       }
     )
   }
@@ -499,31 +519,28 @@ export class WorkComponent {
     this._addressesService.getAddresses(cmp_uuid, cus_uuid).subscribe(
       (response: any) => {
         if(response.success) {
-          console.info(response.data);
           this.addresses = response.data;
-        } else {
-          //this.status = 'error'
         }
       },
       (error: any) => {
-        let errorMessage = <any>error;
-        console.log(errorMessage);
-        if(errorMessage != null) {
-          //this.status = 'error'
-        }
+        console.error('[WorkComponent] Error al obtener direcciones:', error);
       }
     )
   }
 
   public onTypeWorkChange(value: string): void {
-    this.getModelItems(this.work.cmp_uuid!);
+    const cmpUuid = this.work.cmp_uuid;
+    const userUuid = this.work.wrk_user_uuid;
+    this.getModelItems(cmpUuid!);
     if(value === 'fixed_client') {
       this.workInit();
+      this.work.cmp_uuid = cmpUuid;
+      this.work.wrk_user_uuid = userUuid;
       this.removeCustomer();
     } else {
-      this.work.twrk_uuid = '96c9c123-721d-4cd8-8d2a-f66c111dc3c2';
+      this.work.twrk_uuid = resolveTypeWorkUuid(this.typeWorks, 'eventual');
       this.work.wrk_route = null;
-      this.work.adr_uuid = this.address_uuid;
+      this.work.adr_uuid = null;
     }
   }  
 

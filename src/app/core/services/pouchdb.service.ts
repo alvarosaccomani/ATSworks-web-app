@@ -9,6 +9,7 @@ import { ModelItemsService } from './model-items.service';
 import { firstValueFrom, Subject } from 'rxjs';
 import { WorkInterface } from '../interfaces/work/work.interface';
 import { WorkResults } from '../interfaces/work/work-results.interface';
+import { isClosedWorkState } from '../utils/catalog-resolver';
 
 /**
  * @description Servicio de persistencia local offline y cola de sincronización basado en PouchDB / IndexedDB.
@@ -39,7 +40,6 @@ export class PouchdbService {
     // Escuchar el estado de conexión
     this._connectionService.connectionStatus$.subscribe((isOnline) => {
       if (isOnline) {
-        console.log('[PouchDB] Online detectado. Iniciando sincronización...');
         this.syncPendingQueue();
       }
     });
@@ -105,7 +105,6 @@ export class PouchdbService {
       const existing = await this.getWork(wrk_uuid);
       if (existing) {
         await this.dbWorks.remove(existing);
-        console.log(`[PouchDB] Trabajo ${wrk_uuid} eliminado de la base de datos local por estar cerrado.`);
       }
     } catch (err) {
       console.error('[PouchDB] Error al eliminar trabajo localmente:', err);
@@ -278,8 +277,7 @@ export class PouchdbService {
           existing.payload = mergedPayload;
           existing.timestamp = timestamp;
           await this.dbQueue.put(existing);
-          console.log(`[PouchDB] Acción actualizada en cola (deduplicada): ${action} con clave ${deduplicateKey}`);
-          
+
           this.syncQueueChanged$.next();
           
           if (this._connectionService.isOnline()) {
@@ -300,7 +298,6 @@ export class PouchdbService {
       deduplicateKey,
     };
     await this.dbQueue.put(queueItem);
-    console.log(`[PouchDB] Acción encolada: ${action}`, payload);
 
     this.syncQueueChanged$.next();
 
@@ -334,8 +331,6 @@ export class PouchdbService {
         return;
       }
 
-      console.log(`[PouchDB] Sincronizando ${queueItems.length} operaciones pendientes...`);
-
       for (const item of queueItems) {
         if (!this._connectionService.isOnline()) {
           console.warn('[PouchDB] Conexión perdida durante la sincronización.');
@@ -350,7 +345,6 @@ export class PouchdbService {
 
           // Eliminar de la cola tras éxito
           await this.dbQueue.remove(item);
-          console.log(`[PouchDB] Sincronizado correctamente: ${item.action}`);
           
           this.syncQueueChanged$.next();
         } catch (error) {
@@ -374,8 +368,19 @@ export class PouchdbService {
 
     try {
       if (action === 'update_work') {
-        if (data.wrks_uuid === '598d9ae5-c82a-4bc6-89b4-d166c99e80c7' || (data.wrks && data.wrks.wrks_name === 'Cerrado')) {
-          await this.deleteWork(data.wrk_uuid);
+        const workUuid = data.wrk_uuid ?? payload?.wrk_uuid;
+        const localWork = workUuid ? await this.getWork(workUuid) : null;
+        const resolvedStateName =
+          data.wrks?.wrks_name ??
+          payload?.wrks?.wrks_name ??
+          localWork?.wrks?.wrks_name;
+        const resolvedStateUuid =
+          data.wrks_uuid ??
+          payload?.wrks_uuid ??
+          localWork?.wrks_uuid;
+
+        if (isClosedWorkState(resolvedStateName, resolvedStateUuid)) {
+          await this.deleteWork(workUuid);
         } else {
           await this.saveWork(data);
         }
@@ -467,7 +472,6 @@ export class PouchdbService {
   public async syncModelItems(cmp_uuid: string): Promise<void> {
     if (!this._connectionService.isOnline()) return;
     try {
-      console.log('[PouchDB] Sincronizando rubros con el servidor...');
       const resList = await firstValueFrom(this._modelItemsService.getModelItems(cmp_uuid));
       if (resList && resList.data) {
         for (const item of resList.data) {
@@ -489,7 +493,6 @@ export class PouchdbService {
             await this.saveModelItemLocal(item);
           }
         }
-        console.log('[PouchDB] Sincronización de rubros completada.');
       }
     } catch (err) {
       console.error('[PouchDB] Error al sincronizar rubros en lote:', err);

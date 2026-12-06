@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, DestroyRef, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router, ActivatedRoute } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { HeaderComponent } from '../../../shared/components/header/header.component';
@@ -6,14 +7,16 @@ import { MultiStepComponent } from '../../../shared/components/multi-step/multi-
 import { CameraComponent } from '../../../shared/components/camera/camera.component';
 import { WorkInterface } from '../../../core/interfaces/work';
 import { WorkDetailInterface } from '../../../core/interfaces/work-detail';
-import { WorkAttachmentInterface } from '../../../core/interfaces/work-attachment';
+import { WorkStateInterface } from '../../../core/interfaces/work-state';
 import { SessionService } from '../../../core/services/session.service';
 import { MessageService } from '../../../core/services/message.service';
 import { WorksService } from '../../../core/services/works.service';
 import { WorksDetailsService } from '../../../core/services/works-details.service';
 import { WorksAttachmentsService } from '../../../core/services/works-attachments.service';
+import { WorkStatesService } from '../../../core/services/work-states.service';
 import { PouchdbService } from '../../../core/services/pouchdb.service';
 import { ConnectionService } from '../../../core/services/connection.service';
+import { resolveWorkStateUuid } from '../../../core/utils/catalog-resolver';
 
 import { NzSelectModule } from 'ng-zorro-antd/select';
 
@@ -37,7 +40,10 @@ import { NzSelectModule } from 'ng-zorro-antd/select';
   styleUrl: './work-sheet.component.scss'
 })
 export class WorkSheetComponent {
+  private readonly destroyRef = inject(DestroyRef);
+
   public work: WorkInterface;
+  public workStates: WorkStateInterface[] = [];
   public wrkd_worker: string = "";
   public initImage: string = "";
   public finishImage: string = "";
@@ -62,6 +68,7 @@ export class WorkSheetComponent {
     private _worksService: WorksService,
     private _worksDetailsService: WorksDetailsService,
     private _worksAttachmentsService: WorksAttachmentsService,
+    private _workStatesService: WorkStatesService,
     private _pouchdbService: PouchdbService,
     private _connectionService: ConnectionService
   )
@@ -148,13 +155,23 @@ export class WorkSheetComponent {
 
     this.work.cmp_uuid = this._sessionService.getCompany().cmp_uuid;
     this.wrkd_worker = `${this._sessionService.getIdentity().usr_name} ${this._sessionService.getIdentity().usr_surname}`;
-    this._route.params.subscribe( (params) => {
+    if (this._connectionService.isOnline() && this.work.cmp_uuid) {
+      this._workStatesService.getWorkStates(this.work.cmp_uuid).subscribe({
+        next: (response) => {
+          this.workStates = response?.data || [];
+        },
+        error: (err) => {
+          console.error('[WorkSheetComponent] Error al obtener estados de trabajo:', err);
+        }
+      });
+    }
+    this._route.params.pipe(takeUntilDestroyed(this.destroyRef)).subscribe( (params) => {
       if(params['wrk_uuid'] != 'new') {
         this.work.wrk_uuid = params['wrk_uuid'];
         this.getWorkById(this.work.cmp_uuid!, params['wrk_uuid']);
       }
     });
-    this._route.queryParams.subscribe( (params) => {
+    this._route.queryParams.pipe(takeUntilDestroyed(this.destroyRef)).subscribe( (params) => {
       if (params['from']) {
         this.fromSource = params['from'];
       }
@@ -185,7 +202,6 @@ export class WorkSheetComponent {
   private getWorkById(cmp_uuid: string, wrk_uuid: string): void {
     this._pouchdbService.getWork(wrk_uuid).then((localWork) => {
       if (localWork) {
-        console.log('[PouchDB] Cargando trabajo local:', localWork);
         this.setWorkData(localWork);
         if (this._connectionService.isOnline()) {
           this.fetchWorkFromServer(cmp_uuid, wrk_uuid);
@@ -203,15 +219,13 @@ export class WorkSheetComponent {
     this._worksService.getWorkById(cmp_uuid, wrk_uuid).subscribe(
       (response: any) => {
         if(response.success) {
-          console.info(response.data);
           this._pouchdbService.saveWork(response.data).then(() => {
             this.setWorkData(response.data);
           });
         }
       },
       (error: any) => {
-        var errorMessage = <any>error;
-        console.log(errorMessage);
+        console.error('[WorkSheetComponent] Error al obtener trabajo:', error);
       }
     );
   }
@@ -393,7 +407,26 @@ export class WorkSheetComponent {
 
   public closeWork(): void {
     this.work.wrk_workdatefinish = new Date();
-    this.work.wrks_uuid = "598d9ae5-c82a-4bc6-89b4-d166c99e80c7";
+    const closedUuid = resolveWorkStateUuid(this.workStates, 'closed');
+    this.work.wrks_uuid = closedUuid;
+
+    const matchedState = this.workStates.find(
+      (state) => state.wrks_uuid?.trim() === closedUuid
+    );
+    if (matchedState) {
+      this.work.wrks = { ...matchedState };
+    } else {
+      this.work.wrks = {
+        cmp_uuid: this.work.cmp_uuid,
+        wrks_uuid: closedUuid,
+        wrks_name: 'Cerrado',
+        wrks_description: this.work.wrks?.wrks_description ?? null,
+        wrks_bkcolor: this.work.wrks?.wrks_bkcolor ?? null,
+        wrks_frcolor: this.work.wrks?.wrks_frcolor ?? null,
+        wrks_createdat: this.work.wrks?.wrks_createdat ?? null,
+        wrks_updatedat: this.work.wrks?.wrks_updatedat ?? null
+      };
+    }
 
     this._pouchdbService.saveWork(this.work).then(() => {
       this._messageService.success(
