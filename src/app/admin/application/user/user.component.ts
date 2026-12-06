@@ -161,7 +161,6 @@ export class UserComponent {
       },
       (error: any) => {
         let errorMessage = <any>error;
-        console.log(errorMessage);
 
         if(errorMessage != null) {
           //this.status = 'error'
@@ -189,7 +188,6 @@ export class UserComponent {
       },
       (error: any) => {
         let errorMessage = <any>error;
-        console.log(errorMessage);
 
         if(errorMessage != null) {
           //this.status = 'error'
@@ -336,7 +334,6 @@ export class UserComponent {
       error => {
         this.isLoading = false;
         let errorMessage = <any>error;
-        console.log(errorMessage);
         if(errorMessage != null) {
           this._messageService.error(
             "Error", 
@@ -363,7 +360,6 @@ export class UserComponent {
         error =>{
             this.isLoading = false;
             let errorMessage = <any>error;
-            console.log(errorMessage);
             if(errorMessage != null) {
               this._messageService.error(
                 "Error", 
@@ -425,16 +421,13 @@ export class UserComponent {
           toArray()
         )
         .subscribe({
-          next: (responses) => {
-            console.log('Respuestas de las llamadas:', responses);
-          },
+          next: () => {},
           error: (error) => {
             this.isLoading = false;
             console.error('Error al procesar las llamadas:', error);
           },
           complete: () => {
             this.isLoading = false;
-            console.log('Proceso completado.');
             this._messageService.success(
               "Informacion", 
               "El Usuario fue actualizado correctamente."

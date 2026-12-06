@@ -14,7 +14,6 @@ export class RouteService {
       .pipe(filter(event => event instanceof NavigationEnd))
       .subscribe((event: NavigationEnd) => {
         this.currentRoute = event.urlAfterRedirects;
-        console.log('Ruta actual:', this.currentRoute);
       });
   }
 

@@ -174,7 +174,6 @@ export class ModelItemComponent {
       },
       (error: any) => {
         let errorMessage = <any>error;
-        console.log(errorMessage);
 
         if(errorMessage != null) {
           //this.status = 'error'
@@ -237,7 +236,6 @@ export class ModelItemComponent {
       error => {
         this.isLoading = false;
         let errorMessage = <any>error;
-        console.log(errorMessage);
         if(errorMessage != null) {
           //this.status = 'error'
         }
@@ -272,7 +270,6 @@ export class ModelItemComponent {
       error =>{
           this.isLoading = false;
           let errorMessage = <any>error;
-          console.log(errorMessage);
           if(errorMessage != null) {
             this._messageService.error(
               "Error", 
@@ -336,16 +333,13 @@ export class ModelItemComponent {
         toArray()
       )
       .subscribe({
-        next: (responses) => {
-          console.log('Respuestas de las llamadas:', responses);
-        },
+        next: () => {},
         error: (error) => {
           this.isLoading = false;
           console.error('Error al procesar las llamadas:', error);
         },
         complete: () => {
           this.isLoading = false;
-          console.log('Proceso completado.');
           this._messageService.success(
             "Informacion", 
             "El Modelo de rubro fue agregado/modificado correctamente.",

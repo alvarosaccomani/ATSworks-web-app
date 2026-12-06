@@ -110,7 +110,6 @@ export class RolPermissionComponent {
       },
       (error: any) => {
         let errorMessage = <any>error;
-        console.log(errorMessage);
 
         if(errorMessage != null) {
           //this.status = 'error'
@@ -131,7 +130,6 @@ export class RolPermissionComponent {
       },
       (error: any) => {
         let errorMessage = <any>error;
-        console.log(errorMessage);
 
         if(errorMessage != null) {
           //this.status = 'error'
@@ -152,7 +150,6 @@ export class RolPermissionComponent {
       },
       (error: any) => {
         let errorMessage = <any>error;
-        console.log(errorMessage);
 
         if(errorMessage != null) {
           //this.status = 'error'
@@ -215,7 +212,6 @@ export class RolPermissionComponent {
       error => {
         this.isLoading = false;
         let errorMessage = <any>error;
-        console.log(errorMessage);
         if(errorMessage != null) {
           //this.status = 'error'
         }
@@ -251,7 +247,6 @@ export class RolPermissionComponent {
         error =>{
             this.isLoading = false;
             let errorMessage = <any>error;
-            console.log(errorMessage);
             if(errorMessage != null) {
               this._messageService.error(
                 "Error", 

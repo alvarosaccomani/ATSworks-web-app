@@ -107,7 +107,6 @@ export class PermissionComponent {
       },
       (error: any) => {
         let errorMessage = <any>error;
-        console.log(errorMessage);
 
         if(errorMessage != null) {
           //this.status = 'error'
@@ -128,7 +127,6 @@ export class PermissionComponent {
       },
       (error: any) => {
         let errorMessage = <any>error;
-        console.log(errorMessage);
 
         if(errorMessage != null) {
           //this.status = 'error'
@@ -149,7 +147,6 @@ export class PermissionComponent {
       },
       (error: any) => {
         let errorMessage = <any>error;
-        console.log(errorMessage);
 
         if(errorMessage != null) {
           //this.status = 'error'
@@ -226,7 +223,6 @@ export class PermissionComponent {
       error => {
         this.isLoading = false;
         let errorMessage = <any>error;
-        console.log(errorMessage);
         if(errorMessage != null) {
           this._messageService.error(
             "Error", 
@@ -259,7 +255,6 @@ export class PermissionComponent {
       error =>{
           this.isLoading = false;
           let errorMessage = <any>error;
-          console.log(errorMessage);
           if(errorMessage != null) {
             this._messageService.error(
               "Error", 

@@ -101,7 +101,6 @@ export class ItemComponent {
       },
       (error: any) => {
         let errorMessage = <any>error;
-        console.log(errorMessage);
 
         if(errorMessage != null) {
           //this.status = 'error'
@@ -151,7 +150,6 @@ export class ItemComponent {
       error => {
           this.isLoading = false;
           let errorMessage = <any>error;
-          console.log(errorMessage);
           if(errorMessage != null) {
             this._messageService.error(
               "Error", 
@@ -184,7 +182,6 @@ export class ItemComponent {
       error =>{
           this.isLoading = false;
           let errorMessage = <any>error;
-          console.log(errorMessage);
           if(errorMessage != null) {
             this._messageService.error(
               "Error", 

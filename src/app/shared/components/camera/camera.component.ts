@@ -173,7 +173,6 @@ export class CameraComponent implements AfterViewInit, OnDestroy, OnChanges {
   public savePhoto(): void {
     if (this.capturedImage) {
       this.photoSaved.emit(this.capturedImage); // Emitir la imagen capturada
-      console.log('Foto guardada.');
     }
   }
 
