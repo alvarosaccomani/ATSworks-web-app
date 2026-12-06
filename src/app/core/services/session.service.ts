@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
+import { extractPermissionsFromSession } from '../utils/permissions.util';
 
 /**
  * @description Estructura de datos que encapsula el estado de autenticación y contexto de sesión del usuario.
@@ -121,8 +122,10 @@ export class SessionService {
   }
 
   public hasPermission(permission: string): boolean {
-    const permissions = this.getIdentity()?.permissions || [];
-    return permissions.includes(permission);
+    if (!permission) {
+      return false;
+    }
+    return extractPermissionsFromSession(this.getCurrentSession()).has(permission);
   }
 
   // CLEAR session

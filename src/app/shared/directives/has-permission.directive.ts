@@ -1,9 +1,9 @@
-import { Directive, Input, TemplateRef, ViewContainerRef, inject } from '@angular/core';
+import { Directive, Input, TemplateRef, ViewContainerRef, effect, inject, signal } from '@angular/core';
 import { AppPermissionsService } from '../../core/services/app-permissions.service';
 
 /**
  * @description Directiva estructural para el control de acceso en la interfaz de usuario basado en permisos (`RBAC`).
- * Evalúa si el usuario activo cuenta con el permiso identificado por el slug (`*appHasPermission="'slug_permiso'"`).
+ * Evalúa de forma reactiva si el usuario activo cuenta con el permiso identificado por el slug (`*appHasPermission="'slug_permiso'"`).
  * Si el usuario posee el permiso, instancia la plantilla en el DOM; caso contrario, limpia el contenedor destruyendo el elemento.
  */
 @Directive({
@@ -12,29 +12,37 @@ import { AppPermissionsService } from '../../core/services/app-permissions.servi
 })
 export class HasPermissionDirective {
 
-  // Inyección de dependencias moderna
-  private templateRef = inject(TemplateRef);
-  private viewContainer = inject(ViewContainerRef);
-  private permissionsService = inject(AppPermissionsService);
+  private readonly templateRef = inject(TemplateRef<unknown>);
+  private readonly viewContainer = inject(ViewContainerRef);
+  private readonly permissionsService = inject(AppPermissionsService);
 
-  @Input() set appHasPermission(slug: string) {
-    this.updateView(slug);
+  private readonly requiredPermission = signal<string | string[] | null | undefined>(null);
+  private hasView = false;
+
+  @Input() set appHasPermission(slug: string | string[] | null | undefined) {
+    this.requiredPermission.set(slug);
   }
 
-  private updateView(slug: string) {
-    // 1. Verificamos con el servicio
-    const hasAccess = this.permissionsService.hasPermission(slug);
+  constructor() {
+    effect(() => {
+      const slug = this.requiredPermission();
+      // Track the permissions signal reactively on login, company switch, and logout
+      this.permissionsService.permissions();
 
-    // 2. Manipulamos el DOM
-    if (hasAccess) {
-      // Si tiene permiso y no está pintado, lo pintamos
-      if (this.viewContainer.length === 0) {
+      const hasAccess = Array.isArray(slug)
+        ? this.permissionsService.hasAnyPermission(slug)
+        : typeof slug === 'string' && slug.length > 0
+          ? this.permissionsService.hasPermission(slug)
+          : false;
+
+      if (hasAccess && !this.hasView) {
         this.viewContainer.createEmbeddedView(this.templateRef);
+        this.hasView = true;
+      } else if (!hasAccess && this.hasView) {
+        this.viewContainer.clear();
+        this.hasView = false;
       }
-    } else {
-      // Si no tiene permiso, limpiamos el contenedor (elimina el elemento del DOM)
-      this.viewContainer.clear();
-    }
+    });
   }
 
 }
