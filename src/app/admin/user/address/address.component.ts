@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, DestroyRef, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router, ActivatedRoute } from '@angular/router';
 import { FormsModule, NgForm } from '@angular/forms';
 import { HeaderComponent } from '../../../shared/components/header/header.component';
@@ -27,6 +28,8 @@ import { NzSelectModule } from 'ng-zorro-antd/select';
 })
 export class AddressComponent {
 
+  private readonly destroyRef = inject(DestroyRef);
+
   public address!: AddressInterface;
   public subscriptionsPlans: SubscriptionPlanInterface[] = [];
   public cus_subscriptionplanbycustomer: boolean = false;
@@ -51,7 +54,9 @@ export class AddressComponent {
     this.address.cmp_uuid = this._sessionService.getCompany().cmp_uuid;
     this.getSubscriptionsPlans(this.address.cmp_uuid!);
 
-    this._route.params.subscribe( (params) => {
+    this._route.params.pipe(
+      takeUntilDestroyed(this.destroyRef)
+    ).subscribe( (params) => {
       this.address.cus_uuid = params['cus_uuid'];
       this.cus_subscriptionplanbycustomer = (params['cus_subscriptionplanbycustomer'] === "true" ? true : false);
       if(params['adr_uuid'] && params['adr_uuid'] != 'new') {
@@ -71,11 +76,14 @@ export class AddressComponent {
       }
     });
 
-    this._sharedDataService.selectedCompany$.subscribe((company) => {
+    this._sharedDataService.selectedCompany$.pipe(
+      takeUntilDestroyed(this.destroyRef)
+    ).subscribe((company) => {
       if (company) {
-        console.info(company);
         this.address.cmp_uuid = company.cmp_uuid;
-        this.getAddressById(this.address.cmp_uuid!, this.address.cus_uuid!, this.address.adr_uuid!);
+        if (this.address.cus_uuid && this.address.adr_uuid && this.address.adr_uuid !== 'new') {
+          this.getAddressById(this.address.cmp_uuid!, this.address.cus_uuid, this.address.adr_uuid);
+        }
       }
     });
   }
@@ -113,7 +121,7 @@ export class AddressComponent {
       },
       (error: any) => {
         let errorMessage = <any>error;
-        console.log(errorMessage);
+        console.error(errorMessage);
 
         if(errorMessage != null) {
           //this.status = 'error'
@@ -134,7 +142,7 @@ export class AddressComponent {
       },
       (error: any) => {
         let errorMessage = <any>error;
-        console.log(errorMessage);
+        console.error(errorMessage);
 
         if(errorMessage != null) {
           //this.status = 'error'
@@ -218,7 +226,7 @@ export class AddressComponent {
       error => {
         this.isLoading = false;
         let errorMessage = <any>error;
-        console.log(errorMessage);
+        console.error(errorMessage);
         if(errorMessage != null) {
           this._messageService.error(
             "Error", 
@@ -251,7 +259,7 @@ export class AddressComponent {
         error =>{
             this.isLoading = false;
             let errorMessage = <any>error;
-            console.log(errorMessage);
+            console.error(errorMessage);
             if(errorMessage != null) {
               this._messageService.error(
                 "Error", 

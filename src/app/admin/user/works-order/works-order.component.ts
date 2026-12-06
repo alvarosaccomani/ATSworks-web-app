@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, DestroyRef, OnInit, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { DatePipe } from '@angular/common';
 import { HeaderComponent } from '../../../shared/components/header/header.component';
@@ -23,6 +24,8 @@ import { WorkInterface, WorkResults } from '../../../core/interfaces/work';
   styleUrl: './works-order.component.scss',
 })
 export class WorksOrderComponent implements OnInit {
+  private readonly destroyRef = inject(DestroyRef);
+
   public works: WorkInterface[] = [];
   public isLoading: boolean = false;
   public searchDate: string = '';
@@ -78,7 +81,9 @@ export class WorksOrderComponent implements OnInit {
     this.initDate();
     this.getPendingStateUuidAndLoad();
 
-    this._sharedDataService.selectedCompany$.subscribe((company) => {
+    this._sharedDataService.selectedCompany$.pipe(
+      takeUntilDestroyed(this.destroyRef)
+    ).subscribe((company) => {
       if (company) {
         this.cmp_uuid = company.cmp_uuid;
         this.initDate();

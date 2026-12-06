@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, DestroyRef, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink, Router } from '@angular/router';
 import { FormsModule, NgForm } from '@angular/forms';
 import { Subject } from 'rxjs';
@@ -38,6 +39,8 @@ import { NzSelectModule } from 'ng-zorro-antd/select';
   styleUrl: './customer.component.scss'
 })
 export class CustomerComponent {
+
+  private readonly destroyRef = inject(DestroyRef);
 
   public customer!: CustomerInterface; // Soporte para recorridos múltiples (M:N)
   public routes: RouteInterface[] = [];
@@ -101,7 +104,8 @@ export class CustomerComponent {
   private initNickValidation(): void {
     this.nickSubject.pipe(
       debounceTime(500),
-      distinctUntilChanged()
+      distinctUntilChanged(),
+      takeUntilDestroyed(this.destroyRef)
     ).subscribe(nick => {
       this.performNickCheck(nick);
     });
@@ -110,7 +114,8 @@ export class CustomerComponent {
   private initEmailValidation(): void {
     this.emailSubject.pipe(
       debounceTime(500),
-      distinctUntilChanged()
+      distinctUntilChanged(),
+      takeUntilDestroyed(this.destroyRef)
     ).subscribe(email => {
       this.performEmailCheck(email);
     });
@@ -122,7 +127,9 @@ export class CustomerComponent {
     this.getPaymentMethods(this.customer.cmp_uuid!);
     this.getSubscriptionsPlans(this.customer.cmp_uuid!);
 
-    this._route.params.subscribe((params) => {
+    this._route.params.pipe(
+      takeUntilDestroyed(this.destroyRef)
+    ).subscribe((params) => {
       if (params['cus_uuid'] && params['cus_uuid'] != 'new') {
         this.headerConfig = {
           title: "ACTUALIZAR CLIENTE",
@@ -140,11 +147,14 @@ export class CustomerComponent {
       }
     });
 
-    this._sharedDataService.selectedCompany$.subscribe((company) => {
+    this._sharedDataService.selectedCompany$.pipe(
+      takeUntilDestroyed(this.destroyRef)
+    ).subscribe((company) => {
       if (company) {
-        console.info(company);
         this.customer.cmp_uuid = company.cmp_uuid;
-        this.getCustomerById(this.customer.cmp_uuid!, this.customer.cus_uuid!);
+        if (this.customer.cus_uuid && this.customer.cus_uuid !== 'new') {
+          this.getCustomerById(this.customer.cmp_uuid!, this.customer.cus_uuid);
+        }
       }
     });
   }
@@ -199,7 +209,7 @@ export class CustomerComponent {
       },
       (error: any) => {
         let errorMessage = <any>error;
-        console.log(errorMessage);
+        console.error(errorMessage);
         if (errorMessage != null) {
           //this.status = 'error'
         }
@@ -220,7 +230,7 @@ export class CustomerComponent {
       },
       (error: any) => {
         let errorMessage = <any>error;
-        console.log(errorMessage);
+        console.error(errorMessage);
 
         if (errorMessage != null) {
           //this.status = 'error'
@@ -241,7 +251,7 @@ export class CustomerComponent {
       },
       (error: any) => {
         let errorMessage = <any>error;
-        console.log(errorMessage);
+        console.error(errorMessage);
 
         if (errorMessage != null) {
           //this.status = 'error'
@@ -262,7 +272,7 @@ export class CustomerComponent {
       },
       (error: any) => {
         let errorMessage = <any>error;
-        console.log(errorMessage);
+        console.error(errorMessage);
 
         if (errorMessage != null) {
           //this.status = 'error'
@@ -283,7 +293,7 @@ export class CustomerComponent {
       },
       (error: any) => {
         let errorMessage = <any>error;
-        console.log(errorMessage);
+        console.error(errorMessage);
 
         if (errorMessage != null) {
           //this.status = 'error'
@@ -515,7 +525,7 @@ export class CustomerComponent {
       error => {
         this.isLoading = false;
         let errorMessage = <any>error;
-        console.log(errorMessage);
+        console.error(errorMessage);
         if (errorMessage != null) {
           //this.status = 'error'
         }
@@ -559,7 +569,7 @@ export class CustomerComponent {
       error => {
         this.isLoading = false;
         let errorMessage = <any>error;
-        console.log(errorMessage);
+        console.error(errorMessage);
         if (errorMessage != null) {
           this._messageService.error(
             "Error",

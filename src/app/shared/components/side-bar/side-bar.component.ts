@@ -1,4 +1,5 @@
-import { Component, Input } from '@angular/core';
+import { Component, DestroyRef, Input, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
@@ -23,6 +24,8 @@ declare var $: any;
 })
 export class SideBarComponent {
 
+  private readonly destroyRef = inject(DestroyRef);
+
   @Input() identity!: UserInterface;
 
   constructor(
@@ -41,17 +44,16 @@ export class SideBarComponent {
   public syncStatus: string = 'Sincronizado';
 
   ngOnInit(): void {
-    let cmp_uuid;
-
     // Cargar compañía desde localStorage si existe
     if (this._sessionService.getCompany()) {
-      let company = this._sessionService.getCompany();
-      cmp_uuid = company.cmp_uuid;
+      const company = this._sessionService.getCompany();
       this.setCompany(company);
     }
 
     // Obtener items del menú
-    this._menuService.getSidebarItems().subscribe((items: any) => {
+    this._menuService.getSidebarItems().pipe(
+      takeUntilDestroyed(this.destroyRef)
+    ).subscribe((items: any) => {
       this.menuItems = items;
       // Aplicar filtro de roles si ya hay una compañía seleccionada
       if (this.selectedCompany) {
@@ -60,16 +62,22 @@ export class SideBarComponent {
     });
 
     // Suscribirse a cambios en la compañía seleccionada
-    this._sharedDataService.selectedCompany$.subscribe((company) => {
+    this._sharedDataService.selectedCompany$.pipe(
+      takeUntilDestroyed(this.destroyRef)
+    ).subscribe((company) => {
       this.setCompany(company);
     });
 
     // Suscribirse al estado del sidebar
-    this._sharedDataService.sidebarVisible$.subscribe(visible => {
+    this._sharedDataService.sidebarVisible$.pipe(
+      takeUntilDestroyed(this.destroyRef)
+    ).subscribe(visible => {
       this.isSidebarVisible = visible;
     });
 
-    this._sharedDataService.sidebarMini$.subscribe(mini => {
+    this._sharedDataService.sidebarMini$.pipe(
+      takeUntilDestroyed(this.destroyRef)
+    ).subscribe(mini => {
       this.isMiniMode = mini;
     });
   }

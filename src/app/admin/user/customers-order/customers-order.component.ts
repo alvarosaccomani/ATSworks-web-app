@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, DestroyRef, OnInit, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { HeaderComponent } from '../../../shared/components/header/header.component';
 import { PageNavTabsComponent } from '../../../shared/components/page-nav-tabs/page-nav-tabs.component';
@@ -27,6 +28,8 @@ import { NzSelectModule } from 'ng-zorro-antd/select';
   styleUrl: './customers-order.component.scss'
 })
 export class CustomersOrderComponent implements OnInit {
+
+  private readonly destroyRef = inject(DestroyRef);
 
   public customers: CustomerInterface[] = [];
   public routes: RouteInterface[] = [];
@@ -79,7 +82,9 @@ export class CustomersOrderComponent implements OnInit {
     this.cmp_uuid = this._sessionService.getCompany().cmp_uuid;
     this.getRoutes(this.cmp_uuid);
 
-    this._sharedDataService.selectedCompany$.subscribe((company) => {
+    this._sharedDataService.selectedCompany$.pipe(
+      takeUntilDestroyed(this.destroyRef)
+    ).subscribe((company) => {
       if (company) {
         this.cmp_uuid = company.cmp_uuid;
         this.searchRoute = '';
@@ -112,19 +117,11 @@ export class CustomersOrderComponent implements OnInit {
     this._routesService.getRoutes(cmp_uuid).subscribe(
       (response: any) => {
         if (response.success) {
-          console.info(response.data);
           this.routes = response.data;
-        } else {
-          //this.status = 'error'
         }
       },
       (error: any) => {
-        let errorMessage = <any>error;
-        console.log(errorMessage);
-
-        if (errorMessage != null) {
-          //this.status = 'error'
-        }
+        console.error('[CustomersOrderComponent] Error al obtener recorridos:', error);
       }
     )
   }

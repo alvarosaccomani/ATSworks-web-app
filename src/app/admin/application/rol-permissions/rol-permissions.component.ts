@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, DestroyRef, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AsyncPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Observable } from 'rxjs';
@@ -24,6 +25,8 @@ import { PaginationComponent } from '../../../shared/components/pagination/pagin
   styleUrl: './rol-permissions.component.scss'
 })
 export class RolPermissionsComponent {
+  private readonly destroyRef = inject(DestroyRef);
+
   //Pagination
   public page: number = 1; //Page number we are on. Will be 1 the first time the component is loaded (<li> hidden)
   public perPage: number = 10; //Number of items displayed per page
@@ -60,9 +63,10 @@ export class RolPermissionsComponent {
     this.cmp_uuid = this._sessionService.getCompany().cmp_uuid;
 
     this.rolPermissions$ = this._rolPermissionsService.getRolPermissions("null", 1, 20);
-    this._sharedDataService.selectedCompany$.subscribe((company) => {
+    this._sharedDataService.selectedCompany$.pipe(
+      takeUntilDestroyed(this.destroyRef)
+    ).subscribe((company) => {
       if (company) {
-        console.info(company);
         this.rolPermissions$ = this._rolPermissionsService.getRolPermissions("null", this.page, this.perPage);
       }
     });

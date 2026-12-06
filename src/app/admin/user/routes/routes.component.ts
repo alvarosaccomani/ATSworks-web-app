@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, DestroyRef, OnInit, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AsyncPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Observable } from 'rxjs';
@@ -24,6 +25,8 @@ import { PaginationComponent } from '../../../shared/components/pagination/pagin
   styleUrl: './routes.component.scss'
 })
 export class RoutesComponent {
+
+  private readonly destroyRef = inject(DestroyRef);
 
   //Pagination
   public page: number = 1; //Page number we are on. Will be 1 the first time the component is loaded (<li> hidden)
@@ -61,9 +64,11 @@ export class RoutesComponent {
     this.cmp_uuid = this._sessionService.getCompany().cmp_uuid;
 
     this.routes$ = this._routesService.getRoutes(this.cmp_uuid, "null", 1, 20);
-    this._sharedDataService.selectedCompany$.subscribe((company) => {
+    this._sharedDataService.selectedCompany$.pipe(
+      takeUntilDestroyed(this.destroyRef)
+    ).subscribe((company) => {
       if (company) {
-        console.info(company);
+        this.cmp_uuid = company.cmp_uuid;
         this.routes$ = this._routesService.getRoutes(company.cmp_uuid, "null", this.page, this.perPage);
       }
     });

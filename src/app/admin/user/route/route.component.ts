@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, DestroyRef, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { FormsModule, NgForm } from '@angular/forms';
 import { HeaderComponent } from '../../../shared/components/header/header.component';
@@ -20,6 +21,8 @@ import { SharedDataService } from '../../../core/services/shared-data.service';
   styleUrl: './route.component.scss'
 })
 export class RouteComponent {
+
+  private readonly destroyRef = inject(DestroyRef);
 
   public route!: RouteInterface;
   public isLoading: boolean = false;
@@ -52,7 +55,9 @@ export class RouteComponent {
   ngOnInit(): void {
     this.route.cmp_uuid = this._sessionService.getCompany().cmp_uuid;
 
-    this._route.params.subscribe( (params) => {
+    this._route.params.pipe(
+      takeUntilDestroyed(this.destroyRef)
+    ).subscribe( (params) => {
       if(params['rou_uuid'] && params['rou_uuid'] != 'new') {
         this.headerConfig = {
           title: "ACTUALIZAR RECORRIDO",
@@ -70,11 +75,14 @@ export class RouteComponent {
       }
     });
 
-    this._sharedDataService.selectedCompany$.subscribe((company) => {
+    this._sharedDataService.selectedCompany$.pipe(
+      takeUntilDestroyed(this.destroyRef)
+    ).subscribe((company) => {
       if (company) {
-        console.info(company);
         this.route.cmp_uuid = company.cmp_uuid;
-        this.getRouteById(this.route.cmp_uuid!, this.route.rou_uuid!);
+        if (this.route.rou_uuid && this.route.rou_uuid !== 'new') {
+          this.getRouteById(this.route.cmp_uuid!, this.route.rou_uuid);
+        }
       }
     });
   }
@@ -106,7 +114,7 @@ export class RouteComponent {
       },
       (error: any) => {
         let errorMessage = <any>error;
-        console.log(errorMessage);
+        console.error(errorMessage);
 
         if(errorMessage != null) {
           //this.status = 'error'
@@ -165,7 +173,7 @@ export class RouteComponent {
       error => {
         this.isLoading = false;
         let errorMessage = <any>error;
-        console.log(errorMessage);
+        console.error(errorMessage);
         if(errorMessage != null) {
           //this.status = 'error'
         }
@@ -195,7 +203,7 @@ export class RouteComponent {
         error =>{
             this.isLoading = false;
             let errorMessage = <any>error;
-            console.log(errorMessage);
+            console.error(errorMessage);
             if(errorMessage != null) {
               this._messageService.error(
                 "Error", 

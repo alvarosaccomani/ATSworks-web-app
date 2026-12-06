@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, DestroyRef, OnInit, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { AsyncPipe, DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
@@ -35,6 +36,8 @@ import Swal from 'sweetalert2';
   styleUrl: './pending-works.component.scss'
 })
 export class PendingWorksComponent implements OnInit {
+
+  private readonly destroyRef = inject(DestroyRef);
 
   // Pagination
   public page: number = 1;
@@ -114,7 +117,9 @@ export class PendingWorksComponent implements OnInit {
     this.getRoutes(this.cmp_uuid!);
     this.loadStatesAndWorks();
 
-    this._sharedDataService.selectedCompany$.subscribe((company) => {
+    this._sharedDataService.selectedCompany$.pipe(
+      takeUntilDestroyed(this.destroyRef)
+    ).subscribe((company) => {
       if (company) {
         this.cmp_uuid = company.cmp_uuid;
         this.getRoutes(company.cmp_uuid);

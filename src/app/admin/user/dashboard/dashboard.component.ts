@@ -1,4 +1,5 @@
-import { Component, OnInit, OnDestroy, HostListener } from '@angular/core';
+import { Component, DestroyRef, OnInit, OnDestroy, HostListener, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { HeaderComponent } from '../../../shared/components/header/header.component';
 import { SessionService } from '../../../core/services/session.service';
@@ -25,6 +26,8 @@ import { Subscription } from 'rxjs';
   styleUrl: './dashboard.component.scss'
 })
 export class DashboardComponent implements OnInit, OnDestroy {
+
+  private readonly destroyRef = inject(DestroyRef);
 
   private cmp_uuid!: string;
   private company!: any;
@@ -54,7 +57,9 @@ export class DashboardComponent implements OnInit, OnDestroy {
     this.loadDashboard();
     this.initSocketListeners();
 
-    this._sharedDataService.selectedCompany$.subscribe((company) => {
+    this._sharedDataService.selectedCompany$.pipe(
+      takeUntilDestroyed(this.destroyRef)
+    ).subscribe((company) => {
       if (company) {
         this.company = company;
         this.loadDashboard();
@@ -65,11 +70,14 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.socketSubs.forEach(sub => sub.unsubscribe());
+    this.socketSubs = [];
     if (this.trendsChartInstance) {
       this.trendsChartInstance.dispose();
+      this.trendsChartInstance = null;
     }
     if (this.statesChartInstance) {
       this.statesChartInstance.dispose();
+      this.statesChartInstance = null;
     }
   }
 
@@ -95,7 +103,9 @@ export class DashboardComponent implements OnInit, OnDestroy {
     ];
 
     eventsToListen.forEach(eventName => {
-      const sub = this._socketService.listen(eventName).subscribe({
+      const sub = this._socketService.listen(eventName).pipe(
+        takeUntilDestroyed(this.destroyRef)
+      ).subscribe({
         next: (payload) => {
           // If payload contains cmp_uuid and it doesn't match our current company, ignore it
           if (payload && payload.cmp_uuid && payload.cmp_uuid !== this.cmp_uuid) {

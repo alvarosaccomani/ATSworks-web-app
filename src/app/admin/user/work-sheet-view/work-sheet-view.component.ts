@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, DestroyRef, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { DatePipe } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 import { HeaderComponent } from '../../../shared/components/header/header.component';
@@ -17,6 +18,8 @@ import { WorksAttachmentsService } from '../../../core/services/works-attachment
   styleUrl: './work-sheet-view.component.scss'
 })
 export class WorkSheetViewComponent {
+
+  private readonly destroyRef = inject(DestroyRef);
 
   public work: WorkInterface;
   public isLoading: boolean = false;
@@ -73,7 +76,7 @@ export class WorkSheetViewComponent {
 
   ngOnInit(): void {
     this.work.cmp_uuid = this._sessionService.getCompany().cmp_uuid;
-    this._route.params.subscribe( (params) => {
+    this._route.params.pipe(takeUntilDestroyed(this.destroyRef)).subscribe( (params) => {
       if(params['wrk_uuid'] != 'new') {
         this.work.wrk_uuid = params['wrk_uuid'];
         this.getWorkById(this.work.cmp_uuid!, params['wrk_uuid']);
@@ -85,19 +88,11 @@ export class WorkSheetViewComponent {
     this._worksService.getWorkById(cmp_uuid, wrk_uuid).subscribe(
       (response: any) => {
         if(response.success) {
-          console.info(response.data);
           this.work = response.data;
-        } else {
-          //this.status = 'error'
         }
       },
       (error: any) => {
-        var errorMessage = <any>error;
-        console.log(errorMessage);
-
-        if(errorMessage != null) {
-          //this.status = 'error'
-        }
+        console.error('[WorkSheetViewComponent] Error al obtener trabajo:', error);
       }
     )
   }

@@ -1,4 +1,4 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnDestroy, OnInit, Input } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { Observable } from 'rxjs';
@@ -28,7 +28,7 @@ declare var $:any;
   templateUrl: './nav-bar.component.html',
   styleUrl: './nav-bar.component.scss'
 })
-export class NavBarComponent implements OnInit {
+export class NavBarComponent implements OnInit, OnDestroy {
 
   @Input() identity!: UserInterface;
   public company!: any;
@@ -54,8 +54,8 @@ export class NavBarComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    /*  Exit system buttom */
-    $('.btn-exit-system').on('click', (e: any) => {
+    /*  Exit system button */
+    $('.btn-exit-system').off('click.atsNavBar').on('click.atsNavBar', (e: any) => {
       e.preventDefault();
       this._messageService.showCustomMessage({
           title: "¿Estás seguro de cerrar la sesión?",
@@ -120,6 +120,10 @@ export class NavBarComponent implements OnInit {
       this._sharedDataService.setSelectedCompany(this.company);
       this.checkIsCustomer();
     }
+  }
+
+  ngOnDestroy(): void {
+    $('.btn-exit-system').off('click.atsNavBar');
   }
 
   private checkIsCustomer(): void {

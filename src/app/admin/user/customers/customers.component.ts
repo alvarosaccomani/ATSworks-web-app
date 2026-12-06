@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, DestroyRef, OnInit, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule, NgForm } from '@angular/forms';
 import { AsyncPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
@@ -32,6 +33,8 @@ import { SharedDataService } from '../../../core/services/shared-data.service';
   styleUrl: './customers.component.scss'
 })
 export class CustomersComponent implements OnInit {
+
+  private readonly destroyRef = inject(DestroyRef);
 
   //Pagination
   public page: number = 1; //Page number we are on. Will be 1 the first time the component is loaded (<li> hidden)
@@ -91,9 +94,11 @@ export class CustomersComponent implements OnInit {
 
     this.customers$ = this._customersService.getCustomers(this.cmp_uuid, this.searchNombreApellido, this.searchEmail, this.searchRoute, 1, 20, this.fieldSortValue, this.sortValue);
     this.getRoutes(this.cmp_uuid);
-    this._sharedDataService.selectedCompany$.subscribe((company) => {
+    this._sharedDataService.selectedCompany$.pipe(
+      takeUntilDestroyed(this.destroyRef)
+    ).subscribe((company) => {
       if (company) {
-        console.info(company);
+        this.cmp_uuid = company.cmp_uuid;
         this.customers$ = this._customersService.getCustomers(company.cmp_uuid, this.searchNombreApellido, this.searchEmail, this.searchRoute, this.page, this.perPage, this.fieldSortValue, this.sortValue);
       }
     });
@@ -112,19 +117,11 @@ export class CustomersComponent implements OnInit {
     this._routesService.getRoutes(cmp_uuid).subscribe(
       (response: any) => {
         if (response.success) {
-          console.info(response.data);
           this.routes = response.data;
-        } else {
-          //this.status = 'error'
         }
       },
       (error: any) => {
-        let errorMessage = <any>error;
-        console.log(errorMessage);
-
-        if (errorMessage != null) {
-          //this.status = 'error'
-        }
+        console.error('[CustomersComponent] Error al obtener recorridos:', error);
       }
     )
   }

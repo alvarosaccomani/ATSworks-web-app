@@ -1,6 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, DestroyRef, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterOutlet } from '@angular/router';
-import { Subscription } from 'rxjs';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { ConnectionService } from './core/services/connection.service';
 import { UpdateNotificationComponent } from './shared/components/update-notification/update-notification.component';
@@ -15,8 +15,8 @@ import { UpdateNotificationComponent } from './shared/components/update-notifica
   styleUrl: './app.component.scss'
 })
 export class AppComponent {
+  private readonly destroyRef = inject(DestroyRef);
   title = 'ATSworks-web-app';
-  private connectionSubscription!: Subscription;
 
   constructor(
     private _nzMessageService: NzMessageService,
@@ -24,16 +24,14 @@ export class AppComponent {
   ) {}
 
   ngOnInit() {
-    this.connectionSubscription = this._connectionService.connectionStatus$.subscribe((isOnline) => {
+    this._connectionService.connectionStatus$.pipe(
+      takeUntilDestroyed(this.destroyRef)
+    ).subscribe((isOnline) => {
       if (isOnline) {
         this._nzMessageService.success('Conexión restablecida', { nzDuration: 3000 });
       } else {
         this._nzMessageService.error('Sin conexión a Internet', { nzDuration: 3000 });
       }
     });
-  }
-
-  ngOnDestroy() {
-    this.connectionSubscription.unsubscribe();
   }
 }

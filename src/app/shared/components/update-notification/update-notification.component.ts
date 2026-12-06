@@ -1,5 +1,5 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
-import { Subscription } from 'rxjs';
+import { Component, DestroyRef, OnInit, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { UpdateService } from '../../../core/services/update.service';
 
 @Component({
@@ -8,15 +8,18 @@ import { UpdateService } from '../../../core/services/update.service';
   templateUrl: './update-notification.component.html',
   styleUrl: './update-notification.component.scss'
 })
-export class UpdateNotificationComponent implements OnInit, OnDestroy {
+export class UpdateNotificationComponent implements OnInit {
+  private readonly destroyRef = inject(DestroyRef);
+
   updateAvailable = false;
   isUpdating = false;
-  private updateSubscription!: Subscription;
 
   constructor(private _updateService: UpdateService) {}
 
   ngOnInit(): void {
-    this.updateSubscription = this._updateService.updateAvailable$.subscribe((available: boolean) => {
+    this._updateService.updateAvailable$.pipe(
+      takeUntilDestroyed(this.destroyRef)
+    ).subscribe((available: boolean) => {
       this.updateAvailable = available;
       if (!available) {
         this.isUpdating = false;
@@ -32,11 +35,5 @@ export class UpdateNotificationComponent implements OnInit, OnDestroy {
 
   dismiss(): void {
     this._updateService.dismissUpdate();
-  }
-
-  ngOnDestroy(): void {
-    if (this.updateSubscription) {
-      this.updateSubscription.unsubscribe();
-    }
   }
 }
