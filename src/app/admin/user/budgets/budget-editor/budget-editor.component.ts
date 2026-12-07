@@ -57,6 +57,12 @@ export class BudgetEditorComponent implements OnInit {
   private readonly budgetsService = inject(BudgetsService);
   private readonly calculatorRegistry = inject(BudgetCalculatorRegistry);
 
+  public headerConfig: any = {
+    title: "PRESUPUESTO",
+    description: "Presupuesto.",
+    icon: "fas fa-plus fa-fw"
+  }
+
   public selectedCompany: any = null;
   public customers: CustomerInterface[] = [];
   public selectedCustomerAddresses: AddressInterface[] = [];
