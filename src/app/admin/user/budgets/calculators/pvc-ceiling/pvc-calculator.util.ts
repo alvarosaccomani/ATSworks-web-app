@@ -1,0 +1,330 @@
+import {
+  BudgetCatalogItem,
+  BudgetItem,
+  BudgetMetadata
+} from '../../../../../core/interfaces/budget';
+import {
+  calculateBudgetItemSubtotal,
+  roundCents
+} from '../../../../../core/utils/budget-math.util';
+
+export type PvcPlacaAncho = 0.25 | 0.20;
+export type PvcPlacaLargo = 'auto' | '4' | '5' | '6';
+export type PvcSentido = 'largo' | 'ancho';
+export type PvcModoInstalacion = 'm2_neto' | 'm2_cobrado' | 'fijo';
+
+export interface PvcCeilingMetadata extends BudgetMetadata {
+  schemaVersion: 1;
+  ancho: number;
+  largo: number;
+  placaAncho: PvcPlacaAncho;
+  placaLargo: PvcPlacaLargo;
+  sentido: PvcSentido;
+  incluirInstalacion: boolean;
+  modoInstalacion: PvcModoInstalacion;
+  precioInstalacion?: number;
+}
+
+export interface PvcCeilingCalculationResult {
+  ancho: number;
+  largo: number;
+  placaAncho: PvcPlacaAncho;
+  largoComercial: 4 | 5 | 6;
+  sentido: PvcSentido;
+  largoTablaNecesario: number;
+  anchoACubrir: number;
+  tablasPorFila: number;
+  filasDeTablas: number;
+  cantidadTablas: number;
+  desperdicioPorFilaM: number;
+  superficieNeta: number;
+  superficieCobrada: number;
+  perimetro: number;
+  perfilesJ: number;
+  solerasPerimetro: number;
+  lineasMontantes: number;
+  montantesPorLinea: number;
+  totalMontantes: number;
+  lineasVigasMaestras: number;
+  solerasPorMaestra: number;
+  totalSolerasMaestras: number;
+  totalSolerasObra: number;
+  fijaciones: number;
+  tornillosT1Aguja: number;
+  tornillosT1Mecha: number;
+  tornillosT2Aguja: number;
+  tipoCobroPlaca: string;
+  billingFactor: number;
+}
+
+export function createDefaultPvcMetadata(): PvcCeilingMetadata {
+  return {
+    schemaVersion: 1,
+    ancho: 4.10,
+    largo: 5.60,
+    placaAncho: 0.25,
+    placaLargo: 'auto',
+    sentido: 'largo',
+    incluirInstalacion: false,
+    modoInstalacion: 'm2_neto',
+    precioInstalacion: 8500
+  };
+}
+
+export function calculatePvcRoom(
+  rawMetadata?: Partial<PvcCeilingMetadata> | null
+): PvcCeilingCalculationResult {
+  const ancho = Math.max(0.5, Number(rawMetadata?.ancho) || 4.10);
+  const largo = Math.max(0.5, Number(rawMetadata?.largo) || 5.60);
+  const placaAncho: PvcPlacaAncho = Number(rawMetadata?.placaAncho) === 0.20 ? 0.20 : 0.25;
+  const placaLargoSel: PvcPlacaLargo = rawMetadata?.placaLargo || 'auto';
+  const sentido: PvcSentido = rawMetadata?.sentido === 'ancho' ? 'ancho' : 'largo';
+
+  const largoTablaNecesario = sentido === 'largo' ? largo : ancho;
+  const anchoACubrir = sentido === 'largo' ? ancho : largo;
+
+  let largoComercial: 4 | 5 | 6 = 6;
+  if (placaLargoSel === 'auto') {
+    if (largoTablaNecesario <= 4.0) largoComercial = 4;
+    else if (largoTablaNecesario <= 5.0) largoComercial = 5;
+    else largoComercial = 6;
+  } else {
+    const parsed = parseInt(placaLargoSel, 10);
+    largoComercial = parsed === 4 || parsed === 5 ? parsed : 6;
+  }
+
+  const tablasPorFila = Math.ceil(largoTablaNecesario / largoComercial);
+  const filasDeTablas = Math.ceil(anchoACubrir / placaAncho);
+  const cantidadTablas = filasDeTablas * tablasPorFila;
+
+  const desperdicioPorFilaM = roundCents(tablasPorFila * largoComercial - largoTablaNecesario);
+  const superficieNeta = roundCents(ancho * largo);
+  const superficieCobrada = roundCents(cantidadTablas * largoComercial * placaAncho);
+
+  const perimetro = roundCents(2 * (ancho + largo));
+  const perfilesJ = Math.ceil(perimetro / 6.0);
+  const solerasPerimetro = Math.ceil(perimetro / 2.60);
+
+  const lineasMontantes = Math.max(2, Math.ceil(largoTablaNecesario / 0.60) + 1);
+  const montantesPorLinea =
+    anchoACubrir <= 2.60 ? 1 : Math.ceil((anchoACubrir - 0.30) / (2.60 - 0.30));
+  const totalMontantes = lineasMontantes * montantesPorLinea;
+
+  const lineasVigasMaestras = Math.max(1, Math.floor(anchoACubrir / 1.20));
+  const solerasPorMaestra =
+    largoTablaNecesario <= 2.60 ? 1 : Math.ceil((largoTablaNecesario - 0.35) / (2.60 - 0.35));
+  const totalSolerasMaestras = lineasVigasMaestras * solerasPorMaestra;
+
+  const totalSolerasObra = solerasPerimetro + totalSolerasMaestras;
+
+  const fijaciones = Math.ceil(perimetro / 0.50 / 100) * 100;
+  const tornillosT1Aguja = Math.ceil((cantidadTablas * lineasMontantes * 1.2) / 100) * 100;
+  const tornillosT1Mecha = Math.ceil(((totalMontantes + totalSolerasObra) * 4) / 100) * 100;
+  const tornillosT2Aguja = Math.ceil((cantidadTablas * 2) / 100) * 100;
+
+  const tipoCobroPlaca = `m2_${largoComercial}_${placaAncho === 0.20 ? '20' : '25'}`;
+  const billingFactor = roundCents(largoComercial * placaAncho);
+
+  return {
+    ancho,
+    largo,
+    placaAncho,
+    largoComercial,
+    sentido,
+    largoTablaNecesario,
+    anchoACubrir,
+    tablasPorFila,
+    filasDeTablas,
+    cantidadTablas,
+    desperdicioPorFilaM,
+    superficieNeta,
+    superficieCobrada,
+    perimetro,
+    perfilesJ,
+    solerasPerimetro,
+    lineasMontantes,
+    montantesPorLinea,
+    totalMontantes,
+    lineasVigasMaestras,
+    solerasPorMaestra,
+    totalSolerasMaestras,
+    totalSolerasObra,
+    fijaciones,
+    tornillosT1Aguja,
+    tornillosT1Mecha,
+    tornillosT2Aguja,
+    tipoCobroPlaca,
+    billingFactor
+  };
+}
+
+function findCatalogMatch(
+  catalogItems: BudgetCatalogItem[],
+  codes: string[],
+  keywords: string[]
+): BudgetCatalogItem | undefined {
+  const byCode = catalogItems.find((c) =>
+    codes.includes((c.bcat_cod || '').toLowerCase().trim())
+  );
+  if (byCode) {
+    return byCode;
+  }
+  return catalogItems.find((c) => {
+    const name = (c.bcat_name || '').toLowerCase();
+    return keywords.some((kw) => name.includes(kw));
+  });
+}
+
+function fmtDim(value: number): string {
+  return value.toFixed(2).replace('.', ',');
+}
+
+export function buildPvcBudgetItems(
+  metadata: PvcCeilingMetadata,
+  catalogItems: BudgetCatalogItem[]
+): BudgetItem[] {
+  const calc = calculatePvcRoom(metadata);
+
+  const pvcCatalog = findCatalogMatch(catalogItems, ['pvc_placa'], ['pvc', 'placa pvc', 'tablilla']);
+  const perfilJCatalog = findCatalogMatch(catalogItems, ['perfil_j', 'moldura'], ['perfil j', 'moldura']);
+  const montanteCatalog = findCatalogMatch(catalogItems, ['montante'], ['montante']);
+  const soleraCatalog = findCatalogMatch(catalogItems, ['solera'], ['solera']);
+  const fijacionesCatalog = findCatalogMatch(catalogItems, ['fijaciones'], ['fijacion', 'tarugo']);
+  const t1AgujaCatalog = findCatalogMatch(catalogItems, ['t1_aguja'], ['t1 aguja', 't1 punta aguja']);
+  const t1MechaCatalog = findCatalogMatch(catalogItems, ['t1_mecha'], ['t1 mecha', 't1 punta mecha']);
+  const t2AgujaCatalog = findCatalogMatch(catalogItems, ['t2_aguja'], ['t2 aguja', 't2 punta aguja']);
+  const laborCatalog = findCatalogMatch(catalogItems, ['mano_obra_m2', 'instalacion_pvc'], ['mano de obra', 'instalación', 'instalacion']);
+
+  const rawItems: Omit<BudgetItem, 'budi_subtotal' | 'budi_order'>[] = [
+    {
+      bcat_uuid: pvcCatalog?.bcat_uuid || null,
+      budi_name: `PVC Gris Perlado ${calc.largoComercial}m (${Math.round(calc.placaAncho * 100)} cm)`,
+      budi_detail: `${fmtDim(calc.ancho)} × ${fmtDim(calc.largo)} m (${calc.cantidadTablas} tablas)`,
+      budi_category: 'MATERIAL',
+      budi_quantity: calc.cantidadTablas,
+      budi_unit: 'tabla',
+      budi_billingfactor: calc.billingFactor,
+      budi_unitprice: Number(pvcCatalog?.bcat_unitprice) || 14121,
+      budi_highlight: 'none'
+    },
+    {
+      bcat_uuid: perfilJCatalog?.bcat_uuid || null,
+      budi_name: 'Perfil J / Moldura',
+      budi_detail: `6 mts (Perímetro ${fmtDim(calc.perimetro)} m)`,
+      budi_category: 'MATERIAL',
+      budi_quantity: calc.perfilesJ,
+      budi_unit: 'unidad',
+      budi_billingfactor: 1,
+      budi_unitprice: Number(perfilJCatalog?.bcat_unitprice) || 3641,
+      budi_highlight: 'rose'
+    },
+    {
+      bcat_uuid: montanteCatalog?.bcat_uuid || null,
+      budi_name: 'Montante',
+      budi_detail: '35 mm × 2,6 mts (c/ 60cm, solape 30cm)',
+      budi_category: 'MATERIAL',
+      budi_quantity: calc.totalMontantes,
+      budi_unit: 'unidad',
+      budi_billingfactor: 1,
+      budi_unitprice: Number(montanteCatalog?.bcat_unitprice) || 3500,
+      budi_highlight: 'amber'
+    },
+    {
+      bcat_uuid: soleraCatalog?.bcat_uuid || null,
+      budi_name: 'Solera (Perímetro + Maestras)',
+      budi_detail: `35 mm × 2,6 mts (${calc.solerasPerimetro} perím. + ${calc.totalSolerasMaestras} maestras)`,
+      budi_category: 'MATERIAL',
+      budi_quantity: calc.totalSolerasObra,
+      budi_unit: 'unidad',
+      budi_billingfactor: 1,
+      budi_unitprice: Number(soleraCatalog?.bcat_unitprice) || 3018,
+      budi_highlight: 'none'
+    },
+    {
+      bcat_uuid: fijacionesCatalog?.bcat_uuid || null,
+      budi_name: 'Fijaciones',
+      budi_detail: 'Del 8 (Pack × 100)',
+      budi_category: 'MATERIAL',
+      budi_quantity: Math.max(100, calc.fijaciones),
+      budi_unit: 'pack_100',
+      budi_billingfactor: 0.01,
+      budi_unitprice: Number(fijacionesCatalog?.bcat_unitprice) || 6200,
+      budi_highlight: 'none'
+    },
+    {
+      bcat_uuid: t1AgujaCatalog?.bcat_uuid || null,
+      budi_name: 'Tornillo T1',
+      budi_detail: 'Punta aguja (Pack × 100)',
+      budi_category: 'MATERIAL',
+      budi_quantity: Math.max(100, calc.tornillosT1Aguja),
+      budi_unit: 'pack_100',
+      budi_billingfactor: 0.01,
+      budi_unitprice: Number(t1AgujaCatalog?.bcat_unitprice) || 1500,
+      budi_highlight: 'none'
+    },
+    {
+      bcat_uuid: t1MechaCatalog?.bcat_uuid || null,
+      budi_name: 'Tornillo T1',
+      budi_detail: 'Punta mecha (Pack × 100)',
+      budi_category: 'MATERIAL',
+      budi_quantity: Math.max(100, calc.tornillosT1Mecha),
+      budi_unit: 'pack_100',
+      budi_billingfactor: 0.01,
+      budi_unitprice: Number(t1MechaCatalog?.bcat_unitprice) || 1500,
+      budi_highlight: 'none'
+    },
+    {
+      bcat_uuid: t2AgujaCatalog?.bcat_uuid || null,
+      budi_name: 'Tornillo T2',
+      budi_detail: 'Punta aguja (Pack × 100)',
+      budi_category: 'MATERIAL',
+      budi_quantity: Math.max(100, calc.tornillosT2Aguja),
+      budi_unit: 'pack_100',
+      budi_billingfactor: 0.01,
+      budi_unitprice: Number(t2AgujaCatalog?.bcat_unitprice) || 1500,
+      budi_highlight: 'none'
+    }
+  ];
+
+  if (metadata.incluirInstalacion) {
+    const mode = metadata.modoInstalacion || 'm2_neto';
+    const qty =
+      mode === 'm2_cobrado'
+        ? calc.superficieCobrada
+        : mode === 'fijo'
+          ? 1
+          : calc.superficieNeta;
+    const unit = mode === 'fijo' ? 'global' : 'm²';
+    const detail =
+      mode === 'm2_cobrado'
+        ? `Cálculo sobre superficie cobrada (${fmtDim(calc.superficieCobrada)} m²)`
+        : mode === 'fijo'
+          ? 'Precio fijo por instalación completa'
+          : `Cálculo sobre superficie neta (${fmtDim(calc.superficieNeta)} m²)`;
+
+    rawItems.push({
+      bcat_uuid: laborCatalog?.bcat_uuid || null,
+      budi_name: 'Instalación / Mano de obra',
+      budi_detail: detail,
+      budi_category: 'LABOR',
+      budi_quantity: qty,
+      budi_unit: unit,
+      budi_billingfactor: 1,
+      budi_unitprice:
+        Number(metadata.precioInstalacion) ||
+        Number(laborCatalog?.bcat_unitprice) ||
+        8500,
+      budi_highlight: 'none'
+    });
+  }
+
+  return rawItems.map((item, idx) => ({
+    ...item,
+    budi_order: idx + 1,
+    budi_subtotal: calculateBudgetItemSubtotal(
+      item.budi_quantity,
+      item.budi_billingfactor,
+      item.budi_unitprice
+    )
+  }));
+}
