@@ -1,1 +1,149 @@
-<p>pvc-calculator-panel works!</p>
+<div class="card border-info shadow-sm mb-3">
+    <div class="card-header bg-info bg-opacity-10 d-flex justify-content-between align-items-center py-2">
+        <span class="fw-bold text-info-emphasis">
+            <i class="bi bi-grid-3x3-gap me-1"></i>
+            Calculadora de Cielorraso PVC
+        </span>
+        <button
+            type="button"
+            class="btn btn-sm btn-info text-white fw-semibold"
+            (click)="onCalculateClick()"
+            >
+            <i class="bi bi-calculator me-1"></i>
+            Calcular Materiales
+        </button>
+    </div>
+    <div class="card-body">
+        <div class="row g-2 mb-3">
+            <div class="col-6 col-md-2">
+                <label class="form-label small fw-semibold mb-1">Ancho (m)</label>
+                <input
+                    type="number"
+                    step="0.05"
+                    min="0.5"
+                    class="form-control form-control-sm"
+                    [ngModel]="safeMeta.ancho"
+                    (ngModelChange)="updateField('ancho', $event)"
+                    />
+            </div>
+            <div class="col-6 col-md-2">
+                <label class="form-label small fw-semibold mb-1">Largo (m)</label>
+                <input
+                    type="number"
+                    step="0.05"
+                    min="0.5"
+                    class="form-control form-control-sm"
+                    [ngModel]="safeMeta.largo"
+                    (ngModelChange)="updateField('largo', $event)"
+                    />
+            </div>
+            <div class="col-6 col-md-2">
+                <label class="form-label small fw-semibold mb-1">Ancho Placa</label>
+                <select
+                    class="form-select form-select-sm"
+                    [ngModel]="safeMeta.placaAncho"
+                    (ngModelChange)="updateField('placaAncho', +$event === 0.20 ? 0.20 : 0.25)"
+                    >
+                    <option [ngValue]="0.25">25 cm (0,25 m)</option>
+                    <option [ngValue]="0.20">20 cm (0,20 m)</option>
+                </select>
+            </div>
+            <div class="col-6 col-md-3">
+                <label class="form-label small fw-semibold mb-1">Largo Comercial</label>
+                <select
+                    class="form-select form-select-sm"
+                    [ngModel]="safeMeta.placaLargo"
+                    (ngModelChange)="updateField('placaLargo', $event)"
+                    >
+                    <option value="auto">Automático ({{ calc.largoComercial }} m)</option>
+                    <option value="4">4,00 m</option>
+                    <option value="5">5,00 m</option>
+                    <option value="6">6,00 m</option>
+                </select>
+            </div>
+            <div class="col-12 col-md-3">
+                <label class="form-label small fw-semibold mb-1">Sentido de Tablas</label>
+                <select
+                    class="form-select form-select-sm"
+                    [ngModel]="safeMeta.sentido"
+                    (ngModelChange)="updateField('sentido', $event)"
+                    >
+                    <option value="largo">Paralelas al Largo ({{ fmt(calc.largo) }} m)</option>
+                    <option value="ancho">Paralelas al Ancho ({{ fmt(calc.ancho) }} m)</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Optional Installation / Labor -->
+        <div class="row g-2 align-items-end border-top pt-2 mb-3">
+            <div class="col-12 col-md-4">
+                <div class="form-check form-switch">
+                    <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="pvcIncluirInstalacion"
+                        [ngModel]="safeMeta.incluirInstalacion"
+                        (ngModelChange)="updateField('incluirInstalacion', $event)"
+                        />
+                    <label class="form-check-label small fw-semibold" for="pvcIncluirInstalacion">
+                        Incluir Instalación / Mano de obra
+                    </label>
+                </div>
+            </div>
+            @if (safeMeta.incluirInstalacion) {
+            <div class="col-6 col-md-4">
+                <label class="form-label small fw-semibold mb-1">Modo de cobro</label>
+                <select
+                    class="form-select form-select-sm"
+                    [ngModel]="safeMeta.modoInstalacion"
+                    (ngModelChange)="updateField('modoInstalacion', $event)"
+                    >
+                    <option value="m2_neto">Por m² neto ({{ fmt(calc.superficieNeta) }} m²)</option>
+                    <option value="m2_cobrado">Por m² cobrado ({{ fmt(calc.superficieCobrada) }} m²)</option>
+                    <option value="fijo">Precio fijo global</option>
+                </select>
+            </div>
+            <div class="col-6 col-md-4">
+                <label class="form-label small fw-semibold mb-1">Precio Mano de Obra ($)</label>
+                <input
+                    type="number"
+                    min="0"
+                    step="100"
+                    class="form-control form-control-sm"
+                    [ngModel]="safeMeta.precioInstalacion"
+                    (ngModelChange)="updateField('precioInstalacion', +$event)"
+                    />
+            </div>
+            }
+        </div>
+
+        <!-- 3-card Technical Summary -->
+        <div class="row g-2">
+            <div class="col-12 col-md-4">
+                <div class="p-2 rounded bg-light border h-100">
+                    <div class="small text-muted text-uppercase fw-bold">Superficie</div>
+                    <div class="fw-bold fs-6">{{ fmt(calc.superficieNeta) }} m² netos</div>
+                    <div class="small text-secondary">Cobrada: {{ fmt(calc.superficieCobrada) }} m²</div>
+                </div>
+            </div>
+            <div class="col-12 col-md-4">
+                <div class="p-2 rounded bg-light border h-100">
+                    <div class="small text-muted text-uppercase fw-bold">Tablas PVC</div>
+                    <div class="fw-bold fs-6">{{ calc.cantidadTablas }} tablas ({{ calc.largoComercial }} m)</div>
+                    <div class="small text-secondary">
+                    {{ calc.filasDeTablas }} filas × {{ calc.tablasPorFila }} tramo(s) · Recorte: {{ fmt(calc.desperdicioPorFilaM) }} m
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-md-4">
+                <div class="p-2 rounded bg-light border h-100">
+                    <div class="small text-muted text-uppercase fw-bold">Estructura</div>
+                    <div class="fw-bold fs-6">{{ calc.totalMontantes }} mont. · {{ calc.totalSolerasObra }} sol.</div>
+                    <div class="small text-secondary">
+                        {{ calc.perfilesJ }} Perfil J · Perímetro: {{ fmt(calc.perimetro) }} m
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
