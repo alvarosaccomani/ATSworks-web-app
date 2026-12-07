@@ -50,7 +50,35 @@ export const USER_ROUTES: Routes = [
             { path: 'user-works', component: UserWorksComponent },
             { path: 'work-sheet/:wrk_uuid', component: WorkSheetComponent },
             { path: 'work-sheet-view/:wrk_uuid', component: WorkSheetViewComponent },
-            { path: 'company-profile/:cmp_uuid', component: CompanyProfileComponent }
+            { path: 'company-profile/:cmp_uuid', component: CompanyProfileComponent },
+            {
+                path: 'budgets',
+                loadComponent: () =>
+                    import('./budgets/budgets-list/budgets-list.component').then(
+                        (m) => m.BudgetsListComponent
+                    )
+            },
+            {
+                path: 'budget/new',
+                loadComponent: () =>
+                    import('./budgets/budget-editor/budget-editor.component').then(
+                        (m) => m.BudgetEditorComponent
+                    )
+            },
+            {
+                path: 'budget/:bud_uuid',
+                loadComponent: () =>
+                    import('./budgets/budget-editor/budget-editor.component').then(
+                        (m) => m.BudgetEditorComponent
+                    )
+            },
+            {
+                path: 'budget-catalog',
+                loadComponent: () =>
+                    import('./budgets/budget-catalog/budget-catalog.component').then(
+                        (m) => m.BudgetCatalogComponent
+                    )
+            }
         ]
     }
 ];
