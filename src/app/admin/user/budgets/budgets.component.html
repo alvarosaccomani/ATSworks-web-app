@@ -1,1 +1,96 @@
-<p>budgets works!</p>
+<app-header></app-header>
+
+    <div class="budgets-container">
+      <div class="page-header">
+        <div>
+          <h2>Presupuestos y Remitos</h2>
+          <p class="subtitle">Gestión comercial de la empresa activa</p>
+        </div>
+        <div class="header-actions">
+          <a routerLink="/admin/user/budget-catalog" class="btn-secondary">Catálogo de Precios</a>
+          <a routerLink="/admin/user/budget/new" class="btn-primary">+ Nuevo Presupuesto</a>
+        </div>
+      </div>
+
+      <div class="filters-bar">
+        <input
+          type="text"
+          [(ngModel)]="searchText"
+          (keyup.enter)="onSearch()"
+          placeholder="Buscar por número, cliente o título..."
+          class="input-control search-input"
+        />
+        <select [(ngModel)]="statusFilter" (change)="onSearch()" class="input-control">
+          <option value="">Todos los estados</option>
+          <option value="DRAFT">Borrador</option>
+          <option value="SENT">Enviado</option>
+          <option value="APPROVED">Aprobado</option>
+          <option value="REJECTED">Rechazado</option>
+        </select>
+        <button type="button" class="btn-secondary" (click)="onSearch()">Buscar</button>
+      </div>
+
+      <div class="table-card">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Número</th>
+              <th>Tipo</th>
+              <th>Fecha</th>
+              <th>Cliente</th>
+              <th>Título</th>
+              <th>Estado</th>
+              <th class="text-right">Total</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let b of budgets">
+              <td><strong>{{ b.bud_number || '-' }}</strong></td>
+              <td>{{ b.bud_type }}</td>
+              <td>{{ b.bud_date | date: 'dd/MM/yyyy' }}</td>
+              <td>
+                <div>{{ b.bud_customername }}</div>
+                <div class="sub-text" *ngIf="b.bud_customercontact">{{ b.bud_customercontact }}</div>
+              </td>
+              <td>{{ b.bud_title || '-' }}</td>
+              <td>
+                <span class="badge" [ngClass]="'status-' + (b.bud_status || 'DRAFT').toLowerCase()">
+                  {{ b.bud_status }}
+                </span>
+              </td>
+              <td class="text-right"><strong>{{ formatCurrency(b.bud_total) }}</strong></td>
+              <td class="actions-cell">
+                <button type="button" class="btn-sm" (click)="editBudget(b)">Editar</button>
+                <button type="button" class="btn-sm" (click)="printBudget(b)">Imprimir A4</button>
+                <button
+                  type="button"
+                  class="btn-sm btn-success"
+                  *ngIf="!b.wrk_uuid"
+                  (click)="convertToWork(b)"
+                >
+                  Convertir a OT
+                </button>
+                <button type="button" class="btn-sm btn-danger" (click)="deleteBudget(b)">
+                  Eliminar
+                </button>
+              </td>
+            </tr>
+            <tr *ngIf="!isLoading && budgets.length === 0">
+              <td colspan="8" class="empty-state">No hay presupuestos registrados.</td>
+            </tr>
+            <tr *ngIf="isLoading">
+              <td colspan="8" class="empty-state">Cargando presupuestos...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <app-pagination
+        *ngIf="numElements > perPage"
+        [page]="page"
+        [totalPages]="totalPages"
+        [numElements]="numElements"
+        (paginaEmitter)="onPageChange($event)"
+      ></app-pagination>
+    </div>

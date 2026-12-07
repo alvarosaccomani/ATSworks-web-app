@@ -54,8 +54,8 @@ export const USER_ROUTES: Routes = [
             {
                 path: 'budgets',
                 loadComponent: () =>
-                    import('./budgets/budgets-list/budgets-list.component').then(
-                        (m) => m.BudgetsListComponent
+                    import('./budgets/budgets.component').then(
+                        (m) => m.BudgetsComponent
                     )
             },
             {
