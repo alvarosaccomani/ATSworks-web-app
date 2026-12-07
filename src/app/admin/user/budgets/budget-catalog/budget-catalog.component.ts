@@ -32,6 +32,12 @@ export class BudgetCatalogComponent {
   private readonly sharedDataService = inject(SharedDataService);
   private readonly catalogService = inject(BudgetCatalogService);
 
+  public headerConfig: any = {
+    title: "CATALOGO DE PRESUPUESTOS",
+    description: "Listado de Items de Presupuestos.",
+    icon: "fas fa-clipboard-list fa-fw"
+  };
+
   public selectedCompany: any = null;
   public items: BudgetCatalogItem[] = [];
   public isLoading = false;
