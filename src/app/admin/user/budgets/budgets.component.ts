@@ -30,6 +30,13 @@ export class BudgetsComponent implements OnInit {
   private readonly budgetsService = inject(BudgetsService);
   private readonly router = inject(Router);
 
+  public headerConfig: any = {
+    title: "LISTADO DE PRESUPUESTOS",
+    description: "Listado de Presupuestos.",
+    icon: "fas fa-clipboard-list fa-fw"
+  };
+
+
   public selectedCompany: any = null;
   public budgets: Budget[] = [];
   public isLoading = false;
