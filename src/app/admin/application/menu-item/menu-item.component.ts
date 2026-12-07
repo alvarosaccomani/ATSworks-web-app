@@ -98,7 +98,7 @@ export class MenuItemComponent implements OnInit {
   }
 
   private getParentMenus(): void {
-    this._appMenusService.getMenus().subscribe({
+    this._appMenusService.getMenus(undefined, 1, 1000).subscribe({
       next: (response) => {
         if (response && response.data) {
           // Excluimos el propio menú para evitar auto-referencia, pero permitimos cualquier nivel como padre
