@@ -1,1 +1,148 @@
-<p>budget-catalog works!</p>
+<app-header></app-header>
+
+<div class="catalog-container">
+    <div class="page-header">
+        <div>
+            <h2>Catálogo de Precios</h2>
+            <p class="subtitle">Ítems y tarifas de la empresa activa</p>
+        </div>
+        <div class="header-actions">
+            <a routerLink="/admin/user/budgets" class="btn-secondary">Volver a Presupuestos</a>
+            <button type="button" class="btn-primary" (click)="openNewForm()">
+            + Nuevo Ítem
+            </button>
+        </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters-bar">
+        <input
+            type="text"
+            [(ngModel)]="searchFilter"
+            (keyup.enter)="onSearch()"
+            placeholder="Buscar por código o nombre..."
+            class="input-control"
+        />
+        <select [(ngModel)]="calculatorKeyFilter" (change)="onSearch()" class="input-control">
+            <option value="">Todas las calculadoras</option>
+            <option value="generic">Genérico</option>
+            <option value="pvc_ceiling">Cielorraso PVC</option>
+        </select>
+        <button type="button" class="btn-secondary" (click)="onSearch()">Buscar</button>
+    </div>
+
+    <!-- Form Panel -->
+    <div class="form-card" *ngIf="isFormOpen">
+        <h3>{{ editingItem?.bcat_uuid ? 'Editar Ítem' : 'Nuevo Ítem de Catálogo' }}</h3>
+        <div class="form-grid">
+            <div class="form-group">
+            <label>Código *</label>
+            <input type="text" [(ngModel)]="formModel.bcat_cod" class="input-control" />
+            </div>
+            <div class="form-group">
+            <label>Nombre *</label>
+            <input type="text" [(ngModel)]="formModel.bcat_name" class="input-control" />
+            </div>
+            <div class="form-group">
+            <label>Categoría</label>
+            <select [(ngModel)]="formModel.bcat_category" class="input-control">
+                <option value="MATERIAL">Material</option>
+                <option value="LABOR">Mano de Obra</option>
+                <option value="OTHER">Otro</option>
+            </select>
+            </div>
+            <div class="form-group">
+            <label>Unidad</label>
+            <input type="text" [(ngModel)]="formModel.bcat_unit" placeholder="u, m2, ml, hs" class="input-control" />
+            </div>
+            <div class="form-group">
+            <label>Factor de Cobro</label>
+            <input type="number" step="0.01" [(ngModel)]="formModel.bcat_billingfactor" class="input-control" />
+            </div>
+            <div class="form-group">
+            <label>Precio Unitario</label>
+            <input type="number" step="0.01" [(ngModel)]="formModel.bcat_unitprice" class="input-control" />
+            </div>
+            <div class="form-group">
+            <label>Calculadora</label>
+            <select [(ngModel)]="formModel.bcat_calculatorkey" class="input-control">
+                <option value="generic">Genérico</option>
+                <option value="pvc_ceiling">Cielorraso PVC</option>
+            </select>
+            </div>
+            <div class="form-group">
+            <label>Activo</label>
+            <select [(ngModel)]="formModel.bcat_active" class="input-control">
+                <option [ngValue]="true">Sí</option>
+                <option [ngValue]="false">No</option>
+            </select>
+            </div>
+            <div class="form-group full-width">
+            <label>Detalle</label>
+            <input type="text" [(ngModel)]="formModel.bcat_detail" class="input-control" />
+            </div>
+        </div>
+        <div class="form-actions">
+            <button type="button" class="btn-secondary" (click)="closeForm()">Cancelar</button>
+            <button type="button" class="btn-primary" [disabled]="isSaving" (click)="saveItem()">
+            {{ isSaving ? 'Guardando...' : 'Guardar' }}
+            </button>
+        </div>
+    </div>
+
+    <!-- Table -->
+    <div class="table-card">
+        <table class="data-table">
+            <thead>
+            <tr>
+                <th>Código</th>
+                <th>Nombre</th>
+                <th>Categoría</th>
+                <th>Unidad</th>
+                <th>Factor</th>
+                <th>Precio Unit.</th>
+                <th>Calculadora</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let item of items">
+                <td>{{ item.bcat_cod }}</td>
+                <td>
+                <div class="item-name">{{ item.bcat_name }}</div>
+                <div class="item-detail" *ngIf="item.bcat_detail">{{ item.bcat_detail }}</div>
+                </td>
+                <td>{{ item.bcat_category }}</td>
+                <td>{{ item.bcat_unit }}</td>
+                <td>{{ item.bcat_billingfactor }}</td>
+                <td>{{ formatCurrency(item.bcat_unitprice) }}</td>
+                <td>{{ item.bcat_calculatorkey }}</td>
+                <td>
+                <span class="badge" [class.badge-active]="item.bcat_active" [class.badge-inactive]="!item.bcat_active">
+                    {{ item.bcat_active ? 'Activo' : 'Inactivo' }}
+                </span>
+                </td>
+                <td class="actions-cell">
+                <button type="button" class="btn-sm" (click)="openEditForm(item)">Editar</button>
+                <button type="button" class="btn-sm btn-danger" (click)="deleteItem(item)">Eliminar</button>
+                </td>
+            </tr>
+            <tr *ngIf="!isLoading && items.length === 0">
+                <td colspan="9" class="empty-state">No se encontraron ítems en el catálogo.</td>
+            </tr>
+            <tr *ngIf="isLoading">
+                <td colspan="9" class="empty-state">Cargando catálogo...</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <app-pagination
+    *ngIf="numElements > perPage"
+    [page]="page"
+    [totalPages]="totalPages"
+    [numElements]="numElements"
+    (paginaEmitter)="onPageChange($event)"
+    ></app-pagination>
+</div>
