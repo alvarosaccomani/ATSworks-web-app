@@ -1,1 +1,178 @@
-<p>pvc-blueprint-svg works!</p>
+<svg
+    [attr.viewBox]="'0 0 ' + svgW + ' ' + svgH"
+    class="w-100 h-auto select-none d-block"
+    style="max-width: 720px; margin: 0 auto;"
+    >
+    <defs>
+    <pattern
+        [attr.id]="patternId"
+        width="20"
+        height="20"
+        patternUnits="userSpaceOnUse"
+    >
+        <path
+        d="M 20 0 L 0 0 0 20"
+        fill="none"
+        [attr.stroke]="cGrid"
+        stroke-width="1"
+        />
+    </pattern>
+    </defs>
+
+    <rect
+    [attr.width]="svgW"
+    [attr.height]="svgH"
+    [attr.fill]="theme === 'light' ? '#f8fafc' : 'url(#' + patternId + ')'"
+    rx="10"
+    [attr.stroke]="theme === 'light' ? '#cbd5e1' : 'none'"
+    [attr.stroke-width]="theme === 'light' ? 1 : 0"
+    />
+
+    <!-- Useful PVC planks -->
+    @for (p of plankRects; track $index) {
+    <rect
+        [attr.x]="p.x"
+        [attr.y]="p.y"
+        [attr.width]="p.width"
+        [attr.height]="p.height"
+        [attr.fill]="cTablaFill"
+        [attr.stroke]="cTablaStroke"
+        stroke-width="0.9"
+    />
+    }
+
+    <!-- Waste/cutout tips -->
+    @for (w of wasteRects; track $index) {
+    <rect
+        [attr.x]="w.x"
+        [attr.y]="w.y"
+        [attr.width]="w.width"
+        [attr.height]="w.height"
+        [attr.fill]="cWasteFill"
+        [attr.stroke]="cWasteStroke"
+        stroke-width="0.9"
+        stroke-dasharray="3,2"
+    />
+    }
+
+    <!-- Vigas Maestras (1.20m) -->
+    @if (showMaestras) {
+    @for (m of maestraLines; track $index) {
+        <line
+        [attr.x1]="m.x1"
+        [attr.y1]="m.y1"
+        [attr.x2]="m.x2"
+        [attr.y2]="m.y2"
+        [attr.stroke]="cMaestra"
+        stroke-width="2"
+        stroke-dasharray="6,4"
+        />
+    }
+    }
+
+    <!-- Montantes (0.60m) + Overlap circles -->
+    @if (showMontantes) {
+    @for (mt of montanteLines; track $index) {
+        <line
+        [attr.x1]="mt.x1"
+        [attr.y1]="mt.y1"
+        [attr.x2]="mt.x2"
+        [attr.y2]="mt.y2"
+        [attr.stroke]="cMontante"
+        stroke-width="1.5"
+        />
+    }
+    @for (c of overlapCircles; track $index) {
+        <circle
+        [attr.cx]="c.cx"
+        [attr.cy]="c.cy"
+        r="3.5"
+        [attr.fill]="cSolape"
+        />
+    }
+    }
+
+    <!-- Room outline -->
+    <rect
+    [attr.x]="geom.startX"
+    [attr.y]="geom.startY"
+    [attr.width]="geom.roomW"
+    [attr.height]="geom.roomH"
+    fill="none"
+    [attr.stroke]="cWall"
+    stroke-width="2.5"
+    />
+
+    <!-- Width dimension line -->
+    <line
+    [attr.x1]="geom.startX"
+    [attr.y1]="geom.startY - 20"
+    [attr.x2]="geom.startX + geom.roomW"
+    [attr.y2]="geom.startY - 20"
+    [attr.stroke]="cDimLine"
+    stroke-width="1.5"
+    />
+    <line
+    [attr.x1]="geom.startX"
+    [attr.y1]="geom.startY - 26"
+    [attr.x2]="geom.startX"
+    [attr.y2]="geom.startY - 14"
+    [attr.stroke]="cDimLine"
+    stroke-width="1.5"
+    />
+    <line
+    [attr.x1]="geom.startX + geom.roomW"
+    [attr.y1]="geom.startY - 26"
+    [attr.x2]="geom.startX + geom.roomW"
+    [attr.y2]="geom.startY - 14"
+    [attr.stroke]="cDimLine"
+    stroke-width="1.5"
+    />
+    <text
+    [attr.x]="geom.startX + geom.roomW / 2"
+    [attr.y]="geom.startY - 28"
+    [attr.fill]="cDimText"
+    font-size="13"
+    font-weight="bold"
+    text-anchor="middle"
+    >
+    ANCHO: {{ fmt(calc.ancho) }} m
+    </text>
+
+    <!-- Length dimension line -->
+    <line
+    [attr.x1]="geom.startX - 20"
+    [attr.y1]="geom.startY"
+    [attr.x2]="geom.startX - 20"
+    [attr.y2]="geom.startY + geom.roomH"
+    [attr.stroke]="cDimLine"
+    stroke-width="1.5"
+    />
+    <line
+    [attr.x1]="geom.startX - 26"
+    [attr.y1]="geom.startY"
+    [attr.x2]="geom.startX - 14"
+    [attr.y2]="geom.startY"
+    [attr.stroke]="cDimLine"
+    stroke-width="1.5"
+    />
+    <line
+    [attr.x1]="geom.startX - 26"
+    [attr.y1]="geom.startY + geom.roomH"
+    [attr.x2]="geom.startX - 14"
+    [attr.y2]="geom.startY + geom.roomH"
+    [attr.stroke]="cDimLine"
+    stroke-width="1.5"
+    />
+    <text
+    [attr.x]="geom.startX - 30"
+    [attr.y]="geom.startY + geom.roomH / 2"
+    [attr.fill]="cDimText"
+    font-size="13"
+    font-weight="bold"
+    text-anchor="middle"
+    [attr.transform]="'rotate(-90 ' + (geom.startX - 30) + ' ' + (geom.startY + geom.roomH / 2) + ')'"
+    >
+    LARGO: {{ fmt(calc.largo) }} m
+    </text>
+</svg>
