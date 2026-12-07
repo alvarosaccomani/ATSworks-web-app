@@ -1,0 +1,156 @@
+.print-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      padding: 16px;
+      background: #f1f5f9;
+    }
+    .print-toolbar {
+      width: 210mm;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .btn-print {
+      background: #0f172a;
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .a4-page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 16mm;
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 12px;
+    }
+    .doc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    .company-name {
+      margin: 0 0 4px 0;
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .company-meta {
+      margin: 2px 0;
+      color: #475569;
+    }
+    .doc-badge {
+      text-align: right;
+    }
+    .doc-type {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    .doc-number {
+      font-size: 13px;
+      font-weight: 600;
+      margin: 2px 0;
+    }
+    .doc-date {
+      color: #475569;
+      font-size: 11px;
+    }
+    .customer-section {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      padding: 10px 12px;
+      margin-bottom: 16px;
+    }
+    .customer-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 4px;
+    }
+    .items-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+    }
+    .items-table th {
+      background: #0f172a;
+      color: #ffffff;
+      text-align: left;
+      padding: 8px;
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+    .items-table td {
+      padding: 8px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+    .col-qty, .col-unit { width: 65px; }
+    .col-price, .col-sub { width: 105px; text-align: right !important; }
+    .item-name { font-weight: 600; }
+    .item-detail { font-size: 11px; color: #475569; margin-top: 2px; }
+    .row-amber { background: #fffbeb; }
+    .row-rose { background: #fff1f2; }
+    .empty-row { text-align: center; color: #64748b; padding: 20px; }
+    .totals-section {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      margin-top: 12px;
+    }
+    .notes-box {
+      flex: 1;
+      font-size: 11px;
+      color: #334155;
+    }
+    .notes-box p { margin: 4px 0 0 0; white-space: pre-line; }
+    .totals-box {
+      width: 240px;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 10px 12px;
+      background: #f8fafc;
+    }
+    .total-line {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    .balance-line {
+      border-top: 1px solid #cbd5e1;
+      padding-top: 6px;
+      margin-bottom: 0;
+      font-size: 13px;
+    }
+    @media print {
+      :host {
+        display: block;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-wrapper {
+        padding: 0;
+        background: transparent;
+      }
+      .a4-page {
+        box-shadow: none;
+        margin: 0;
+        page-break-after: auto;
+      }
+      .annex-slot {
+        page-break-before: always;
+      }
+    }
