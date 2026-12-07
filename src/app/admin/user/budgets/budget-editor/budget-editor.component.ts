@@ -24,6 +24,13 @@ import {
 } from '../../../../core/utils/budget-math.util';
 import { BudgetCalculatorRegistry } from '../calculators/budget-calculator.registry';
 import { BudgetPrintPreviewComponent } from '../budget-print-preview/budget-print-preview.component';
+import { PvcCalculatorPanelComponent } from '../calculators/pvc-ceiling/pvc-calculator-panel/pvc-calculator-panel.component';
+import { PvcBlueprintSvgComponent } from '../calculators/pvc-ceiling/pvc-blueprint-svg/pvc-blueprint-svg.component';
+import {
+  PvcCeilingMetadata,
+  calculatePvcRoom,
+  createDefaultPvcMetadata
+} from '../calculators/pvc-ceiling/pvc-calculator.util';
 
 @Component({
   selector: 'app-budget-editor',
@@ -33,7 +40,9 @@ import { BudgetPrintPreviewComponent } from '../budget-print-preview/budget-prin
     FormsModule,
     RouterLink,
     HeaderComponent,
-    BudgetPrintPreviewComponent
+    BudgetPrintPreviewComponent,
+    PvcCalculatorPanelComponent,
+    PvcBlueprintSvgComponent
   ],
   templateUrl: './budget-editor.component.html',
   styleUrl: './budget-editor.component.scss',
@@ -58,9 +67,27 @@ export class BudgetEditorComponent implements OnInit {
   public isEventualCustomer = false;
   public isSaving = false;
   public showPrintPreview = false;
+  public showBlueprintTab = false;
+  public showMontantes = true;
+  public showMaestras = true;
+  public includePrintAnnex = true;
 
   public items: BudgetItem[] = [];
   public budget: Budget = this.createEmptyBudget();
+
+  public get availableCalculators() {
+    return this.calculatorRegistry.getAll();
+  }
+
+  public onCalculatorChange(): void {
+    const strategy = this.calculatorRegistry.get(this.budget.bud_calculatorkey);
+    if (strategy) {
+      this.budget.bud_metadata = strategy.defaultMetadata();
+    }
+    if (this.budget.bud_calculatorkey !== 'pvc_ceiling') {
+      this.showBlueprintTab = false;
+    }
+  }
 
   public get previewBudget(): Budget {
     return {
@@ -314,6 +341,83 @@ export class BudgetEditorComponent implements OnInit {
   public openPrintPreview(): void {
     this.recalculateTotals();
     this.showPrintPreview = true;
+  }
+
+  public get hasVisualAnnex(): boolean {
+    return this.calculatorRegistry.get(this.budget.bud_calculatorkey).hasVisualAnnex;
+  }
+
+  public get pvcMetadata(): PvcCeilingMetadata {
+    return {
+      ...createDefaultPvcMetadata(),
+      ...(this.budget.bud_metadata as Partial<PvcCeilingMetadata>),
+      schemaVersion: 1
+    };
+  }
+
+  public get pvcCalc() {
+    return calculatePvcRoom(this.pvcMetadata);
+  }
+
+  public onPvcMetadataChange(meta: PvcCeilingMetadata): void {
+    this.budget.bud_metadata = { ...meta };
+  }
+
+  public calculatePvcMaterials(meta: PvcCeilingMetadata): void {
+    this.budget.bud_metadata = { ...meta };
+    const strategy = this.calculatorRegistry.get('pvc_ceiling');
+    this.items = strategy.calculateItems(meta, this.catalogItems);
+    this.recalculateTotals();
+  }
+
+  public togglePvcSentido(): void {
+    const current = this.pvcMetadata;
+    const nextSentido = current.sentido === 'largo' ? 'ancho' : 'largo';
+    this.calculatePvcMaterials({
+      ...current,
+      sentido: nextSentido
+    });
+  }
+
+  public convertToWork(): void {
+    if (!this.budget.cmp_uuid || !this.budget.bud_uuid) {
+      return;
+    }
+    Swal.fire({
+      title: '¿Convertir en Orden de Trabajo?',
+      text: `Se creará una OT a partir del presupuesto ${this.budget.bud_number || ''}.`,
+      icon: 'question',
+      showCancelButton: true,
+      confirmButtonText: 'Convertir',
+      cancelButtonText: 'Cancelar'
+    }).then((result) => {
+      if (!result.isConfirmed) {
+        return;
+      }
+      this.budgetsService
+        .convertToWork(this.budget.cmp_uuid, this.budget.bud_uuid!)
+        .pipe(takeUntilDestroyed(this.destroyRef))
+        .subscribe({
+          next: (res) => {
+            const wrkUuid = res?.data?.wrk_uuid || res?.data?.work?.wrk_uuid;
+            if (wrkUuid) {
+              this.budget.wrk_uuid = wrkUuid;
+              Swal.fire('Orden creada', 'El presupuesto fue convertido en Orden de Trabajo.', 'success').then(() => {
+                this.router.navigate(['/admin/user/work', wrkUuid]);
+              });
+            } else {
+              Swal.fire('Orden creada', 'El presupuesto fue convertido en Orden de Trabajo.', 'success');
+            }
+          },
+          error: (err) => {
+            Swal.fire(
+              'Error',
+              err?.error?.message || 'No se pudo convertir el presupuesto.',
+              'error'
+            );
+          }
+        });
+    });
   }
 
   public formatCurrency(value: number): string {

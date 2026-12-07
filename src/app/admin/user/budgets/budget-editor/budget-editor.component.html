@@ -14,6 +14,14 @@
           <button type="button" class="btn-secondary" (click)="openPrintPreview()">
             Vista A4 / Imprimir
           </button>
+          <button
+            type="button"
+            class="btn-secondary"
+            *ngIf="isEditMode && budget.bud_uuid && !budget.wrk_uuid"
+            (click)="convertToWork()"
+          >
+            Convertir en Orden de Trabajo
+          </button>
           <button type="button" class="btn-primary" [disabled]="isSaving" (click)="saveBudget()">
             {{ isSaving ? 'Guardando...' : 'Guardar' }}
           </button>
@@ -46,6 +54,18 @@
           <div class="form-group">
             <label>Válido hasta</label>
             <input type="date" [(ngModel)]="budget.bud_validuntil" class="input-control" />
+          </div>
+          <div class="form-group">
+            <label>Calculadora / Rubro</label>
+            <select
+              [(ngModel)]="budget.bud_calculatorkey"
+              (change)="onCalculatorChange()"
+              class="input-control"
+            >
+              <option *ngFor="let calc of availableCalculators" [value]="calc.key">
+                {{ calc.label }}
+              </option>
+            </select>
           </div>
           <div class="form-group span-2">
             <label>Título / Referencia</label>
@@ -114,6 +134,66 @@
             <button type="button" class="btn-primary" (click)="addCustomItem()">
               + Fila libre
             </button>
+          </div>
+        </div>
+
+        <div class="table-scroll" *ngIf="budget.bud_calculatorkey === 'pvc_ceiling'">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <div class="btn-group btn-group-sm">
+              <button
+                type="button"
+                class="btn"
+                [class.btn-primary]="!showBlueprintTab"
+                [class.btn-outline-secondary]="showBlueprintTab"
+                (click)="showBlueprintTab = false"
+              >
+                Calculadora PVC
+              </button>
+              <button
+                type="button"
+                class="btn"
+                [class.btn-primary]="showBlueprintTab"
+                [class.btn-outline-secondary]="!showBlueprintTab"
+                (click)="showBlueprintTab = true"
+              >
+                Plano Técnico (SVG)
+              </button>
+            </div>
+            <label class="form-check-label small d-flex align-items-center gap-1" *ngIf="hasVisualAnnex">
+              <input type="checkbox" class="form-check-input" [(ngModel)]="includePrintAnnex" />
+              Incluir Plano Técnico en A4
+            </label>
+          </div>
+
+          <app-pvc-calculator-panel
+            *ngIf="!showBlueprintTab"
+            [metadata]="pvcMetadata"
+            (metadataChange)="onPvcMetadataChange($event)"
+            (calculate)="calculatePvcMaterials($event)"
+          ></app-pvc-calculator-panel>
+
+          <div *ngIf="showBlueprintTab" class="card bg-dark text-light p-3 mb-3">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+              <div class="d-flex gap-3 small">
+                <label class="form-check-label">
+                  <input type="checkbox" class="form-check-input me-1" [(ngModel)]="showMontantes" />
+                  Montantes (60 cm)
+                </label>
+                <label class="form-check-label">
+                  <input type="checkbox" class="form-check-input me-1" [(ngModel)]="showMaestras" />
+                  Vigas Maestras (1,20 m)
+                </label>
+              </div>
+              <button type="button" class="btn btn-sm btn-outline-info" (click)="togglePvcSentido()">
+                Invertir sentido de tablas
+              </button>
+            </div>
+            <app-pvc-blueprint-svg
+              theme="dark"
+              [metadata]="pvcMetadata"
+              [showMontantes]="showMontantes"
+              [showMaestras]="showMaestras"
+            ></app-pvc-blueprint-svg>
           </div>
         </div>
 
@@ -224,5 +304,27 @@
           ← Volver al Editor
         </button>
       </div>
-      <app-budget-print-preview [budget]="previewBudget" [company]="selectedCompany"></app-budget-print-preview>
+      <app-budget-print-preview [budget]="previewBudget" [company]="selectedCompany">
+        <article annex class="a4-page" *ngIf="hasVisualAnnex && includePrintAnnex">
+          <header class="doc-header">
+            <div class="company-info">
+              <h1 class="company-name">ANEXO TÉCNICO — REPLANTEO DE CIELORRASO PVC</h1>
+              <p class="company-meta">Presupuesto N° {{ budget.bud_number || 'BORRADOR' }} · {{ budget.bud_customername || '-' }}</p>
+            </div>
+          </header>
+          <div class="my-3">
+            <app-pvc-blueprint-svg
+              theme="light"
+              [metadata]="pvcMetadata"
+              [showMontantes]="true"
+              [showMaestras]="true"
+            ></app-pvc-blueprint-svg>
+          </div>
+          <div class="row g-2 small mt-2">
+            <div class="col-4"><strong>Ambiente:</strong> {{ pvcCalc.ancho }} × {{ pvcCalc.largo }} m ({{ pvcCalc.superficieNeta }} m²)</div>
+            <div class="col-4"><strong>Placas PVC:</strong> {{ pvcCalc.cantidadTablas }} tablas de {{ pvcCalc.largoComercial }} m</div>
+            <div class="col-4"><strong>Estructura:</strong> {{ pvcCalc.totalMontantes }} mont. · {{ pvcCalc.totalSolerasObra }} sol. · {{ pvcCalc.perfilesJ }} Perfil J</div>
+          </div>
+        </article>
+      </app-budget-print-preview>
     </div>
