@@ -116,7 +116,7 @@ export class PermissionComponent {
   }
 
   private getResourcesModules() {
-    this._resourcesModulesService.getResourcesModules().subscribe(
+    this._resourcesModulesService.getResourcesModules('null', 1, 1000).subscribe(
       (response: any) => {
         if(response.success) {
           console.info(response.data);
