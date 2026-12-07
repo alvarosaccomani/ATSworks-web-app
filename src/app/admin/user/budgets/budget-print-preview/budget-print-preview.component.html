@@ -1,102 +1,244 @@
 <div class="print-wrapper">
-      <div class="print-toolbar no-print">
-        <button type="button" class="btn-print" (click)="triggerPrint()">
-          Imprimir / Guardar PDF (A4)
-        </button>
+  <!-- Preview Toolbar -->
+  <div class="preview-toolbar no-print">
+    <div class="toolbar-left">
+      <span class="toolbar-badge">Vista Previa Hoja A4</span>
+      <label class="annex-toggle" *ngIf="hasVisualAnnex">
+        <input
+          type="checkbox"
+          [checked]="includeAnnex"
+          (change)="onToggleAnnex($event)"
+        />
+        <span>Incluir Plano de Orientación y Cortes</span>
+      </label>
+    </div>
+    <div class="toolbar-actions">
+      <button type="button" class="btn-print" (click)="triggerPrint()">
+        Imprimir / Guardar PDF
+      </button>
+      <button type="button" class="btn-close" (click)="onClose()">
+        Cerrar
+      </button>
+    </div>
+  </div>
+
+  <!-- Page 1: Commercial Budget -->
+  <article class="a4-sheet">
+    <div class="sheet-body">
+      <!-- Commercial Header -->
+      <header class="doc-header">
+        <div class="company-info">
+          <div class="company-name">{{ company?.cmp_name || 'Empresa' }}</div>
+          <div class="company-rubro" *ngIf="company?.cmp_rubro || company?.cmp_subtitle">
+            {{ company?.cmp_rubro || company?.cmp_subtitle }}
+          </div>
+          <div class="company-details">
+            <div *ngIf="company?.cmp_address">
+              <strong>Dirección:</strong> {{ company.cmp_address }}
+            </div>
+            <div *ngIf="company?.cmp_phone">
+              <strong>WhatsApp:</strong> {{ company.cmp_phone }}
+            </div>
+            <div *ngIf="company?.cmp_instagram || company?.cmp_website">
+              <strong>Instagram:</strong> {{ company?.cmp_instagram || company?.cmp_website }}
+            </div>
+            <div *ngIf="company?.cmp_cuit">
+              <strong>CUIT / IVA:</strong> {{ company.cmp_cuit }}
+            </div>
+          </div>
+        </div>
+
+        <div class="doc-badge">
+          <div class="doc-type">{{ budget?.bud_type || 'PRESUPUESTO' }}</div>
+          <div class="doc-number">N° {{ budget?.bud_number || 'BORRADOR' }}</div>
+          <div class="doc-date">
+            <strong>Fecha:</strong> {{ budget?.bud_date | date: 'dd/MM/yyyy' }}
+          </div>
+        </div>
+      </header>
+
+      <!-- Client & Work Box -->
+      <section class="customer-box">
+        <div>
+          <span class="field-label">CLIENTE:</span>
+          <strong class="field-value-strong">{{ budget?.bud_customername || '-' }}</strong>
+        </div>
+        <div>
+          <span class="field-label">TEL / ENTREGA:</span>
+          <span class="field-value">{{ budget?.bud_customercontact || 'A coordinar' }}</span>
+        </div>
+        <div class="col-span-2">
+          <span class="field-label">REFERENCIA / MEDIDAS:</span>
+          <span class="field-value">{{ budget?.bud_notes || '—' }}</span>
+        </div>
+      </section>
+
+      <!-- Section Title -->
+      <div class="section-title">
+        {{ budget?.bud_title || 'DETALLE DE PRESUPUESTO' }}
       </div>
 
-      <article class="a4-page">
-        <!-- Letterhead -->
-        <header class="doc-header">
-          <div class="company-info">
-            <h1 class="company-name">{{ company?.cmp_name || 'Empresa' }}</h1>
-            <p class="company-meta" *ngIf="company?.cmp_address">{{ company.cmp_address }}</p>
-            <p class="company-meta">
-              <span *ngIf="company?.cmp_phone">Tel: {{ company.cmp_phone }}</span>
-              <span *ngIf="company?.cmp_phone && company?.cmp_email"> | </span>
-              <span *ngIf="company?.cmp_email">{{ company.cmp_email }}</span>
-            </p>
-          </div>
-          <div class="doc-badge">
-            <div class="doc-type">{{ budget?.bud_type || 'PRESUPUESTO' }}</div>
-            <div class="doc-number">N° {{ budget?.bud_number || 'BORRADOR' }}</div>
-            <div class="doc-date">Fecha: {{ budget?.bud_date | date: 'dd/MM/yyyy' }}</div>
-            <div class="doc-date" *ngIf="budget?.bud_validuntil">
-              Válido hasta: {{ budget?.bud_validuntil | date: 'dd/MM/yyyy' }}
-            </div>
-          </div>
-        </header>
+      <!-- Materials / Items Table -->
+      <table class="items-table">
+        <thead>
+          <tr>
+            <th class="col-name">Modelo / Material</th>
+            <th class="col-detail">Detalle</th>
+            <th class="col-uni">Uni</th>
+            <th class="col-qty">Mts² / Packs</th>
+            <th class="col-price">Unitario</th>
+            <th class="col-sub">Subtotal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            *ngFor="let item of budget?.items || []"
+            [class.row-amber]="item.budi_highlight === 'amber'"
+            [class.row-rose]="item.budi_highlight === 'rose'"
+          >
+            <td class="col-name">{{ item.budi_name }}</td>
+            <td class="col-detail">{{ item.budi_detail || '—' }}</td>
+            <td class="col-uni">{{ item.budi_unit || 'u.' }}</td>
+            <td class="col-qty">{{ item.budi_quantity }}</td>
+            <td class="col-price">{{ formatCurrency(item.budi_unitprice) }}</td>
+            <td class="col-sub">{{ formatCurrency(item.budi_subtotal) }}</td>
+          </tr>
+          <tr *ngIf="!(budget?.items?.length)">
+            <td colspan="6" class="empty-row">Sin ítems cargados</td>
+          </tr>
+        </tbody>
+      </table>
 
-        <!-- Customer & Title -->
-        <section class="customer-section">
-          <div class="customer-row">
-            <div><strong>Cliente:</strong> {{ budget?.bud_customername || '-' }}</div>
-            <div *ngIf="budget?.bud_customercontact">
-              <strong>Contacto:</strong> {{ budget?.bud_customercontact }}
-            </div>
+      <!-- Totals Box -->
+      <div class="totals-wrapper avoid-break">
+        <div class="totals-box">
+          <div class="total-row total-general">
+            <span class="total-label-upper">TOTAL GENERAL</span>
+            <span class="total-amount-lg">{{ formatCurrency(budget?.bud_total || 0) }}</span>
           </div>
-          <div class="budget-title" *ngIf="budget?.bud_title">
-            <strong>Referencia:</strong> {{ budget?.bud_title }}
+          <div class="total-row total-deposit">
+            <span class="total-label-muted">Seña Abonada</span>
+            <span class="total-amount-md">{{ formatCurrency(budget?.bud_deposit || 0) }}</span>
           </div>
-        </section>
-
-        <!-- Items Table -->
-        <table class="items-table">
-          <thead>
-            <tr>
-              <th class="col-qty">Cant.</th>
-              <th class="col-unit">Unid.</th>
-              <th class="col-desc">Descripción</th>
-              <th class="col-price">P. Unit.</th>
-              <th class="col-sub">Subtotal</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr
-              *ngFor="let item of budget?.items || []"
-              [class.row-amber]="item.budi_highlight === 'amber'"
-              [class.row-rose]="item.budi_highlight === 'rose'"
-            >
-              <td class="col-qty">{{ item.budi_quantity }}</td>
-              <td class="col-unit">{{ item.budi_unit }}</td>
-              <td class="col-desc">
-                <div class="item-name">{{ item.budi_name }}</div>
-                <div class="item-detail" *ngIf="item.budi_detail">{{ item.budi_detail }}</div>
-              </td>
-              <td class="col-price">{{ formatCurrency(item.budi_unitprice) }}</td>
-              <td class="col-sub">{{ formatCurrency(item.budi_subtotal) }}</td>
-            </tr>
-            <tr *ngIf="!(budget?.items?.length)">
-              <td colspan="5" class="empty-row">Sin ítems cargados</td>
-            </tr>
-          </tbody>
-        </table>
-
-        <!-- Totals -->
-        <section class="totals-section">
-          <div class="notes-box" *ngIf="budget?.bud_notes">
-            <strong>Observaciones:</strong>
-            <p>{{ budget?.bud_notes }}</p>
+          <div class="total-row total-balance">
+            <span class="total-label-upper">SALDO RESTANTE</span>
+            <span class="total-amount-balance">
+              {{ formatCurrency(remainingBalance) }}
+            </span>
           </div>
-          <div class="totals-box">
-            <div class="total-line">
-              <span>Total:</span>
-              <strong>{{ formatCurrency(budget?.bud_total || 0) }}</strong>
-            </div>
-            <div class="total-line" *ngIf="(budget?.bud_deposit || 0) > 0">
-              <span>Seña / Anticipo:</span>
-              <span>{{ formatCurrency(budget?.bud_deposit || 0) }}</span>
-            </div>
-            <div class="total-line balance-line" *ngIf="(budget?.bud_deposit || 0) > 0">
-              <span>Saldo pendiente:</span>
-              <strong>{{ formatCurrency(budget?.bud_balance || 0) }}</strong>
-            </div>
-          </div>
-        </section>
-      </article>
-
-      <!-- Optional Page 2 Technical Annex -->
-      <div class="annex-slot">
-        <ng-content select="[annex]"></ng-content>
+        </div>
       </div>
     </div>
+
+    <!-- Commercial Footer & Signatures -->
+    <footer class="doc-footer avoid-break">
+      <p class="footer-note" *ngIf="company?.cmp_footer_note || budget?.bud_validuntil">
+        {{
+          company?.cmp_footer_note ||
+            'Presupuesto válido hasta el ' + (budget?.bud_validuntil | date: 'dd/MM/yyyy') + '. Sujeto a disponibilidad de stock.'
+        }}
+      </p>
+      <div class="signatures-grid">
+        <div class="signature-col">
+          <div class="signature-line">
+            Firma / Sello {{ company?.cmp_name || 'Empresa' }}
+          </div>
+        </div>
+        <div class="signature-col">
+          <div class="signature-line">
+            Conformidad Cliente ({{ budget?.bud_customername || 'Cliente' }})
+          </div>
+        </div>
+      </div>
+    </footer>
+  </article>
+
+  <!-- Page 2: Technical Annex -->
+  <article
+    class="a4-sheet a4-sheet-page2"
+    *ngIf="hasVisualAnnex && includeAnnex"
+  >
+    <div class="sheet-body">
+      <header class="page2-header">
+        <div>
+          <div class="page2-company">{{ company?.cmp_name || 'Empresa' }}</div>
+          <div class="page2-subtitle">
+            ANEXO TÉCNICO — PLANO DE REPLANTEO Y ORIENTACIÓN DE PLACAS
+          </div>
+        </div>
+        <div class="page2-meta">
+          <div><strong>Comprobante:</strong> N° {{ budget?.bud_number || 'BORRADOR' }}</div>
+          <div>
+            <strong>Cliente:</strong> {{ budget?.bud_customername || '-' }} &bull;
+            <strong>Fecha:</strong> {{ budget?.bud_date | date: 'dd/MM/yyyy' }}
+          </div>
+        </div>
+      </header>
+
+      <div class="svg-container">
+        <ng-content select="[annex]"></ng-content>
+        <div class="svg-legend">
+          <span class="legend-item">
+            <span class="swatch swatch-pvc"></span> Tabla PVC útil
+          </span>
+          <span class="legend-item">
+            <span class="swatch swatch-waste"></span> Recorte / Desperdicio punta
+          </span>
+          <span class="legend-item">
+            <span class="swatch-line swatch-montante"></span> Montante 2,60m (c/ 60cm)
+          </span>
+          <span class="legend-item">
+            <span class="swatch-line swatch-solera"></span> Viga Maestra Solera (c/ 1,20m)
+          </span>
+        </div>
+      </div>
+
+      <div class="specs-grid" *ngIf="calcSpecs">
+        <div class="specs-card">
+          <div class="specs-card-title">Disposición de Placas PVC</div>
+          <div>
+            <strong>Dimensiones Ambiente:</strong>
+            {{ calcSpecs.ancho }} m × {{ calcSpecs.largo }} m ({{ calcSpecs.superficieNeta }} m²)
+          </div>
+          <div>
+            <strong>Orientación elegida:</strong>
+            {{ calcSpecs.sentido === 'largo' ? 'Paralelas al Largo' : 'Paralelas al Ancho' }}
+          </div>
+          <div>
+            <strong>Medida comercial:</strong>
+            {{ calcSpecs.largoComercial }},00 m × {{ calcSpecs.placaAnchoCm }} cm
+          </div>
+          <div>
+            <strong>Total tablas:</strong>
+            {{ calcSpecs.cantidadTablas }} tablas ({{ calcSpecs.superficieCobrada }} m² cobrados)
+          </div>
+          <div>
+            <strong>Desperdicio en punta:</strong>
+            {{ calcSpecs.desperdicioCm }} cm por fila
+          </div>
+        </div>
+
+        <div class="specs-card">
+          <div class="specs-card-title">Referencia de Estructura</div>
+          <div>
+            <strong>Montantes (2,60 m):</strong>
+            {{ calcSpecs.totalMontantes }} u. ({{ calcSpecs.lineasMontantes }} líneas c/ 60 cm, perpendiculares a tablas)
+          </div>
+          <div>
+            <strong>Vigas Maestras (Solera):</strong>
+            {{ calcSpecs.totalSolerasMaestras }} u. ({{ calcSpecs.lineasVigasMaestras }} líneas c/ 1,20 m, paralelas a tablas)
+          </div>
+          <div>
+            <strong>Perímetro ({{ calcSpecs.perimetro }} m):</strong>
+            {{ calcSpecs.perfilesJ }} Perfiles J (6 m) o {{ calcSpecs.solerasPerimetro }} Soleras (2,60 m)
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="page2-footer">
+      <span>{{ company?.cmp_name || 'Empresa' }} — {{ company?.cmp_address || '' }}</span>
+      <span>Página 2 de 2 — Esquema Orientativo de Replanteo</span>
+    </footer>
+  </article>
+</div>
