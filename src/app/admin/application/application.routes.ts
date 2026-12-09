@@ -17,6 +17,7 @@ import { ItemsComponent } from './items/items.component';
 import { ItemComponent } from './item/item.component';
 import { MetricsTypesComponent } from './metrics-types/metrics-types.component';
 import { MetricTypeComponent } from './metric-type/metric-type.component';
+import { CompanyMenuComponent } from './company-menu/company-menu.component';
 
 export const APPLICATION_ROUTES: Routes = [
     {
@@ -38,7 +39,9 @@ export const APPLICATION_ROUTES: Routes = [
             { path: 'items', component: ItemsComponent},
             { path: 'item/:itm_uuid', component: ItemComponent},
             { path: 'metrics-types', component: MetricsTypesComponent},
-            { path: 'metric-type/:mety_uuid', component: MetricTypeComponent}
+            { path: 'metric-type/:mety_uuid', component: MetricTypeComponent},
+            { path: 'company-menu', component: CompanyMenuComponent },
+            { path: 'company-menu/:cmp_uuid', component: CompanyMenuComponent }
         ]
     }
 ];
