@@ -38,28 +38,64 @@
                             </nz-select>
                         </div>
                     </div>
-                    <div class="col-12 col-md-6">
+                    <div class="col-12">
                         <div class="form-group">
                             <label 
-                                for="per_uuid" 
+                                for="permissionSearch" 
                                 class="bmd-label-floating">
-                                Permiso
+                                Permisos ({{ selectedPermissionIds.size }} seleccionados)
                             </label>
-                            <nz-select 
-                                name="per_uuid"
-                                [(ngModel)]="rolPermission.per_uuid"
-                                [ngModelOptions]="{standalone: true}"
-                                (ngModelChange)="onPermissionChange($event)"
-                                nzPlaceHolder="Seleccione una opción"
-                                nzAllowClear
-                                nzShowSearch
-                                style="width: 100%;">
-                                @for(permission of permissions; track permission.per_uuid) {
-                                    @if(permission){
-                                        <nz-option [nzValue]="permission.per_uuid" [nzLabel]="permission.per_slug"></nz-option>
+                            <div class="d-flex align-items-center gap-2 mb-3">
+                                <input
+                                    type="text"
+                                    id="permissionSearch"
+                                    name="permissionSearch"
+                                    class="form-control"
+                                    placeholder="Buscar permiso..."
+                                    [(ngModel)]="permissionSearch"
+                                    [ngModelOptions]="{standalone: true}">
+                                <button
+                                    type="button"
+                                    class="btn btn-outline-secondary btn-sm text-nowrap"
+                                    (click)="selectAllFiltered()"
+                                    [disabled]="!rolPermission.rol_uuid">
+                                    Marcar todos
+                                </button>
+                                <button
+                                    type="button"
+                                    class="btn btn-outline-secondary btn-sm text-nowrap"
+                                    (click)="clearAllFiltered()"
+                                    [disabled]="!rolPermission.rol_uuid">
+                                    Desmarcar todos
+                                </button>
+                            </div>
+                            <div class="row border rounded p-3" style="max-height: 360px; overflow-y: auto;">
+                                @for(permission of filteredPermissions; track permission.per_uuid) {
+                                    @if(permission && permission.per_uuid) {
+                                        <div class="col-12 col-md-4 mb-2">
+                                            <div class="form-check">
+                                                <input
+                                                    class="form-check-input"
+                                                    type="checkbox"
+                                                    [id]="'perm_' + permission.per_uuid"
+                                                    [checked]="isPermissionSelected(permission.per_uuid)"
+                                                    [disabled]="!rolPermission.rol_uuid"
+                                                    (change)="togglePermission(permission.per_uuid, $any($event.target).checked)">
+                                                <label class="form-check-label" [for]="'perm_' + permission.per_uuid">
+                                                    <strong>{{ permission.per_slug }}</strong>
+                                                    @if(permission.per_description) {
+                                                        <small class="d-block text-muted">{{ permission.per_description }}</small>
+                                                    }
+                                                </label>
+                                            </div>
+                                        </div>
                                     }
+                                } @empty {
+                                    <div class="col-12 text-muted text-center py-3">
+                                        No se encontraron permisos.
+                                    </div>
                                 }
-                            </nz-select>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -79,7 +115,7 @@
                 <button 
                     type="submit" 
                     class="btn btn-raised btn-info btn-sm"
-                    (click)="onSaveRolPermission(formRolPermission)"
+                    (click)="onSaveRolPermission()"
                     [disabled]="isLoading"
                     >
                     @if(isLoading) {
@@ -93,7 +129,7 @@
                 <button 
                     type="submit" 
                     class="btn btn-raised btn-success btn-sm"
-                    (click)="onSaveRolPermission(formRolPermission)"
+                    (click)="onSaveRolPermission()"
                     [disabled]="isLoading"
                     >
                     @if(isLoading) {

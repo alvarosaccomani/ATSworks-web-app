@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { FormsModule, NgForm } from '@angular/forms';
+import { FormsModule } from '@angular/forms';
+import { forkJoin, Observable } from 'rxjs';
 import { HeaderComponent } from '../../../shared/components/header/header.component';
 import { PageNavTabsComponent } from '../../../shared/components/page-nav-tabs/page-nav-tabs.component';
 import { RolPermissionInterface } from '../../../core/interfaces/rol-permission';
@@ -28,9 +29,11 @@ import { NzSelectModule } from 'ng-zorro-antd/select';
 export class RolPermissionComponent {
 
   public rolPermission!: RolPermissionInterface;
-  private rolPermissionUpdate: any;
   public roles: RolInterface[] = [];
   public permissions: PermissionInterface[] = [];
+  public selectedPermissionIds: Set<string> = new Set<string>();
+  private initialPermissionIds: Set<string> = new Set<string>();
+  public permissionSearch: string = '';
   public isLoading: boolean = false;
   public headerConfig: any = {};
   public dataTabs: any = [
@@ -64,23 +67,18 @@ export class RolPermissionComponent {
     this.getPermissions();
 
     this._route.params.subscribe( (params) => {
-      if(params['rol_uuid'] && params['rol_uuid'] != 'new' && params['per_uuid'] && params['per_uuid'] != 'new') {
+      if(params['rol_uuid'] && params['rol_uuid'] != 'new') {
         this.headerConfig = {
           title: "ACTUALIZAR PERMISO DE ROL",
-          description: "Ficha para actualizar un Permiso de Rol.",
+          description: "Ficha para actualizar los Permisos de un Rol.",
           icon: "fas fa-sync-alt fa-fw"
         }
         this.rolPermission.rol_uuid = params['rol_uuid'];
-        this.rolPermission.per_uuid = params['per_uuid'];
-        this.rolPermissionUpdate = {
-          rol_uuid: params['rol_uuid'],
-          per_uuid: params['per_uuid']
-        }
-        this.getRolPermissionById(this.rolPermission.rol_uuid!, this.rolPermission.per_uuid!)
+        this.loadPermissionsForRol(params['rol_uuid']);
       } else {
         this.headerConfig = {
           title: "AGREGAR PERMISO DE ROL",
-          description: "Ficha para agregar un Permiso de Rol.",
+          description: "Ficha para agregar Permisos a un Rol.",
           icon: "fas fa-plus fa-fw"
         }
       }
@@ -89,13 +87,16 @@ export class RolPermissionComponent {
 
   public rolPermissionInit(): void {
     this.rolPermission = {
-      rol_uuid: 'new',
+      rol_uuid: null,
       rol: null,
       per_uuid: null,
       per: null,
       rolper_createdat: null,
       rolper_updatedat: null
-    }
+    };
+    this.selectedPermissionIds.clear();
+    this.initialPermissionIds.clear();
+    this.permissionSearch = '';
   }
   
   private getRoles() {
@@ -138,57 +139,78 @@ export class RolPermissionComponent {
     )
   }
 
-  private getRolPermissionById(cmp_uuid: string, cus_uuid: string): void {
-    this._rolPermissionsService.getRolPermissionById(cmp_uuid, cus_uuid).subscribe(
-      (response: any) => {
-        if(response.success) {
-          console.info(response.data);
-          this.rolPermission = response.data;
-        } else {
-          //this.status = 'error'
-        }
-      },
-      (error: any) => {
-        let errorMessage = <any>error;
+  private loadPermissionsForRol(rolUuid: string): void {
+    this.selectedPermissionIds.clear();
+    this.initialPermissionIds.clear();
 
-        if(errorMessage != null) {
-          //this.status = 'error'
+    this._rolPermissionsService.getRolPermissions('null').subscribe(
+      (response: any) => {
+        if(response.success && Array.isArray(response.data)) {
+          const rolPerms = response.data.filter((rp: RolPermissionInterface) => rp.rol_uuid === rolUuid);
+          for (const rp of rolPerms) {
+            if (rp.per_uuid) {
+              this.initialPermissionIds.add(rp.per_uuid);
+              this.selectedPermissionIds.add(rp.per_uuid);
+            }
+          }
         }
       }
-    )
+    );
   }
 
   public onRolChange(selectedValue: string | null): void {
-    const selectedRol = this.roles.find(
-      (selectedRol: RolInterface) => selectedRol.rol_uuid === selectedValue
-    );
-    if (selectedRol) {
-      //this.setModelItem(selectedRol);
+    if (selectedValue) {
+      this.loadPermissionsForRol(selectedValue);
+    } else {
+      this.selectedPermissionIds.clear();
+      this.initialPermissionIds.clear();
     }
   }
 
-  public onPermissionChange(selectedValue: string | null): void {
-    const selectedPermission = this.permissions.find(
-      (selectedPermission: PermissionInterface) => selectedPermission.per_uuid === selectedValue
+  public get filteredPermissions(): PermissionInterface[] {
+    const term = this.permissionSearch.trim().toLowerCase();
+    if (!term) {
+      return this.permissions;
+    }
+    return this.permissions.filter((p) =>
+      p.per_slug?.toLowerCase().includes(term) ||
+      p.per_description?.toLowerCase().includes(term)
     );
-    if (selectedPermission) {
-      //this.setModelItem(selectedRol);
+  }
+
+  public isPermissionSelected(perUuid: string): boolean {
+    return this.selectedPermissionIds.has(perUuid);
+  }
+
+  public togglePermission(perUuid: string, checked: boolean): void {
+    if (checked) {
+      this.selectedPermissionIds.add(perUuid);
+    } else {
+      this.selectedPermissionIds.delete(perUuid);
+    }
+  }
+
+  public selectAllFiltered(): void {
+    for (const p of this.filteredPermissions) {
+      if (p.per_uuid) {
+        this.selectedPermissionIds.add(p.per_uuid);
+      }
+    }
+  }
+
+  public clearAllFiltered(): void {
+    for (const p of this.filteredPermissions) {
+      if (p.per_uuid) {
+        this.selectedPermissionIds.delete(p.per_uuid);
+      }
     }
   }
 
   private validate(): boolean {
-    if(!this.rolPermission.rol_uuid) {
+    if(!this.rolPermission.rol_uuid || this.rolPermission.rol_uuid === 'new') {
       this._messageService.error(
-        "Error", 
+        "Error",
         "El rol no puede estar vacio."
-      );
-      return false;
-    }
-
-    if(!this.rolPermission.per_uuid) {
-      this._messageService.error(
-        "Error", 
-        "El permiso no puede estar vacio."
       );
       return false;
     }
@@ -196,74 +218,42 @@ export class RolPermissionComponent {
     return true;
   }
 
-  private async updateRolPermission(formRolPermission: NgForm): Promise<void> {
-    this.isLoading = true;
-    this._rolPermissionsService.deleteRolPermission(this.rolPermissionUpdate.rol_uuid, this.rolPermissionUpdate.per_uuid).subscribe(
-      response => {
-        if(response.success) {
-          this.isLoading = false;
-          const rolPermission = response.data;
-          this.insertRolPermission(formRolPermission);
-        } else {
-          this.isLoading = false;
-          //this.status = 'error'
-        }
-      },
-      error => {
-        this.isLoading = false;
-        let errorMessage = <any>error;
-        if(errorMessage != null) {
-          //this.status = 'error'
-        }
-      }
-    )
-  }
-
-  private async insertRolPermission(formRolPermission: NgForm): Promise<void> {
-    this.isLoading = true;
-      this._rolPermissionsService.saveRolPermission(formRolPermission.form.value).subscribe(
-        response => {
-          if(response.success) {
-            this.isLoading = false;
-            const rolPermission = response.data;
-            let message = "";
-            if(!rolPermission.rolper_createdat) {
-              message = "El Permiso de Rol fue agregado correctamente."
-            } else {
-              message = "El Permiso de Rol fue editado correctamente."
-            }
-            this._messageService.success(
-              "Informacion", 
-              message,
-              () => {
-                this._router.navigate(['/admin/application/rol-permissions']);
-              }
-            );
-          } else {
-            this.isLoading = false;
-            //this.status = 'error'
-          }
-        },
-        error =>{
-            this.isLoading = false;
-            let errorMessage = <any>error;
-            if(errorMessage != null) {
-              this._messageService.error(
-                "Error", 
-                errorMessage.error.error
-              );
-            }
-        }
-      )
-  }
-
-  public onSaveRolPermission(formRolPermission: NgForm): void {
-    if(this.validate()) {
-      if(this.rolPermission.rolper_createdat) {
-        this.updateRolPermission(formRolPermission);
-      } else {
-        this.insertRolPermission(formRolPermission);
-      }
+  public onSaveRolPermission(): void {
+    if (!this.validate()) {
+      return;
     }
+
+    const rolUuid = this.rolPermission.rol_uuid!;
+    const toAdd = Array.from(this.selectedPermissionIds).filter((id) => !this.initialPermissionIds.has(id));
+    const toRemove = Array.from(this.initialPermissionIds).filter((id) => !this.selectedPermissionIds.has(id));
+
+    if (toAdd.length === 0 && toRemove.length === 0) {
+      this._messageService.info("Información", "No hay cambios para guardar.");
+      return;
+    }
+
+    const requests: Observable<any>[] = [
+      ...toAdd.map((per_uuid) => this._rolPermissionsService.saveRolPermission({ rol_uuid: rolUuid, per_uuid })),
+      ...toRemove.map((per_uuid) => this._rolPermissionsService.deleteRolPermission(rolUuid, per_uuid))
+    ];
+
+    this.isLoading = true;
+    forkJoin(requests).subscribe({
+      next: () => {
+        this.isLoading = false;
+        this._messageService.success(
+          "Información",
+          "Los permisos del rol fueron actualizados correctamente.",
+          () => {
+            this._router.navigate(['/admin/application/rol-permissions']);
+          }
+        );
+      },
+      error: (error) => {
+        this.isLoading = false;
+        const msg = error?.error?.error || error?.message || "Error al guardar los permisos del rol.";
+        this._messageService.error("Error", msg);
+      }
+    });
   }
 }
