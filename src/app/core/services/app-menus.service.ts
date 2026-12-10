@@ -78,9 +78,12 @@ export class AppMenusService {
   /**
    * Obtiene los ítems del menú en formato de árbol.
    */
-  public getMenuItemsTree(): Observable<{ data: any[] }> {
+  public getMenuItemsTree(cmp_uuid?: string): Observable<{ data: any[] }> {
     const headers = new HttpHeaders().set('content-type', 'application/json');
     let params = new HttpParams();
+    if (cmp_uuid) {
+      params = params.set('cmp_uuid', cmp_uuid);
+    }
     return this._http.get<{ data: any[] }>(`${environment.apiUrl}menu-tree`, { headers, params });
   }
 

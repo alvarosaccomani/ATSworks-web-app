@@ -74,7 +74,7 @@ export class MenuService {
     this.currentCompany = company;
 
     // Cargar los items de menú de la base de datos de manera dinámica
-    this._appMenusService.getMenuItemsTree().subscribe({
+    this._appMenusService.getMenuItemsTree(company).subscribe({
       next: (response) => {
         if (response && response.data) {
           this.sidebarItems = response.data.map(item => this.mapDatabaseMenuToMenuItem(item));
