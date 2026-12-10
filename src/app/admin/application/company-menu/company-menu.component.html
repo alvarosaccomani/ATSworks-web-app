@@ -1,1 +1,110 @@
-<p>company-menu works!</p>
+<!-- Page header -->
+<app-header [config]="headerConfig"></app-header>
+
+<!-- Content here-->
+<div class="container-fluid">
+    <form class="form-neon" autocomplete="off">
+        <fieldset>
+            <legend><i class="fas fa-building"></i> &nbsp; Empresa y Menús</legend>
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-12 col-md-6 mb-3">
+                        <div class="form-group">
+                            <label for="cmp_uuid" class="bmd-label-floating">
+                                Empresa
+                            </label>
+                            <nz-select
+                                name="cmp_uuid"
+                                [(ngModel)]="selectedCmpUuid"
+                                [ngModelOptions]="{standalone: true}"
+                                (ngModelChange)="onCompanyChange($event)"
+                                nzPlaceHolder="Seleccione una empresa"
+                                nzAllowClear
+                                nzShowSearch
+                                style="width: 100%;">
+                                @for(company of companies; track company.cmp_uuid) {
+                                    @if(company) {
+                                        <nz-option [nzValue]="company.cmp_uuid" [nzLabel]="company.cmp_name"></nz-option>
+                                    }
+                                }
+                            </nz-select>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="form-group">
+                            <label for="menuSearch" class="bmd-label-floating">
+                                Ítems de menú ({{ selectedMenuIds.size }} seleccionados)
+                            </label>
+                            <div class="d-flex align-items-center gap-2 mb-3">
+                                <input
+                                    type="text"
+                                    id="menuSearch"
+                                    name="menuSearch"
+                                    class="form-control"
+                                    placeholder="Buscar ítem de menú..."
+                                    [(ngModel)]="menuSearch"
+                                    [ngModelOptions]="{standalone: true}">
+                                <button
+                                    type="button"
+                                    class="btn btn-outline-secondary btn-sm text-nowrap"
+                                    (click)="selectAllFiltered()"
+                                    [disabled]="!selectedCmpUuid">
+                                    Marcar todos
+                                </button>
+                                <button
+                                    type="button"
+                                    class="btn btn-outline-secondary btn-sm text-nowrap"
+                                    (click)="clearAllFiltered()"
+                                    [disabled]="!selectedCmpUuid">
+                                    Desmarcar todos
+                                </button>
+                            </div>
+                            <div class="row border rounded p-3" style="max-height: 360px; overflow-y: auto;">
+                                @for(menu of filteredMenus; track menu.mnu_uuid) {
+                                    @if(menu && menu.mnu_uuid) {
+                                        <div class="col-12 col-md-4 mb-2">
+                                            <div class="form-check">
+                                                <input
+                                                    class="form-check-input"
+                                                    type="checkbox"
+                                                    [id]="'menu_' + menu.mnu_uuid"
+                                                    [checked]="isMenuSelected(menu.mnu_uuid)"
+                                                    [disabled]="!selectedCmpUuid"
+                                                    (change)="toggleMenu(menu.mnu_uuid, $any($event.target).checked)">
+                                                <label class="form-check-label" [for]="'menu_' + menu.mnu_uuid">
+                                                    <strong>{{ menu.mnu_title }}</strong>
+                                                    @if(menu.mnu_route) {
+                                                        <small class="d-block text-muted">{{ menu.mnu_route }}</small>
+                                                    }
+                                                </label>
+                                            </div>
+                                        </div>
+                                    }
+                                } @empty {
+                                    <div class="col-12 text-muted text-center py-3">
+                                        No se encontraron ítems de menú.
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+        <p class="text-center" style="margin-top: 30px;">
+            <button
+                type="submit"
+                class="btn btn-raised btn-info btn-sm"
+                (click)="onSaveCompanyMenus()"
+                [disabled]="isLoading">
+                @if(isLoading) {
+                    <span class="spinner spinner-sm me-2"></span>
+                    <span>Procesando...</span>
+                } @else {
+                    <i class="far fa-save"></i> &nbsp; GUARDAR
+                }
+            </button>
+        </p>
+    </form>
+</div>
