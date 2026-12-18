@@ -50,6 +50,56 @@
   padding: 16px;
 }
 
+.pvc-catalog-warning {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #92400e;
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  font-size: 12.5px;
+}
+
+.pvc-catalog-warning-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  flex: 1;
+  min-width: 220px;
+
+  i {
+    color: #d97706;
+    font-size: 15px;
+    margin-top: 1px;
+  }
+
+  strong {
+    margin-right: 4px;
+  }
+}
+
+.pvc-catalog-warning-link {
+  background: #d97706;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 8px;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background: #b45309;
+    color: #ffffff;
+  }
+}
+
 .pvc-inputs-grid {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));

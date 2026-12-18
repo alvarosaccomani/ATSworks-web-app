@@ -1,24 +1,28 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { RouterModule } from '@angular/router';
+import { BudgetCatalogItem } from '../../../../../../core/interfaces/budget';
 import {
   PVC_PLACA_OPTIONS,
   PvcCeilingCalculationResult,
   PvcCeilingMetadata,
   PvcPlacaOption,
   calculatePvcRoom,
-  createDefaultPvcMetadata
+  createDefaultPvcMetadata,
+  getMissingPvcCatalogItems
 } from '../pvc-calculator.util';
 
 @Component({
   selector: 'app-pvc-calculator-panel',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterModule],
   templateUrl: './pvc-calculator-panel.component.html',
   styleUrl: './pvc-calculator-panel.component.scss',
 })
 export class PvcCalculatorPanelComponent {
   @Input() public metadata: Partial<PvcCeilingMetadata> | null = null;
+  @Input() public catalogItems: BudgetCatalogItem[] = [];
   @Output() public metadataChange = new EventEmitter<PvcCeilingMetadata>();
   @Output() public calculate = new EventEmitter<PvcCeilingMetadata>();
 
@@ -34,6 +38,10 @@ export class PvcCalculatorPanelComponent {
 
   public get calc(): PvcCeilingCalculationResult {
     return calculatePvcRoom(this.safeMeta);
+  }
+
+  public get missingCatalogItems(): string[] {
+    return getMissingPvcCatalogItems(this.safeMeta, this.catalogItems);
   }
 
   public updateField<K extends keyof PvcCeilingMetadata>(

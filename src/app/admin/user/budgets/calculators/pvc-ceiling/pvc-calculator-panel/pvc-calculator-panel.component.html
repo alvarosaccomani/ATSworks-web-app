@@ -14,6 +14,20 @@
         </button>
     </div>
     <div class="pvc-panel-body">
+        @if (missingCatalogItems.length > 0) {
+        <div class="pvc-catalog-warning" role="alert">
+            <div class="pvc-catalog-warning-content">
+                <i class="bi bi-exclamation-triangle-fill"></i>
+                <div>
+                    <strong>Faltan precios en tu catálogo:</strong>
+                    <span>{{ missingCatalogItems.join(', ') }}. Se calcularán con $0 hasta que los configures.</span>
+                </div>
+            </div>
+            <a routerLink="/admin/user/budget-catalog" class="pvc-catalog-warning-link">
+                Configurar en Catálogo
+            </a>
+        </div>
+        }
         <div class="pvc-inputs-grid">
             <div class="pvc-field">
                 <label>Ancho (m)</label>
