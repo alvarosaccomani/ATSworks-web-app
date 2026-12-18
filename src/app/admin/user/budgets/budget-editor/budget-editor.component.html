@@ -168,6 +168,7 @@
             <app-pvc-calculator-panel
                 *ngIf="!showBlueprintTab"
                 [metadata]="pvcMetadata"
+                [catalogItems]="catalogItems"
                 (metadataChange)="onPvcMetadataChange($event)"
                 (calculate)="calculatePvcMaterials($event)"
                 >
