@@ -33,6 +33,38 @@ export const PVC_PLACA_OPTIONS: PvcPlacaOption[] = [
   { code: 'pvc_7_200_blanco', label: 'PVC Blanco 7mm (20 cm)', ancho: 0.20, defaultPrice: 7100 },
 ];
 
+export function getDynamicPvcPlacaOptions(
+  catalogItems: BudgetCatalogItem[]
+): PvcPlacaOption[] {
+  const matching = (catalogItems || []).filter(
+    (item) =>
+      item.bcat_active !== false &&
+      item.bcat_category === 'MATERIAL' &&
+      (item.bcat_unit || '').toLowerCase() === 'm2' &&
+      (item.bcat_calculatorkey === 'pvc_ceiling' ||
+        (item.bcat_cod || '').toLowerCase().startsWith('pvc_') ||
+        (item.bcat_name || '').toLowerCase().includes('pvc'))
+  );
+
+  if (matching.length > 0) {
+    return matching.map((item) => {
+      const text = `${item.bcat_name} ${item.bcat_detail || ''} ${item.bcat_cod || ''}`;
+      const ancho: PvcPlacaAncho = /\b(20\s*cm|200\s*mm)\b|_200_/i.test(text)
+        ? 0.20
+        : 0.25;
+
+      return {
+        code: item.bcat_cod?.trim() || item.bcat_uuid || '',
+        label: item.bcat_name,
+        ancho,
+        defaultPrice: Number(item.bcat_unitprice) || 0,
+      };
+    });
+  }
+
+  return PVC_PLACA_OPTIONS.map((opt) => ({ ...opt, defaultPrice: 0 }));
+}
+
 export interface PvcCeilingMetadata extends BudgetMetadata {
   schemaVersion: 1;
   ancho: number;
@@ -207,20 +239,29 @@ function resolvePvcCatalogMatches(
   metadata: PvcCeilingMetadata,
   catalogItems: BudgetCatalogItem[]
 ) {
+  const dynamicOptions = getDynamicPvcPlacaOptions(catalogItems);
   const selectedPlaca =
-    PVC_PLACA_OPTIONS.find((opt) => opt.code === metadata.placaModelo) ||
-    PVC_PLACA_OPTIONS[0];
+    dynamicOptions.find((opt) => opt.code === metadata.placaModelo) ||
+    dynamicOptions[0];
   const perfilColor: PvcPerfilColor =
     metadata.perfilColor === 'color' ? 'color' : 'blanco';
+
+  const pvcCatalog =
+    catalogItems.find(
+      (c) =>
+        (c.bcat_cod && c.bcat_cod.trim() === selectedPlaca.code) ||
+        c.bcat_uuid === selectedPlaca.code
+    ) ||
+    findCatalogMatch(
+      catalogItems,
+      [selectedPlaca.code, 'pvc_placa'],
+      ['pvc', 'placa pvc', 'tablilla']
+    );
 
   return {
     selectedPlaca,
     perfilColor,
-    pvcCatalog: findCatalogMatch(
-      catalogItems,
-      [selectedPlaca.code, 'pvc_placa'],
-      ['pvc', 'placa pvc', 'tablilla']
-    ),
+    pvcCatalog,
     perfilJCatalog: findCatalogMatch(
       catalogItems,
       perfilColor === 'color'
