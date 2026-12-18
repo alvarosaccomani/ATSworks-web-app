@@ -65,14 +65,13 @@
             </div>
             <div class="pvc-field">
                 <label>Ancho Placa</label>
-                <select
+                <input
+                    type="text"
                     class="pvc-input"
-                    [ngModel]="safeMeta.placaAncho"
-                    (ngModelChange)="updateField('placaAncho', +$event === 0.20 ? 0.20 : 0.25)"
-                >
-                    <option [ngValue]="0.25">25 cm (0,25 m)</option>
-                    <option [ngValue]="0.20">20 cm (0,20 m)</option>
-                </select>
+                    [value]="safeMeta.placaAncho === 0.20 ? '20 cm (0,20 m)' : '25 cm (0,25 m)'"
+                    readonly
+                    title="Se deduce automáticamente de la Placa / Color seleccionada"
+                />
             </div>
             <div class="pvc-field">
                 <label>Perfilería</label>

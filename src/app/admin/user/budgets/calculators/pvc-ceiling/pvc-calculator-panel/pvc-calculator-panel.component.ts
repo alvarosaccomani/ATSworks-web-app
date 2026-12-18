@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { BudgetCatalogItem } from '../../../../../../core/interfaces/budget';
 import {
+  PvcCatalogRoleMapping,
   PvcCeilingCalculationResult,
   PvcCeilingMetadata,
   PvcPlacaOption,
@@ -23,6 +24,7 @@ import {
 export class PvcCalculatorPanelComponent {
   @Input() public metadata: Partial<PvcCeilingMetadata> | null = null;
   @Input() public catalogItems: BudgetCatalogItem[] = [];
+  @Input() public roleMapping: PvcCatalogRoleMapping = {};
   @Output() public metadataChange = new EventEmitter<PvcCeilingMetadata>();
   @Output() public calculate = new EventEmitter<PvcCeilingMetadata>();
 
@@ -43,7 +45,7 @@ export class PvcCalculatorPanelComponent {
   }
 
   public get missingCatalogItems(): string[] {
-    return getMissingPvcCatalogItems(this.safeMeta, this.catalogItems);
+    return getMissingPvcCatalogItems(this.safeMeta, this.catalogItems, this.roleMapping);
   }
 
   public updateField<K extends keyof PvcCeilingMetadata>(
@@ -60,10 +62,13 @@ export class PvcCalculatorPanelComponent {
 
   public onPlacaModeloChange(code: string): void {
     const found = this.placaOptions.find((opt) => opt.code === code);
+    const labelLower = `${found?.label || ''} ${code}`.toLowerCase();
+    const isColorPlate = /(negro|cerejeira|cedro|haya|marron|marrón|ocre)/.test(labelLower);
     const updated: PvcCeilingMetadata = {
       ...this.safeMeta,
       placaModelo: code,
       placaAncho: found ? found.ancho : this.safeMeta.placaAncho,
+      perfilColor: isColorPlate ? 'color' : 'blanco',
       schemaVersion: 1
     };
     this.metadataChange.emit(updated);
