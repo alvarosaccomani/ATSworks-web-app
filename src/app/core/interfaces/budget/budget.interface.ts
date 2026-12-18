@@ -93,3 +93,27 @@ export interface BudgetCatalogResults {
   currentPage?: number;
   perPage?: number;
 }
+
+export type BudgetHistoryAction =
+  | 'CREATED'
+  | 'STATUS_CHANGED'
+  | 'CONVERTED_TO_WORK'
+  | string;
+
+export interface BudgetHistoryItem {
+  cmp_uuid: string;
+  bud_uuid: string;
+  budh_uuid: string;
+  usr_uuid?: string | null;
+  budh_action: BudgetHistoryAction;
+  budh_fromstatus?: BudgetStatus | null;
+  budh_tostatus?: BudgetStatus | null;
+  budh_note?: string | null;
+  budh_createdat?: string | Date | null;
+  usr?: {
+    usr_uuid?: string;
+    usr_name?: string;
+    usr_surname?: string;
+    usr_email?: string;
+  } | null;
+}
