@@ -394,6 +394,7 @@ export function buildPvcBudgetItems(
       budi_unit: 'tabla',
       budi_billingfactor: calc.billingFactor,
       budi_unitprice: Number(pvcCatalog?.bcat_unitprice) || 0,
+      budi_costprice: Number(pvcCatalog?.bcat_costprice) || 0,
       budi_highlight: 'none'
     },
     {
@@ -405,6 +406,7 @@ export function buildPvcBudgetItems(
       budi_unit: 'unidad',
       budi_billingfactor: 1,
       budi_unitprice: Number(perfilJCatalog?.bcat_unitprice) || 0,
+      budi_costprice: Number(perfilJCatalog?.bcat_costprice) || 0,
       budi_highlight: 'rose'
     },
     {
@@ -416,6 +418,7 @@ export function buildPvcBudgetItems(
       budi_unit: 'unidad',
       budi_billingfactor: 1,
       budi_unitprice: Number(montanteCatalog?.bcat_unitprice) || 0,
+      budi_costprice: Number(montanteCatalog?.bcat_costprice) || 0,
       budi_highlight: 'amber'
     },
     {
@@ -427,6 +430,7 @@ export function buildPvcBudgetItems(
       budi_unit: 'unidad',
       budi_billingfactor: 1,
       budi_unitprice: Number(soleraCatalog?.bcat_unitprice) || 0,
+      budi_costprice: Number(soleraCatalog?.bcat_costprice) || 0,
       budi_highlight: 'none'
     },
     {
@@ -438,6 +442,7 @@ export function buildPvcBudgetItems(
       budi_unit: 'pack_100',
       budi_billingfactor: 0.01,
       budi_unitprice: Number(fijacionesCatalog?.bcat_unitprice) || 0,
+      budi_costprice: Number(fijacionesCatalog?.bcat_costprice) || 0,
       budi_highlight: 'none'
     },
     {
@@ -449,6 +454,7 @@ export function buildPvcBudgetItems(
       budi_unit: 'pack_100',
       budi_billingfactor: 0.01,
       budi_unitprice: Number(t1AgujaCatalog?.bcat_unitprice) || 0,
+      budi_costprice: Number(t1AgujaCatalog?.bcat_costprice) || 0,
       budi_highlight: 'none'
     },
     {
@@ -460,6 +466,7 @@ export function buildPvcBudgetItems(
       budi_unit: 'pack_100',
       budi_billingfactor: 0.01,
       budi_unitprice: Number(t1MechaCatalog?.bcat_unitprice) || 0,
+      budi_costprice: Number(t1MechaCatalog?.bcat_costprice) || 0,
       budi_highlight: 'none'
     },
     {
@@ -471,6 +478,7 @@ export function buildPvcBudgetItems(
       budi_unit: 'pack_100',
       budi_billingfactor: 0.01,
       budi_unitprice: Number(t2AgujaCatalog?.bcat_unitprice) || 0,
+      budi_costprice: Number(t2AgujaCatalog?.bcat_costprice) || 0,
       budi_highlight: 'none'
     }
   ];
@@ -503,6 +511,7 @@ export function buildPvcBudgetItems(
         Number(metadata.precioInstalacion) ||
         Number(laborCatalog?.bcat_unitprice) ||
         0,
+      budi_costprice: Number(laborCatalog?.bcat_costprice) || 0,
       budi_highlight: 'none'
     });
   }

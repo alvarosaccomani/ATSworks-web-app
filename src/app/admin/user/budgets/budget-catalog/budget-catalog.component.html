@@ -64,6 +64,10 @@
             <input type="number" step="0.01" [(ngModel)]="formModel.bcat_unitprice" class="input-control" />
             </div>
             <div class="form-group">
+            <label>Costo ($)</label>
+            <input type="number" step="0.01" [(ngModel)]="formModel.bcat_costprice" class="input-control" />
+            </div>
+            <div class="form-group">
             <label>Calculadora</label>
             <select [(ngModel)]="formModel.bcat_calculatorkey" class="input-control">
                 <option value="generic">Genérico</option>
@@ -101,6 +105,7 @@
                 <th>Unidad</th>
                 <th>Factor</th>
                 <th>Precio Unit.</th>
+                <th>Costo</th>
                 <th>Calculadora</th>
                 <th>Estado</th>
                 <th>Acciones</th>
@@ -117,6 +122,7 @@
                 <td>{{ item.bcat_unit }}</td>
                 <td>{{ item.bcat_billingfactor }}</td>
                 <td>{{ formatCurrency(item.bcat_unitprice) }}</td>
+                <td>{{ formatCurrency(item.bcat_costprice ?? 0) }}</td>
                 <td>{{ item.bcat_calculatorkey }}</td>
                 <td>
                 <span class="badge" [class.badge-active]="item.bcat_active" [class.badge-inactive]="!item.bcat_active">
@@ -129,10 +135,10 @@
                 </td>
             </tr>
             <tr *ngIf="!isLoading && items.length === 0">
-                <td colspan="9" class="empty-state">No se encontraron ítems en el catálogo.</td>
+                <td colspan="10" class="empty-state">No se encontraron ítems en el catálogo.</td>
             </tr>
             <tr *ngIf="isLoading">
-                <td colspan="9" class="empty-state">Cargando catálogo...</td>
+                <td colspan="10" class="empty-state">Cargando catálogo...</td>
             </tr>
             </tbody>
         </table>

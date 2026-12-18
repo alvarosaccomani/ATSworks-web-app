@@ -23,6 +23,7 @@ export interface BudgetCatalogItem {
   bcat_unit: string;
   bcat_billingfactor: number;
   bcat_unitprice: number;
+  bcat_costprice?: number;
   bcat_calculatorkey: BudgetCalculatorKey;
   bcat_active: boolean;
   bcat_createdat?: string | Date | null;
@@ -41,6 +42,7 @@ export interface BudgetItem {
   budi_unit: string;
   budi_billingfactor: number;
   budi_unitprice: number;
+  budi_costprice?: number;
   budi_subtotal: number;
   budi_highlight: BudgetItemHighlight;
   budi_order: number;

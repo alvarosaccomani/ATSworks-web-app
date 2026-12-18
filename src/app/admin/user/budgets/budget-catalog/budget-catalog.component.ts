@@ -159,7 +159,8 @@ export class BudgetCatalogComponent {
       ...this.formModel,
       cmp_uuid: this.selectedCompany.cmp_uuid,
       bcat_billingfactor: Number(this.formModel.bcat_billingfactor) || 1,
-      bcat_unitprice: Number(this.formModel.bcat_unitprice) || 0
+      bcat_unitprice: Number(this.formModel.bcat_unitprice) || 0,
+      bcat_costprice: Number(this.formModel.bcat_costprice) || 0
     };
 
     const request$ = this.editingItem?.bcat_uuid
@@ -328,6 +329,7 @@ export class BudgetCatalogComponent {
       bcat_unit: 'u',
       bcat_billingfactor: 1,
       bcat_unitprice: 0,
+      bcat_costprice: 0,
       bcat_calculatorkey: 'generic',
       bcat_active: true
     };

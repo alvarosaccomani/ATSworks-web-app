@@ -299,6 +299,7 @@ export class BudgetEditorComponent implements OnInit {
       budi_unit: cat.bcat_unit,
       budi_billingfactor: cat.bcat_billingfactor,
       budi_unitprice: cat.bcat_unitprice,
+      budi_costprice: Number(cat.bcat_costprice) || 0,
       budi_subtotal: subtotal,
       budi_highlight: 'none',
       budi_order: this.items.length + 1
@@ -317,6 +318,7 @@ export class BudgetEditorComponent implements OnInit {
       budi_unit: 'u',
       budi_billingfactor: 1,
       budi_unitprice: 0,
+      budi_costprice: 0,
       budi_subtotal: 0,
       budi_highlight: 'none',
       budi_order: this.items.length + 1
@@ -355,6 +357,33 @@ export class BudgetEditorComponent implements OnInit {
     this.budget.bud_total = totals.total;
     this.budget.bud_deposit = totals.deposit;
     this.budget.bud_balance = totals.balance;
+  }
+
+  public get totalCost(): number {
+    return roundCents(
+      this.items.reduce(
+        (sum, item) =>
+          sum +
+          calculateBudgetItemSubtotal(
+            item.budi_quantity,
+            item.budi_billingfactor,
+            Number(item.budi_costprice) || 0
+          ),
+        0
+      )
+    );
+  }
+
+  public get grossProfit(): number {
+    return roundCents((Number(this.budget.bud_total) || 0) - this.totalCost);
+  }
+
+  public get grossMarginPct(): number {
+    const total = Number(this.budget.bud_total) || 0;
+    if (total <= 0) {
+      return 0;
+    }
+    return roundCents((this.grossProfit / total) * 100);
   }
 
   public saveBudget(): void {
