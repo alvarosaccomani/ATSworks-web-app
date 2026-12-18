@@ -14,6 +14,8 @@ import { AddressInterface } from '../../../../core/interfaces/address';
 import {
   Budget,
   BudgetCatalogItem,
+  BudgetHistoryAction,
+  BudgetHistoryItem,
   BudgetItem
 } from '../../../../core/interfaces/budget';
 import {
@@ -70,6 +72,8 @@ export class BudgetEditorComponent implements OnInit {
   public selectedCatalogUuid = '';
 
   public isEditMode = false;
+  public history: BudgetHistoryItem[] = [];
+  public isLoadingHistory = false;
   public isEventualCustomer = false;
   public isSaving = false;
   public showPrintPreview = false;
@@ -171,9 +175,48 @@ export class BudgetEditorComponent implements OnInit {
             this.isEventualCustomer = !this.budget.cus_uuid;
             this.syncCustomerAddresses();
             this.recalculateTotals();
+            this.loadHistory(cmp_uuid, bud_uuid);
           }
         }
       });
+  }
+
+  private loadHistory(cmp_uuid: string, bud_uuid: string): void {
+    this.isLoadingHistory = true;
+    this.budgetsService
+      .getBudgetHistory(cmp_uuid, bud_uuid)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (res) => {
+          this.history = res?.data || [];
+          this.isLoadingHistory = false;
+        },
+        error: () => {
+          this.history = [];
+          this.isLoadingHistory = false;
+        }
+      });
+  }
+
+  public getHistoryActionLabel(action: BudgetHistoryAction): string {
+    switch (action) {
+      case 'CREATED':
+        return 'Creado';
+      case 'STATUS_CHANGED':
+        return 'Cambio de estado';
+      case 'CONVERTED_TO_WORK':
+        return 'Convertido a OT';
+      default:
+        return action;
+    }
+  }
+
+  public getHistoryUserName(item: BudgetHistoryItem): string {
+    const fullName = [item.usr?.usr_name, item.usr?.usr_surname]
+      .filter(Boolean)
+      .join(' ')
+      .trim();
+    return fullName || item.usr?.usr_email || 'Sistema';
   }
 
   public onToggleEventual(): void {
@@ -312,6 +355,8 @@ export class BudgetEditorComponent implements OnInit {
         Swal.fire('Guardado', 'Presupuesto guardado correctamente.', 'success');
         if (!this.isEditMode && res?.data?.bud_uuid) {
           this.router.navigate(['/admin/user/budget', res.data.bud_uuid]);
+        } else if (this.isEditMode && this.budget.bud_uuid && this.selectedCompany?.cmp_uuid) {
+          this.loadHistory(this.selectedCompany.cmp_uuid, this.budget.bud_uuid);
         }
       },
       error: (err) => {
@@ -405,6 +450,7 @@ export class BudgetEditorComponent implements OnInit {
         .pipe(takeUntilDestroyed(this.destroyRef))
         .subscribe({
           next: (res) => {
+            this.loadHistory(this.budget.cmp_uuid, this.budget.bud_uuid!);
             const wrkUuid = res?.data?.wrk_uuid || res?.data?.work?.wrk_uuid;
             if (wrkUuid) {
               this.budget.wrk_uuid = wrkUuid;

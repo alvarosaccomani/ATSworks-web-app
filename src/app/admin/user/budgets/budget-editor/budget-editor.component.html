@@ -159,8 +159,8 @@
                         Plano Técnico (SVG)
                     </button>
                 </div>
-                <label class="form-check-label small d-flex align-items-center gap-1" *ngIf="hasVisualAnnex">
-                    <input type="checkbox" class="form-check-input" [(ngModel)]="includePrintAnnex" />
+                <label class="small d-inline-flex align-items-center gap-2 mb-0" style="cursor: pointer;" *ngIf="hasVisualAnnex">
+                    <input type="checkbox" [(ngModel)]="includePrintAnnex" />
                     Incluir Plano Técnico en A4
                 </label>
             </div>
@@ -175,14 +175,14 @@
 
             <div *ngIf="showBlueprintTab" class="blueprint-container">
                 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
-                    <div class="d-flex gap-3 small">
-                        <label class="form-check-label">
-                            <input type="checkbox" class="form-check-input me-1" [(ngModel)]="showMontantes" />
-                            Montantes (60 cm)
+                    <div class="d-flex flex-wrap gap-3 small">
+                        <label class="d-inline-flex align-items-center gap-2 mb-0" style="cursor: pointer;">
+                            <input type="checkbox" [(ngModel)]="showMontantes" />
+                            <span>Montantes (c/ 60 cm)</span>
                         </label>
-                        <label class="form-check-label">
-                            <input type="checkbox" class="form-check-input me-1" [(ngModel)]="showMaestras" />
-                            Vigas Maestras (1,20 m)
+                        <label class="d-inline-flex align-items-center gap-2 mb-0" style="cursor: pointer;">
+                            <input type="checkbox" [(ngModel)]="showMaestras" />
+                            <span>Vigas Maestras / Soleras (c/ 1,20 m)</span>
                         </label>
                     </div>
                     <button type="button" class="btn btn-sm btn-outline-info" (click)="togglePvcSentido()">
@@ -295,6 +295,54 @@
                 <strong class="balance-amount">{{ formatCurrency(budget.bud_balance) }}</strong>
             </div>
         </div>
+    </div>
+
+    <!-- History Timeline -->
+    <div class="card history-card" *ngIf="isEditMode && budget.bud_uuid">
+        <div class="history-header">
+            <h3>Historial de Cambios</h3>
+            <span class="history-count" *ngIf="!isLoadingHistory">{{ history.length }} evento(s)</span>
+        </div>
+
+        <div class="history-empty" *ngIf="isLoadingHistory">Cargando historial...</div>
+        <div class="history-empty" *ngIf="!isLoadingHistory && history.length === 0">
+            No hay movimientos registrados aún.
+        </div>
+
+        <ul class="history-timeline" *ngIf="!isLoadingHistory && history.length > 0">
+            <li class="history-item" *ngFor="let h of history">
+                <div class="history-dot"></div>
+                <div class="history-content">
+                    <div class="history-top">
+                        <strong class="history-action">{{ getHistoryActionLabel(h.budh_action) }}</strong>
+                        <span class="history-meta">
+                            {{ getHistoryUserName(h) }}
+                            <ng-container *ngIf="h.budh_createdat">
+                                · {{ h.budh_createdat | date: 'dd/MM/yyyy HH:mm' }}
+                            </ng-container>
+                        </span>
+                    </div>
+                    <div class="history-statuses" *ngIf="h.budh_fromstatus || h.budh_tostatus">
+                        <span
+                            class="history-badge"
+                            *ngIf="h.budh_fromstatus"
+                            [ngClass]="'status-' + h.budh_fromstatus.toLowerCase()"
+                        >
+                            {{ h.budh_fromstatus }}
+                        </span>
+                        <span class="history-arrow" *ngIf="h.budh_fromstatus && h.budh_tostatus">→</span>
+                        <span
+                            class="history-badge"
+                            *ngIf="h.budh_tostatus"
+                            [ngClass]="'status-' + h.budh_tostatus.toLowerCase()"
+                        >
+                            {{ h.budh_tostatus }}
+                        </span>
+                    </div>
+                    <p class="history-note" *ngIf="h.budh_note">{{ h.budh_note }}</p>
+                </div>
+            </li>
+        </ul>
     </div>
 </div>
 

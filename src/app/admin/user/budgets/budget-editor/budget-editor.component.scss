@@ -403,3 +403,126 @@
     display: none !important;
   }
 }
+
+.history-card {
+  margin-top: 16px;
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+
+  h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+}
+
+.history-count {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.history-empty {
+  color: #64748b;
+  font-size: 13px;
+  padding: 8px 0;
+}
+
+.history-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 12px;
+  border-left: 2px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.history-item {
+  position: relative;
+  padding-left: 14px;
+}
+
+.history-dot {
+  position: absolute;
+  left: -19px;
+  top: 4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #3b82f6;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px #cbd5e1;
+}
+
+.history-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.history-action {
+  font-size: 13px;
+  color: #0f172a;
+}
+
+.history-meta {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.history-statuses {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.history-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.status-draft {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.status-sent {
+  background: #e0effe;
+  color: #075985;
+}
+
+.status-approved {
+  background: #ecfdf5;
+  color: #065f46;
+}
+
+.status-rejected {
+  background: #ffe4e6;
+  color: #9f1239;
+}
+
+.history-arrow {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.history-note {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: #334155;
+  background: #f8fafc;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
