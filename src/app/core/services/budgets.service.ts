@@ -2,7 +2,12 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { Budget, BudgetResults } from '../interfaces/budget';
+import {
+  Budget,
+  BudgetHistoryItem,
+  BudgetResults,
+  BudgetStatus
+} from '../interfaces/budget';
 
 export interface BudgetListFilters {
   status?: string;
@@ -106,6 +111,31 @@ export class BudgetsService {
     return this._http.post<{ success: boolean; data: any; message?: string }>(
       `${environment.apiUrl}budget/${cmp_uuid}/${bud_uuid}/convert-to-work`,
       JSON.stringify(payload || {}),
+      { headers }
+    );
+  }
+
+  public updateBudgetStatus(
+    cmp_uuid: string,
+    bud_uuid: string,
+    status: BudgetStatus,
+    note?: string
+  ): Observable<{ success: boolean; data: Budget; message?: string }> {
+    const headers = new HttpHeaders().set('content-type', 'application/json');
+    return this._http.patch<{ success: boolean; data: Budget; message?: string }>(
+      `${environment.apiUrl}budget/${cmp_uuid}/${bud_uuid}/status`,
+      JSON.stringify({ status, note }),
+      { headers }
+    );
+  }
+
+  public getBudgetHistory(
+    cmp_uuid: string,
+    bud_uuid: string
+  ): Observable<{ success: boolean; data: BudgetHistoryItem[]; message?: string }> {
+    const headers = new HttpHeaders().set('content-type', 'application/json');
+    return this._http.get<{ success: boolean; data: BudgetHistoryItem[]; message?: string }>(
+      `${environment.apiUrl}budget/${cmp_uuid}/${bud_uuid}/history`,
       { headers }
     );
   }
