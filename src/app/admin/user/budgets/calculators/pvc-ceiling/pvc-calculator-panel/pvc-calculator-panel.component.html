@@ -37,6 +37,18 @@
                     (ngModelChange)="updateField('largo', $event)"
                 />
             </div>
+            <div class="pvc-field pvc-field-span-2">
+                <label>Placa / Color</label>
+                <select
+                    class="pvc-input"
+                    [ngModel]="safeMeta.placaModelo"
+                    (ngModelChange)="onPlacaModeloChange($event)"
+                >
+                    @for (opt of placaOptions; track opt.code) {
+                    <option [value]="opt.code">{{ opt.label }}</option>
+                    }
+                </select>
+            </div>
             <div class="pvc-field">
                 <label>Ancho Placa</label>
                 <select
@@ -46,6 +58,17 @@
                 >
                     <option [ngValue]="0.25">25 cm (0,25 m)</option>
                     <option [ngValue]="0.20">20 cm (0,20 m)</option>
+                </select>
+            </div>
+            <div class="pvc-field">
+                <label>Perfilería</label>
+                <select
+                    class="pvc-input"
+                    [ngModel]="safeMeta.perfilColor"
+                    (ngModelChange)="updateField('perfilColor', $event)"
+                >
+                    <option value="blanco">Blanco</option>
+                    <option value="color">Color (Negro/Ocre/Marrón)</option>
                 </select>
             </div>
             <div class="pvc-field">
