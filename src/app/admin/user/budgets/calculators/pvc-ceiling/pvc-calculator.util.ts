@@ -91,7 +91,7 @@ export function createDefaultPvcMetadata(): PvcCeilingMetadata {
     sentido: 'largo',
     incluirInstalacion: false,
     modoInstalacion: 'm2_neto',
-    precioInstalacion: 8500
+    precioInstalacion: undefined
   };
 }
 
@@ -203,36 +203,96 @@ function fmtDim(value: number): string {
   return value.toFixed(2).replace('.', ',');
 }
 
+function resolvePvcCatalogMatches(
+  metadata: PvcCeilingMetadata,
+  catalogItems: BudgetCatalogItem[]
+) {
+  const selectedPlaca =
+    PVC_PLACA_OPTIONS.find((opt) => opt.code === metadata.placaModelo) ||
+    PVC_PLACA_OPTIONS[0];
+  const perfilColor: PvcPerfilColor =
+    metadata.perfilColor === 'color' ? 'color' : 'blanco';
+
+  return {
+    selectedPlaca,
+    perfilColor,
+    pvcCatalog: findCatalogMatch(
+      catalogItems,
+      [selectedPlaca.code, 'pvc_placa'],
+      ['pvc', 'placa pvc', 'tablilla']
+    ),
+    perfilJCatalog: findCatalogMatch(
+      catalogItems,
+      perfilColor === 'color'
+        ? ['perfil_j_color', 'perfil_j']
+        : ['perfil_j_blanco', 'perfil_j', 'moldura'],
+      ['perfil j', 'moldura']
+    ),
+    montanteCatalog: findCatalogMatch(catalogItems, ['montante'], ['montante']),
+    soleraCatalog: findCatalogMatch(catalogItems, ['solera'], ['solera']),
+    fijacionesCatalog: findCatalogMatch(catalogItems, ['fijaciones'], ['fijacion', 'tarugo']),
+    t1AgujaCatalog: findCatalogMatch(catalogItems, ['t1_aguja'], ['t1 aguja', 't1 punta aguja']),
+    t1MechaCatalog: findCatalogMatch(catalogItems, ['t1_mecha'], ['t1 mecha', 't1 punta mecha']),
+    t2AgujaCatalog: findCatalogMatch(catalogItems, ['t2_aguja'], ['t2 aguja', 't2 punta aguja']),
+    laborCatalog: findCatalogMatch(
+      catalogItems,
+      ['mano_obra_m2', 'instalacion_pvc'],
+      ['mano de obra', 'instalación', 'instalacion']
+    )
+  };
+}
+
+export function getMissingPvcCatalogItems(
+  metadata: PvcCeilingMetadata,
+  catalogItems: BudgetCatalogItem[]
+): string[] {
+  const matches = resolvePvcCatalogMatches(metadata, catalogItems);
+  const missing: string[] = [];
+
+  if (!matches.pvcCatalog) missing.push(matches.selectedPlaca.label);
+  if (!matches.perfilJCatalog) {
+    missing.push(
+      matches.perfilColor === 'color'
+        ? 'Perfil J / Moldura (Color)'
+        : 'Perfil J / Moldura (Blanco)'
+    );
+  }
+  if (!matches.montanteCatalog) missing.push('Montante');
+  if (!matches.soleraCatalog) missing.push('Solera');
+  if (!matches.fijacionesCatalog) missing.push('Fijaciones');
+  if (!matches.t1AgujaCatalog) missing.push('Tornillo T1 Aguja');
+  if (!matches.t1MechaCatalog) missing.push('Tornillo T1 Mecha');
+  if (!matches.t2AgujaCatalog) missing.push('Tornillo T2 Aguja');
+
+  const hasManualLaborOverride =
+    metadata.precioInstalacion !== undefined &&
+    metadata.precioInstalacion !== null &&
+    Number(metadata.precioInstalacion) > 0;
+  if (metadata.incluirInstalacion && !hasManualLaborOverride && !matches.laborCatalog) {
+    missing.push('Mano de obra');
+  }
+
+  return missing;
+}
+
 export function buildPvcBudgetItems(
   metadata: PvcCeilingMetadata,
   catalogItems: BudgetCatalogItem[]
 ): BudgetItem[] {
   const calc = calculatePvcRoom(metadata);
-
-  const selectedPlaca =
-    PVC_PLACA_OPTIONS.find((opt) => opt.code === metadata.placaModelo) ||
-    PVC_PLACA_OPTIONS[0];
-  const perfilColor = metadata.perfilColor === 'color' ? 'color' : 'blanco';
-
-  const pvcCatalog = findCatalogMatch(
-    catalogItems,
-    [selectedPlaca.code, 'pvc_placa'],
-    ['pvc', 'placa pvc', 'tablilla']
-  );
-  const perfilJCatalog = findCatalogMatch(
-    catalogItems,
-    perfilColor === 'color'
-      ? ['perfil_j_color', 'perfil_j']
-      : ['perfil_j_blanco', 'perfil_j', 'moldura'],
-    ['perfil j', 'moldura']
-  );
-  const montanteCatalog = findCatalogMatch(catalogItems, ['montante'], ['montante']);
-  const soleraCatalog = findCatalogMatch(catalogItems, ['solera'], ['solera']);
-  const fijacionesCatalog = findCatalogMatch(catalogItems, ['fijaciones'], ['fijacion', 'tarugo']);
-  const t1AgujaCatalog = findCatalogMatch(catalogItems, ['t1_aguja'], ['t1 aguja', 't1 punta aguja']);
-  const t1MechaCatalog = findCatalogMatch(catalogItems, ['t1_mecha'], ['t1 mecha', 't1 punta mecha']);
-  const t2AgujaCatalog = findCatalogMatch(catalogItems, ['t2_aguja'], ['t2 aguja', 't2 punta aguja']);
-  const laborCatalog = findCatalogMatch(catalogItems, ['mano_obra_m2', 'instalacion_pvc'], ['mano de obra', 'instalación', 'instalacion']);
+  const {
+    selectedPlaca,
+    perfilColor,
+    pvcCatalog,
+    perfilJCatalog,
+    montanteCatalog,
+    soleraCatalog,
+    fijacionesCatalog,
+    t1AgujaCatalog,
+    t1MechaCatalog,
+    t2AgujaCatalog,
+    laborCatalog
+  } = resolvePvcCatalogMatches(metadata, catalogItems);
 
   const rawItems: Omit<BudgetItem, 'budi_subtotal' | 'budi_order'>[] = [
     {
@@ -243,7 +303,7 @@ export function buildPvcBudgetItems(
       budi_quantity: calc.cantidadTablas,
       budi_unit: 'tabla',
       budi_billingfactor: calc.billingFactor,
-      budi_unitprice: Number(pvcCatalog?.bcat_unitprice) || selectedPlaca.defaultPrice,
+      budi_unitprice: Number(pvcCatalog?.bcat_unitprice) || 0,
       budi_highlight: 'none'
     },
     {
@@ -254,8 +314,7 @@ export function buildPvcBudgetItems(
       budi_quantity: calc.perfilesJ,
       budi_unit: 'unidad',
       budi_billingfactor: 1,
-      budi_unitprice:
-        Number(perfilJCatalog?.bcat_unitprice) || (perfilColor === 'color' ? 4369.10 : 3640.90),
+      budi_unitprice: Number(perfilJCatalog?.bcat_unitprice) || 0,
       budi_highlight: 'rose'
     },
     {
@@ -266,7 +325,7 @@ export function buildPvcBudgetItems(
       budi_quantity: calc.totalMontantes,
       budi_unit: 'unidad',
       budi_billingfactor: 1,
-      budi_unitprice: Number(montanteCatalog?.bcat_unitprice) || 3500,
+      budi_unitprice: Number(montanteCatalog?.bcat_unitprice) || 0,
       budi_highlight: 'amber'
     },
     {
@@ -277,7 +336,7 @@ export function buildPvcBudgetItems(
       budi_quantity: calc.totalSolerasObra,
       budi_unit: 'unidad',
       budi_billingfactor: 1,
-      budi_unitprice: Number(soleraCatalog?.bcat_unitprice) || 3018,
+      budi_unitprice: Number(soleraCatalog?.bcat_unitprice) || 0,
       budi_highlight: 'none'
     },
     {
@@ -288,7 +347,7 @@ export function buildPvcBudgetItems(
       budi_quantity: Math.max(100, calc.fijaciones),
       budi_unit: 'pack_100',
       budi_billingfactor: 0.01,
-      budi_unitprice: Number(fijacionesCatalog?.bcat_unitprice) || 6200,
+      budi_unitprice: Number(fijacionesCatalog?.bcat_unitprice) || 0,
       budi_highlight: 'none'
     },
     {
@@ -299,7 +358,7 @@ export function buildPvcBudgetItems(
       budi_quantity: Math.max(100, calc.tornillosT1Aguja),
       budi_unit: 'pack_100',
       budi_billingfactor: 0.01,
-      budi_unitprice: Number(t1AgujaCatalog?.bcat_unitprice) || 1500,
+      budi_unitprice: Number(t1AgujaCatalog?.bcat_unitprice) || 0,
       budi_highlight: 'none'
     },
     {
@@ -310,7 +369,7 @@ export function buildPvcBudgetItems(
       budi_quantity: Math.max(100, calc.tornillosT1Mecha),
       budi_unit: 'pack_100',
       budi_billingfactor: 0.01,
-      budi_unitprice: Number(t1MechaCatalog?.bcat_unitprice) || 1500,
+      budi_unitprice: Number(t1MechaCatalog?.bcat_unitprice) || 0,
       budi_highlight: 'none'
     },
     {
@@ -321,7 +380,7 @@ export function buildPvcBudgetItems(
       budi_quantity: Math.max(100, calc.tornillosT2Aguja),
       budi_unit: 'pack_100',
       budi_billingfactor: 0.01,
-      budi_unitprice: Number(t2AgujaCatalog?.bcat_unitprice) || 1500,
+      budi_unitprice: Number(t2AgujaCatalog?.bcat_unitprice) || 0,
       budi_highlight: 'none'
     }
   ];
@@ -353,7 +412,7 @@ export function buildPvcBudgetItems(
       budi_unitprice:
         Number(metadata.precioInstalacion) ||
         Number(laborCatalog?.bcat_unitprice) ||
-        8500,
+        0,
       budi_highlight: 'none'
     });
   }
