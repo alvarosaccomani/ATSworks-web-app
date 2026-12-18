@@ -12,13 +12,35 @@ export type PvcPlacaAncho = 0.25 | 0.20;
 export type PvcPlacaLargo = 'auto' | '4' | '5' | '6';
 export type PvcSentido = 'largo' | 'ancho';
 export type PvcModoInstalacion = 'm2_neto' | 'm2_cobrado' | 'fijo';
+export type PvcPerfilColor = 'blanco' | 'color';
+
+export interface PvcPlacaOption {
+  code: string;
+  label: string;
+  ancho: PvcPlacaAncho;
+  defaultPrice: number;
+}
+
+export const PVC_PLACA_OPTIONS: PvcPlacaOption[] = [
+  { code: 'pvc_8_250_gris_perlado', label: 'PVC Gris Perlado 8mm (25 cm)', ancho: 0.25, defaultPrice: 13450 },
+  { code: 'pvc_8_250_blanco', label: 'PVC Blanco 8mm (25 cm)', ancho: 0.25, defaultPrice: 9100 },
+  { code: 'pvc_8_250_haya', label: 'PVC Haya 8mm (25 cm)', ancho: 0.25, defaultPrice: 13450 },
+  { code: 'pvc_8_250_cedro', label: 'PVC Cedro 8mm (25 cm)', ancho: 0.25, defaultPrice: 13450 },
+  { code: 'pvc_8_250_negro', label: 'PVC Negro 8mm (25 cm)', ancho: 0.25, defaultPrice: 9583 },
+  { code: 'pvc_10_200_blanco', label: 'PVC Blanco 10mm (20 cm)', ancho: 0.20, defaultPrice: 9556 },
+  { code: 'pvc_10_200_mont_blanc', label: 'PVC Mont Blanc 10mm (20 cm)', ancho: 0.20, defaultPrice: 14283 },
+  { code: 'pvc_10_200_cerejeira', label: 'PVC Cerejeira 10mm (20 cm)', ancho: 0.20, defaultPrice: 14283 },
+  { code: 'pvc_7_200_blanco', label: 'PVC Blanco 7mm (20 cm)', ancho: 0.20, defaultPrice: 7100 },
+];
 
 export interface PvcCeilingMetadata extends BudgetMetadata {
   schemaVersion: 1;
   ancho: number;
   largo: number;
+  placaModelo?: string;
   placaAncho: PvcPlacaAncho;
   placaLargo: PvcPlacaLargo;
+  perfilColor?: PvcPerfilColor;
   sentido: PvcSentido;
   incluirInstalacion: boolean;
   modoInstalacion: PvcModoInstalacion;
@@ -62,8 +84,10 @@ export function createDefaultPvcMetadata(): PvcCeilingMetadata {
     schemaVersion: 1,
     ancho: 4.10,
     largo: 5.60,
+    placaModelo: 'pvc_8_250_gris_perlado',
     placaAncho: 0.25,
     placaLargo: 'auto',
+    perfilColor: 'blanco',
     sentido: 'largo',
     incluirInstalacion: false,
     modoInstalacion: 'm2_neto',
@@ -185,8 +209,23 @@ export function buildPvcBudgetItems(
 ): BudgetItem[] {
   const calc = calculatePvcRoom(metadata);
 
-  const pvcCatalog = findCatalogMatch(catalogItems, ['pvc_placa'], ['pvc', 'placa pvc', 'tablilla']);
-  const perfilJCatalog = findCatalogMatch(catalogItems, ['perfil_j', 'moldura'], ['perfil j', 'moldura']);
+  const selectedPlaca =
+    PVC_PLACA_OPTIONS.find((opt) => opt.code === metadata.placaModelo) ||
+    PVC_PLACA_OPTIONS[0];
+  const perfilColor = metadata.perfilColor === 'color' ? 'color' : 'blanco';
+
+  const pvcCatalog = findCatalogMatch(
+    catalogItems,
+    [selectedPlaca.code, 'pvc_placa'],
+    ['pvc', 'placa pvc', 'tablilla']
+  );
+  const perfilJCatalog = findCatalogMatch(
+    catalogItems,
+    perfilColor === 'color'
+      ? ['perfil_j_color', 'perfil_j']
+      : ['perfil_j_blanco', 'perfil_j', 'moldura'],
+    ['perfil j', 'moldura']
+  );
   const montanteCatalog = findCatalogMatch(catalogItems, ['montante'], ['montante']);
   const soleraCatalog = findCatalogMatch(catalogItems, ['solera'], ['solera']);
   const fijacionesCatalog = findCatalogMatch(catalogItems, ['fijaciones'], ['fijacion', 'tarugo']);
@@ -198,24 +237,25 @@ export function buildPvcBudgetItems(
   const rawItems: Omit<BudgetItem, 'budi_subtotal' | 'budi_order'>[] = [
     {
       bcat_uuid: pvcCatalog?.bcat_uuid || null,
-      budi_name: `PVC Gris Perlado ${calc.largoComercial}m (${Math.round(calc.placaAncho * 100)} cm)`,
+      budi_name: `${selectedPlaca.label} · ${calc.largoComercial}m`,
       budi_detail: `${fmtDim(calc.ancho)} × ${fmtDim(calc.largo)} m (${calc.cantidadTablas} tablas)`,
       budi_category: 'MATERIAL',
       budi_quantity: calc.cantidadTablas,
       budi_unit: 'tabla',
       budi_billingfactor: calc.billingFactor,
-      budi_unitprice: Number(pvcCatalog?.bcat_unitprice) || 14121,
+      budi_unitprice: Number(pvcCatalog?.bcat_unitprice) || selectedPlaca.defaultPrice,
       budi_highlight: 'none'
     },
     {
       bcat_uuid: perfilJCatalog?.bcat_uuid || null,
-      budi_name: 'Perfil J / Moldura',
+      budi_name: perfilColor === 'color' ? 'Perfil J / Moldura (Color)' : 'Perfil J / Moldura (Blanco)',
       budi_detail: `6 mts (Perímetro ${fmtDim(calc.perimetro)} m)`,
       budi_category: 'MATERIAL',
       budi_quantity: calc.perfilesJ,
       budi_unit: 'unidad',
       budi_billingfactor: 1,
-      budi_unitprice: Number(perfilJCatalog?.bcat_unitprice) || 3641,
+      budi_unitprice:
+        Number(perfilJCatalog?.bcat_unitprice) || (perfilColor === 'color' ? 4369.10 : 3640.90),
       budi_highlight: 'rose'
     },
     {
