@@ -14,6 +14,31 @@ export type PvcSentido = 'largo' | 'ancho';
 export type PvcModoInstalacion = 'm2_neto' | 'm2_cobrado' | 'fijo';
 export type PvcPerfilColor = 'blanco' | 'color';
 
+export type PvcCatalogRoleKey =
+  | 'perfil_j_blanco'
+  | 'perfil_j_color'
+  | 'montante'
+  | 'solera'
+  | 'fijaciones'
+  | 't1_aguja'
+  | 't1_mecha'
+  | 't2_aguja'
+  | 'mano_obra_m2';
+
+export type PvcCatalogRoleMapping = Partial<Record<PvcCatalogRoleKey, string>>;
+
+export const PVC_CATALOG_ROLES: Array<{ key: PvcCatalogRoleKey; label: string }> = [
+  { key: 'perfil_j_blanco', label: 'Perfil J / Moldura (Blanco)' },
+  { key: 'perfil_j_color', label: 'Perfil J / Moldura (Color)' },
+  { key: 'montante', label: 'Montante' },
+  { key: 'solera', label: 'Solera' },
+  { key: 'fijaciones', label: 'Fijaciones' },
+  { key: 't1_aguja', label: 'Tornillo T1 Aguja' },
+  { key: 't1_mecha', label: 'Tornillo T1 Mecha' },
+  { key: 't2_aguja', label: 'Tornillo T2 Aguja' },
+  { key: 'mano_obra_m2', label: 'Mano de obra (m²)' }
+];
+
 export interface PvcPlacaOption {
   code: string;
   label: string;
@@ -235,9 +260,27 @@ function fmtDim(value: number): string {
   return value.toFixed(2).replace('.', ',');
 }
 
+function findCatalogByRole(
+  catalogItems: BudgetCatalogItem[],
+  role: PvcCatalogRoleKey,
+  roleMapping: PvcCatalogRoleMapping | undefined,
+  fallbackCodes: string[],
+  fallbackKeywords: string[]
+): BudgetCatalogItem | undefined {
+  const mappedUuid = roleMapping?.[role];
+  if (mappedUuid) {
+    const mapped = catalogItems.find((c) => c.bcat_uuid === mappedUuid);
+    if (mapped) {
+      return mapped;
+    }
+  }
+  return findCatalogMatch(catalogItems, fallbackCodes, fallbackKeywords);
+}
+
 function resolvePvcCatalogMatches(
   metadata: PvcCeilingMetadata,
-  catalogItems: BudgetCatalogItem[]
+  catalogItems: BudgetCatalogItem[],
+  roleMapping?: PvcCatalogRoleMapping
 ) {
   const dynamicOptions = getDynamicPvcPlacaOptions(catalogItems);
   const selectedPlaca =
@@ -262,21 +305,25 @@ function resolvePvcCatalogMatches(
     selectedPlaca,
     perfilColor,
     pvcCatalog,
-    perfilJCatalog: findCatalogMatch(
+    perfilJCatalog: findCatalogByRole(
       catalogItems,
+      perfilColor === 'color' ? 'perfil_j_color' : 'perfil_j_blanco',
+      roleMapping,
       perfilColor === 'color'
         ? ['perfil_j_color', 'perfil_j']
         : ['perfil_j_blanco', 'perfil_j', 'moldura'],
       ['perfil j', 'moldura']
     ),
-    montanteCatalog: findCatalogMatch(catalogItems, ['montante'], ['montante']),
-    soleraCatalog: findCatalogMatch(catalogItems, ['solera'], ['solera']),
-    fijacionesCatalog: findCatalogMatch(catalogItems, ['fijaciones'], ['fijacion', 'tarugo']),
-    t1AgujaCatalog: findCatalogMatch(catalogItems, ['t1_aguja'], ['t1 aguja', 't1 punta aguja']),
-    t1MechaCatalog: findCatalogMatch(catalogItems, ['t1_mecha'], ['t1 mecha', 't1 punta mecha']),
-    t2AgujaCatalog: findCatalogMatch(catalogItems, ['t2_aguja'], ['t2 aguja', 't2 punta aguja']),
-    laborCatalog: findCatalogMatch(
+    montanteCatalog: findCatalogByRole(catalogItems, 'montante', roleMapping, ['montante'], ['montante']),
+    soleraCatalog: findCatalogByRole(catalogItems, 'solera', roleMapping, ['solera'], ['solera']),
+    fijacionesCatalog: findCatalogByRole(catalogItems, 'fijaciones', roleMapping, ['fijaciones'], ['fijacion', 'tarugo']),
+    t1AgujaCatalog: findCatalogByRole(catalogItems, 't1_aguja', roleMapping, ['t1_aguja'], ['t1 aguja', 't1 punta aguja']),
+    t1MechaCatalog: findCatalogByRole(catalogItems, 't1_mecha', roleMapping, ['t1_mecha'], ['t1 mecha', 't1 punta mecha']),
+    t2AgujaCatalog: findCatalogByRole(catalogItems, 't2_aguja', roleMapping, ['t2_aguja'], ['t2 aguja', 't2 punta aguja']),
+    laborCatalog: findCatalogByRole(
       catalogItems,
+      'mano_obra_m2',
+      roleMapping,
       ['mano_obra_m2', 'instalacion_pvc'],
       ['mano de obra', 'instalación', 'instalacion']
     )
@@ -285,9 +332,10 @@ function resolvePvcCatalogMatches(
 
 export function getMissingPvcCatalogItems(
   metadata: PvcCeilingMetadata,
-  catalogItems: BudgetCatalogItem[]
+  catalogItems: BudgetCatalogItem[],
+  roleMapping?: PvcCatalogRoleMapping
 ): string[] {
-  const matches = resolvePvcCatalogMatches(metadata, catalogItems);
+  const matches = resolvePvcCatalogMatches(metadata, catalogItems, roleMapping);
   const missing: string[] = [];
 
   if (!matches.pvcCatalog) missing.push(matches.selectedPlaca.label);
@@ -318,7 +366,8 @@ export function getMissingPvcCatalogItems(
 
 export function buildPvcBudgetItems(
   metadata: PvcCeilingMetadata,
-  catalogItems: BudgetCatalogItem[]
+  catalogItems: BudgetCatalogItem[],
+  roleMapping?: PvcCatalogRoleMapping
 ): BudgetItem[] {
   const calc = calculatePvcRoom(metadata);
   const {
@@ -333,7 +382,7 @@ export function buildPvcBudgetItems(
     t1MechaCatalog,
     t2AgujaCatalog,
     laborCatalog
-  } = resolvePvcCatalogMatches(metadata, catalogItems);
+  } = resolvePvcCatalogMatches(metadata, catalogItems, roleMapping);
 
   const rawItems: Omit<BudgetItem, 'budi_subtotal' | 'budi_order'>[] = [
     {
