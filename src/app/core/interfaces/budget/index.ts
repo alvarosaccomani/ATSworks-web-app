@@ -9,5 +9,7 @@ export type {
   BudgetItem,
   Budget,
   BudgetResults,
-  BudgetCatalogResults
+  BudgetCatalogResults,
+  BudgetHistoryAction,
+  BudgetHistoryItem
 } from './budget.interface';
