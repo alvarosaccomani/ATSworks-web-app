@@ -4,12 +4,12 @@ import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { BudgetCatalogItem } from '../../../../../../core/interfaces/budget';
 import {
-  PVC_PLACA_OPTIONS,
   PvcCeilingCalculationResult,
   PvcCeilingMetadata,
   PvcPlacaOption,
   calculatePvcRoom,
   createDefaultPvcMetadata,
+  getDynamicPvcPlacaOptions,
   getMissingPvcCatalogItems
 } from '../pvc-calculator.util';
 
@@ -26,7 +26,9 @@ export class PvcCalculatorPanelComponent {
   @Output() public metadataChange = new EventEmitter<PvcCeilingMetadata>();
   @Output() public calculate = new EventEmitter<PvcCeilingMetadata>();
 
-  public readonly placaOptions: PvcPlacaOption[] = PVC_PLACA_OPTIONS;
+  public get placaOptions(): PvcPlacaOption[] {
+    return getDynamicPvcPlacaOptions(this.catalogItems);
+  }
 
   public get safeMeta(): PvcCeilingMetadata {
     return {
