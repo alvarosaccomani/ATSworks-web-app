@@ -145,4 +145,35 @@
     [numElements]="numElements"
     (paginaEmitter)="onPageChange($event)"
     ></app-pagination>
+
+    <div class="pvc-mapping-card" *ngIf="isPvcEnabled">
+        <div class="pvc-mapping-header">
+            <div>
+                <h3>Mapeo de Calculadora PVC</h3>
+                <p>Asociá cada rol técnico de la calculadora de cielorrasos PVC a un ítem activo del catálogo de esta empresa.</p>
+            </div>
+            <button
+                type="button"
+                class="btn-primary"
+                [disabled]="isSavingMapping"
+                (click)="savePvcRoleMapping()">
+                {{ isSavingMapping ? 'Guardando...' : 'Guardar Mapeo' }}
+            </button>
+        </div>
+
+        <div class="pvc-mapping-grid">
+            <div class="pvc-mapping-row" *ngFor="let role of pvcRoles">
+                <label [for]="'pvc-role-' + role.key">{{ role.label }}</label>
+                <select
+                    [id]="'pvc-role-' + role.key"
+                    class="form-control"
+                    [(ngModel)]="pvcRoleMapping[role.key]">
+                    <option value="">-- Automático (por código o nombre) --</option>
+                    <option *ngFor="let item of activeCatalogItems" [value]="item.bcat_uuid">
+                        {{ item.bcat_name }}{{ item.bcat_cod ? ' (' + item.bcat_cod + ')' : '' }}
+                    </option>
+                </select>
+            </div>
+        </div>
+    </div>
 </div>
