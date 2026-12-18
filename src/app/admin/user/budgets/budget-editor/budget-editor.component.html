@@ -169,6 +169,7 @@
                 *ngIf="!showBlueprintTab"
                 [metadata]="pvcMetadata"
                 [catalogItems]="catalogItems"
+                [roleMapping]="pvcRoleMapping"
                 (metadataChange)="onPvcMetadataChange($event)"
                 (calculate)="calculatePvcMaterials($event)"
                 >

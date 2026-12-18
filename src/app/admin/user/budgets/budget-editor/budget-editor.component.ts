@@ -9,6 +9,7 @@ import { SharedDataService } from '../../../../core/services/shared-data.service
 import { CustomersService } from '../../../../core/services/customers.service';
 import { BudgetCatalogService } from '../../../../core/services/budget-catalog.service';
 import { BudgetsService } from '../../../../core/services/budgets.service';
+import { CompaniesSettingsService } from '../../../../core/services/companies-settings.service';
 import { CustomerInterface } from '../../../../core/interfaces/customer';
 import { AddressInterface } from '../../../../core/interfaces/address';
 import {
@@ -29,7 +30,9 @@ import { BudgetPrintPreviewComponent } from '../budget-print-preview/budget-prin
 import { PvcCalculatorPanelComponent } from '../calculators/pvc-ceiling/pvc-calculator-panel/pvc-calculator-panel.component';
 import { PvcBlueprintSvgComponent } from '../calculators/pvc-ceiling/pvc-blueprint-svg/pvc-blueprint-svg.component';
 import {
+  PvcCatalogRoleMapping,
   PvcCeilingMetadata,
+  buildPvcBudgetItems,
   calculatePvcRoom,
   createDefaultPvcMetadata
 } from '../calculators/pvc-ceiling/pvc-calculator.util';
@@ -57,6 +60,7 @@ export class BudgetEditorComponent implements OnInit {
   private readonly customersService = inject(CustomersService);
   private readonly catalogService = inject(BudgetCatalogService);
   private readonly budgetsService = inject(BudgetsService);
+  private readonly companiesSettingsService = inject(CompaniesSettingsService);
   private readonly calculatorRegistry = inject(BudgetCalculatorRegistry);
 
   public headerConfig: any = {
@@ -69,6 +73,7 @@ export class BudgetEditorComponent implements OnInit {
   public customers: CustomerInterface[] = [];
   public selectedCustomerAddresses: AddressInterface[] = [];
   public catalogItems: BudgetCatalogItem[] = [];
+  public pvcRoleMapping: PvcCatalogRoleMapping = {};
   public selectedCatalogUuid = '';
 
   public isEditMode = false;
@@ -123,6 +128,7 @@ export class BudgetEditorComponent implements OnInit {
           this.budget.cmp_uuid = company.cmp_uuid;
           this.loadCustomers(company.cmp_uuid);
           this.loadCatalog(company.cmp_uuid);
+          this.loadPvcRoleMapping(company.cmp_uuid);
 
           const budUuid = this.route.snapshot.paramMap.get('bud_uuid');
           if (budUuid) {
@@ -152,6 +158,35 @@ export class BudgetEditorComponent implements OnInit {
       .subscribe({
         next: (res) => {
           this.catalogItems = (res?.data || []).filter((c) => c.bcat_active);
+        }
+      });
+  }
+
+  private loadPvcRoleMapping(cmp_uuid: string): void {
+    this.companiesSettingsService
+      .getCompaniesSettings(cmp_uuid)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (res) => {
+          const setting = (res?.data || []).find(
+            (s) =>
+              s.cmps_key === 'budget_role_mapping_pvc_ceiling' ||
+              s.cmps_parameter === 'budget_role_mapping_pvc_ceiling'
+          );
+          if (!setting?.cmps_value) {
+            this.pvcRoleMapping = {};
+            return;
+          }
+          try {
+            const parsed = JSON.parse(setting.cmps_value);
+            this.pvcRoleMapping =
+              parsed && typeof parsed === 'object' ? parsed : {};
+          } catch {
+            this.pvcRoleMapping = {};
+          }
+        },
+        error: () => {
+          this.pvcRoleMapping = {};
         }
       });
   }
@@ -416,8 +451,7 @@ export class BudgetEditorComponent implements OnInit {
 
   public calculatePvcMaterials(meta: PvcCeilingMetadata): void {
     this.budget.bud_metadata = { ...meta };
-    const strategy = this.calculatorRegistry.get('pvc_ceiling');
-    this.items = strategy.calculateItems(meta, this.catalogItems);
+    this.items = buildPvcBudgetItems(meta, this.catalogItems, this.pvcRoleMapping);
     this.recalculateTotals();
   }
 
