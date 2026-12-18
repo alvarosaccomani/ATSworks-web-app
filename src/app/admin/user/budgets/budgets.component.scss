@@ -115,6 +115,14 @@
   font-weight: 600;
 }
 
+.status-select {
+  border: 1px solid transparent;
+  cursor: pointer;
+  outline: none;
+  font-family: inherit;
+  padding-right: 6px;
+}
+
 .status-draft {
   background: #f1f5f9;
   color: #475569;

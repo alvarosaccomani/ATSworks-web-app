@@ -55,9 +55,15 @@
           </td>
           <td>{{ b.bud_title || '-' }}</td>
           <td>
-            <span class="badge" [ngClass]="'status-' + (b.bud_status || 'DRAFT').toLowerCase()">
-              {{ b.bud_status }}
-            </span>
+            <select
+              class="badge status-select"
+              [ngClass]="'status-' + (b.bud_status || 'DRAFT').toLowerCase()"
+              [ngModel]="b.bud_status"
+              (ngModelChange)="onStatusChange(b, $event)"
+              aria-label="Cambiar estado"
+            >
+              <option *ngFor="let st of statusOptions" [ngValue]="st">{{ st }}</option>
+            </select>
           </td>
           <td class="text-right"><strong>{{ formatCurrency(b.bud_total) }}</strong></td>
           <td class="actions-cell">

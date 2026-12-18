@@ -8,7 +8,7 @@ import { HeaderComponent } from '../../../shared/components/header/header.compon
 import { PaginationComponent } from '../../../shared/components/pagination/pagination.component';
 import { SharedDataService } from '../../../core/services/shared-data.service';
 import { BudgetsService } from '../../../core/services/budgets.service';
-import { Budget } from '../../../core/interfaces/budget';
+import { Budget, BudgetStatus } from '../../../core/interfaces/budget';
 import { formatCurrencyARS } from '../../../core/utils/budget-math.util';
 
 @Component({
@@ -167,6 +167,31 @@ export class BudgetsComponent implements OnInit {
           });
       }
     });
+  }
+
+  public readonly statusOptions: BudgetStatus[] = [
+    'DRAFT',
+    'SENT',
+    'APPROVED',
+    'REJECTED'
+  ];
+
+  public onStatusChange(budget: Budget, newStatus: BudgetStatus): void {
+    if (!this.selectedCompany?.cmp_uuid || !budget.bud_uuid || budget.bud_status === newStatus) {
+      return;
+    }
+    const previousStatus = budget.bud_status;
+    budget.bud_status = newStatus;
+
+    this.budgetsService
+      .updateBudgetStatus(this.selectedCompany.cmp_uuid, budget.bud_uuid, newStatus)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        error: (err) => {
+          budget.bud_status = previousStatus;
+          Swal.fire('Error', err?.error?.message || 'No se pudo actualizar el estado.', 'error');
+        }
+      });
   }
 
   public formatCurrency(value: number): string {
