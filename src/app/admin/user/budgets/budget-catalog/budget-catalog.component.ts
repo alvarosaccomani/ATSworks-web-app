@@ -10,10 +10,7 @@ import { SharedDataService } from '../../../../core/services/shared-data.service
 import { BudgetCatalogService } from '../../../../core/services/budget-catalog.service';
 import { CompaniesSettingsService } from '../../../../core/services/companies-settings.service';
 import { CompanySettingInterface } from '../../../../core/interfaces/company-setting';
-import {
-  BudgetCatalogItem,
-  BudgetItemCategory
-} from '../../../../core/interfaces/budget';
+import { BudgetCatalogItem } from '../../../../core/interfaces/budget';
 import { formatCurrencyARS } from '../../../../core/utils/budget-math.util';
 import {
   PVC_CATALOG_ROLES,
@@ -48,7 +45,6 @@ export class BudgetCatalogComponent {
   public selectedCompany: any = null;
   public items: BudgetCatalogItem[] = [];
   public isLoading = false;
-  public isSaving = false;
 
   public searchFilter = '';
   public calculatorKeyFilter = '';
@@ -59,10 +55,6 @@ export class BudgetCatalogComponent {
   public get totalPages(): number {
     return Math.max(1, Math.ceil(this.numElements / this.perPage));
   }
-
-  public isFormOpen = false;
-  public editingItem: BudgetCatalogItem | null = null;
-  public formModel: Partial<BudgetCatalogItem> = this.createEmptyForm();
 
   public pvcRoles = PVC_CATALOG_ROLES;
   public pvcRoleMapping: PvcCatalogRoleMapping = {};
@@ -126,62 +118,6 @@ export class BudgetCatalogComponent {
   public onPageChange(newPage: number): void {
     this.page = newPage;
     this.loadItems();
-  }
-
-  public openNewForm(): void {
-    this.editingItem = null;
-    this.formModel = this.createEmptyForm();
-    this.isFormOpen = true;
-  }
-
-  public openEditForm(item: BudgetCatalogItem): void {
-    this.editingItem = item;
-    this.formModel = { ...item };
-    this.isFormOpen = true;
-  }
-
-  public closeForm(): void {
-    this.isFormOpen = false;
-    this.editingItem = null;
-  }
-
-  public saveItem(): void {
-    if (!this.selectedCompany?.cmp_uuid) {
-      return;
-    }
-    if (!this.formModel.bcat_cod?.trim() || !this.formModel.bcat_name?.trim()) {
-      Swal.fire('Atención', 'Código y Nombre son obligatorios.', 'warning');
-      return;
-    }
-
-    this.isSaving = true;
-    const payload: Partial<BudgetCatalogItem> = {
-      ...this.formModel,
-      cmp_uuid: this.selectedCompany.cmp_uuid,
-      bcat_billingfactor: Number(this.formModel.bcat_billingfactor) || 1,
-      bcat_unitprice: Number(this.formModel.bcat_unitprice) || 0,
-      bcat_costprice: Number(this.formModel.bcat_costprice) || 0
-    };
-
-    const request$ = this.editingItem?.bcat_uuid
-      ? this.catalogService.updateCatalogItem(
-          this.selectedCompany.cmp_uuid,
-          this.editingItem.bcat_uuid,
-          payload
-        )
-      : this.catalogService.createCatalogItem(payload);
-
-    request$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
-      next: () => {
-        this.isSaving = false;
-        this.closeForm();
-        this.loadItems();
-      },
-      error: (err) => {
-        this.isSaving = false;
-        Swal.fire('Error', err?.error?.message || 'No se pudo guardar el ítem.', 'error');
-      }
-    });
   }
 
   public deleteItem(item: BudgetCatalogItem): void {
@@ -318,20 +254,5 @@ export class BudgetCatalogComponent {
         });
       }
     });
-  }
-
-  private createEmptyForm(): Partial<BudgetCatalogItem> {
-    return {
-      bcat_cod: '',
-      bcat_name: '',
-      bcat_detail: '',
-      bcat_category: 'MATERIAL' as BudgetItemCategory,
-      bcat_unit: 'u',
-      bcat_billingfactor: 1,
-      bcat_unitprice: 0,
-      bcat_costprice: 0,
-      bcat_calculatorkey: 'generic',
-      bcat_active: true
-    };
   }
 }
