@@ -78,6 +78,20 @@ export const USER_ROUTES: Routes = [
                     import('./budgets/budget-catalog/budget-catalog.component').then(
                         (m) => m.BudgetCatalogComponent
                     )
+            },
+            {
+                path: 'budget-item/new',
+                loadComponent: () =>
+                    import('./budgets/budget-item-form/budget-item-form.component').then(
+                        (m) => m.BudgetItemFormComponent
+                    )
+            },
+            {
+                path: 'budget-item/:bcat_uuid',
+                loadComponent: () =>
+                    import('./budgets/budget-item-form/budget-item-form.component').then(
+                        (m) => m.BudgetItemFormComponent
+                    )
             }
         ]
     }
