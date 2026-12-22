@@ -9,13 +9,8 @@ import { PaginationComponent } from '../../../../shared/components/pagination/pa
 import { SharedDataService } from '../../../../core/services/shared-data.service';
 import { BudgetCatalogService } from '../../../../core/services/budget-catalog.service';
 import { CompaniesSettingsService } from '../../../../core/services/companies-settings.service';
-import { CompanySettingInterface } from '../../../../core/interfaces/company-setting';
 import { BudgetCatalogItem } from '../../../../core/interfaces/budget';
 import { formatCurrencyARS } from '../../../../core/utils/budget-math.util';
-import {
-  PVC_CATALOG_ROLES,
-  PvcCatalogRoleMapping
-} from '../calculators/pvc-ceiling/pvc-calculator.util';
 
 @Component({
   selector: 'app-budget-catalog',
@@ -56,11 +51,7 @@ export class BudgetCatalogComponent {
     return Math.max(1, Math.ceil(this.numElements / this.perPage));
   }
 
-  public pvcRoles = PVC_CATALOG_ROLES;
-  public pvcRoleMapping: PvcCatalogRoleMapping = {};
   public activeCatalogItems: BudgetCatalogItem[] = [];
-  public isSavingMapping = false;
-  private pvcMappingSetting: CompanySettingInterface | null = null;
   private hasEnabledPvcSetting = false;
 
   public get isPvcEnabled(): boolean {
@@ -177,82 +168,7 @@ export class BudgetCatalogComponent {
             enabledSetting?.cmps_value &&
               enabledSetting.cmps_value.includes('pvc_ceiling')
           );
-
-          this.pvcMappingSetting =
-            settings.find(
-              (s) =>
-                s.cmps_key === 'budget_role_mapping_pvc_ceiling' ||
-                s.cmps_parameter === 'budget_role_mapping_pvc_ceiling'
-            ) || null;
-
-          if (!this.pvcMappingSetting?.cmps_value) {
-            this.pvcRoleMapping = {};
-            return;
-          }
-          try {
-            const parsed = JSON.parse(this.pvcMappingSetting.cmps_value);
-            this.pvcRoleMapping =
-              parsed && typeof parsed === 'object' ? parsed : {};
-          } catch {
-            this.pvcRoleMapping = {};
-          }
         }
       });
-  }
-
-  public savePvcRoleMapping(): void {
-    if (!this.selectedCompany?.cmp_uuid || this.isSavingMapping) {
-      return;
-    }
-
-    const cleanedMapping: PvcCatalogRoleMapping = {};
-    for (const role of this.pvcRoles) {
-      const value = this.pvcRoleMapping[role.key];
-      if (value) {
-        cleanedMapping[role.key] = value;
-      }
-    }
-
-    const serialized = JSON.stringify(cleanedMapping);
-    this.isSavingMapping = true;
-
-    const request$ = this.pvcMappingSetting?.cmps_uuid
-      ? this.companiesSettingsService.updateCompanySetting({
-          ...this.pvcMappingSetting,
-          cmp_uuid: this.selectedCompany.cmp_uuid,
-          cmps_value: serialized
-        })
-      : this.companiesSettingsService.saveCompanySetting({
-          cmp_uuid: this.selectedCompany.cmp_uuid,
-          cmps_key: 'budget_role_mapping_pvc_ceiling',
-          cmps_parameter: 'budget_role_mapping_pvc_ceiling',
-          cmps_description: 'Mapeo de roles del catálogo para calculadora de PVC',
-          cmps_value: serialized,
-          cmps_group: 'budgets'
-        });
-
-    request$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
-      next: (res) => {
-        this.isSavingMapping = false;
-        if (res?.data) {
-          this.pvcMappingSetting = res.data;
-        }
-        Swal.fire({
-          icon: 'success',
-          title: 'Mapeo guardado',
-          text: 'El mapeo de roles de la calculadora PVC se guardó correctamente.',
-          timer: 1800,
-          showConfirmButton: false
-        });
-      },
-      error: (err) => {
-        this.isSavingMapping = false;
-        Swal.fire({
-          icon: 'error',
-          title: 'Error',
-          text: err?.error?.message || 'No se pudo guardar el mapeo de roles.'
-        });
-      }
-    });
   }
 }
