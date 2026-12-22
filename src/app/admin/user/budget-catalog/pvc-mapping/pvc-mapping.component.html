@@ -1,1 +1,47 @@
-<p>pvc-mapping works!</p>
+<app-header [config]="headerConfig"></app-header>
+
+<div class="pvc-mapping-container">
+    <div class="page-header">
+        <div>
+            <h2>Mapeo de Calculadora PVC</h2>
+            <p class="subtitle">Asociá cada rol técnico de la calculadora de cielorrasos PVC a un ítem activo del catálogo de esta empresa.</p>
+        </div>
+        <div class="header-actions">
+            <a routerLink="/admin/user/budget-catalog" class="btn-secondary">Volver al Catálogo</a>
+        </div>
+    </div>
+
+    <div class="mapping-card">
+        <div class="loading-state" *ngIf="isLoading">
+            Cargando catálogo y configuración...
+        </div>
+
+        <ng-container *ngIf="!isLoading">
+            <div class="pvc-mapping-grid">
+                <div class="pvc-mapping-row" *ngFor="let role of pvcRoles">
+                    <label [for]="'pvc-role-' + role.key">{{ role.label }}</label>
+                    <select
+                        [id]="'pvc-role-' + role.key"
+                        class="input-control"
+                        [(ngModel)]="pvcRoleMapping[role.key]">
+                        <option value="">-- Automático (por código o nombre) --</option>
+                        <option *ngFor="let item of activeCatalogItems" [value]="item.bcat_uuid">
+                            {{ item.bcat_name }}{{ item.bcat_cod ? ' (' + item.bcat_cod + ')' : '' }}
+                        </option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="card-footer">
+                <a routerLink="/admin/user/budget-catalog" class="btn-secondary">Cancelar</a>
+                <button
+                    type="button"
+                    class="btn-primary"
+                    [disabled]="isSaving"
+                    (click)="savePvcRoleMapping()">
+                    {{ isSaving ? 'Guardando...' : 'Guardar Mapeo' }}
+                </button>
+            </div>
+        </ng-container>
+    </div>
+</div>
