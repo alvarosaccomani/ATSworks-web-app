@@ -39,6 +39,47 @@ export const PVC_CATALOG_ROLES: Array<{ key: PvcCatalogRoleKey; label: string }>
   { key: 'mano_obra_m2', label: 'Mano de obra (m²)' }
 ];
 
+const PVC_ROLE_FALLBACKS: Record<
+  PvcCatalogRoleKey,
+  { codes: string[]; keywords: string[] }
+> = {
+  perfil_j_blanco: {
+    codes: ['perfil_j_blanco', 'perfil_j', 'moldura'],
+    keywords: ['perfil j', 'moldura']
+  },
+  perfil_j_color: {
+    codes: ['perfil_j_color', 'perfil_j'],
+    keywords: ['perfil j', 'moldura']
+  },
+  montante: { codes: ['montante'], keywords: ['montante'] },
+  solera: { codes: ['solera'], keywords: ['solera'] },
+  fijaciones: { codes: ['fijaciones'], keywords: ['fijacion', 'tarugo'] },
+  t1_aguja: { codes: ['t1_aguja'], keywords: ['t1 aguja', 't1 punta aguja'] },
+  t1_mecha: { codes: ['t1_mecha'], keywords: ['t1 mecha', 't1 punta mecha'] },
+  t2_aguja: { codes: ['t2_aguja'], keywords: ['t2 aguja', 't2 punta aguja'] },
+  mano_obra_m2: {
+    codes: ['mano_obra_m2', 'instalacion_pvc'],
+    keywords: ['mano de obra', 'instalación', 'instalacion']
+  }
+};
+
+export function autoDetectPvcRoleMapping(
+  catalogItems: BudgetCatalogItem[],
+  existingMapping?: PvcCatalogRoleMapping
+): PvcCatalogRoleMapping {
+  const result: PvcCatalogRoleMapping = { ...(existingMapping || {}) };
+  for (const role of PVC_CATALOG_ROLES) {
+    if (!result[role.key]) {
+      const fallback = PVC_ROLE_FALLBACKS[role.key];
+      const match = findCatalogMatch(catalogItems, fallback.codes, fallback.keywords);
+      if (match?.bcat_uuid) {
+        result[role.key] = match.bcat_uuid;
+      }
+    }
+  }
+  return result;
+}
+
 export interface PvcPlacaOption {
   code: string;
   label: string;
