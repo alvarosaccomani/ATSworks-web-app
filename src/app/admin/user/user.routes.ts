@@ -80,6 +80,13 @@ export const USER_ROUTES: Routes = [
                     )
             },
             {
+                path: 'budget-catalog/pvc-mapping',
+                loadComponent: () =>
+                    import('./budget-catalog/pvc-mapping/pvc-mapping.component').then(
+                        (m) => m.PvcMappingComponent
+                    )
+            },
+            {
                 path: 'budget-item/new',
                 loadComponent: () =>
                     import('./budgets/budget-item-form/budget-item-form.component').then(
